@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 
 import { EagamiI18nService } from '../i18n/i18n.service';
-import { AlertCircleIconComponent } from '../icons/alert-circle.component';
+import { AlertCircle2IconComponent } from '../icons/alert-circle-2.component';
 import { AlertTriangleIconComponent } from '../icons/alert-triangle.component';
 import { CheckCircleIconComponent } from '../icons/check-circle.component';
 import { InfoIconComponent } from '../icons/info.component';
@@ -45,7 +45,7 @@ export type ToastSize = EaSize;
     CheckCircleIconComponent,
     InfoIconComponent,
     AlertTriangleIconComponent,
-    AlertCircleIconComponent,
+    AlertCircle2IconComponent,
   ],
   templateUrl: './toast.component.html',
   styleUrl: './toast.component.scss',

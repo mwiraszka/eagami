@@ -98,6 +98,7 @@ export * from './lib/icons/activity.component';
 export * from './lib/icons/airplay.component';
 export * from './lib/icons/alarm-clock.component';
 export * from './lib/icons/alert-circle.component';
+export * from './lib/icons/alert-circle-2.component';
 export * from './lib/icons/alert-octagon.component';
 export * from './lib/icons/alert-triangle.component';
 export * from './lib/icons/align-center.component';

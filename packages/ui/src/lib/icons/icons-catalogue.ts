@@ -2,6 +2,7 @@ import { AccessibilityIconComponent } from './accessibility.component';
 import { ActivityIconComponent } from './activity.component';
 import { AirplayIconComponent } from './airplay.component';
 import { AlarmClockIconComponent } from './alarm-clock.component';
+import { AlertCircle2IconComponent } from './alert-circle-2.component';
 import { AlertCircleIconComponent } from './alert-circle.component';
 import { AlertOctagonIconComponent } from './alert-octagon.component';
 import { AlertTriangleIconComponent } from './alert-triangle.component';
@@ -561,6 +562,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     ActivityIconComponent,
     AirplayIconComponent,
     AlarmClockIconComponent,
+    AlertCircle2IconComponent,
     AlertCircleIconComponent,
     AlertOctagonIconComponent,
     AlertTriangleIconComponent,
