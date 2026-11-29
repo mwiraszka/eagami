@@ -43,6 +43,7 @@
     "check-parity": "node scripts/check-demo-parity.mjs",
     "check-changelog": "node scripts/check-changelog-format.mjs ../../packages/ui/CHANGELOG.md && node scripts/check-changelog-format.mjs ../../apps/website/CHANGELOG.md",
     "check-css-order": "node scripts/check-css-property-order.mjs --since=origin/main",
+    "check-angular-apis": "node scripts/check-angular-apis.mjs",
     "check-tokens": "node scripts/sync-integration-guides.mjs --check",
     "sync-guides": "node scripts/sync-integration-guides.mjs",
     "sync-icons": "node scripts/sync-icon-exports.mjs && prettier --write src/public-api.ts src/lib/icons/icons-catalogue.ts",

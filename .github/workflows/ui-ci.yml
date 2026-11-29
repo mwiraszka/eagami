@@ -131,6 +131,12 @@ jobs:
         if: github.event_name == 'pull_request'
         run: node packages/ui/scripts/check-css-property-order.mjs --since="origin/${GITHUB_BASE_REF}"
 
+      # The library binds classes natively and declares host listeners and
+      # bindings in its host metadata, so NgClass, @HostListener and
+      # @HostBinding never come back.
+      - name: Check Angular APIs
+        run: pnpm --filter @eagami/ui check-angular-apis
+
       # Bundle-size budget. The FESM is the npm-published bundle that
       # consumers tree-shake from, so its raw size is a useful regression
       # guard. Budget is set generously above the current size; bump it
