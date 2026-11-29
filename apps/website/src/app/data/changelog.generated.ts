@@ -14,6 +14,24 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.92.0',
+    date: '2026-11-29',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a solid alert circle icon, `<ea-icon-alert-circle-2>`, which the alert, toast and field messages now use for their status icons.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          "Restore the alert circle icon to Feather's outline on the 24-unit grid, so it follows `strokeWidth` like the rest of the Feather set.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.91.2',
     date: '2026-11-29',
     sections: [
