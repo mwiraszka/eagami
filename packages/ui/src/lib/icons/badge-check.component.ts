@@ -26,14 +26,39 @@ export class BadgeCheckIconComponent extends IconComponentBase {
   static readonly slug = 'badge-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'badge-check',
     'verified',
     'check',
     'badge',
     'approved',
-    'vérifié',
-    'verificado',
+    // ar
+    'موثق',
+    // de
+    'verifiziert',
+    // el
     'επαληθευμένο',
+    // es-ES
+    'verificado',
+    // fr-FR
+    'vérifié',
+    // he
+    'מאומת',
+    // hi
+    'सत्यापित',
+    // is
+    'staðfest',
+    // nl
+    'geverifieerd',
+    // pl
     'zweryfikowano',
+    // pt-BR
+    'verificado',
+    // ru
+    'подтверждено',
+    // uk
+    'підтверджено',
+    // zh-CN
+    '已认证',
   ];
 }

@@ -28,17 +28,52 @@ export class MinusIconComponent extends IconComponentBase {
   static readonly slug = 'minus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'minus',
     'subtract',
     'remove',
     'less',
     'negative',
-    'moins',
-    'menos',
-    'restar',
+    // ar
+    'ناقص',
+    'طرح',
+    // de
+    'minus',
+    'subtraktion',
+    // el
     'μείον',
     'αφαίρεση',
+    // es-ES
+    'menos',
+    'restar',
+    // fr-FR
+    'moins',
+    // he
+    'מינוס',
+    'חיסור',
+    // hi
+    'ऋण',
+    'घटाना',
+    // is
+    'mínus',
+    'frádráttur',
+    // nl
+    'min',
+    'aftrekken',
+    // pl
     'minus',
     'odejmij',
+    // pt-BR
+    'menos',
+    'subtração',
+    // ru
+    'минус',
+    'вычитание',
+    // uk
+    'мінус',
+    'віднімання',
+    // zh-CN
+    '减号',
+    '减去',
   ];
 }

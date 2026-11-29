@@ -32,15 +32,40 @@ export class ClipboardIconComponent extends IconComponentBase {
   static readonly slug = 'clipboard';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'clipboard',
     'copy',
     'paste',
     'notes',
     'list',
-    'presse-papiers',
-    'portapapeles',
+    // ar
+    'حافظة',
+    // de
+    'zwischenablage',
+    // el
     'πρόχειρο',
+    // es-ES
+    'portapapeles',
+    // fr-FR
+    'presse-papiers',
+    // he
+    'לוח גזירים',
+    // hi
+    'क्लिपबोर्ड',
+    // is
+    'klippiborð',
+    // nl
+    'klembord',
+    // pl
     'schowek',
     'notatki',
+    // pt-BR
+    'área de transferência',
+    // ru
+    'буфер обмена',
+    // uk
+    'буфер обміну',
+    // zh-CN
+    '剪贴板',
   ];
 }

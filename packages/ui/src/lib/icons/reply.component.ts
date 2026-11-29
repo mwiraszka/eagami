@@ -25,14 +25,39 @@ export class ReplyIconComponent extends IconComponentBase {
   static readonly slug = 'reply';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'reply',
     'respond',
     'answer',
     'message',
     'email',
-    'répondre',
-    'responder',
+    // ar
+    'رد',
+    // de
+    'antworten',
+    // el
     'απάντηση',
+    // es-ES
+    'responder',
+    // fr-FR
+    'répondre',
+    // he
+    'תשובה',
+    // hi
+    'जवाब',
+    // is
+    'svara',
+    // nl
+    'beantwoorden',
+    // pl
     'odpowiedz',
+    // pt-BR
+    'responder',
+    // ru
+    'ответ',
+    // uk
+    'відповідь',
+    // zh-CN
+    '回复',
   ];
 }

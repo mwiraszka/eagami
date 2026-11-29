@@ -31,19 +31,54 @@ export class BatteryChargingIconComponent extends IconComponentBase {
   static readonly slug = 'battery-charging';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'battery-charging',
     'battery',
     'charging',
     'power',
     'energy',
     'charge',
-    'batterie',
-    'charge',
-    'batería',
-    'cargando',
+    // ar
+    'بطارية',
+    'شحن',
+    // de
+    'akku',
+    'laden',
+    // el
     'μπαταρία',
     'φόρτιση',
+    // es-ES
+    'batería',
+    'cargando',
+    // fr-FR
+    'batterie',
+    'charge',
+    // he
+    'סוללה',
+    'טעינה',
+    // hi
+    'बैटरी',
+    'चार्जिंग',
+    // is
+    'rafhlaða',
+    'hleðsla',
+    // nl
+    'batterij',
+    'opladen',
+    // pl
     'bateria',
     'ładowanie',
+    // pt-BR
+    'bateria',
+    'carregando',
+    // ru
+    'батарея',
+    'зарядка',
+    // uk
+    'батарея',
+    'заряджання',
+    // zh-CN
+    '电池',
+    '充电',
   ];
 }

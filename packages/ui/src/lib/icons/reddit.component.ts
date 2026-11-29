@@ -23,10 +23,53 @@ export class RedditIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'reddit',
     'social',
     'forum',
     'community',
+    // ar
+    'منتدى',
+    'مجتمع',
+    // de
+    'forum',
+    'community',
+    // el
+    'φόρουμ',
+    'κοινότητα',
+    // es-ES
+    'foro',
+    'comunidad',
+    // fr-FR
+    'forum',
+    'communauté',
+    // he
+    'פורום',
+    'קהילה',
+    // hi
+    'फ़ोरम',
+    'समुदाय',
+    // is
+    'spjallborð',
+    'samfélag',
+    // nl
+    'forum',
+    'community',
+    // pl
+    'forum',
+    'społeczność',
+    // pt-BR
+    'fórum',
+    'comunidade',
+    // ru
+    'форум',
+    'сообщество',
+    // uk
+    'форум',
+    'спільнота',
+    // zh-CN
+    '论坛',
+    '社区',
   ];
   readonly brand = input<boolean>(false);
 }

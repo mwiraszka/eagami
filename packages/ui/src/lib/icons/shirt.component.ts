@@ -24,19 +24,54 @@ export class ShirtIconComponent extends IconComponentBase {
   static readonly slug = 'shirt';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shirt',
     'clothing',
     't-shirt',
     'apparel',
     'fashion',
     'clothes',
-    'chemise',
-    'vêtements',
-    'camisa',
-    'ropa',
+    // ar
+    'قميص',
+    'ملابس',
+    // de
+    'hemd',
+    'kleidung',
+    // el
     'μπλούζα',
     'ρούχα',
+    // es-ES
+    'camisa',
+    'ropa',
+    // fr-FR
+    'chemise',
+    'vêtements',
+    // he
+    'חולצה',
+    'בגדים',
+    // hi
+    'कमीज़',
+    'कपड़े',
+    // is
+    'skyrta',
+    'föt',
+    // nl
+    'shirt',
+    'kleding',
+    // pl
     'koszulka',
     'ubrania',
+    // pt-BR
+    'camisa',
+    'roupa',
+    // ru
+    'футболка',
+    'одежда',
+    // uk
+    'футболка',
+    'одяг',
+    // zh-CN
+    '衬衫',
+    '服装',
   ];
 }

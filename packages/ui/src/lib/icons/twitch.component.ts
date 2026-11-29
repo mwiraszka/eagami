@@ -32,9 +32,52 @@ export class TwitchIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'twitch',
     'streaming',
     'gaming',
     'video',
+    // ar
+    'بث مباشر',
+    'ألعاب',
+    // de
+    'streaming',
+    'gaming',
+    // el
+    'ροή',
+    'παιχνίδια',
+    // es-ES
+    'streaming',
+    'videojuegos',
+    // fr-FR
+    'streaming',
+    'jeux vidéo',
+    // he
+    'סטרימינג',
+    'משחקים',
+    // hi
+    'स्ट्रीमिंग',
+    'गेमिंग',
+    // is
+    'streymi',
+    'tölvuleikir',
+    // nl
+    'streaming',
+    'gamen',
+    // pl
+    'streaming',
+    'gry',
+    // pt-BR
+    'streaming',
+    'jogos',
+    // ru
+    'стриминг',
+    'игры',
+    // uk
+    'стрімінг',
+    'ігри',
+    // zh-CN
+    '直播',
+    '游戏',
   ];
 }

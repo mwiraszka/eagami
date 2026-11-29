@@ -29,16 +29,41 @@ export class SwitchCameraIconComponent extends IconComponentBase {
   static readonly slug = 'switch-camera';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'switch-camera',
     'camera',
     'switch',
     'flip',
     'front',
     'rear',
-    'changer de caméra',
-    'cambiar cámara',
-    'εναλλαγή κάμερας',
-    'przełącz kamerę',
     'video',
+    // ar
+    'تبديل الكاميرا',
+    // de
+    'kamera wechseln',
+    // el
+    'εναλλαγή κάμερας',
+    // es-ES
+    'cambiar cámara',
+    // fr-FR
+    'changer de caméra',
+    // he
+    'החלפת מצלמה',
+    // hi
+    'कैमरा बदलें',
+    // is
+    'skipta um myndavél',
+    // nl
+    'camera wisselen',
+    // pl
+    'przełącz kamerę',
+    // pt-BR
+    'trocar câmera',
+    // ru
+    'переключить камеру',
+    // uk
+    'перемкнути камеру',
+    // zh-CN
+    '切换摄像头',
   ];
 }

@@ -29,14 +29,39 @@ export class ListChecksIconComponent extends IconComponentBase {
   static readonly slug = 'list-checks';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'list-checks',
     'checklist',
     'tasks',
     'todo',
     'done',
+    // ar
+    'قائمة',
+    // de
     'liste',
-    'lista',
+    // el
     'λίστα',
+    // es-ES
     'lista',
+    // fr-FR
+    'liste',
+    // he
+    'רשימה',
+    // hi
+    'सूची',
+    // is
+    'listi',
+    // nl
+    'lijst',
+    // pl
+    'lista',
+    // pt-BR
+    'lista',
+    // ru
+    'список',
+    // uk
+    'список',
+    // zh-CN
+    '清单',
   ];
 }

@@ -30,14 +30,40 @@ export class Dice1IconComponent extends IconComponentBase {
   static readonly slug = 'dice-1';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'dice',
     'die',
     'one',
     'random',
     'chance',
     'game',
-    'dé',
-    'dado',
+    // ar
+    'نرد',
+    // de
+    'würfel',
+    // el
     'ζάρι',
+    // es-ES
+    'dado',
+    // fr-FR
+    'dé',
+    // he
+    'קובייה',
+    // hi
+    'पासा',
+    // is
+    'teningur',
+    // nl
+    'dobbelsteen',
+    // pl
+    'kostka',
+    // pt-BR
+    'dado',
+    // ru
+    'кубик',
+    // uk
+    'кубик',
+    // zh-CN
+    '骰子',
   ];
 }

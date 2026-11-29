@@ -24,6 +24,7 @@ export class CosineWaveIconComponent extends IconComponentBase {
   static readonly slug = 'cosine-wave';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cosine-wave',
     'cosine',
     'waveform',
@@ -31,11 +32,35 @@ export class CosineWaveIconComponent extends IconComponentBase {
     'audio',
     'signal',
     'oscillator',
-    'cosinus',
-    'onde cosinusoïdale',
+    // ar
+    'موجة جيب التمام',
+    // de
+    'kosinuswelle',
+    // el
+    'συνημιτονοειδές κύμα',
+    // es-ES
     'coseno',
     'onda cosenoidal',
-    'συνημιτονοειδές κύμα',
+    // fr-FR
+    'cosinus',
+    'onde cosinusoïdale',
+    // he
+    'גל קוסינוס',
+    // hi
+    'कोसाइन तरंग',
+    // is
+    'kósínusbylgja',
+    // nl
+    'cosinusgolf',
+    // pl
     'fala cosinusoidalna',
+    // pt-BR
+    'onda cosseno',
+    // ru
+    'косинусоида',
+    // uk
+    'косинусоїда',
+    // zh-CN
+    '余弦波',
   ];
 }

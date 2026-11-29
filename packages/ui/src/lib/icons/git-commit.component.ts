@@ -37,15 +37,40 @@ export class GitCommitIconComponent extends IconComponentBase {
   static readonly slug = 'git-commit';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'git-commit',
     'git',
     'commit',
     'version',
     'control',
     'change',
+    // ar
+    'إيداع',
+    // de
     'commit',
-    'cambio',
+    // el
     'υποβολή',
+    // es-ES
+    'cambio',
+    // fr-FR
     'commit',
+    // he
+    'קומיט',
+    // hi
+    'कमिट',
+    // is
+    'innsending',
+    // nl
+    'commit',
+    // pl
+    'commit',
+    // pt-BR
+    'commit',
+    // ru
+    'коммит',
+    // uk
+    'коміт',
+    // zh-CN
+    '提交',
   ];
 }

@@ -23,11 +23,54 @@ export class XTwitterIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'x-twitter',
     'x',
     'twitter',
     'social',
     'tweet',
+    // ar
+    'شبكة اجتماعية',
+    'منشور',
+    // de
+    'soziales netzwerk',
+    'beitrag',
+    // el
+    'κοινωνικό δίκτυο',
+    'ανάρτηση',
+    // es-ES
+    'red social',
+    'publicación',
+    // fr-FR
+    'réseau social',
+    'publication',
+    // he
+    'רשת חברתית',
+    'פוסט',
+    // hi
+    'सोशल नेटवर्क',
+    'पोस्ट',
+    // is
+    'samfélagsmiðill',
+    'færsla',
+    // nl
+    'sociaal netwerk',
+    'bericht',
+    // pl
+    'sieć społecznościowa',
+    'wpis',
+    // pt-BR
+    'rede social',
+    'publicação',
+    // ru
+    'социальная сеть',
+    'пост',
+    // uk
+    'соціальна мережа',
+    'допис',
+    // zh-CN
+    '社交网络',
+    '帖子',
   ];
   readonly brand = input<boolean>(false);
 }

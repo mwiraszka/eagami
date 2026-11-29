@@ -23,11 +23,54 @@ export class AndroidIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'android',
     'mobile',
     'os',
     'google',
     'phone',
+    // ar
+    'جوال',
+    'نظام تشغيل',
+    // de
+    'handy',
+    'betriebssystem',
+    // el
+    'κινητό',
+    'τηλέφωνο',
+    // es-ES
+    'móvil',
+    'teléfono',
+    // fr-FR
+    'mobile',
+    'téléphone',
+    // he
+    'נייד',
+    'מערכת הפעלה',
+    // hi
+    'मोबाइल',
+    'ऑपरेटिंग सिस्टम',
+    // is
+    'farsími',
+    'stýrikerfi',
+    // nl
+    'mobiel',
+    'besturingssysteem',
+    // pl
+    'telefon',
+    'system mobilny',
+    // pt-BR
+    'celular',
+    'sistema operacional',
+    // ru
+    'мобильный',
+    'телефон',
+    // uk
+    'мобільний',
+    'телефон',
+    // zh-CN
+    '手机',
+    '操作系统',
   ];
   readonly brand = input<boolean>(false);
 }

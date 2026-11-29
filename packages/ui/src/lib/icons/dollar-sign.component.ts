@@ -29,6 +29,7 @@ export class DollarSignIconComponent extends IconComponentBase {
   static readonly slug = 'dollar-sign';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'dollar-sign',
     'dollar',
     'sign',
@@ -36,13 +37,47 @@ export class DollarSignIconComponent extends IconComponentBase {
     'currency',
     'usd',
     'price',
-    'argent',
-    'devise',
-    'dinero',
-    'moneda',
+    // ar
+    'دولار',
+    'مال',
+    // de
+    'dollar',
+    'geld',
+    // el
     'δολάριο',
     'χρήμα',
+    // es-ES
+    'dinero',
+    'moneda',
+    // fr-FR
+    'argent',
+    'devise',
+    // he
+    'דולר',
+    'כסף',
+    // hi
+    'डॉलर',
+    'पैसा',
+    // is
+    'dollari',
+    'peningar',
+    // nl
+    'dollar',
+    'geld',
+    // pl
     'dolar',
     'pieniądze',
+    // pt-BR
+    'dólar',
+    'dinheiro',
+    // ru
+    'доллар',
+    'деньги',
+    // uk
+    'долар',
+    'гроші',
+    // zh-CN
+    '美元',
+    '钱',
   ];
 }

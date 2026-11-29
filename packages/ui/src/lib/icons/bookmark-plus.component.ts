@@ -26,14 +26,39 @@ export class BookmarkPlusIconComponent extends IconComponentBase {
   static readonly slug = 'bookmark-plus';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bookmark-plus',
     'bookmark',
     'save',
     'add',
     'favorite',
-    'signet',
-    'marcador',
+    // ar
+    'إشارة مرجعية',
+    // de
+    'lesezeichen',
+    // el
     'σελιδοδείκτης',
+    // es-ES
+    'marcador',
+    // fr-FR
+    'signet',
+    // he
+    'סימנייה',
+    // hi
+    'बुकमार्क',
+    // is
+    'bókamerki',
+    // nl
+    'bladwijzer',
+    // pl
     'zakładka',
+    // pt-BR
+    'marcador',
+    // ru
+    'закладка',
+    // uk
+    'закладка',
+    // zh-CN
+    '书签',
   ];
 }

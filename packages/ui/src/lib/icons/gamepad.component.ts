@@ -29,19 +29,54 @@ export class GamepadIconComponent extends IconComponentBase {
   static readonly slug = 'gamepad';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'gamepad',
     'game',
     'controller',
     'gaming',
     'console',
     'play',
-    'manette',
-    'jeu',
-    'mando',
-    'juego',
+    // ar
+    'يد تحكم',
+    'لعبة',
+    // de
+    'controller',
+    'spiel',
+    // el
     'χειριστήριο',
     'παιχνίδι',
+    // es-ES
+    'mando',
+    'juego',
+    // fr-FR
+    'manette',
+    'jeu',
+    // he
+    'שלט משחק',
+    'משחק',
+    // hi
+    'गेमपैड',
+    'खेल',
+    // is
+    'leikjafjarstýring',
+    'leikur',
+    // nl
+    'controller',
+    'spel',
+    // pl
     'kontroler',
     'gra',
+    // pt-BR
+    'controle',
+    'jogo',
+    // ru
+    'геймпад',
+    'игра',
+    // uk
+    'геймпад',
+    'гра',
+    // zh-CN
+    '手柄',
+    '游戏',
   ];
 }

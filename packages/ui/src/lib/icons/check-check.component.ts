@@ -25,19 +25,54 @@ export class CheckCheckIconComponent extends IconComponentBase {
   static readonly slug = 'check-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'check-check',
     'check',
     'double',
     'read',
     'delivered',
     'done',
-    'coche',
-    'lu',
-    'verificación',
-    'leído',
+    // ar
+    'علامة صح',
+    'مقروء',
+    // de
+    'häkchen',
+    'gelesen',
+    // el
     'τσεκ',
     'διαβασμένο',
+    // es-ES
+    'verificación',
+    'leído',
+    // fr-FR
+    'coche',
+    'lu',
+    // he
+    'וי',
+    'נקרא',
+    // hi
+    'सही का निशान',
+    'पढ़ा गया',
+    // is
+    'hak',
+    'lesið',
+    // nl
+    'vinkje',
+    'gelezen',
+    // pl
     'znacznik',
     'przeczytane',
+    // pt-BR
+    'visto',
+    'lido',
+    // ru
+    'галочка',
+    'прочитано',
+    // uk
+    'галочка',
+    'прочитано',
+    // zh-CN
+    '勾选',
+    '已读',
   ];
 }

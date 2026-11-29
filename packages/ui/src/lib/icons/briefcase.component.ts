@@ -31,18 +31,53 @@ export class BriefcaseIconComponent extends IconComponentBase {
   static readonly slug = 'briefcase';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'briefcase',
     'work',
     'business',
     'job',
     'office',
-    'mallette',
-    'travail',
-    'maletín',
-    'trabajo',
+    // ar
+    'حقيبة',
+    'عمل',
+    // de
+    'aktentasche',
+    'arbeit',
+    // el
     'χαρτοφύλακας',
     'εργασία',
+    // es-ES
+    'maletín',
+    'trabajo',
+    // fr-FR
+    'mallette',
+    'travail',
+    // he
+    'תיק',
+    'עבודה',
+    // hi
+    'ब्रीफ़केस',
+    'काम',
+    // is
+    'skjalataska',
+    'vinna',
+    // nl
+    'aktetas',
+    'werk',
+    // pl
     'teczka',
     'praca',
+    // pt-BR
+    'maleta',
+    'trabalho',
+    // ru
+    'портфель',
+    'работа',
+    // uk
+    'портфель',
+    'робота',
+    // zh-CN
+    '公文包',
+    '工作',
   ];
 }

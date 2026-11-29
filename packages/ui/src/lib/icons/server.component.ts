@@ -47,16 +47,41 @@ export class ServerIconComponent extends IconComponentBase {
   static readonly slug = 'server';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'server',
     'database',
     'host',
     'hardware',
     'cloud',
-    'serveur',
-    'servidor',
+    // ar
+    'خادم',
+    // de
+    'server',
+    // el
     'διακομιστής',
     'εξυπηρετητής',
+    // es-ES
+    'servidor',
+    // fr-FR
+    'serveur',
+    // he
+    'שרת',
+    // hi
+    'सर्वर',
+    // is
+    'netþjónn',
+    // nl
+    'server',
+    // pl
     'serwer',
     'host',
+    // pt-BR
+    'servidor',
+    // ru
+    'сервер',
+    // uk
+    'сервер',
+    // zh-CN
+    '服务器',
   ];
 }

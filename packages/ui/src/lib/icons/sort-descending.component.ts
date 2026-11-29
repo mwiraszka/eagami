@@ -28,19 +28,54 @@ export class SortDescendingIconComponent extends IconComponentBase {
   static readonly slug = 'sort-descending';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sort-descending',
     'sort',
     'descending',
     'order',
     'decrease',
     'arrange',
-    'trier',
-    'décroissant',
-    'ordenar',
-    'descendente',
+    // ar
+    'فرز',
+    'تنازلي',
+    // de
+    'sortieren',
+    'absteigend',
+    // el
     'ταξινόμηση',
     'φθίνουσα',
+    // es-ES
+    'ordenar',
+    'descendente',
+    // fr-FR
+    'trier',
+    'décroissant',
+    // he
+    'מיון',
+    'סדר יורד',
+    // hi
+    'क्रमबद्ध',
+    'अवरोही',
+    // is
+    'raða',
+    'lækkandi',
+    // nl
+    'sorteren',
+    'aflopend',
+    // pl
     'sortuj',
     'malejąco',
+    // pt-BR
+    'ordenar',
+    'decrescente',
+    // ru
+    'сортировка',
+    'по убыванию',
+    // uk
+    'сортування',
+    'за спаданням',
+    // zh-CN
+    '排序',
+    '降序',
   ];
 }

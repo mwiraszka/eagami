@@ -30,18 +30,53 @@ export class FileMinusIconComponent extends IconComponentBase {
   static readonly slug = 'file-minus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file-minus',
     'file',
     'minus',
     'remove',
     'delete',
-    'document',
-    'fichier',
-    'archivo',
-    'eliminar',
+    // ar
+    'ملف',
+    'إزالة',
+    // de
+    'datei',
+    'entfernen',
+    // el
     'αρχείο',
     'αφαίρεση',
+    // es-ES
+    'archivo',
+    'eliminar',
+    // fr-FR
+    'document',
+    'fichier',
+    // he
+    'קובץ',
+    'הסרה',
+    // hi
+    'फ़ाइल',
+    'हटाएँ',
+    // is
+    'skrá',
+    'fjarlægja',
+    // nl
+    'bestand',
+    'verwijderen',
+    // pl
     'plik',
     'usuń',
+    // pt-BR
+    'arquivo',
+    'remover',
+    // ru
+    'файл',
+    'удалить',
+    // uk
+    'файл',
+    'видалити',
+    // zh-CN
+    '文件',
+    '删除',
   ];
 }

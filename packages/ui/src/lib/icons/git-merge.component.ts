@@ -32,17 +32,42 @@ export class GitMergeIconComponent extends IconComponentBase {
   static readonly slug = 'git-merge';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'git-merge',
     'git',
     'merge',
     'version',
     'control',
     'combine',
+    // ar
+    'دمج',
+    // de
+    'zusammenführen',
+    // el
+    'συγχώνευση',
+    // es-ES
+    'fusión',
+    // fr-FR
     'fusion',
     'fusionner',
-    'fusión',
-    'συγχώνευση',
+    // he
+    'מיזוג',
+    // hi
+    'मर्ज',
+    // is
+    'sameina',
+    // nl
+    'samenvoegen',
+    // pl
     'scalanie',
     'merge',
+    // pt-BR
+    'mesclar',
+    // ru
+    'слияние',
+    // uk
+    'злиття',
+    // zh-CN
+    '合并',
   ];
 }

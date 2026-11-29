@@ -23,11 +23,54 @@ export class DropboxIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'dropbox',
     'storage',
     'cloud',
     'files',
     'sync',
+    // ar
+    'تخزين',
+    'سحابة',
+    // de
+    'speicher',
+    'cloud',
+    // el
+    'αποθήκευση',
+    'σύννεφο',
+    // es-ES
+    'almacenamiento',
+    'nube',
+    // fr-FR
+    'stockage',
+    'nuage',
+    // he
+    'אחסון',
+    'ענן',
+    // hi
+    'भंडारण',
+    'क्लाउड',
+    // is
+    'geymsla',
+    'ský',
+    // nl
+    'opslag',
+    'cloud',
+    // pl
+    'przechowywanie',
+    'chmura',
+    // pt-BR
+    'armazenamento',
+    'nuvem',
+    // ru
+    'хранилище',
+    'облако',
+    // uk
+    'сховище',
+    'хмара',
+    // zh-CN
+    '存储',
+    '云',
   ];
   readonly brand = input<boolean>(false);
 }

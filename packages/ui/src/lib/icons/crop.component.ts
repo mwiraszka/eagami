@@ -25,17 +25,52 @@ export class CropIconComponent extends IconComponentBase {
   static readonly slug = 'crop';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'crop',
     'image',
     'cut',
     'trim',
     'edit',
-    'recadrer',
-    'rogner',
-    'recortar',
+    // ar
+    'اقتصاص',
+    'قص',
+    // de
+    'zuschneiden',
+    'beschneiden',
+    // el
     'περικοπή',
     'κόψιμο',
+    // es-ES
+    'recortar',
+    // fr-FR
+    'recadrer',
+    'rogner',
+    // he
+    'חיתוך',
+    'קיצוץ',
+    // hi
+    'क्रॉप',
+    'काटें',
+    // is
+    'skera',
+    'klippa',
+    // nl
+    'bijsnijden',
+    'knippen',
+    // pl
     'kadruj',
     'przytnij',
+    // pt-BR
+    'cortar',
+    'recortar',
+    // ru
+    'обрезка',
+    'кадрирование',
+    // uk
+    'обрізка',
+    'кадрування',
+    // zh-CN
+    '裁剪',
+    '剪切',
   ];
 }

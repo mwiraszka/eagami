@@ -25,13 +25,38 @@ export class RedoIconComponent extends IconComponentBase {
   static readonly slug = 'redo';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'redo',
     'forward',
     'repeat',
     'history',
-    'rétablir',
-    'rehacer',
+    // ar
+    'إعادة',
+    // de
+    'wiederholen',
+    // el
     'επανάληψη',
+    // es-ES
+    'rehacer',
+    // fr-FR
+    'rétablir',
+    // he
+    'ביצוע מחדש',
+    // hi
+    'फिर से करें',
+    // is
+    'endurgera',
+    // nl
+    'opnieuw',
+    // pl
     'ponów',
+    // pt-BR
+    'refazer',
+    // ru
+    'повторить',
+    // uk
+    'повторити',
+    // zh-CN
+    '重做',
   ];
 }

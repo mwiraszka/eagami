@@ -28,19 +28,54 @@ export class HandIconComponent extends IconComponentBase {
   static readonly slug = 'hand';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'hand',
     'pan',
     'grab',
     'move',
     'drag',
     'stop',
-    'main',
-    'déplacer',
-    'mano',
-    'desplazar',
+    // ar
+    'يد',
+    'تحريك',
+    // de
+    'hand',
+    'verschieben',
+    // el
     'χέρι',
     'μετακίνηση',
+    // es-ES
+    'mano',
+    'desplazar',
+    // fr-FR
+    'main',
+    'déplacer',
+    // he
+    'יד',
+    'הזזה',
+    // hi
+    'हाथ',
+    'खिसकाएँ',
+    // is
+    'hönd',
+    'færa',
+    // nl
+    'hand',
+    'verplaatsen',
+    // pl
     'dłoń',
     'przesuń',
+    // pt-BR
+    'mão',
+    'mover',
+    // ru
+    'рука',
+    'перемещение',
+    // uk
+    'рука',
+    'переміщення',
+    // zh-CN
+    '手',
+    '移动',
   ];
 }

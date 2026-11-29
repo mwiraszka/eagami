@@ -24,17 +24,52 @@ export class DiamondIconComponent extends IconComponentBase {
   static readonly slug = 'diamond';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'diamond',
     'shape',
     'rhombus',
     'gem',
-    'losange',
+    // ar
+    'معين',
+    'ماسة',
+    // de
+    'raute',
     'diamant',
-    'diamante',
-    'rombo',
+    // el
     'ρόμβος',
     'διαμάντι',
+    // es-ES
+    'diamante',
+    'rombo',
+    // fr-FR
+    'losange',
+    'diamant',
+    // he
+    'מעוין',
+    'יהלום',
+    // hi
+    'समचतुर्भुज',
+    'हीरा',
+    // is
+    'tígull',
+    'demantur',
+    // nl
+    'ruit',
+    'diamant',
+    // pl
     'romb',
     'diament',
+    // pt-BR
+    'losango',
+    'diamante',
+    // ru
+    'ромб',
+    'бриллиант',
+    // uk
+    'ромб',
+    'діамант',
+    // zh-CN
+    '菱形',
+    '钻石',
   ];
 }

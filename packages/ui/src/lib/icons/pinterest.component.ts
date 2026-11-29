@@ -23,11 +23,54 @@ export class PinterestIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pinterest',
     'social',
     'pin',
     'board',
     'inspiration',
+    // ar
+    'إلهام',
+    'لوحة',
+    // de
+    'inspiration',
+    'pinnwand',
+    // el
+    'έμπνευση',
+    'πίνακας',
+    // es-ES
+    'inspiración',
+    'tablero',
+    // fr-FR
+    'inspiration',
+    'tableau',
+    // he
+    'השראה',
+    'לוח',
+    // hi
+    'प्रेरणा',
+    'बोर्ड',
+    // is
+    'innblástur',
+    'tafla',
+    // nl
+    'inspiratie',
+    'bord',
+    // pl
+    'inspiracja',
+    'tablica',
+    // pt-BR
+    'inspiração',
+    'painel',
+    // ru
+    'вдохновение',
+    'доска',
+    // uk
+    'натхнення',
+    'дошка',
+    // zh-CN
+    '灵感',
+    '画板',
   ];
   readonly brand = input<boolean>(false);
 }

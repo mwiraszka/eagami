@@ -36,18 +36,53 @@ export class FileTextIconComponent extends IconComponentBase {
   static readonly slug = 'file-text';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file-text',
     'file',
     'text',
     'document',
     'page',
-    'fichier',
-    'texte',
-    'archivo',
-    'texto',
+    // ar
+    'ملف',
+    'نص',
+    // de
+    'datei',
+    'text',
+    // el
     'αρχείο',
     'κείμενο',
+    // es-ES
+    'archivo',
+    'texto',
+    // fr-FR
+    'fichier',
+    'texte',
+    // he
+    'קובץ',
+    'טקסט',
+    // hi
+    'फ़ाइल',
+    'टेक्स्ट',
+    // is
+    'skrá',
+    'texti',
+    // nl
+    'bestand',
+    'tekst',
+    // pl
     'plik',
     'tekst',
+    // pt-BR
+    'arquivo',
+    'texto',
+    // ru
+    'файл',
+    'текст',
+    // uk
+    'файл',
+    'текст',
+    // zh-CN
+    '文件',
+    '文本',
   ];
 }

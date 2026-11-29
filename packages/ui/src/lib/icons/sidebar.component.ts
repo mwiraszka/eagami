@@ -35,16 +35,41 @@ export class SidebarIconComponent extends IconComponentBase {
   static readonly slug = 'sidebar';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sidebar',
     'panel',
     'navigation',
     'layout',
     'menu',
-    'barre latérale',
-    'panneau',
+    // ar
+    'شريط جانبي',
+    // de
+    'seitenleiste',
+    // el
+    'πλευρική μπάρα',
+    // es-ES
     'barra lateral',
     'panel',
-    'πλευρική μπάρα',
+    // fr-FR
+    'barre latérale',
+    'panneau',
+    // he
+    'סרגל צד',
+    // hi
+    'साइडबार',
+    // is
+    'hliðarstika',
+    // nl
+    'zijbalk',
+    // pl
     'panel boczny',
+    // pt-BR
+    'barra lateral',
+    // ru
+    'боковая панель',
+    // uk
+    'бічна панель',
+    // zh-CN
+    '侧边栏',
   ];
 }

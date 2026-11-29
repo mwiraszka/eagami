@@ -45,19 +45,54 @@ export class CalendarIconComponent extends IconComponentBase {
   static readonly slug = 'calendar';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'calendar',
     'date',
     'schedule',
     'event',
     'day',
     'month',
-    'calendrier',
-    'date',
-    'calendario',
-    'fecha',
+    // ar
+    'تقويم',
+    'تاريخ',
+    // de
+    'kalender',
+    'datum',
+    // el
     'ημερολόγιο',
     'ημερομηνία',
+    // es-ES
+    'calendario',
+    'fecha',
+    // fr-FR
+    'calendrier',
+    'date',
+    // he
+    'לוח שנה',
+    'תאריך',
+    // hi
+    'कैलेंडर',
+    'तारीख',
+    // is
+    'dagatal',
+    'dagsetning',
+    // nl
+    'kalender',
+    'datum',
+    // pl
     'kalendarz',
     'data',
+    // pt-BR
+    'calendário',
+    'data',
+    // ru
+    'календарь',
+    'дата',
+    // uk
+    'календар',
+    'дата',
+    // zh-CN
+    '日历',
+    '日期',
   ];
 }

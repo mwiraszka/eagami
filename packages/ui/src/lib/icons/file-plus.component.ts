@@ -35,6 +35,7 @@ export class FilePlusIconComponent extends IconComponentBase {
   static readonly slug = 'file-plus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file-plus',
     'file',
     'plus',
@@ -42,13 +43,47 @@ export class FilePlusIconComponent extends IconComponentBase {
     'new',
     'create',
     'document',
-    'fichier',
-    'nouveau',
-    'archivo',
-    'nuevo',
+    // ar
+    'ملف',
+    'جديد',
+    // de
+    'datei',
+    'neu',
+    // el
     'αρχείο',
     'νέο',
+    // es-ES
+    'archivo',
+    'nuevo',
+    // fr-FR
+    'fichier',
+    'nouveau',
+    // he
+    'קובץ',
+    'חדש',
+    // hi
+    'फ़ाइल',
+    'नई',
+    // is
+    'skrá',
+    'ný',
+    // nl
+    'bestand',
+    'nieuw',
+    // pl
     'plik',
     'nowy',
+    // pt-BR
+    'arquivo',
+    'novo',
+    // ru
+    'файл',
+    'новый',
+    // uk
+    'файл',
+    'новий',
+    // zh-CN
+    '文件',
+    '新建',
   ];
 }

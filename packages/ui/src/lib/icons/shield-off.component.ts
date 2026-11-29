@@ -30,15 +30,40 @@ export class ShieldOffIconComponent extends IconComponentBase {
   static readonly slug = 'shield-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shield-off',
     'shield',
     'off',
     'unprotected',
     'unsafe',
     'disabled',
-    'bouclier',
-    'escudo',
+    // ar
+    'درع',
+    // de
+    'schild',
+    // el
     'ασπίδα',
+    // es-ES
+    'escudo',
+    // fr-FR
+    'bouclier',
+    // he
+    'מגן',
+    // hi
+    'ढाल',
+    // is
+    'skjöldur',
+    // nl
+    'schild',
+    // pl
     'tarcza',
+    // pt-BR
+    'escudo',
+    // ru
+    'щит',
+    // uk
+    'щит',
+    // zh-CN
+    '盾牌',
   ];
 }

@@ -35,10 +35,53 @@ export class CodesandboxIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'codesandbox',
     'sandbox',
     'code',
     'editor',
     'frontend',
+    // ar
+    'كود',
+    'بيئة تجريبية',
+    // de
+    'code',
+    'sandbox',
+    // el
+    'κώδικας',
+    'δοκιμαστικό περιβάλλον',
+    // es-ES
+    'código',
+    'entorno de pruebas',
+    // fr-FR
+    'code',
+    'bac à sable',
+    // he
+    'קוד',
+    'ארגז חול',
+    // hi
+    'कोड',
+    'सैंडबॉक्स',
+    // is
+    'kóði',
+    'sandkassi',
+    // nl
+    'code',
+    'sandbox',
+    // pl
+    'kod',
+    'piaskownica',
+    // pt-BR
+    'código',
+    'sandbox',
+    // ru
+    'код',
+    'песочница',
+    // uk
+    'код',
+    'пісочниця',
+    // zh-CN
+    '代码',
+    '沙盒',
   ];
 }

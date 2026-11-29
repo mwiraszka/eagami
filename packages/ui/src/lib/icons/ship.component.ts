@@ -28,19 +28,54 @@ export class ShipIconComponent extends IconComponentBase {
   static readonly slug = 'ship';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'ship',
     'boat',
     'cruise',
     'ferry',
     'shipping',
     'sea',
-    'navire',
-    'bateau',
-    'barco',
-    'buque',
+    // ar
+    'سفينة',
+    'قارب',
+    // de
+    'schiff',
+    'boot',
+    // el
     'πλοίο',
     'καράβι',
+    // es-ES
+    'barco',
+    'buque',
+    // fr-FR
+    'navire',
+    'bateau',
+    // he
+    'ספינה',
+    'אונייה',
+    // hi
+    'जहाज़',
+    'नाव',
+    // is
+    'skip',
+    'bátur',
+    // nl
+    'schip',
+    'boot',
+    // pl
     'statek',
     'okręt',
+    // pt-BR
+    'navio',
+    'barco',
+    // ru
+    'корабль',
+    'судно',
+    // uk
+    'корабель',
+    'судно',
+    // zh-CN
+    '船',
+    '轮船',
   ];
 }

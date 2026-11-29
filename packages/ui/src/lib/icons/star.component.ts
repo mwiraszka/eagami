@@ -25,19 +25,54 @@ export class StarIconComponent extends IconComponentBase {
   static readonly slug = 'star';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'star',
     'favorite',
     'rating',
     'bookmark',
     'like',
-    'étoile',
-    'favori',
-    'estrella',
-    'favorito',
+    'shape',
+    // ar
+    'نجمة',
+    'المفضلة',
+    // de
+    'stern',
+    'favorit',
+    // el
     'αστέρι',
     'αγαπημένο',
+    // es-ES
+    'estrella',
+    'favorito',
+    // fr-FR
+    'étoile',
+    'favori',
+    // he
+    'כוכב',
+    'מועדפים',
+    // hi
+    'तारा',
+    'पसंदीदा',
+    // is
+    'stjarna',
+    'eftirlæti',
+    // nl
+    'ster',
+    'favoriet',
+    // pl
     'gwiazda',
     'ulubione',
-    'shape',
+    // pt-BR
+    'estrela',
+    'favorito',
+    // ru
+    'звезда',
+    'избранное',
+    // uk
+    'зірка',
+    'обране',
+    // zh-CN
+    '星星',
+    '收藏',
   ];
 }

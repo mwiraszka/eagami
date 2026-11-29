@@ -35,19 +35,54 @@ export class LocateFixedIconComponent extends IconComponentBase {
   static readonly slug = 'locate-fixed';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'locate-fixed',
     'locate',
     'my location',
     'current location',
     'gps',
     'position',
-    'localiser',
-    'ma position',
-    'ubicar',
-    'mi ubicación',
+    // ar
+    'تحديد الموقع',
+    'موقع',
+    // de
+    'orten',
+    'standort',
+    // el
     'εντοπισμός',
     'τοποθεσία',
+    // es-ES
+    'ubicar',
+    'mi ubicación',
+    // fr-FR
+    'localiser',
+    'ma position',
+    // he
+    'איתור',
+    'מיקום',
+    // hi
+    'स्थान पता करें',
+    'स्थान',
+    // is
+    'staðsetja',
+    'staðsetning',
+    // nl
+    'lokaliseren',
+    'locatie',
+    // pl
     'zlokalizuj',
     'moja lokalizacja',
+    // pt-BR
+    'localizar',
+    'localização',
+    // ru
+    'определение местоположения',
+    'местоположение',
+    // uk
+    'визначення місцезнаходження',
+    'місцезнаходження',
+    // zh-CN
+    '定位',
+    '位置',
   ];
 }

@@ -29,16 +29,54 @@ export class RadioIconComponent extends IconComponentBase {
   static readonly slug = 'radio';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'radio',
     'broadcast',
     'wireless',
     'signal',
     'music',
-    'señal',
+    'audio',
+    // ar
+    'راديو',
+    'إشارة',
+    // de
+    'radio',
+    'signal',
+    // el
     'ραδιόφωνο',
     'σήμα',
+    // es-ES
+    'radio',
+    'señal',
+    // fr-FR
+    'radio',
+    'signal',
+    // he
+    'רדיו',
+    'אות',
+    // hi
+    'रेडियो',
+    'सिग्नल',
+    // is
+    'útvarp',
+    'merki',
+    // nl
+    'radio',
+    'signaal',
+    // pl
     'radio',
     'sygnał',
-    'audio',
+    // pt-BR
+    'rádio',
+    'sinal',
+    // ru
+    'радио',
+    'сигнал',
+    // uk
+    'радіо',
+    'сигнал',
+    // zh-CN
+    '收音机',
+    '信号',
   ];
 }

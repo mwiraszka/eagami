@@ -28,18 +28,53 @@ export class UserIconComponent extends IconComponentBase {
   static readonly slug = 'user';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'user',
     'person',
     'profile',
     'account',
     'avatar',
-    'utilisateur',
-    'personne',
-    'usuario',
-    'persona',
+    // ar
+    'مستخدم',
+    'شخص',
+    // de
+    'benutzer',
+    'person',
+    // el
     'χρήστης',
     'άτομο',
+    // es-ES
+    'usuario',
+    'persona',
+    // fr-FR
+    'utilisateur',
+    'personne',
+    // he
+    'משתמש',
+    'אדם',
+    // hi
+    'उपयोगकर्ता',
+    'व्यक्ति',
+    // is
+    'notandi',
+    'manneskja',
+    // nl
+    'gebruiker',
+    'persoon',
+    // pl
     'użytkownik',
     'osoba',
+    // pt-BR
+    'usuário',
+    'pessoa',
+    // ru
+    'пользователь',
+    'человек',
+    // uk
+    'користувач',
+    'людина',
+    // zh-CN
+    '用户',
+    '个人',
   ];
 }

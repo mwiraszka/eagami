@@ -32,19 +32,54 @@ export class AlarmClockIconComponent extends IconComponentBase {
   static readonly slug = 'alarm-clock';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'alarm-clock',
     'alarm',
     'clock',
     'wake',
     'reminder',
     'time',
-    'réveil',
-    'alarme',
-    'despertador',
-    'alarma',
+    // ar
+    'منبه',
+    'إنذار',
+    // de
+    'wecker',
+    'alarm',
+    // el
     'ξυπνητήρι',
     'συναγερμός',
+    // es-ES
+    'despertador',
+    'alarma',
+    // fr-FR
+    'réveil',
+    'alarme',
+    // he
+    'שעון מעורר',
+    'אזעקה',
+    // hi
+    'अलार्म घड़ी',
+    'अलार्म',
+    // is
+    'vekjaraklukka',
+    'viðvörun',
+    // nl
+    'wekker',
+    'alarm',
+    // pl
     'budzik',
     'alarm',
+    // pt-BR
+    'despertador',
+    'alarme',
+    // ru
+    'будильник',
+    'тревога',
+    // uk
+    'будильник',
+    'тривога',
+    // zh-CN
+    '闹钟',
+    '警报',
   ];
 }

@@ -34,18 +34,53 @@ export class TypeIconComponent extends IconComponentBase {
   static readonly slug = 'type';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'type',
     'text',
     'font',
     'typography',
     'letter',
-    'texte',
-    'police',
-    'fuente',
-    'texto',
+    // ar
+    'خط',
+    'نص',
+    // de
+    'schriftart',
+    'text',
+    // el
     'γραμματοσειρά',
     'κείμενο',
+    // es-ES
+    'fuente',
+    'texto',
+    // fr-FR
+    'texte',
+    'police',
+    // he
+    'גופן',
+    'טקסט',
+    // hi
+    'फ़ॉन्ट',
+    'टेक्स्ट',
+    // is
+    'leturgerð',
+    'texti',
+    // nl
+    'lettertype',
+    'tekst',
+    // pl
     'czcionka',
     'tekst',
+    // pt-BR
+    'fonte',
+    'texto',
+    // ru
+    'шрифт',
+    'текст',
+    // uk
+    'шрифт',
+    'текст',
+    // zh-CN
+    '字体',
+    '文本',
   ];
 }

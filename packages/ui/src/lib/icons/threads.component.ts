@@ -23,10 +23,39 @@ export class ThreadsIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'threads',
     'social',
     'meta',
     'instagram',
+    // ar
+    'شبكة اجتماعية',
+    // de
+    'soziales netzwerk',
+    // el
+    'κοινωνικό δίκτυο',
+    // es-ES
+    'red social',
+    // fr-FR
+    'réseau social',
+    // he
+    'רשת חברתית',
+    // hi
+    'सोशल नेटवर्क',
+    // is
+    'samfélagsmiðill',
+    // nl
+    'sociaal netwerk',
+    // pl
+    'sieć społecznościowa',
+    // pt-BR
+    'rede social',
+    // ru
+    'социальная сеть',
+    // uk
+    'соціальна мережа',
+    // zh-CN
+    '社交网络',
   ];
   readonly brand = input<boolean>(false);
 }

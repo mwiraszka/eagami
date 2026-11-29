@@ -28,19 +28,54 @@ export class AwardIconComponent extends IconComponentBase {
   static readonly slug = 'award';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'award',
     'medal',
     'prize',
     'trophy',
     'achievement',
     'badge',
-    'récompense',
-    'médaille',
-    'premio',
-    'medalla',
+    // ar
+    'جائزة',
+    'ميدالية',
+    // de
+    'auszeichnung',
+    'medaille',
+    // el
     'βραβείο',
     'μετάλλιο',
+    // es-ES
+    'premio',
+    'medalla',
+    // fr-FR
+    'récompense',
+    'médaille',
+    // he
+    'פרס',
+    'מדליה',
+    // hi
+    'पुरस्कार',
+    'पदक',
+    // is
+    'verðlaun',
+    'medalía',
+    // nl
+    'prijs',
+    'medaille',
+    // pl
     'nagroda',
     'medal',
+    // pt-BR
+    'prêmio',
+    'medalha',
+    // ru
+    'награда',
+    'медаль',
+    // uk
+    'нагорода',
+    'медаль',
+    // zh-CN
+    '奖项',
+    '奖牌',
   ];
 }

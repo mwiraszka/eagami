@@ -28,19 +28,54 @@ export class TicketIconComponent extends IconComponentBase {
   static readonly slug = 'ticket';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'ticket',
     'event',
     'admission',
     'pass',
     'coupon',
     'support',
-    'billet',
-    'entrée',
-    'entrada',
-    'boleto',
+    // ar
+    'تذكرة',
+    'دخول',
+    // de
+    'ticket',
+    'eintritt',
+    // el
     'εισιτήριο',
     'είσοδος',
+    // es-ES
+    'entrada',
+    'boleto',
+    // fr-FR
+    'billet',
+    'entrée',
+    // he
+    'כרטיס',
+    'כניסה',
+    // hi
+    'टिकट',
+    'प्रवेश',
+    // is
+    'miði',
+    'aðgangur',
+    // nl
+    'ticket',
+    'toegang',
+    // pl
     'bilet',
     'wstęp',
+    // pt-BR
+    'ingresso',
+    'entrada',
+    // ru
+    'билет',
+    'вход',
+    // uk
+    'квиток',
+    'вхід',
+    // zh-CN
+    '门票',
+    '入场',
   ];
 }

@@ -34,18 +34,53 @@ export class ToggleLeftIconComponent extends IconComponentBase {
   static readonly slug = 'toggle-left';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'toggle-left',
     'toggle',
     'left',
     'switch',
     'off',
-    'interrupteur',
-    'gauche',
-    'interruptor',
-    'izquierda',
+    // ar
+    'مفتاح تبديل',
+    'يسار',
+    // de
+    'schalter',
+    'links',
+    // el
     'διακόπτης',
     'αριστερά',
+    // es-ES
+    'interruptor',
+    'izquierda',
+    // fr-FR
+    'interrupteur',
+    'gauche',
+    // he
+    'מתג',
+    'שמאל',
+    // hi
+    'टॉगल',
+    'बाएँ',
+    // is
+    'rofi',
+    'vinstri',
+    // nl
+    'schakelaar',
+    'links',
+    // pl
     'przełącznik',
     'lewo',
+    // pt-BR
+    'interruptor',
+    'esquerda',
+    // ru
+    'переключатель',
+    'слева',
+    // uk
+    'перемикач',
+    'ліворуч',
+    // zh-CN
+    '开关',
+    '左',
   ];
 }

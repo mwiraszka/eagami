@@ -47,19 +47,54 @@ export class GripHorizontalIconComponent extends IconComponentBase {
   static readonly slug = 'grip-horizontal';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'grip-horizontal',
     'grip',
     'drag',
     'handle',
     'reorder',
     'sortable',
-    'poignée',
-    'glisser',
-    'asa',
-    'arrastrar',
+    // ar
+    'مقبض',
+    'سحب',
+    // de
+    'griff',
+    'ziehen',
+    // el
     'λαβή',
     'σύρσιμο',
+    // es-ES
+    'asa',
+    'arrastrar',
+    // fr-FR
+    'poignée',
+    'glisser',
+    // he
+    'ידית',
+    'גרירה',
+    // hi
+    'हैंडल',
+    'खींचें',
+    // is
+    'grip',
+    'draga',
+    // nl
+    'greep',
+    'slepen',
+    // pl
     'uchwyt',
     'przeciągnij',
+    // pt-BR
+    'alça',
+    'arrastar',
+    // ru
+    'ручка',
+    'перетаскивание',
+    // uk
+    'ручка',
+    'перетягування',
+    // zh-CN
+    '手柄',
+    '拖动',
   ];
 }

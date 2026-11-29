@@ -63,17 +63,52 @@ export class LoaderIconComponent extends IconComponentBase {
   static readonly slug = 'loader';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'loader',
     'loading',
     'spinner',
     'wait',
     'progress',
-    'chargement',
-    'cargando',
-    'cargador',
+    // ar
+    'تحميل',
+    'انتظار',
+    // de
+    'laden',
+    'warten',
+    // el
     'φόρτωση',
     'αναμονή',
+    // es-ES
+    'cargando',
+    'cargador',
+    // fr-FR
+    'chargement',
+    // he
+    'טעינה',
+    'המתנה',
+    // hi
+    'लोड हो रहा है',
+    'प्रतीक्षा',
+    // is
+    'hleður',
+    'bið',
+    // nl
+    'laden',
+    'wachten',
+    // pl
     'ładowanie',
     'wczytywanie',
+    // pt-BR
+    'carregando',
+    'espera',
+    // ru
+    'загрузка',
+    'ожидание',
+    // uk
+    'завантаження',
+    'очікування',
+    // zh-CN
+    '加载',
+    '等待',
   ];
 }

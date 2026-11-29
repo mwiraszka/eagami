@@ -22,6 +22,48 @@ export class AnthropicIconComponent extends IconComponentBase {
   static readonly slug = 'anthropic';
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['anthropic', 'claude', 'ai', 'llm'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'anthropic',
+    'claude',
+    'ai',
+    'llm',
+    // ar
+    'ذكاء اصطناعي',
+    // de
+    'ki',
+    'künstliche intelligenz',
+    // el
+    'τεχνητή νοημοσύνη',
+    // es-ES
+    'ia',
+    'inteligencia artificial',
+    // fr-FR
+    'ia',
+    'intelligence artificielle',
+    // he
+    'בינה מלאכותית',
+    // hi
+    'कृत्रिम बुद्धिमत्ता',
+    // is
+    'gervigreind',
+    // nl
+    'ai',
+    'kunstmatige intelligentie',
+    // pl
+    'si',
+    'sztuczna inteligencja',
+    // pt-BR
+    'ia',
+    'inteligência artificial',
+    // ru
+    'ии',
+    'искусственный интеллект',
+    // uk
+    'ші',
+    'штучний інтелект',
+    // zh-CN
+    '人工智能',
+  ];
   readonly brand = input<boolean>(false);
 }

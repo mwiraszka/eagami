@@ -39,19 +39,54 @@ export class CloudRainIconComponent extends IconComponentBase {
   static readonly slug = 'cloud-rain';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloud-rain',
     'cloud',
     'rain',
     'weather',
     'shower',
     'storm',
-    'pluie',
-    'météo',
-    'lluvia',
-    'tiempo',
+    // ar
+    'مطر',
+    'طقس',
+    // de
+    'regen',
+    'wetter',
+    // el
     'βροχή',
     'καιρός',
+    // es-ES
+    'lluvia',
+    'tiempo',
+    // fr-FR
+    'pluie',
+    'météo',
+    // he
+    'גשם',
+    'מזג אוויר',
+    // hi
+    'बारिश',
+    'मौसम',
+    // is
+    'rigning',
+    'veður',
+    // nl
+    'regen',
+    'weer',
+    // pl
     'deszcz',
     'pogoda',
+    // pt-BR
+    'chuva',
+    'clima',
+    // ru
+    'дождь',
+    'погода',
+    // uk
+    'дощ',
+    'погода',
+    // zh-CN
+    '雨',
+    '天气',
   ];
 }

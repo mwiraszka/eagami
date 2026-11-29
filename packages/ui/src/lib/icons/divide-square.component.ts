@@ -45,18 +45,53 @@ export class DivideSquareIconComponent extends IconComponentBase {
   static readonly slug = 'divide-square';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'divide-square',
     'divide',
     'square',
     'division',
     'math',
     'split',
-    'diviser',
-    'dividir',
-    'matemáticas',
+    // ar
+    'قسمة',
+    'رياضيات',
+    // de
+    'division',
+    'mathematik',
+    // el
     'διαίρεση',
     'μαθηματικά',
+    // es-ES
+    'dividir',
+    'matemáticas',
+    // fr-FR
+    'diviser',
+    // he
+    'חילוק',
+    'מתמטיקה',
+    // hi
+    'भाग',
+    'गणित',
+    // is
+    'deiling',
+    'stærðfræði',
+    // nl
+    'delen',
+    'wiskunde',
+    // pl
     'dzielenie',
     'matematyka',
+    // pt-BR
+    'divisão',
+    'matemática',
+    // ru
+    'деление',
+    'математика',
+    // uk
+    'ділення',
+    'математика',
+    // zh-CN
+    '除法',
+    '数学',
   ];
 }

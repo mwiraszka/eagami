@@ -28,19 +28,54 @@ export class BanIconComponent extends IconComponentBase {
   static readonly slug = 'ban';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'ban',
     'block',
     'forbidden',
     'prohibited',
     'disabled',
     'cancel',
-    'interdit',
-    'bloquer',
-    'prohibido',
-    'bloquear',
+    // ar
+    'حظر',
+    'منع',
+    // de
+    'verbot',
+    'sperren',
+    // el
     'απαγόρευση',
     'αποκλεισμός',
+    // es-ES
+    'prohibido',
+    'bloquear',
+    // fr-FR
+    'interdit',
+    'bloquer',
+    // he
+    'איסור',
+    'חסימה',
+    // hi
+    'प्रतिबंध',
+    'अवरोध',
+    // is
+    'bann',
+    'loka á',
+    // nl
+    'verbod',
+    'blokkeren',
+    // pl
     'zakaz',
     'zablokuj',
+    // pt-BR
+    'proibido',
+    'bloquear',
+    // ru
+    'запрет',
+    'блокировка',
+    // uk
+    'заборона',
+    'блокування',
+    // zh-CN
+    '禁止',
+    '屏蔽',
   ];
 }

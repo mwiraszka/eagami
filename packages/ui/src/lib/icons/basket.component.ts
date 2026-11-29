@@ -28,19 +28,54 @@ export class BasketIconComponent extends IconComponentBase {
   static readonly slug = 'basket';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'basket',
     'shopping',
     'cart',
     'groceries',
     'store',
     'checkout',
-    'panier',
-    'courses',
-    'cesta',
-    'compra',
+    // ar
+    'سلة',
+    'تسوق',
+    // de
+    'korb',
+    'einkaufen',
+    // el
     'καλάθι',
     'αγορές',
+    // es-ES
+    'cesta',
+    'compra',
+    // fr-FR
+    'panier',
+    'courses',
+    // he
+    'סל',
+    'קניות',
+    // hi
+    'टोकरी',
+    'खरीदारी',
+    // is
+    'karfa',
+    'innkaup',
+    // nl
+    'mand',
+    'boodschappen',
+    // pl
     'koszyk',
     'zakupy',
+    // pt-BR
+    'cesta',
+    'compras',
+    // ru
+    'корзина',
+    'покупки',
+    // uk
+    'кошик',
+    'покупки',
+    // zh-CN
+    '篮子',
+    '购物',
   ];
 }

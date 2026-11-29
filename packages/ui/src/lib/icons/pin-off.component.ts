@@ -29,18 +29,53 @@ export class PinOffIconComponent extends IconComponentBase {
   static readonly slug = 'pin-off';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pin-off',
     'unpin',
     'detach',
     'remove pin',
     'pin',
-    'désépingler',
-    'détacher',
-    'desanclar',
-    'desfijar',
+    // ar
+    'إلغاء التثبيت',
+    'فصل',
+    // de
+    'lösen',
+    'trennen',
+    // el
     'ξεκαρφίτσωμα',
     'αποσύνδεση',
+    // es-ES
+    'desanclar',
+    'desfijar',
+    // fr-FR
+    'désépingler',
+    'détacher',
+    // he
+    'ביטול נעיצה',
+    'ניתוק',
+    // hi
+    'अनपिन',
+    'अलग करें',
+    // is
+    'losa',
+    'aftengja',
+    // nl
+    'losmaken',
+    'ontkoppelen',
+    // pl
     'odepnij',
     'odczep',
+    // pt-BR
+    'desafixar',
+    'desanexar',
+    // ru
+    'открепить',
+    'отсоединить',
+    // uk
+    'відкріпити',
+    "від'єднати",
+    // zh-CN
+    '取消固定',
+    '分离',
   ];
 }

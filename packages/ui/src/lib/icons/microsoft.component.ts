@@ -42,5 +42,38 @@ export class MicrosoftIconComponent extends IconComponentBase {
   static readonly slug = 'microsoft';
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['microsoft', 'windows', 'company'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'microsoft',
+    'windows',
+    'company',
+    // ar
+    'شركة',
+    // de
+    'unternehmen',
+    // el
+    'εταιρεία',
+    // es-ES
+    'empresa',
+    // fr-FR
+    'entreprise',
+    // he
+    'חברה',
+    // hi
+    'कंपनी',
+    // is
+    'fyrirtæki',
+    // nl
+    'bedrijf',
+    // pl
+    'firma',
+    // pt-BR
+    'empresa',
+    // ru
+    'компания',
+    // uk
+    'компанія',
+    // zh-CN
+    '公司',
+  ];
 }

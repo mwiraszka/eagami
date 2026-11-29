@@ -29,17 +29,52 @@ export class BottleIconComponent extends IconComponentBase {
   static readonly slug = 'bottle';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bottle',
     'drink',
     'water',
     'beverage',
     'container',
-    'bouteille',
-    'botella',
-    'agua',
+    // ar
+    'زجاجة',
+    'ماء',
+    // de
+    'flasche',
+    'wasser',
+    // el
     'μπουκάλι',
     'νερό',
+    // es-ES
+    'botella',
+    'agua',
+    // fr-FR
+    'bouteille',
+    // he
+    'בקבוק',
+    'מים',
+    // hi
+    'बोतल',
+    'पानी',
+    // is
+    'flaska',
+    'vatn',
+    // nl
+    'fles',
+    'water',
+    // pl
     'butelka',
     'woda',
+    // pt-BR
+    'garrafa',
+    'água',
+    // ru
+    'бутылка',
+    'вода',
+    // uk
+    'пляшка',
+    'вода',
+    // zh-CN
+    '瓶子',
+    '水',
   ];
 }

@@ -40,15 +40,40 @@ export class MonitorIconComponent extends IconComponentBase {
   static readonly slug = 'monitor';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'monitor',
     'screen',
     'display',
     'computer',
     'desktop',
-    'écran',
-    'pantalla',
+    // ar
+    'شاشة',
+    // de
+    'bildschirm',
+    // el
     'οθόνη',
+    // es-ES
+    'pantalla',
+    // fr-FR
+    'écran',
+    // he
+    'מסך',
+    // hi
+    'स्क्रीन',
+    // is
+    'skjár',
+    // nl
+    'scherm',
+    // pl
     'monitor',
     'ekran',
+    // pt-BR
+    'monitor',
+    // ru
+    'экран',
+    // uk
+    'екран',
+    // zh-CN
+    '显示器',
   ];
 }

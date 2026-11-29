@@ -24,17 +24,52 @@ export class FilterIconComponent extends IconComponentBase {
   static readonly slug = 'filter';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'filter',
     'funnel',
     'sort',
     'refine',
-    'filtre',
-    'entonnoir',
-    'filtro',
-    'embudo',
+    // ar
+    'تصفية',
+    'قمع',
+    // de
+    'filter',
+    'trichter',
+    // el
     'φίλτρο',
     'χωνί',
+    // es-ES
+    'filtro',
+    'embudo',
+    // fr-FR
+    'filtre',
+    'entonnoir',
+    // he
+    'מסנן',
+    'משפך',
+    // hi
+    'फ़िल्टर',
+    'कीप',
+    // is
+    'sía',
+    'trekt',
+    // nl
+    'filter',
+    'trechter',
+    // pl
     'filtr',
     'lejek',
+    // pt-BR
+    'filtro',
+    'funil',
+    // ru
+    'фильтр',
+    'воронка',
+    // uk
+    'фільтр',
+    'лійка',
+    // zh-CN
+    '筛选',
+    '漏斗',
   ];
 }

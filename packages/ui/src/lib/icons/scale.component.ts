@@ -30,19 +30,54 @@ export class ScaleIconComponent extends IconComponentBase {
   static readonly slug = 'scale';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'scale',
     'balance',
     'justice',
     'law',
     'legal',
     'weigh',
-    'équilibre',
-    'juridique',
-    'balanza',
-    'justicia',
+    // ar
+    'ميزان',
+    'عدالة',
+    // de
+    'waage',
+    'gerechtigkeit',
+    // el
     'ζυγαριά',
     'δικαιοσύνη',
+    // es-ES
+    'balanza',
+    'justicia',
+    // fr-FR
+    'équilibre',
+    'juridique',
+    // he
+    'מאזניים',
+    'צדק',
+    // hi
+    'तराजू',
+    'न्याय',
+    // is
+    'vog',
+    'réttlæti',
+    // nl
+    'weegschaal',
+    'rechtvaardigheid',
+    // pl
     'waga',
     'sprawiedliwość',
+    // pt-BR
+    'balança',
+    'justiça',
+    // ru
+    'весы',
+    'справедливость',
+    // uk
+    'терези',
+    'справедливість',
+    // zh-CN
+    '天平',
+    '正义',
   ];
 }

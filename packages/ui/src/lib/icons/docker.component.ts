@@ -23,11 +23,54 @@ export class DockerIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'docker',
     'container',
     'devops',
     'image',
     'virtualization',
+    // ar
+    'حاوية',
+    'محاكاة افتراضية',
+    // de
+    'container',
+    'virtualisierung',
+    // el
+    'κοντέινερ',
+    'εικονικοποίηση',
+    // es-ES
+    'contenedor',
+    'virtualización',
+    // fr-FR
+    'conteneur',
+    'virtualisation',
+    // he
+    'מכולה',
+    'וירטואליזציה',
+    // hi
+    'कंटेनर',
+    'वर्चुअलाइज़ेशन',
+    // is
+    'gámur',
+    'sýndarvæðing',
+    // nl
+    'container',
+    'virtualisatie',
+    // pl
+    'kontener',
+    'wirtualizacja',
+    // pt-BR
+    'contêiner',
+    'virtualização',
+    // ru
+    'контейнер',
+    'виртуализация',
+    // uk
+    'контейнер',
+    'віртуалізація',
+    // zh-CN
+    '容器',
+    '虚拟化',
   ];
   readonly brand = input<boolean>(false);
 }

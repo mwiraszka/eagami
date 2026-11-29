@@ -29,19 +29,54 @@ export class CalendarPlusIconComponent extends IconComponentBase {
   static readonly slug = 'calendar-plus';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'calendar-plus',
     'calendar',
     'add',
     'event',
     'schedule',
     'new',
-    'calendrier',
-    'ajouter',
-    'calendario',
-    'añadir',
+    // ar
+    'تقويم',
+    'إضافة',
+    // de
+    'kalender',
+    'hinzufügen',
+    // el
     'ημερολόγιο',
     'προσθήκη',
+    // es-ES
+    'calendario',
+    'añadir',
+    // fr-FR
+    'calendrier',
+    'ajouter',
+    // he
+    'לוח שנה',
+    'הוספה',
+    // hi
+    'कैलेंडर',
+    'जोड़ें',
+    // is
+    'dagatal',
+    'bæta við',
+    // nl
+    'kalender',
+    'toevoegen',
+    // pl
     'kalendarz',
     'dodaj',
+    // pt-BR
+    'calendário',
+    'adicionar',
+    // ru
+    'календарь',
+    'добавить',
+    // uk
+    'календар',
+    'додати',
+    // zh-CN
+    '日历',
+    '添加',
   ];
 }

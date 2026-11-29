@@ -37,6 +37,7 @@ export class InstagramIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'instagram',
     'social',
     'network',
@@ -45,5 +46,47 @@ export class InstagramIconComponent extends IconComponentBase {
     'camera',
     'story',
     'reels',
+    // ar
+    'شبكة اجتماعية',
+    'صورة',
+    // de
+    'soziales netzwerk',
+    'foto',
+    // el
+    'κοινωνικό δίκτυο',
+    'φωτογραφία',
+    // es-ES
+    'red social',
+    'foto',
+    // fr-FR
+    'réseau social',
+    'photo',
+    // he
+    'רשת חברתית',
+    'תמונה',
+    // hi
+    'सोशल नेटवर्क',
+    'फ़ोटो',
+    // is
+    'samfélagsmiðill',
+    'ljósmynd',
+    // nl
+    'sociaal netwerk',
+    'foto',
+    // pl
+    'sieć społecznościowa',
+    'zdjęcie',
+    // pt-BR
+    'rede social',
+    'foto',
+    // ru
+    'социальная сеть',
+    'фото',
+    // uk
+    'соціальна мережа',
+    'фото',
+    // zh-CN
+    '社交网络',
+    '照片',
   ];
 }

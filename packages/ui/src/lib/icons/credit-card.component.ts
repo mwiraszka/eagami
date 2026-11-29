@@ -35,19 +35,54 @@ export class CreditCardIconComponent extends IconComponentBase {
   static readonly slug = 'credit-card';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'credit-card',
     'credit',
     'card',
     'payment',
     'money',
     'bank',
-    'carte',
-    'paiement',
-    'tarjeta',
-    'pago',
+    // ar
+    'بطاقة',
+    'دفع',
+    // de
+    'karte',
+    'zahlung',
+    // el
     'κάρτα',
     'πληρωμή',
+    // es-ES
+    'tarjeta',
+    'pago',
+    // fr-FR
+    'carte',
+    'paiement',
+    // he
+    'כרטיס',
+    'תשלום',
+    // hi
+    'कार्ड',
+    'भुगतान',
+    // is
+    'kort',
+    'greiðsla',
+    // nl
+    'kaart',
+    'betaling',
+    // pl
     'karta',
     'płatność',
+    // pt-BR
+    'cartão',
+    'pagamento',
+    // ru
+    'карта',
+    'оплата',
+    // uk
+    'картка',
+    'оплата',
+    // zh-CN
+    '银行卡',
+    '支付',
   ];
 }

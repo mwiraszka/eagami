@@ -55,17 +55,52 @@ export class SunriseIconComponent extends IconComponentBase {
   static readonly slug = 'sunrise';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sunrise',
     'sun',
     'morning',
     'dawn',
     'weather',
-    'lever du soleil',
-    'amanecer',
-    'aurora',
+    // ar
+    'شروق',
+    'صباح',
+    // de
+    'sonnenaufgang',
+    'morgen',
+    // el
     'ανατολή',
     'πρωί',
+    // es-ES
+    'amanecer',
+    'aurora',
+    // fr-FR
+    'lever du soleil',
+    // he
+    'זריחה',
+    'בוקר',
+    // hi
+    'सूर्योदय',
+    'सुबह',
+    // is
+    'sólarupprás',
+    'morgunn',
+    // nl
+    'zonsopgang',
+    'ochtend',
+    // pl
     'wschód',
     'poranek',
+    // pt-BR
+    'nascer do sol',
+    'manhã',
+    // ru
+    'восход',
+    'утро',
+    // uk
+    'схід сонця',
+    'ранок',
+    // zh-CN
+    '日出',
+    '早晨',
   ];
 }

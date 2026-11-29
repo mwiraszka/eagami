@@ -25,15 +25,40 @@ export class StepForwardIconComponent extends IconComponentBase {
   static readonly slug = 'step-forward';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'step-forward',
     'step',
     'frame',
     'next',
     'forward',
-    'image suivante',
-    'fotograma siguiente',
-    'επόμενο καρέ',
-    'następna klatka',
     'video',
+    // ar
+    'الإطار التالي',
+    // de
+    'nächstes bild',
+    // el
+    'επόμενο καρέ',
+    // es-ES
+    'fotograma siguiente',
+    // fr-FR
+    'image suivante',
+    // he
+    'הפריים הבא',
+    // hi
+    'अगला फ़्रेम',
+    // is
+    'næsti rammi',
+    // nl
+    'volgend frame',
+    // pl
+    'następna klatka',
+    // pt-BR
+    'próximo quadro',
+    // ru
+    'следующий кадр',
+    // uk
+    'наступний кадр',
+    // zh-CN
+    '下一帧',
   ];
 }

@@ -24,18 +24,53 @@ export class DropletIconComponent extends IconComponentBase {
   static readonly slug = 'droplet';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'droplet',
     'water',
     'drop',
     'liquid',
     'rain',
-    'goutte',
-    'eau',
-    'gota',
-    'agua',
+    // ar
+    'قطرة',
+    'ماء',
+    // de
+    'tropfen',
+    'wasser',
+    // el
     'σταγόνα',
     'νερό',
+    // es-ES
+    'gota',
+    'agua',
+    // fr-FR
+    'goutte',
+    'eau',
+    // he
+    'טיפה',
+    'מים',
+    // hi
+    'बूंद',
+    'पानी',
+    // is
+    'dropi',
+    'vatn',
+    // nl
+    'druppel',
+    'water',
+    // pl
     'kropla',
     'woda',
+    // pt-BR
+    'gota',
+    'água',
+    // ru
+    'капля',
+    'вода',
+    // uk
+    'крапля',
+    'вода',
+    // zh-CN
+    '水滴',
+    '水',
   ];
 }

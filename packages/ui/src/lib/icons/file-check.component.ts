@@ -26,14 +26,39 @@ export class FileCheckIconComponent extends IconComponentBase {
   static readonly slug = 'file-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file-check',
     'file',
     'document',
     'verified',
     'approved',
-    'fichier',
-    'archivo',
+    // ar
+    'ملف',
+    // de
+    'datei',
+    // el
     'αρχείο',
+    // es-ES
+    'archivo',
+    // fr-FR
+    'fichier',
+    // he
+    'קובץ',
+    // hi
+    'फ़ाइल',
+    // is
+    'skrá',
+    // nl
+    'bestand',
+    // pl
     'plik',
+    // pt-BR
+    'arquivo',
+    // ru
+    'файл',
+    // uk
+    'файл',
+    // zh-CN
+    '文件',
   ];
 }

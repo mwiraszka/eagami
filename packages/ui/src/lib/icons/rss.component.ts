@@ -29,15 +29,40 @@ export class RssIconComponent extends IconComponentBase {
   static readonly slug = 'rss';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rss',
     'feed',
     'subscribe',
     'news',
     'syndication',
-    'flux',
-    'noticias',
+    // ar
+    'خلاصة',
+    // de
+    'feed',
+    // el
     'τροφοδοσία',
+    // es-ES
+    'noticias',
+    // fr-FR
+    'flux',
+    // he
+    'פיד',
+    // hi
+    'फ़ीड',
+    // is
+    'straumur',
+    // nl
+    'feed',
+    // pl
     'kanał',
     'subskrybuj',
+    // pt-BR
+    'feed',
+    // ru
+    'лента',
+    // uk
+    'стрічка',
+    // zh-CN
+    '订阅源',
   ];
 }

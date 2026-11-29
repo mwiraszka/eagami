@@ -25,14 +25,39 @@ export class BookmarkCheckIconComponent extends IconComponentBase {
   static readonly slug = 'bookmark-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bookmark-check',
     'bookmark',
     'check',
     'saved',
     'favorite',
-    'signet',
-    'marcador',
+    // ar
+    'إشارة مرجعية',
+    // de
+    'lesezeichen',
+    // el
     'σελιδοδείκτης',
+    // es-ES
+    'marcador',
+    // fr-FR
+    'signet',
+    // he
+    'סימנייה',
+    // hi
+    'बुकमार्क',
+    // is
+    'bókamerki',
+    // nl
+    'bladwijzer',
+    // pl
     'zakładka',
+    // pt-BR
+    'marcador',
+    // ru
+    'закладка',
+    // uk
+    'закладка',
+    // zh-CN
+    '书签',
   ];
 }

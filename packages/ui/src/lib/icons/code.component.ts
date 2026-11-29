@@ -25,19 +25,54 @@ export class CodeIconComponent extends IconComponentBase {
   static readonly slug = 'code';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'code',
     'programming',
     'developer',
     'syntax',
     'brackets',
     'script',
-    'programmation',
-    'développement',
-    'código',
-    'programación',
+    // ar
+    'كود',
+    'برمجة',
+    // de
+    'code',
+    'programmierung',
+    // el
     'κώδικας',
     'προγραμματισμός',
+    // es-ES
+    'código',
+    'programación',
+    // fr-FR
+    'programmation',
+    'développement',
+    // he
+    'קוד',
+    'תכנות',
+    // hi
+    'कोड',
+    'प्रोग्रामिंग',
+    // is
+    'kóði',
+    'forritun',
+    // nl
+    'code',
+    'programmeren',
+    // pl
     'kod',
     'programowanie',
+    // pt-BR
+    'código',
+    'programação',
+    // ru
+    'код',
+    'программирование',
+    // uk
+    'код',
+    'програмування',
+    // zh-CN
+    '代码',
+    '编程',
   ];
 }

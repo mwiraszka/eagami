@@ -24,18 +24,53 @@ export class ActivityIconComponent extends IconComponentBase {
   static readonly slug = 'activity';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'activity',
     'pulse',
     'heartbeat',
     'health',
     'fitness',
-    'activité',
-    'pouls',
-    'actividad',
-    'pulso',
+    // ar
+    'نشاط',
+    'نبض',
+    // de
+    'aktivität',
+    'puls',
+    // el
     'δραστηριότητα',
     'παλμός',
+    // es-ES
+    'actividad',
+    'pulso',
+    // fr-FR
+    'activité',
+    'pouls',
+    // he
+    'פעילות',
+    'דופק',
+    // hi
+    'गतिविधि',
+    'नब्ज़',
+    // is
+    'virkni',
+    'púls',
+    // nl
+    'activiteit',
+    'hartslag',
+    // pl
     'aktywność',
     'puls',
+    // pt-BR
+    'atividade',
+    'pulso',
+    // ru
+    'активность',
+    'пульс',
+    // uk
+    'активність',
+    'пульс',
+    // zh-CN
+    '活动',
+    '脉搏',
   ];
 }

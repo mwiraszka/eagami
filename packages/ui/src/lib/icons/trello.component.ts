@@ -41,6 +41,7 @@ export class TrelloIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'trello',
     'board',
     'kanban',
@@ -49,5 +50,47 @@ export class TrelloIconComponent extends IconComponentBase {
     'productivity',
     'atlassian',
     'cards',
+    // ar
+    'لوحة',
+    'مشروع',
+    // de
+    'board',
+    'projekt',
+    // el
+    'πίνακας',
+    'έργο',
+    // es-ES
+    'tablero',
+    'proyecto',
+    // fr-FR
+    'tableau',
+    'projet',
+    // he
+    'לוח',
+    'פרויקט',
+    // hi
+    'बोर्ड',
+    'परियोजना',
+    // is
+    'tafla',
+    'verkefni',
+    // nl
+    'bord',
+    'project',
+    // pl
+    'tablica',
+    'projekt',
+    // pt-BR
+    'quadro',
+    'projeto',
+    // ru
+    'доска',
+    'проект',
+    // uk
+    'дошка',
+    'проєкт',
+    // zh-CN
+    '看板',
+    '项目',
   ];
 }

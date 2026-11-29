@@ -37,6 +37,7 @@ export class XCircleIconComponent extends IconComponentBase {
   static readonly slug = 'x-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'x-circle',
     'x',
     'circle',
@@ -44,12 +45,46 @@ export class XCircleIconComponent extends IconComponentBase {
     'cancel',
     'remove',
     'error',
-    'fermer',
-    'cerrar',
-    'cancelar',
+    // ar
+    'إغلاق',
+    'خطأ',
+    // de
+    'schließen',
+    'fehler',
+    // el
     'κλείσιμο',
     'σφάλμα',
+    // es-ES
+    'cerrar',
+    'cancelar',
+    // fr-FR
+    'fermer',
+    // he
+    'סגירה',
+    'שגיאה',
+    // hi
+    'बंद करें',
+    'त्रुटि',
+    // is
+    'loka',
+    'villa',
+    // nl
+    'sluiten',
+    'fout',
+    // pl
     'zamknij',
     'błąd',
+    // pt-BR
+    'fechar',
+    'erro',
+    // ru
+    'закрыть',
+    'ошибка',
+    // uk
+    'закрити',
+    'помилка',
+    // zh-CN
+    '关闭',
+    '错误',
   ];
 }

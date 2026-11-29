@@ -33,14 +33,39 @@ export class RecordIconComponent extends IconComponentBase {
   static readonly slug = 'record';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'record',
     'capture',
     'rec',
     'take',
     'shoot',
-    'enregistrer',
-    'grabar',
+    // ar
+    'تسجيل',
+    // de
+    'aufnahme',
+    // el
     'εγγραφή',
+    // es-ES
+    'grabar',
+    // fr-FR
+    'enregistrer',
+    // he
+    'הקלטה',
+    // hi
+    'रिकॉर्ड',
+    // is
+    'upptaka',
+    // nl
+    'opnemen',
+    // pl
     'nagrywanie',
+    // pt-BR
+    'gravar',
+    // ru
+    'запись',
+    // uk
+    'запис',
+    // zh-CN
+    '录制',
   ];
 }

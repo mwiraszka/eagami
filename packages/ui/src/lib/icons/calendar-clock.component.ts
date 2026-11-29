@@ -32,19 +32,54 @@ export class CalendarClockIconComponent extends IconComponentBase {
   static readonly slug = 'calendar-clock';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'calendar-clock',
     'schedule',
     'appointment',
     'deadline',
     'event',
     'time',
-    'planifier',
-    'rendez-vous',
-    'programar',
-    'cita',
+    // ar
+    'جدولة',
+    'موعد',
+    // de
+    'planung',
+    'termin',
+    // el
     'προγραμματισμός',
     'ραντεβού',
+    // es-ES
+    'programar',
+    'cita',
+    // fr-FR
+    'planifier',
+    'rendez-vous',
+    // he
+    'תזמון',
+    'פגישה',
+    // hi
+    'शेड्यूल',
+    'अपॉइंटमेंट',
+    // is
+    'tímaáætlun',
+    'bókun',
+    // nl
+    'planning',
+    'afspraak',
+    // pl
     'harmonogram',
     'termin',
+    // pt-BR
+    'agendamento',
+    'compromisso',
+    // ru
+    'планирование',
+    'встреча',
+    // uk
+    'планування',
+    'зустріч',
+    // zh-CN
+    '日程',
+    '预约',
   ];
 }

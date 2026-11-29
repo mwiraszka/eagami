@@ -25,14 +25,39 @@ export class FlameIconComponent extends IconComponentBase {
   static readonly slug = 'flame';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'flame',
     'fire',
     'hot',
     'burn',
     'heat',
+    // ar
+    'لهب',
+    // de
     'flamme',
-    'llama',
+    // el
     'φλόγα',
+    // es-ES
+    'llama',
+    // fr-FR
+    'flamme',
+    // he
+    'להבה',
+    // hi
+    'लौ',
+    // is
+    'logi',
+    // nl
+    'vlam',
+    // pl
     'płomień',
+    // pt-BR
+    'chama',
+    // ru
+    'пламя',
+    // uk
+    'вогонь',
+    // zh-CN
+    '火焰',
   ];
 }

@@ -25,13 +25,38 @@ export class HeptagonIconComponent extends IconComponentBase {
   static readonly slug = 'heptagon';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'heptagon',
     'seven-sided',
     'polygon',
     'shape',
-    'heptagone',
-    'heptágono',
+    // ar
+    'مسبع',
+    // de
+    'siebeneck',
+    // el
     'επτάγωνο',
+    // es-ES
+    'heptágono',
+    // fr-FR
+    'heptagone',
+    // he
+    'משובע',
+    // hi
+    'सप्तभुज',
+    // is
+    'sjöhyrningur',
+    // nl
+    'zevenhoek',
+    // pl
     'siedmiokąt',
+    // pt-BR
+    'heptágono',
+    // ru
+    'семиугольник',
+    // uk
+    'семикутник',
+    // zh-CN
+    '七边形',
   ];
 }

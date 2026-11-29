@@ -29,18 +29,43 @@ export class SkipForwardIconComponent extends IconComponentBase {
   static readonly slug = 'skip-forward';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'skip-forward',
     'skip',
     'forward',
     'next',
     'media',
     'player',
-    'suivant',
-    'siguiente',
-    'επόμενο',
-    'następny',
-    'do przodu',
     'music',
     'audio',
+    // ar
+    'التالي',
+    // de
+    'weiter',
+    // el
+    'επόμενο',
+    // es-ES
+    'siguiente',
+    // fr-FR
+    'suivant',
+    // he
+    'הבא',
+    // hi
+    'अगला',
+    // is
+    'næsta',
+    // nl
+    'volgende',
+    // pl
+    'następny',
+    'do przodu',
+    // pt-BR
+    'próximo',
+    // ru
+    'следующий',
+    // uk
+    'наступний',
+    // zh-CN
+    '下一个',
   ];
 }

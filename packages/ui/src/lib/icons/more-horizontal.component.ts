@@ -35,6 +35,7 @@ export class MoreHorizontalIconComponent extends IconComponentBase {
   static readonly slug = 'more-horizontal';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'more-horizontal',
     'more',
     'horizontal',
@@ -42,9 +43,33 @@ export class MoreHorizontalIconComponent extends IconComponentBase {
     'menu',
     'dots',
     'options',
-    'plus',
-    'más',
+    // ar
+    'المزيد',
+    // de
+    'mehr',
+    // el
     'περισσότερα',
+    // es-ES
+    'más',
+    // fr-FR
+    'plus',
+    // he
+    'עוד',
+    // hi
+    'अधिक',
+    // is
+    'meira',
+    // nl
+    'meer',
+    // pl
     'więcej',
+    // pt-BR
+    'mais',
+    // ru
+    'еще',
+    // uk
+    'ще',
+    // zh-CN
+    '更多',
   ];
 }

@@ -29,17 +29,53 @@ export class PaletteIconComponent extends IconComponentBase {
   static readonly slug = 'palette';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'palette',
     'color',
     'paint',
     'theme',
     'art',
-    'couleur',
-    'peinture',
-    'paleta',
-    'pintura',
+    // ar
+    'لوحة ألوان',
+    'لون',
+    // de
+    'palette',
+    'farbe',
+    // el
     'παλέτα',
     'χρώμα',
+    // es-ES
+    'paleta',
+    'pintura',
+    // fr-FR
+    'couleur',
+    'peinture',
+    // he
+    'לוח צבעים',
+    'צבע',
+    // hi
+    'पैलेट',
+    'रंग',
+    // is
+    'litaspjald',
+    'litur',
+    // nl
+    'palet',
+    'kleur',
+    // pl
     'kolor',
+    'paleta',
+    // pt-BR
+    'paleta',
+    'cor',
+    // ru
+    'палитра',
+    'цвет',
+    // uk
+    'палітра',
+    'колір',
+    // zh-CN
+    '调色板',
+    '颜色',
   ];
 }

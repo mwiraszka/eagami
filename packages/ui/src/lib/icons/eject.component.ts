@@ -29,14 +29,39 @@ export class EjectIconComponent extends IconComponentBase {
   static readonly slug = 'eject';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'eject',
     'disc',
     'remove',
     'unmount',
-    'éjecter',
-    'expulsar',
-    'εξαγωγή',
-    'wysuń',
     'media',
+    // ar
+    'إخراج',
+    // de
+    'auswerfen',
+    // el
+    'εξαγωγή',
+    // es-ES
+    'expulsar',
+    // fr-FR
+    'éjecter',
+    // he
+    'הוצאה',
+    // hi
+    'बाहर निकालें',
+    // is
+    'spýta út',
+    // nl
+    'uitwerpen',
+    // pl
+    'wysuń',
+    // pt-BR
+    'ejetar',
+    // ru
+    'извлечь',
+    // uk
+    'витягти',
+    // zh-CN
+    '弹出',
   ];
 }

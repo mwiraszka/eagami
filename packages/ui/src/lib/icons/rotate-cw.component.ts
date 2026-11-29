@@ -25,16 +25,41 @@ export class RotateCwIconComponent extends IconComponentBase {
   static readonly slug = 'rotate-cw';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rotate-cw',
     'rotate',
     'cw',
     'clockwise',
     'redo',
     'turn',
-    'tourner',
-    'girar',
+    // ar
+    'تدوير',
+    // de
+    'drehen',
+    // el
     'περιστροφή',
+    // es-ES
+    'girar',
+    // fr-FR
+    'tourner',
+    // he
+    'סיבוב',
+    // hi
+    'घुमाएँ',
+    // is
+    'snúa',
+    // nl
+    'draaien',
+    // pl
     'obróć',
     'ponów',
+    // pt-BR
+    'girar',
+    // ru
+    'поворот',
+    // uk
+    'поворот',
+    // zh-CN
+    '旋转',
   ];
 }

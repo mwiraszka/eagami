@@ -25,19 +25,54 @@ export class BookOpenIconComponent extends IconComponentBase {
   static readonly slug = 'book-open';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'book-open',
     'book',
     'open',
     'read',
     'literature',
     'study',
-    'livre',
-    'ouvert',
-    'libro',
-    'abierto',
+    // ar
+    'كتاب',
+    'مفتوح',
+    // de
+    'buch',
+    'offen',
+    // el
     'βιβλίο',
     'ανοιχτό',
+    // es-ES
+    'libro',
+    'abierto',
+    // fr-FR
+    'livre',
+    'ouvert',
+    // he
+    'ספר',
+    'פתוח',
+    // hi
+    'किताब',
+    'खुली',
+    // is
+    'bók',
+    'opin',
+    // nl
+    'boek',
+    'open',
+    // pl
     'książka',
     'otwarta',
+    // pt-BR
+    'livro',
+    'aberto',
+    // ru
+    'книга',
+    'открытая',
+    // uk
+    'книга',
+    'відкрита',
+    // zh-CN
+    '书',
+    '打开',
   ];
 }

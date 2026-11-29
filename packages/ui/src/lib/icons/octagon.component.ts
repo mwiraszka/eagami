@@ -25,16 +25,51 @@ export class OctagonIconComponent extends IconComponentBase {
   static readonly slug = 'octagon';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'octagon',
     'shape',
     'stop',
     'sign',
     'eight',
-    'octogone',
-    'octágono',
+    // ar
+    'مثمن',
+    'شكل',
+    // de
+    'achteck',
+    'form',
+    // el
     'οκτάγωνο',
     'σχήμα',
+    // es-ES
+    'octágono',
+    // fr-FR
+    'octogone',
+    // he
+    'מתומן',
+    'צורה',
+    // hi
+    'अष्टभुज',
+    'आकार',
+    // is
+    'átthyrningur',
+    'form',
+    // nl
+    'achthoek',
+    'vorm',
+    // pl
     'ośmiokąt',
     'kształt',
+    // pt-BR
+    'octógono',
+    'forma',
+    // ru
+    'восьмиугольник',
+    'фигура',
+    // uk
+    'восьмикутник',
+    'фігура',
+    // zh-CN
+    '八边形',
+    '形状',
   ];
 }

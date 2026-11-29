@@ -68,19 +68,54 @@ export class SlidersIconComponent extends IconComponentBase {
   static readonly slug = 'sliders';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sliders',
     'controls',
     'settings',
     'adjust',
     'mixer',
     'equalizer',
-    'curseurs',
-    'réglages',
-    'controles',
-    'ajustes',
+    // ar
+    'منزلقات',
+    'عناصر التحكم',
+    // de
+    'schieberegler',
+    'steuerung',
+    // el
     'ρυθμιστικά',
     'έλεγχοι',
+    // es-ES
+    'controles',
+    'ajustes',
+    // fr-FR
+    'curseurs',
+    'réglages',
+    // he
+    'מחוונים',
+    'בקרות',
+    // hi
+    'स्लाइडर',
+    'नियंत्रण',
+    // is
+    'sleðar',
+    'stýringar',
+    // nl
+    'schuifregelaars',
+    'bediening',
+    // pl
     'suwaki',
     'regulacja',
+    // pt-BR
+    'controles deslizantes',
+    'controles',
+    // ru
+    'ползунки',
+    'управление',
+    // uk
+    'повзунки',
+    'керування',
+    // zh-CN
+    '滑块',
+    '控制',
   ];
 }

@@ -25,19 +25,54 @@ export class MessagesSquareIconComponent extends IconComponentBase {
   static readonly slug = 'messages-square';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'messages-square',
     'conversation',
     'chat',
     'messages',
     'comments',
     'discussion',
-    'messagerie',
-    'échange',
-    'conversación',
-    'mensajes',
+    // ar
+    'دردشة',
+    'رسائل',
+    // de
+    'chat',
+    'nachrichten',
+    // el
     'συνομιλία',
     'μηνύματα',
+    // es-ES
+    'conversación',
+    'mensajes',
+    // fr-FR
+    'messagerie',
+    'échange',
+    // he
+    "צ'אט",
+    'הודעות',
+    // hi
+    'चैट',
+    'संदेश',
+    // is
+    'spjall',
+    'skilaboð',
+    // nl
+    'chat',
+    'berichten',
+    // pl
     'rozmowa',
     'wiadomości',
+    // pt-BR
+    'bate-papo',
+    'mensagens',
+    // ru
+    'чат',
+    'сообщения',
+    // uk
+    'чат',
+    'повідомлення',
+    // zh-CN
+    '聊天',
+    '消息',
   ];
 }

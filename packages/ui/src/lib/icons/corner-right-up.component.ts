@@ -25,22 +25,67 @@ export class CornerRightUpIconComponent extends IconComponentBase {
   static readonly slug = 'corner-right-up';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'corner-right-up',
     'corner',
     'right',
     'up',
     'arrow',
-    'coin',
-    'droite',
-    'haut',
-    'esquina',
-    'derecha',
-    'arriba',
+    // ar
+    'زاوية',
+    'يمين',
+    'أعلى',
+    // de
+    'ecke',
+    'rechts',
+    'oben',
+    // el
     'γωνία',
     'δεξιά',
     'πάνω',
+    // es-ES
+    'esquina',
+    'derecha',
+    'arriba',
+    // fr-FR
+    'coin',
+    'droite',
+    'haut',
+    // he
+    'פינה',
+    'ימינה',
+    'למעלה',
+    // hi
+    'कोना',
+    'दाएँ',
+    'ऊपर',
+    // is
+    'horn',
+    'hægri',
+    'upp',
+    // nl
+    'hoek',
+    'rechts',
+    'omhoog',
+    // pl
     'róg',
     'prawo',
     'góra',
+    // pt-BR
+    'canto',
+    'direita',
+    'cima',
+    // ru
+    'угол',
+    'вправо',
+    'вверх',
+    // uk
+    'кут',
+    'праворуч',
+    'вгору',
+    // zh-CN
+    '拐角',
+    '向右',
+    '向上',
   ];
 }

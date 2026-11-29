@@ -29,6 +29,7 @@ export class FirstPlaceMedalIconComponent extends IconComponentBase {
   static readonly slug = 'first-place-medal';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'medal',
     'first place',
     'gold',
@@ -37,15 +38,60 @@ export class FirstPlaceMedalIconComponent extends IconComponentBase {
     'rank',
     'podium',
     'award',
-    'médaille',
-    'première place',
-    'medalla',
-    'oro',
-    'primer lugar',
+    // ar
+    'ميدالية',
+    'ذهبية',
+    'المركز الأول',
+    // de
+    'medaille',
+    'gold',
+    'erster platz',
+    // el
     'μετάλλιο',
     'χρυσό',
     'πρώτη θέση',
+    // es-ES
+    'medalla',
+    'oro',
+    'primer lugar',
+    // fr-FR
+    'médaille',
+    'première place',
+    // he
+    'מדליה',
+    'זהב',
+    'מקום ראשון',
+    // hi
+    'पदक',
+    'स्वर्ण',
+    'पहला स्थान',
+    // is
+    'medalía',
+    'gull',
+    'fyrsta sæti',
+    // nl
+    'medaille',
+    'goud',
+    'eerste plaats',
+    // pl
+    'medal',
     'złoto',
     'pierwsze miejsce',
+    // pt-BR
+    'medalha',
+    'ouro',
+    'primeiro lugar',
+    // ru
+    'медаль',
+    'золото',
+    'первое место',
+    // uk
+    'медаль',
+    'золото',
+    'перше місце',
+    // zh-CN
+    '奖牌',
+    '金牌',
+    '第一名',
   ];
 }

@@ -39,17 +39,52 @@ export class SpeakerIconComponent extends IconComponentBase {
   static readonly slug = 'speaker';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'speaker',
     'audio',
     'sound',
     'music',
     'volume',
-    'haut-parleur',
-    'altavoz',
-    'sonido',
+    // ar
+    'مكبر صوت',
+    'صوت',
+    // de
+    'lautsprecher',
+    'ton',
+    // el
     'ηχείο',
     'ήχος',
+    // es-ES
+    'altavoz',
+    'sonido',
+    // fr-FR
+    'haut-parleur',
+    // he
+    'רמקול',
+    'צליל',
+    // hi
+    'स्पीकर',
+    'ध्वनि',
+    // is
+    'hátalari',
+    'hljóð',
+    // nl
+    'luidspreker',
+    'geluid',
+    // pl
     'głośnik',
     'dźwięk',
+    // pt-BR
+    'alto-falante',
+    'som',
+    // ru
+    'динамик',
+    'звук',
+    // uk
+    'динамік',
+    'звук',
+    // zh-CN
+    '扬声器',
+    '声音',
   ];
 }

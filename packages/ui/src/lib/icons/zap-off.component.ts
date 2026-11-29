@@ -31,16 +31,41 @@ export class ZapOffIconComponent extends IconComponentBase {
   static readonly slug = 'zap-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'zap-off',
     'zap',
     'off',
     'lightning',
     'disabled',
     'no power',
-    'éclair',
-    'rayo',
+    // ar
+    'برق',
+    // de
+    'blitz',
+    // el
     'αστραπή',
+    // es-ES
+    'rayo',
+    // fr-FR
+    'éclair',
+    // he
+    'ברק',
+    // hi
+    'बिजली',
+    // is
+    'elding',
+    // nl
+    'bliksem',
+    // pl
     'błyskawica',
     'wyłączone',
+    // pt-BR
+    'raio',
+    // ru
+    'молния',
+    // uk
+    'блискавка',
+    // zh-CN
+    '闪电',
   ];
 }

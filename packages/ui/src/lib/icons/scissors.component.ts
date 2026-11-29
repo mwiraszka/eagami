@@ -46,18 +46,53 @@ export class ScissorsIconComponent extends IconComponentBase {
   static readonly slug = 'scissors';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'scissors',
     'cut',
     'snip',
     'clip',
     'shears',
-    'ciseaux',
-    'couper',
-    'tijeras',
-    'cortar',
+    // ar
+    'مقص',
+    'قص',
+    // de
+    'schere',
+    'schneiden',
+    // el
     'ψαλίδι',
     'κοπή',
+    // es-ES
+    'tijeras',
+    'cortar',
+    // fr-FR
+    'ciseaux',
+    'couper',
+    // he
+    'מספריים',
+    'גזירה',
+    // hi
+    'कैंची',
+    'काटना',
+    // is
+    'skæri',
+    'klippa',
+    // nl
+    'schaar',
+    'knippen',
+    // pl
     'nożyczki',
     'tnij',
+    // pt-BR
+    'tesoura',
+    'cortar',
+    // ru
+    'ножницы',
+    'резать',
+    // uk
+    'ножиці',
+    'різати',
+    // zh-CN
+    '剪刀',
+    '剪切',
   ];
 }

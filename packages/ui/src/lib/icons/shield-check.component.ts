@@ -25,14 +25,39 @@ export class ShieldCheckIconComponent extends IconComponentBase {
   static readonly slug = 'shield-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shield-check',
     'shield',
     'security',
     'protected',
     'safe',
-    'bouclier',
-    'escudo',
+    // ar
+    'درع',
+    // de
+    'schild',
+    // el
     'ασπίδα',
+    // es-ES
+    'escudo',
+    // fr-FR
+    'bouclier',
+    // he
+    'מגן',
+    // hi
+    'ढाल',
+    // is
+    'skjöldur',
+    // nl
+    'schild',
+    // pl
     'tarcza',
+    // pt-BR
+    'escudo',
+    // ru
+    'щит',
+    // uk
+    'щит',
+    // zh-CN
+    '盾牌',
   ];
 }

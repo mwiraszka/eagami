@@ -45,14 +45,39 @@ export class ClapperboardIconComponent extends IconComponentBase {
   static readonly slug = 'clapperboard';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'clapperboard',
     'slate',
     'film',
     'shoot',
     'production',
-    'clap',
-    'claqueta',
+    // ar
+    'لوح التصوير',
+    // de
+    'filmklappe',
+    // el
     'κλακέτα',
+    // es-ES
+    'claqueta',
+    // fr-FR
+    'clap',
+    // he
+    'קלאפר',
+    // hi
+    'क्लैपरबोर्ड',
+    // is
+    'klapptré',
+    // nl
+    'klapbord',
+    // pl
     'klaps filmowy',
+    // pt-BR
+    'claquete',
+    // ru
+    'хлопушка',
+    // uk
+    'хлопавка',
+    // zh-CN
+    '场记板',
   ];
 }

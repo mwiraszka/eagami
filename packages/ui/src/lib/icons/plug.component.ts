@@ -27,17 +27,42 @@ export class PlugIconComponent extends IconComponentBase {
   static readonly slug = 'plug';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'plug',
     'power',
     'outlet',
     'connect',
     'electricity',
-    'prise',
-    'brancher',
+    // ar
+    'قابس',
+    // de
+    'stecker',
+    // el
+    'πρίζα',
+    // es-ES
     'enchufe',
     'conectar',
-    'πρίζα',
+    // fr-FR
+    'prise',
+    'brancher',
+    // he
+    'תקע',
+    // hi
+    'प्लग',
+    // is
+    'kló',
+    // nl
+    'stekker',
+    // pl
     'wtyczka',
     'zasilanie',
+    // pt-BR
+    'tomada',
+    // ru
+    'розетка',
+    // uk
+    'розетка',
+    // zh-CN
+    '插头',
   ];
 }

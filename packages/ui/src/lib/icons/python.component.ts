@@ -23,11 +23,54 @@ export class PythonIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'python',
     'language',
     'programming',
     'code',
     'script',
+    // ar
+    'لغة',
+    'برمجة',
+    // de
+    'sprache',
+    'programmierung',
+    // el
+    'γλώσσα',
+    'προγραμματισμός',
+    // es-ES
+    'lenguaje',
+    'programación',
+    // fr-FR
+    'langage',
+    'programmation',
+    // he
+    'שפה',
+    'תכנות',
+    // hi
+    'भाषा',
+    'प्रोग्रामिंग',
+    // is
+    'forritunarmál',
+    'forritun',
+    // nl
+    'taal',
+    'programmeren',
+    // pl
+    'język',
+    'programowanie',
+    // pt-BR
+    'linguagem',
+    'programação',
+    // ru
+    'язык',
+    'программирование',
+    // uk
+    'мова',
+    'програмування',
+    // zh-CN
+    '语言',
+    '编程',
   ];
   readonly brand = input<boolean>(false);
 }

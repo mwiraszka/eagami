@@ -33,6 +33,7 @@ export class ArrowRightCircleIconComponent extends IconComponentBase {
   static readonly slug = 'arrow-right-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'arrow-right-circle',
     'arrow',
     'right',
@@ -40,13 +41,47 @@ export class ArrowRightCircleIconComponent extends IconComponentBase {
     'east',
     'forward',
     'next',
-    'flèche',
-    'droite',
-    'flecha',
-    'derecha',
+    // ar
+    'سهم',
+    'يمين',
+    // de
+    'pfeil',
+    'rechts',
+    // el
     'βέλος',
     'δεξιά',
+    // es-ES
+    'flecha',
+    'derecha',
+    // fr-FR
+    'flèche',
+    'droite',
+    // he
+    'חץ',
+    'ימינה',
+    // hi
+    'तीर',
+    'दाएँ',
+    // is
+    'ör',
+    'hægri',
+    // nl
+    'pijl',
+    'rechts',
+    // pl
     'strzałka',
     'prawo',
+    // pt-BR
+    'seta',
+    'direita',
+    // ru
+    'стрелка',
+    'вправо',
+    // uk
+    'стрілка',
+    'праворуч',
+    // zh-CN
+    '箭头',
+    '向右',
   ];
 }

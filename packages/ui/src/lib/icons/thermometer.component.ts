@@ -24,18 +24,53 @@ export class ThermometerIconComponent extends IconComponentBase {
   static readonly slug = 'thermometer';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'thermometer',
     'temperature',
     'weather',
     'hot',
     'cold',
-    'thermomètre',
-    'température',
-    'termómetro',
-    'temperatura',
+    // ar
+    'ميزان حرارة',
+    'درجة الحرارة',
+    // de
+    'thermometer',
+    'temperatur',
+    // el
     'θερμόμετρο',
     'θερμοκρασία',
+    // es-ES
+    'termómetro',
+    'temperatura',
+    // fr-FR
+    'thermomètre',
+    'température',
+    // he
+    'מדחום',
+    'טמפרטורה',
+    // hi
+    'थर्मामीटर',
+    'तापमान',
+    // is
+    'hitamælir',
+    'hitastig',
+    // nl
+    'thermometer',
+    'temperatuur',
+    // pl
     'termometr',
     'temperatura',
+    // pt-BR
+    'termômetro',
+    'temperatura',
+    // ru
+    'термометр',
+    'температура',
+    // uk
+    'термометр',
+    'температура',
+    // zh-CN
+    '温度计',
+    '温度',
   ];
 }

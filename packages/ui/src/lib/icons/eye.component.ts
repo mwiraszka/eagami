@@ -28,19 +28,54 @@ export class EyeIconComponent extends IconComponentBase {
   static readonly slug = 'eye';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'eye',
     'view',
     'see',
     'visible',
     'show',
     'watch',
-    'œil',
-    'voir',
-    'ojo',
-    'ver',
+    // ar
+    'عين',
+    'عرض',
+    // de
+    'auge',
+    'ansehen',
+    // el
     'μάτι',
     'δες',
+    // es-ES
+    'ojo',
+    'ver',
+    // fr-FR
+    'œil',
+    'voir',
+    // he
+    'עין',
+    'צפייה',
+    // hi
+    'आँख',
+    'देखें',
+    // is
+    'auga',
+    'skoða',
+    // nl
+    'oog',
+    'bekijken',
+    // pl
     'oko',
     'pokaż',
+    // pt-BR
+    'olho',
+    'ver',
+    // ru
+    'глаз',
+    'смотреть',
+    // uk
+    'око',
+    'дивитися',
+    // zh-CN
+    '眼睛',
+    '查看',
   ];
 }

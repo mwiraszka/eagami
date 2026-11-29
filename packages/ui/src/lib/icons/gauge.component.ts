@@ -25,14 +25,49 @@ export class GaugeIconComponent extends IconComponentBase {
   static readonly slug = 'gauge';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'gauge',
     'speedometer',
     'dashboard',
     'meter',
     'performance',
-    'jauge',
-    'medidor',
+    // ar
+    'مقياس',
+    'عداد السرعة',
+    // de
+    'anzeige',
+    'tachometer',
+    // el
     'μετρητής',
+    // es-ES
+    'medidor',
+    // fr-FR
+    'jauge',
+    // he
+    'מד',
+    'מד מהירות',
+    // hi
+    'गेज',
+    'स्पीडोमीटर',
+    // is
+    'mælir',
+    'hraðamælir',
+    // nl
+    'meter',
+    'snelheidsmeter',
+    // pl
     'wskaźnik',
+    // pt-BR
+    'medidor',
+    'velocímetro',
+    // ru
+    'датчик',
+    'спидометр',
+    // uk
+    'датчик',
+    'спідометр',
+    // zh-CN
+    '仪表',
+    '速度表',
   ];
 }

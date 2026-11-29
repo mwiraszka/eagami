@@ -23,12 +23,55 @@ export class ReactIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'react',
     'reactjs',
     'javascript',
     'framework',
     'library',
     'frontend',
+    // ar
+    'مكتبة',
+    'واجهة أمامية',
+    // de
+    'bibliothek',
+    'frontend',
+    // el
+    'βιβλιοθήκη',
+    'πλαίσιο',
+    // es-ES
+    'biblioteca',
+    'front-end',
+    // fr-FR
+    'bibliothèque',
+    'front-end',
+    // he
+    'ספרייה',
+    'פרונטאנד',
+    // hi
+    'लाइब्रेरी',
+    'फ्रंटएंड',
+    // is
+    'safn',
+    'framendi',
+    // nl
+    'bibliotheek',
+    'frontend',
+    // pl
+    'biblioteka',
+    'frontend',
+    // pt-BR
+    'biblioteca',
+    'front-end',
+    // ru
+    'библиотека',
+    'фронтенд',
+    // uk
+    'бібліотека',
+    'фронтенд',
+    // zh-CN
+    '库',
+    '前端',
   ];
   readonly brand = input<boolean>(false);
 }

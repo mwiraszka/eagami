@@ -30,18 +30,53 @@ export class VideoOffIconComponent extends IconComponentBase {
   static readonly slug = 'video-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'video-off',
     'video',
     'off',
     'camera',
     'disabled',
     'mute',
-    'vidéo',
-    'vídeo',
-    'cámara',
+    // ar
+    'فيديو',
+    'كاميرا',
+    // de
+    'video',
+    'kamera',
+    // el
     'βίντεο',
     'κάμερα',
+    // es-ES
+    'vídeo',
+    'cámara',
+    // fr-FR
+    'vidéo',
+    // he
+    'וידאו',
+    'מצלמה',
+    // hi
+    'वीडियो',
+    'कैमरा',
+    // is
+    'myndskeið',
+    'myndavél',
+    // nl
+    'video',
+    'camera',
+    // pl
     'wideo',
     'wyłączone',
+    // pt-BR
+    'vídeo',
+    'câmera',
+    // ru
+    'видео',
+    'камера',
+    // uk
+    'відео',
+    'камера',
+    // zh-CN
+    '视频',
+    '摄像头',
   ];
 }

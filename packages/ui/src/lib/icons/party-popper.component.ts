@@ -31,19 +31,54 @@ export class PartyPopperIconComponent extends IconComponentBase {
   static readonly slug = 'party-popper';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'party-popper',
     'celebration',
     'party',
     'congratulations',
     'success',
     'confetti',
-    'fête',
-    'félicitations',
-    'fiesta',
-    'felicitaciones',
+    // ar
+    'احتفال',
+    'تهاني',
+    // de
+    'feier',
+    'glückwunsch',
+    // el
     'γιορτή',
     'συγχαρητήρια',
+    // es-ES
+    'fiesta',
+    'felicitaciones',
+    // fr-FR
+    'fête',
+    'félicitations',
+    // he
+    'חגיגה',
+    'מזל טוב',
+    // hi
+    'उत्सव',
+    'बधाई',
+    // is
+    'veisla',
+    'til hamingju',
+    // nl
+    'feest',
+    'gefeliciteerd',
+    // pl
     'impreza',
     'gratulacje',
+    // pt-BR
+    'festa',
+    'parabéns',
+    // ru
+    'праздник',
+    'поздравления',
+    // uk
+    'свято',
+    'вітання',
+    // zh-CN
+    '庆祝',
+    '祝贺',
   ];
 }

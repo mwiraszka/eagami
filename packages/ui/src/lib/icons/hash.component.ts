@@ -43,17 +43,52 @@ export class HashIconComponent extends IconComponentBase {
   static readonly slug = 'hash';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'hash',
     'hashtag',
     'pound',
     'number',
     'tag',
-    'dièse',
-    'numeral',
-    'almohadilla',
+    // ar
+    'علامة الشباك',
+    'وسم',
+    // de
+    'raute',
+    'hashtag',
+    // el
     'δίεση',
     'κατακερματισμός',
+    // es-ES
+    'numeral',
+    'almohadilla',
+    // fr-FR
+    'dièse',
+    // he
+    'סולמית',
+    'האשטאג',
+    // hi
+    'हैश',
+    'हैशटैग',
+    // is
+    'myllumerki',
+    'myllumerkt orð',
+    // nl
+    'hekje',
+    'hashtag',
+    // pl
     'krzyżyk',
     'hasztag',
+    // pt-BR
+    'cerquilha',
+    'hashtag',
+    // ru
+    'решетка',
+    'хештег',
+    // uk
+    'решітка',
+    'хештег',
+    // zh-CN
+    '井号',
+    '话题标签',
   ];
 }

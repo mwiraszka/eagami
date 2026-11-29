@@ -37,6 +37,7 @@ export class GitPullRequestIconComponent extends IconComponentBase {
   static readonly slug = 'git-pull-request';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'git-pull-request',
     'git',
     'pull',
@@ -45,9 +46,33 @@ export class GitPullRequestIconComponent extends IconComponentBase {
     'version',
     'control',
     'review',
-    'demande',
-    'solicitud',
+    // ar
+    'طلب',
+    // de
+    'anfrage',
+    // el
     'αίτημα',
+    // es-ES
+    'solicitud',
+    // fr-FR
+    'demande',
+    // he
+    'בקשה',
+    // hi
+    'अनुरोध',
+    // is
+    'beiðni',
+    // nl
+    'verzoek',
+    // pl
     'prośba',
+    // pt-BR
+    'solicitação',
+    // ru
+    'запрос',
+    // uk
+    'запит',
+    // zh-CN
+    '请求',
   ];
 }

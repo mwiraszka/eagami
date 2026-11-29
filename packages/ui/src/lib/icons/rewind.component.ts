@@ -25,17 +25,43 @@ export class RewindIconComponent extends IconComponentBase {
   static readonly slug = 'rewind';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rewind',
     'back',
     'reverse',
     'media',
     'player',
-    'retour',
-    'rebobinar',
-    'πίσω',
-    'cofnij',
-    'przewiń',
     'music',
     'audio',
+    // ar
+    'ترجيع',
+    // de
+    'zurückspulen',
+    // el
+    'πίσω',
+    // es-ES
+    'rebobinar',
+    // fr-FR
+    'retour',
+    'rembobiner',
+    // he
+    'אחורה',
+    // hi
+    'पीछे',
+    // is
+    'spóla til baka',
+    // nl
+    'terugspoelen',
+    // pl
+    'cofnij',
+    'przewiń',
+    // pt-BR
+    'retroceder',
+    // ru
+    'назад',
+    // uk
+    'назад',
+    // zh-CN
+    '倒退',
   ];
 }

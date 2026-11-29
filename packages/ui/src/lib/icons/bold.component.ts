@@ -25,14 +25,39 @@ export class BoldIconComponent extends IconComponentBase {
   static readonly slug = 'bold';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bold',
     'text',
     'format',
     'strong',
     'weight',
-    'gras',
-    'negrita',
+    // ar
+    'غامق',
+    // de
+    'fett',
+    // el
     'έντονα',
+    // es-ES
+    'negrita',
+    // fr-FR
+    'gras',
+    // he
+    'מודגש',
+    // hi
+    'बोल्ड',
+    // is
+    'feitletrað',
+    // nl
+    'vet',
+    // pl
     'pogrubienie',
+    // pt-BR
+    'negrito',
+    // ru
+    'жирный',
+    // uk
+    'жирний',
+    // zh-CN
+    '粗体',
   ];
 }

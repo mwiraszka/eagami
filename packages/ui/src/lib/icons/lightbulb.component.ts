@@ -26,18 +26,53 @@ export class LightbulbIconComponent extends IconComponentBase {
   static readonly slug = 'lightbulb';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'lightbulb',
     'bulb',
     'idea',
     'light',
     'inspiration',
     'tip',
-    'ampoule',
-    'idée',
-    'bombilla',
+    // ar
+    'مصباح',
+    'فكرة',
+    // de
+    'glühbirne',
+    'idee',
+    // el
     'λάμπα',
     'ιδέα',
+    // es-ES
+    'bombilla',
+    // fr-FR
+    'ampoule',
+    'idée',
+    // he
+    'נורה',
+    'רעיון',
+    // hi
+    'बल्ब',
+    'विचार',
+    // is
+    'ljósapera',
+    'hugmynd',
+    // nl
+    'gloeilamp',
+    'idee',
+    // pl
     'żarówka',
     'pomysł',
+    // pt-BR
+    'lâmpada',
+    'ideia',
+    // ru
+    'лампочка',
+    'идея',
+    // uk
+    'лампочка',
+    'ідея',
+    // zh-CN
+    '灯泡',
+    '想法',
   ];
 }

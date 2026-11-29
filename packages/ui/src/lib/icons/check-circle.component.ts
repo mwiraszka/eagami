@@ -25,6 +25,7 @@ export class CheckCircleIconComponent extends IconComponentBase {
   static readonly slug = 'check-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'check-circle',
     'check',
     'circle',
@@ -32,13 +33,47 @@ export class CheckCircleIconComponent extends IconComponentBase {
     'confirm',
     'done',
     'success',
-    'validé',
-    'coche',
-    'confirmar',
-    'éxito',
+    // ar
+    'نجاح',
+    'تأكيد',
+    // de
+    'erfolg',
+    'bestätigung',
+    // el
     'επιτυχία',
     'επιβεβαίωση',
+    // es-ES
+    'confirmar',
+    'éxito',
+    // fr-FR
+    'validé',
+    'coche',
+    // he
+    'הצלחה',
+    'אישור',
+    // hi
+    'सफलता',
+    'पुष्टि',
+    // is
+    'árangur',
+    'staðfesting',
+    // nl
+    'succes',
+    'bevestiging',
+    // pl
     'sukces',
     'potwierdzono',
+    // pt-BR
+    'sucesso',
+    'confirmação',
+    // ru
+    'успех',
+    'подтверждение',
+    // uk
+    'успіх',
+    'підтвердження',
+    // zh-CN
+    '成功',
+    '确认',
   ];
 }

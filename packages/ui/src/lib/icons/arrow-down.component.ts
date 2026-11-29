@@ -29,18 +29,53 @@ export class ArrowDownIconComponent extends IconComponentBase {
   static readonly slug = 'arrow-down';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'arrow-down',
     'arrow',
     'down',
     'south',
     'descend',
-    'flèche',
-    'bas',
-    'flecha',
-    'abajo',
+    // ar
+    'سهم',
+    'أسفل',
+    // de
+    'pfeil',
+    'unten',
+    // el
     'βέλος',
     'κάτω',
+    // es-ES
+    'flecha',
+    'abajo',
+    // fr-FR
+    'flèche',
+    'bas',
+    // he
+    'חץ',
+    'למטה',
+    // hi
+    'तीर',
+    'नीचे',
+    // is
+    'ör',
+    'niður',
+    // nl
+    'pijl',
+    'omlaag',
+    // pl
     'strzałka',
     'dół',
+    // pt-BR
+    'seta',
+    'baixo',
+    // ru
+    'стрелка',
+    'вниз',
+    // uk
+    'стрілка',
+    'вниз',
+    // zh-CN
+    '箭头',
+    '向下',
   ];
 }

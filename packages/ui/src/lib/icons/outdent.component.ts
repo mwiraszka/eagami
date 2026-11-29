@@ -29,19 +29,54 @@ export class OutdentIconComponent extends IconComponentBase {
   static readonly slug = 'outdent';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'outdent',
     'unindent',
     'dedent',
     'text',
     'paragraph',
     'format',
-    'réduire le retrait',
-    'retrait',
-    'reducir sangría',
-    'sangría',
+    // ar
+    'إنقاص المسافة البادئة',
+    'مسافة بادئة',
+    // de
+    'einzug verkleinern',
+    'einzug',
+    // el
     'μείωση εσοχής',
     'εσοχή',
+    // es-ES
+    'reducir sangría',
+    'sangría',
+    // fr-FR
+    'réduire le retrait',
+    'retrait',
+    // he
+    'הקטנת הזחה',
+    'הזחה',
+    // hi
+    'इंडेंट घटाएँ',
+    'इंडेंट',
+    // is
+    'minnka inndrátt',
+    'inndráttur',
+    // nl
+    'inspringing verkleinen',
+    'inspringing',
+    // pl
     'zmniejsz wcięcie',
     'wcięcie',
+    // pt-BR
+    'diminuir recuo',
+    'recuo',
+    // ru
+    'уменьшить отступ',
+    'отступ',
+    // uk
+    'зменшити відступ',
+    'відступ',
+    // zh-CN
+    '减少缩进',
+    '缩进',
   ];
 }

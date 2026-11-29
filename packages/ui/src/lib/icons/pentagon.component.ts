@@ -24,13 +24,38 @@ export class PentagonIconComponent extends IconComponentBase {
   static readonly slug = 'pentagon';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pentagon',
     'five-sided',
     'polygon',
     'shape',
-    'pentagone',
-    'pentágono',
+    // ar
+    'مخمس',
+    // de
+    'fünfeck',
+    // el
     'πεντάγωνο',
+    // es-ES
+    'pentágono',
+    // fr-FR
+    'pentagone',
+    // he
+    'מחומש',
+    // hi
+    'पंचभुज',
+    // is
+    'fimmhyrningur',
+    // nl
+    'vijfhoek',
+    // pl
     'pięciokąt',
+    // pt-BR
+    'pentágono',
+    // ru
+    'пятиугольник',
+    // uk
+    "п'ятикутник",
+    // zh-CN
+    '五边形',
   ];
 }

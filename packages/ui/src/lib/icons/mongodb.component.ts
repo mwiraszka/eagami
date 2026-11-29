@@ -22,6 +22,40 @@ export class MongodbIconComponent extends IconComponentBase {
   static readonly slug = 'mongodb';
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['mongodb', 'database', 'nosql', 'mongo'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'mongodb',
+    'database',
+    'nosql',
+    'mongo',
+    // ar
+    'قاعدة بيانات',
+    // de
+    'datenbank',
+    // el
+    'βάση δεδομένων',
+    // es-ES
+    'base de datos',
+    // fr-FR
+    'base de données',
+    // he
+    'מסד נתונים',
+    // hi
+    'डेटाबेस',
+    // is
+    'gagnagrunnur',
+    // nl
+    'database',
+    // pl
+    'baza danych',
+    // pt-BR
+    'banco de dados',
+    // ru
+    'база данных',
+    // uk
+    'база даних',
+    // zh-CN
+    '数据库',
+  ];
   readonly brand = input<boolean>(false);
 }

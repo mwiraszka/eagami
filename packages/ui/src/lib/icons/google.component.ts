@@ -30,5 +30,52 @@ export class GoogleIconComponent extends IconComponentBase {
   static readonly slug = 'google';
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['google', 'search', 'web'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'google',
+    'search',
+    'web',
+    // ar
+    'بحث',
+    'ويب',
+    // de
+    'suche',
+    'web',
+    // el
+    'αναζήτηση',
+    'ιστός',
+    // es-ES
+    'búsqueda',
+    'web',
+    // fr-FR
+    'recherche',
+    'web',
+    // he
+    'חיפוש',
+    'רשת',
+    // hi
+    'खोज',
+    'वेब',
+    // is
+    'leit',
+    'vefur',
+    // nl
+    'zoeken',
+    'web',
+    // pl
+    'wyszukiwarka',
+    'sieć',
+    // pt-BR
+    'pesquisa',
+    'web',
+    // ru
+    'поиск',
+    'веб',
+    // uk
+    'пошук',
+    'веб',
+    // zh-CN
+    '搜索',
+    '网络',
+  ];
 }

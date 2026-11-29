@@ -25,18 +25,53 @@ export class PaperclipIconComponent extends IconComponentBase {
   static readonly slug = 'paperclip';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'paperclip',
     'attach',
     'attachment',
     'clip',
     'file',
-    'trombone',
-    'pièce jointe',
-    'clip',
-    'adjunto',
+    // ar
+    'مشبك ورق',
+    'مرفق',
+    // de
+    'büroklammer',
+    'anhang',
+    // el
     'συνδετήρας',
     'συνημμένο',
+    // es-ES
+    'clip',
+    'adjunto',
+    // fr-FR
+    'trombone',
+    'pièce jointe',
+    // he
+    'מהדק',
+    'קובץ מצורף',
+    // hi
+    'पेपरक्लिप',
+    'अनुलग्नक',
+    // is
+    'bréfaklemma',
+    'viðhengi',
+    // nl
+    'paperclip',
+    'bijlage',
+    // pl
     'spinacz',
     'załącznik',
+    // pt-BR
+    'clipe',
+    'anexo',
+    // ru
+    'скрепка',
+    'вложение',
+    // uk
+    'скріпка',
+    'вкладення',
+    // zh-CN
+    '回形针',
+    '附件',
   ];
 }

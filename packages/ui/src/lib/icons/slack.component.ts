@@ -43,10 +43,53 @@ export class SlackIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'slack',
     'chat',
     'messaging',
     'workspace',
     'team',
+    // ar
+    'دردشة',
+    'فريق',
+    // de
+    'chat',
+    'team',
+    // el
+    'συνομιλία',
+    'ομάδα',
+    // es-ES
+    'chat',
+    'equipo',
+    // fr-FR
+    'discussion',
+    'équipe',
+    // he
+    "צ'אט",
+    'צוות',
+    // hi
+    'चैट',
+    'टीम',
+    // is
+    'spjall',
+    'teymi',
+    // nl
+    'chat',
+    'team',
+    // pl
+    'czat',
+    'zespół',
+    // pt-BR
+    'bate-papo',
+    'equipe',
+    // ru
+    'чат',
+    'команда',
+    // uk
+    'чат',
+    'команда',
+    // zh-CN
+    '聊天',
+    '团队',
   ];
 }

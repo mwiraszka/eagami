@@ -35,19 +35,54 @@ export class PhoneMissedIconComponent extends IconComponentBase {
   static readonly slug = 'phone-missed';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'phone-missed',
     'phone',
     'missed',
     'call',
     'unanswered',
     'rejected',
-    'téléphone',
-    'manqué',
-    'teléfono',
-    'perdida',
+    // ar
+    'هاتف',
+    'فائتة',
+    // de
+    'telefon',
+    'verpasst',
+    // el
     'τηλέφωνο',
     'αναπάντητη',
+    // es-ES
+    'teléfono',
+    'perdida',
+    // fr-FR
+    'téléphone',
+    'manqué',
+    // he
+    'טלפון',
+    'שלא נענתה',
+    // hi
+    'फ़ोन',
+    'छूटी हुई',
+    // is
+    'sími',
+    'ósvarað',
+    // nl
+    'telefoon',
+    'gemist',
+    // pl
     'telefon',
     'nieodebrane',
+    // pt-BR
+    'telefone',
+    'perdida',
+    // ru
+    'телефон',
+    'пропущенный',
+    // uk
+    'телефон',
+    'пропущений',
+    // zh-CN
+    '电话',
+    '未接',
   ];
 }

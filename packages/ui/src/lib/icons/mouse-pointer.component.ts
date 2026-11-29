@@ -25,19 +25,54 @@ export class MousePointerIconComponent extends IconComponentBase {
   static readonly slug = 'mouse-pointer';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mouse-pointer',
     'mouse',
     'pointer',
     'cursor',
     'click',
     'arrow',
-    'souris',
-    'curseur',
-    'ratón',
-    'cursor',
+    // ar
+    'فأرة',
+    'مؤشر',
+    // de
+    'maus',
+    'zeiger',
+    // el
     'ποντίκι',
     'δείκτης',
+    // es-ES
+    'ratón',
+    'cursor',
+    // fr-FR
+    'souris',
+    'curseur',
+    // he
+    'עכבר',
+    'סמן',
+    // hi
+    'माउस',
+    'पॉइंटर',
+    // is
+    'mús',
+    'bendill',
+    // nl
+    'muis',
+    'aanwijzer',
+    // pl
     'mysz',
     'kursor',
+    // pt-BR
+    'mouse',
+    'ponteiro',
+    // ru
+    'мышь',
+    'указатель',
+    // uk
+    'миша',
+    'вказівник',
+    // zh-CN
+    '鼠标',
+    '指针',
   ];
 }

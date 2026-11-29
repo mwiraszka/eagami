@@ -25,19 +25,54 @@ export class MountainIconComponent extends IconComponentBase {
   static readonly slug = 'mountain';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mountain',
     'peak',
     'hiking',
     'landscape',
     'summit',
     'outdoors',
-    'montagne',
-    'sommet',
-    'montaña',
-    'cumbre',
+    // ar
+    'جبل',
+    'قمة',
+    // de
+    'berg',
+    'gipfel',
+    // el
     'βουνό',
     'κορυφή',
+    // es-ES
+    'montaña',
+    'cumbre',
+    // fr-FR
+    'montagne',
+    'sommet',
+    // he
+    'הר',
+    'פסגה',
+    // hi
+    'पहाड़',
+    'चोटी',
+    // is
+    'fjall',
+    'tindur',
+    // nl
+    'berg',
+    'top',
+    // pl
     'góra',
     'szczyt',
+    // pt-BR
+    'montanha',
+    'cume',
+    // ru
+    'гора',
+    'вершина',
+    // uk
+    'гора',
+    'вершина',
+    // zh-CN
+    '山',
+    '山峰',
   ];
 }

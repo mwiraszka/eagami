@@ -30,20 +30,65 @@ export class UsersIconComponent extends IconComponentBase {
   static readonly slug = 'users';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'users',
     'people',
     'group',
     'team',
     'community',
-    'utilisateurs',
-    'personnes',
-    'usuarios',
-    'personas',
-    'grupo',
+    // ar
+    'مستخدمون',
+    'أشخاص',
+    'فريق',
+    // de
+    'benutzer',
+    'personen',
+    'team',
+    // el
     'χρήστες',
     'άτομα',
     'ομάδα',
+    // es-ES
+    'usuarios',
+    'personas',
+    'grupo',
+    // fr-FR
+    'utilisateurs',
+    'personnes',
+    // he
+    'משתמשים',
+    'אנשים',
+    'צוות',
+    // hi
+    'उपयोगकर्ता',
+    'लोग',
+    'टीम',
+    // is
+    'notendur',
+    'fólk',
+    'teymi',
+    // nl
+    'gebruikers',
+    'mensen',
+    'team',
+    // pl
     'użytkownicy',
     'grupa',
+    // pt-BR
+    'usuários',
+    'pessoas',
+    'equipe',
+    // ru
+    'пользователи',
+    'люди',
+    'команда',
+    // uk
+    'користувачі',
+    'люди',
+    'команда',
+    // zh-CN
+    '用户',
+    '人员',
+    '团队',
   ];
 }

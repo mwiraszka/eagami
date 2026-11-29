@@ -28,17 +28,42 @@ export class PlayCircleIconComponent extends IconComponentBase {
   static readonly slug = 'play-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'play-circle',
     'play',
     'circle',
     'start',
     'media',
     'video',
-    'lecture',
-    'reproducir',
-    'αναπαραγωγή',
-    'odtwórz',
     'music',
     'audio',
+    // ar
+    'تشغيل',
+    // de
+    'wiedergabe',
+    // el
+    'αναπαραγωγή',
+    // es-ES
+    'reproducir',
+    // fr-FR
+    'lecture',
+    // he
+    'הפעלה',
+    // hi
+    'चलाएँ',
+    // is
+    'spila',
+    // nl
+    'afspelen',
+    // pl
+    'odtwórz',
+    // pt-BR
+    'reproduzir',
+    // ru
+    'воспроизведение',
+    // uk
+    'відтворення',
+    // zh-CN
+    '播放',
   ];
 }

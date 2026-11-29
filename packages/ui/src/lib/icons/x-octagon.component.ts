@@ -35,6 +35,7 @@ export class XOctagonIconComponent extends IconComponentBase {
   static readonly slug = 'x-octagon';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'x-octagon',
     'x',
     'octagon',
@@ -42,11 +43,45 @@ export class XOctagonIconComponent extends IconComponentBase {
     'stop',
     'cancel',
     'error',
-    'fermer',
-    'detener',
+    // ar
+    'إغلاق',
+    'توقف',
+    // de
+    'schließen',
+    'stopp',
+    // el
     'κλείσιμο',
     'στοπ',
+    // es-ES
+    'detener',
+    // fr-FR
+    'fermer',
+    // he
+    'סגירה',
+    'עצור',
+    // hi
+    'बंद करें',
+    'रुकें',
+    // is
+    'loka',
+    'stopp',
+    // nl
+    'sluiten',
+    'stop',
+    // pl
     'zatrzymaj',
     'błąd',
+    // pt-BR
+    'fechar',
+    'parar',
+    // ru
+    'закрыть',
+    'стоп',
+    // uk
+    'закрити',
+    'стоп',
+    // zh-CN
+    '关闭',
+    '停止',
   ];
 }

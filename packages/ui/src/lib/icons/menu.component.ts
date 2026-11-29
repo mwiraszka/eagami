@@ -38,15 +38,42 @@ export class MenuIconComponent extends IconComponentBase {
   static readonly slug = 'menu';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'menu',
     'hamburger',
     'list',
     'navigation',
     'bars',
+    // ar
+    'قائمة',
+    // de
+    'menü',
+    // el
+    'μενού',
+    // es-ES
     'menú',
     'lista',
-    'μενού',
-    'navigacja',
+    // fr-FR
+    'menu',
+    // he
+    'תפריט',
+    // hi
+    'मेनू',
+    // is
+    'valmynd',
+    // nl
+    'menu',
+    // pl
+    'menu',
+    'nawigacja',
     'lista',
+    // pt-BR
+    'menu',
+    // ru
+    'меню',
+    // uk
+    'меню',
+    // zh-CN
+    '菜单',
   ];
 }

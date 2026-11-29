@@ -41,11 +41,54 @@ export class Figma2IconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'figma-2',
     'figma',
     'design',
     'ui',
     'tool',
     'mark',
+    // ar
+    'تصميم',
+    'أداة',
+    // de
+    'design',
+    'werkzeug',
+    // el
+    'σχεδιασμός',
+    'εργαλείο',
+    // es-ES
+    'diseño',
+    'herramienta',
+    // fr-FR
+    'design',
+    'outil',
+    // he
+    'עיצוב',
+    'כלי',
+    // hi
+    'डिज़ाइन',
+    'टूल',
+    // is
+    'hönnun',
+    'verkfæri',
+    // nl
+    'ontwerp',
+    'tool',
+    // pl
+    'projektowanie',
+    'narzędzie',
+    // pt-BR
+    'design',
+    'ferramenta',
+    // ru
+    'дизайн',
+    'инструмент',
+    // uk
+    'дизайн',
+    'інструмент',
+    // zh-CN
+    '设计',
+    '工具',
   ];
 }

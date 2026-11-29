@@ -36,18 +36,53 @@ export class PackageIconComponent extends IconComponentBase {
   static readonly slug = 'package';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'package',
     'box',
     'parcel',
     'delivery',
     'shipping',
-    'paquet',
-    'colis',
-    'paquete',
-    'caja',
+    // ar
+    'طرد',
+    'صندوق',
+    // de
+    'paket',
+    'kiste',
+    // el
     'πακέτο',
     'κουτί',
+    // es-ES
+    'paquete',
+    'caja',
+    // fr-FR
+    'paquet',
+    'colis',
+    // he
+    'חבילה',
+    'קופסה',
+    // hi
+    'पैकेज',
+    'डिब्बा',
+    // is
+    'pakki',
+    'kassi',
+    // nl
+    'pakket',
+    'doos',
+    // pl
     'paczka',
     'pudełko',
+    // pt-BR
+    'pacote',
+    'caixa',
+    // ru
+    'посылка',
+    'коробка',
+    // uk
+    'посилка',
+    'коробка',
+    // zh-CN
+    '包裹',
+    '盒子',
   ];
 }

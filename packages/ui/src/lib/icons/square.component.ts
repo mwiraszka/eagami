@@ -30,15 +30,50 @@ export class SquareIconComponent extends IconComponentBase {
   static readonly slug = 'square';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'square',
     'shape',
     'box',
     'rectangle',
-    'carré',
-    'cuadrado',
+    // ar
+    'مربع',
+    'شكل',
+    // de
+    'quadrat',
+    'form',
+    // el
     'τετράγωνο',
     'σχήμα',
+    // es-ES
+    'cuadrado',
+    // fr-FR
+    'carré',
+    // he
+    'ריבוע',
+    'צורה',
+    // hi
+    'वर्ग',
+    'आकार',
+    // is
+    'ferningur',
+    'form',
+    // nl
+    'vierkant',
+    'vorm',
+    // pl
     'kwadrat',
     'kształt',
+    // pt-BR
+    'quadrado',
+    'forma',
+    // ru
+    'квадрат',
+    'фигура',
+    // uk
+    'квадрат',
+    'фігура',
+    // zh-CN
+    '正方形',
+    '形状',
   ];
 }

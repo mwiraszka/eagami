@@ -38,18 +38,53 @@ export class FrownIconComponent extends IconComponentBase {
   static readonly slug = 'frown';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'frown',
     'sad',
     'unhappy',
     'emoji',
     'face',
-    'triste',
-    'mécontent',
-    'enfadado',
-    'cara',
+    // ar
+    'حزين',
+    'وجه',
+    // de
+    'traurig',
+    'gesicht',
+    // el
     'λυπημένος',
     'πρόσωπο',
+    // es-ES
+    'enfadado',
+    'cara',
+    // fr-FR
+    'triste',
+    'mécontent',
+    // he
+    'עצוב',
+    'פרצוף',
+    // hi
+    'उदास',
+    'चेहरा',
+    // is
+    'dapur',
+    'andlit',
+    // nl
+    'verdrietig',
+    'gezicht',
+    // pl
     'smutny',
     'twarz',
+    // pt-BR
+    'triste',
+    'rosto',
+    // ru
+    'грустный',
+    'лицо',
+    // uk
+    'сумний',
+    'обличчя',
+    // zh-CN
+    '难过',
+    '表情',
   ];
 }

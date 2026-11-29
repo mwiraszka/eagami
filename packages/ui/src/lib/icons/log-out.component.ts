@@ -30,6 +30,7 @@ export class LogOutIconComponent extends IconComponentBase {
   static readonly slug = 'log-out';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'log-out',
     'log',
     'out',
@@ -37,12 +38,46 @@ export class LogOutIconComponent extends IconComponentBase {
     'sign out',
     'exit',
     'leave',
-    'déconnexion',
-    'cerrar sesión',
-    'salir',
+    // ar
+    'تسجيل الخروج',
+    'خروج',
+    // de
+    'abmelden',
+    'ausloggen',
+    // el
     'αποσύνδεση',
     'έξοδος',
+    // es-ES
+    'cerrar sesión',
+    'salir',
+    // fr-FR
+    'déconnexion',
+    // he
+    'התנתקות',
+    'יציאה',
+    // hi
+    'लॉग आउट',
+    'बाहर निकलें',
+    // is
+    'útskráning',
+    'skrá út',
+    // nl
+    'uitloggen',
+    'afmelden',
+    // pl
     'wylogowanie',
     'wyjdź',
+    // pt-BR
+    'sair',
+    'logout',
+    // ru
+    'выход',
+    'выйти',
+    // uk
+    'вихід',
+    'вийти',
+    // zh-CN
+    '退出',
+    '登出',
   ];
 }

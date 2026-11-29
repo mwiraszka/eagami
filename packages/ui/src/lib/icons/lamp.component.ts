@@ -34,17 +34,52 @@ export class LampIconComponent extends IconComponentBase {
   static readonly slug = 'lamp';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'lamp',
     'light',
     'bulb',
     'lighting',
+    // ar
+    'مصباح',
+    'ضوء',
+    // de
     'lampe',
-    'lumière',
-    'lámpara',
-    'luz',
+    'licht',
+    // el
     'λάμπα',
     'φως',
+    // es-ES
+    'lámpara',
+    'luz',
+    // fr-FR
+    'lampe',
+    'lumière',
+    // he
+    'מנורה',
+    'אור',
+    // hi
+    'लैंप',
+    'रोशनी',
+    // is
+    'lampi',
+    'ljós',
+    // nl
+    'lamp',
+    'licht',
+    // pl
     'lampa',
     'światło',
+    // pt-BR
+    'lâmpada',
+    'luz',
+    // ru
+    'лампа',
+    'свет',
+    // uk
+    'лампа',
+    'світло',
+    // zh-CN
+    '台灯',
+    '光',
   ];
 }

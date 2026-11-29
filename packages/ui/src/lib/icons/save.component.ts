@@ -26,16 +26,41 @@ export class SaveIconComponent extends IconComponentBase {
   static readonly slug = 'save';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'save',
     'disk',
     'store',
     'floppy',
     'download',
-    'enregistrer',
+    // ar
+    'حفظ',
+    // de
+    'speichern',
+    // el
+    'αποθήκευση',
+    // es-ES
     'guardar',
     'almacenar',
-    'αποθήκευση',
+    // fr-FR
+    'enregistrer',
+    // he
+    'שמירה',
+    // hi
+    'सहेजें',
+    // is
+    'vista',
+    // nl
+    'opslaan',
+    // pl
     'zapisz',
     'dysk',
+    // pt-BR
+    'salvar',
+    // ru
+    'сохранить',
+    // uk
+    'зберегти',
+    // zh-CN
+    '保存',
   ];
 }

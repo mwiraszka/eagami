@@ -24,14 +24,39 @@ export class ChevronUpIconComponent extends IconComponentBase {
   static readonly slug = 'chevron-up';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'chevron-up',
     'chevron',
     'up',
     'arrow',
     'collapse',
-    'haut',
-    'arriba',
+    // ar
+    'أعلى',
+    // de
+    'oben',
+    // el
     'πάνω',
+    // es-ES
+    'arriba',
+    // fr-FR
+    'haut',
+    // he
+    'למעלה',
+    // hi
+    'ऊपर',
+    // is
+    'upp',
+    // nl
+    'omhoog',
+    // pl
     'góra',
+    // pt-BR
+    'cima',
+    // ru
+    'вверх',
+    // uk
+    'вгору',
+    // zh-CN
+    '向上',
   ];
 }

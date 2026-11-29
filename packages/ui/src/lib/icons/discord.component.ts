@@ -23,11 +23,54 @@ export class DiscordIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'discord',
     'chat',
     'messaging',
     'gaming',
     'community',
+    // ar
+    'دردشة',
+    'مجتمع',
+    // de
+    'chat',
+    'community',
+    // el
+    'συνομιλία',
+    'κοινότητα',
+    // es-ES
+    'chat',
+    'comunidad',
+    // fr-FR
+    'discussion',
+    'communauté',
+    // he
+    "צ'אט",
+    'קהילה',
+    // hi
+    'चैट',
+    'समुदाय',
+    // is
+    'spjall',
+    'samfélag',
+    // nl
+    'chat',
+    'community',
+    // pl
+    'czat',
+    'społeczność',
+    // pt-BR
+    'bate-papo',
+    'comunidade',
+    // ru
+    'чат',
+    'сообщество',
+    // uk
+    'чат',
+    'спільнота',
+    // zh-CN
+    '聊天',
+    '社区',
   ];
   readonly brand = input<boolean>(false);
 }

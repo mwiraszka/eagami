@@ -25,6 +25,7 @@ export class SineWaveIconComponent extends IconComponentBase {
   static readonly slug = 'sine-wave';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sine-wave',
     'sine',
     'waveform',
@@ -32,12 +33,36 @@ export class SineWaveIconComponent extends IconComponentBase {
     'audio',
     'signal',
     'oscillator',
-    'sinusoïde',
-    'onde sinusoïdale',
+    // ar
+    'موجة جيبية',
+    // de
+    'sinuswelle',
+    // el
+    'ημιτονοειδές κύμα',
+    // es-ES
     'sinusoide',
     'onda sinusoidal',
-    'ημιτονοειδές κύμα',
+    // fr-FR
+    'sinusoïde',
+    'onde sinusoïdale',
+    // he
+    'גל סינוס',
+    // hi
+    'साइन तरंग',
+    // is
+    'sínusbylgja',
+    // nl
+    'sinusgolf',
+    // pl
     'sinusoida',
     'fala sinusoidalna',
+    // pt-BR
+    'onda senoidal',
+    // ru
+    'синусоида',
+    // uk
+    'синусоїда',
+    // zh-CN
+    '正弦波',
   ];
 }

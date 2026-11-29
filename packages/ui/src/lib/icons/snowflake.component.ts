@@ -32,14 +32,39 @@ export class SnowflakeIconComponent extends IconComponentBase {
   static readonly slug = 'snowflake';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'snowflake',
     'snow',
     'winter',
     'cold',
     'frost',
-    'flocon',
-    'copo',
+    // ar
+    'ندفة ثلج',
+    // de
+    'schneeflocke',
+    // el
     'νιφάδα',
+    // es-ES
+    'copo',
+    // fr-FR
+    'flocon',
+    // he
+    'פתית שלג',
+    // hi
+    'हिमकण',
+    // is
+    'snjókorn',
+    // nl
+    'sneeuwvlok',
+    // pl
     'płatek',
+    // pt-BR
+    'floco de neve',
+    // ru
+    'снежинка',
+    // uk
+    'сніжинка',
+    // zh-CN
+    '雪花',
   ];
 }

@@ -32,20 +32,55 @@ export class StopCircleIconComponent extends IconComponentBase {
   static readonly slug = 'stop-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'stop-circle',
     'stop',
     'circle',
     'media',
     'player',
     'end',
-    'arrêter',
-    'detener',
-    'parar',
-    'σταμάτημα',
-    'τέλος',
-    'zatrzymaj',
-    'stop',
     'music',
     'audio',
+    // ar
+    'إيقاف',
+    'نهاية',
+    // de
+    'stopp',
+    'ende',
+    // el
+    'σταμάτημα',
+    'τέλος',
+    // es-ES
+    'detener',
+    'parar',
+    // fr-FR
+    'arrêter',
+    // he
+    'עצירה',
+    'סיום',
+    // hi
+    'रोकें',
+    'अंत',
+    // is
+    'stöðva',
+    'endir',
+    // nl
+    'stoppen',
+    'einde',
+    // pl
+    'zatrzymaj',
+    'stop',
+    // pt-BR
+    'parar',
+    'fim',
+    // ru
+    'стоп',
+    'конец',
+    // uk
+    'стоп',
+    'кінець',
+    // zh-CN
+    '停止',
+    '结束',
   ];
 }

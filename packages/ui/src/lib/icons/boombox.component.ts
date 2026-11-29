@@ -39,16 +39,41 @@ export class BoomboxIconComponent extends IconComponentBase {
   static readonly slug = 'boombox';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'boombox',
     'stereo',
     'radio',
     'cassette',
     'speaker',
-    'radiocassette',
-    'radiocasete',
-    'φορητό στερεοφωνικό',
-    'magnetofon',
     'music',
     'audio',
+    // ar
+    'مسجل محمول',
+    // de
+    'ghettoblaster',
+    // el
+    'φορητό στερεοφωνικό',
+    // es-ES
+    'radiocasete',
+    // fr-FR
+    'radiocassette',
+    // he
+    'רדיו טייפ',
+    // hi
+    'बूमबॉक्स',
+    // is
+    'ferðatæki',
+    // nl
+    'radiocassettespeler',
+    // pl
+    'magnetofon',
+    // pt-BR
+    'rádio portátil',
+    // ru
+    'магнитофон',
+    // uk
+    'магнітофон',
+    // zh-CN
+    '手提音响',
   ];
 }

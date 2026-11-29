@@ -25,17 +25,52 @@ export class WindIconComponent extends IconComponentBase {
   static readonly slug = 'wind';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'wind',
     'air',
     'weather',
     'breeze',
     'storm',
-    'vent',
-    'viento',
-    'aire',
+    // ar
+    'رياح',
+    'هواء',
+    // de
+    'wind',
+    'luft',
+    // el
     'άνεμος',
     'αέρας',
+    // es-ES
+    'viento',
+    'aire',
+    // fr-FR
+    'vent',
+    // he
+    'רוח',
+    'אוויר',
+    // hi
+    'हवा',
+    'पवन',
+    // is
+    'vindur',
+    'loft',
+    // nl
+    'wind',
+    'lucht',
+    // pl
     'wiatr',
     'powietrze',
+    // pt-BR
+    'vento',
+    'ar',
+    // ru
+    'ветер',
+    'воздух',
+    // uk
+    'вітер',
+    'повітря',
+    // zh-CN
+    '风',
+    '空气',
   ];
 }

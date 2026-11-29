@@ -29,17 +29,54 @@ export class TerminalIconComponent extends IconComponentBase {
   static readonly slug = 'terminal';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'terminal',
     'console',
     'command',
     'shell',
     'prompt',
     'developer',
+    // ar
+    'طرفية',
+    'وحدة تحكم',
+    // de
     'terminal',
-    'consola',
+    'konsole',
+    // el
     'τερματικό',
     'κονσόλα',
+    // es-ES
+    'terminal',
+    'consola',
+    // fr-FR
+    'terminal',
+    'console',
+    // he
+    'מסוף',
+    'קונסולה',
+    // hi
+    'टर्मिनल',
+    'कंसोल',
+    // is
+    'útstöð',
+    'skipanalína',
+    // nl
+    'terminal',
+    'console',
+    // pl
     'konsola',
     'wiersz poleceń',
+    // pt-BR
+    'terminal',
+    'console',
+    // ru
+    'терминал',
+    'консоль',
+    // uk
+    'термінал',
+    'консоль',
+    // zh-CN
+    '终端',
+    '控制台',
   ];
 }

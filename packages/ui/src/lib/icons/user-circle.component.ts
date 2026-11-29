@@ -32,19 +32,54 @@ export class UserCircleIconComponent extends IconComponentBase {
   static readonly slug = 'user-circle';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'user-circle',
     'user',
     'account',
     'profile',
     'avatar',
     'person',
-    'utilisateur',
-    'compte',
-    'usuario',
-    'cuenta',
+    // ar
+    'مستخدم',
+    'حساب',
+    // de
+    'benutzer',
+    'konto',
+    // el
     'χρήστης',
     'λογαριασμός',
+    // es-ES
+    'usuario',
+    'cuenta',
+    // fr-FR
+    'utilisateur',
+    'compte',
+    // he
+    'משתמש',
+    'חשבון',
+    // hi
+    'उपयोगकर्ता',
+    'खाता',
+    // is
+    'notandi',
+    'aðgangur',
+    // nl
+    'gebruiker',
+    'account',
+    // pl
     'użytkownik',
     'konto',
+    // pt-BR
+    'usuário',
+    'conta',
+    // ru
+    'пользователь',
+    'аккаунт',
+    // uk
+    'користувач',
+    'обліковий запис',
+    // zh-CN
+    '用户',
+    '账户',
   ];
 }

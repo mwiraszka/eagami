@@ -30,14 +30,39 @@ export class FileImageIconComponent extends IconComponentBase {
   static readonly slug = 'file-image';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file image',
     'photo file',
     'picture file',
     'jpg',
     'png',
-    'fichier image',
-    'archivo de imagen',
+    // ar
+    'ملف صورة',
+    // de
+    'bilddatei',
+    // el
     'αρχείο εικόνας',
+    // es-ES
+    'archivo de imagen',
+    // fr-FR
+    'fichier image',
+    // he
+    'קובץ תמונה',
+    // hi
+    'छवि फ़ाइल',
+    // is
+    'myndaskrá',
+    // nl
+    'afbeeldingsbestand',
+    // pl
     'plik obrazu',
+    // pt-BR
+    'arquivo de imagem',
+    // ru
+    'файл изображения',
+    // uk
+    'файл зображення',
+    // zh-CN
+    '图片文件',
   ];
 }

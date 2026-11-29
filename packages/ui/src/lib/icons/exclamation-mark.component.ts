@@ -25,14 +25,40 @@ export class ExclamationMarkIconComponent extends IconComponentBase {
   static readonly slug = 'exclamation-mark';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'exclamation mark',
     'exclamation',
     'alert',
     'important',
     'good move',
     'chess',
-    'point d’exclamation',
-    'signo de exclamación',
+    // ar
+    'علامة تعجب',
+    // de
+    'ausrufezeichen',
+    // el
     'θαυμαστικό',
+    // es-ES
+    'signo de exclamación',
+    // fr-FR
+    'point d’exclamation',
+    // he
+    'סימן קריאה',
+    // hi
+    'विस्मयादिबोधक चिह्न',
+    // is
+    'upphrópunarmerki',
+    // nl
+    'uitroepteken',
+    // pl
+    'wykrzyknik',
+    // pt-BR
+    'ponto de exclamação',
+    // ru
+    'восклицательный знак',
+    // uk
+    'знак оклику',
+    // zh-CN
+    '感叹号',
   ];
 }

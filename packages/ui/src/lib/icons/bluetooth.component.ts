@@ -24,14 +24,49 @@ export class BluetoothIconComponent extends IconComponentBase {
   static readonly slug = 'bluetooth';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bluetooth',
     'wireless',
     'connection',
     'connect',
-    'sans-fil',
-    'inalámbrico',
+    // ar
+    'لاسلكي',
+    'اتصال',
+    // de
+    'kabellos',
+    'verbindung',
+    // el
     'ασύρματο',
     'σύνδεση',
+    // es-ES
+    'inalámbrico',
+    // fr-FR
+    'sans-fil',
+    // he
+    'אלחוטי',
+    'חיבור',
+    // hi
+    'वायरलेस',
+    'कनेक्शन',
+    // is
+    'þráðlaust',
+    'tenging',
+    // nl
+    'draadloos',
+    'verbinding',
+    // pl
     'bezprzewodowy',
+    // pt-BR
+    'sem fio',
+    'conexão',
+    // ru
+    'беспроводной',
+    'подключение',
+    // uk
+    'бездротовий',
+    'підключення',
+    // zh-CN
+    '无线',
+    '连接',
   ];
 }

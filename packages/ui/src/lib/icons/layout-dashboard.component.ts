@@ -47,18 +47,53 @@ export class LayoutDashboardIconComponent extends IconComponentBase {
   static readonly slug = 'layout-dashboard';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'layout-dashboard',
     'dashboard',
     'layout',
     'panels',
     'overview',
-    'tableau de bord',
-    'disposition',
-    'panel de control',
-    'diseño',
+    // ar
+    'لوحة التحكم',
+    'تخطيط',
+    // de
+    'dashboard',
+    'layout',
+    // el
     'πίνακας ελέγχου',
     'διάταξη',
+    // es-ES
+    'panel de control',
+    'diseño',
+    // fr-FR
+    'tableau de bord',
+    'disposition',
+    // he
+    'לוח בקרה',
+    'פריסה',
+    // hi
+    'डैशबोर्ड',
+    'लेआउट',
+    // is
+    'stjórnborð',
+    'uppsetning',
+    // nl
+    'dashboard',
+    'indeling',
+    // pl
     'pulpit',
     'układ',
+    // pt-BR
+    'painel',
+    'layout',
+    // ru
+    'панель управления',
+    'макет',
+    // uk
+    'панель керування',
+    'макет',
+    // zh-CN
+    '仪表盘',
+    '布局',
   ];
 }

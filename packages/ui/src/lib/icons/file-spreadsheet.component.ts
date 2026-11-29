@@ -29,6 +29,7 @@ export class FileSpreadsheetIconComponent extends IconComponentBase {
   static readonly slug = 'file-spreadsheet';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file-spreadsheet',
     'spreadsheet',
     'sheet',
@@ -36,13 +37,47 @@ export class FileSpreadsheetIconComponent extends IconComponentBase {
     'xlsx',
     'table',
     'document',
-    'tableur',
-    'feuille de calcul',
-    'hoja de cálculo',
-    'planilla',
+    // ar
+    'جدول بيانات',
+    'جدول',
+    // de
+    'tabellenkalkulation',
+    'tabelle',
+    // el
     'υπολογιστικό φύλλο',
     'πίνακας',
+    // es-ES
+    'hoja de cálculo',
+    'planilla',
+    // fr-FR
+    'tableur',
+    'feuille de calcul',
+    // he
+    'גיליון אלקטרוני',
+    'טבלה',
+    // hi
+    'स्प्रेडशीट',
+    'तालिका',
+    // is
+    'töflureiknir',
+    'tafla',
+    // nl
+    'spreadsheet',
+    'tabel',
+    // pl
     'arkusz kalkulacyjny',
     'tabela',
+    // pt-BR
+    'planilha',
+    'tabela',
+    // ru
+    'электронная таблица',
+    'таблица',
+    // uk
+    'електронна таблиця',
+    'таблиця',
+    // zh-CN
+    '电子表格',
+    '表格',
   ];
 }

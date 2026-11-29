@@ -25,18 +25,53 @@ export class PhoneIconComponent extends IconComponentBase {
   static readonly slug = 'phone';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'phone',
     'call',
     'telephone',
     'contact',
     'mobile',
-    'téléphone',
-    'appel',
-    'teléfono',
-    'llamada',
+    // ar
+    'هاتف',
+    'مكالمة',
+    // de
+    'telefon',
+    'anruf',
+    // el
     'τηλέφωνο',
     'κλήση',
+    // es-ES
+    'teléfono',
+    'llamada',
+    // fr-FR
+    'téléphone',
+    'appel',
+    // he
+    'טלפון',
+    'שיחה',
+    // hi
+    'फ़ोन',
+    'कॉल',
+    // is
+    'sími',
+    'símtal',
+    // nl
+    'telefoon',
+    'oproep',
+    // pl
     'telefon',
     'połączenie',
+    // pt-BR
+    'telefone',
+    'chamada',
+    // ru
+    'телефон',
+    'звонок',
+    // uk
+    'телефон',
+    'дзвінок',
+    // zh-CN
+    '电话',
+    '通话',
   ];
 }

@@ -40,14 +40,39 @@ export class FileAudioIconComponent extends IconComponentBase {
   static readonly slug = 'file-audio';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file audio',
     'sound file',
     'music file',
     'mp3',
     'wav',
-    'fichier audio',
-    'archivo de audio',
+    // ar
+    'ملف صوتي',
+    // de
+    'audiodatei',
+    // el
     'αρχείο ήχου',
+    // es-ES
+    'archivo de audio',
+    // fr-FR
+    'fichier audio',
+    // he
+    'קובץ שמע',
+    // hi
+    'ऑडियो फ़ाइल',
+    // is
+    'hljóðskrá',
+    // nl
+    'audiobestand',
+    // pl
     'plik audio',
+    // pt-BR
+    'arquivo de áudio',
+    // ru
+    'аудиофайл',
+    // uk
+    'аудіофайл',
+    // zh-CN
+    '音频文件',
   ];
 }

@@ -29,14 +29,49 @@ export class LanguagesIconComponent extends IconComponentBase {
   static readonly slug = 'languages';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'languages',
     'language',
     'translate',
     'translation',
     'locale',
-    'langues',
-    'idiomas',
+    // ar
+    'لغات',
+    'ترجمة',
+    // de
+    'sprachen',
+    'übersetzung',
+    // el
     'γλώσσες',
+    // es-ES
+    'idiomas',
+    // fr-FR
+    'langues',
+    // he
+    'שפות',
+    'תרגום',
+    // hi
+    'भाषाएँ',
+    'अनुवाद',
+    // is
+    'tungumál',
+    'þýðing',
+    // nl
+    'talen',
+    'vertaling',
+    // pl
     'języki',
+    // pt-BR
+    'idiomas',
+    'tradução',
+    // ru
+    'языки',
+    'перевод',
+    // uk
+    'мови',
+    'переклад',
+    // zh-CN
+    '语言',
+    '翻译',
   ];
 }

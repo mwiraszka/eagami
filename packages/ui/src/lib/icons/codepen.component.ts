@@ -37,10 +37,53 @@ export class CodepenIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'codepen',
     'code',
     'editor',
     'sandbox',
     'frontend',
+    // ar
+    'كود',
+    'محرر',
+    // de
+    'code',
+    'editor',
+    // el
+    'κώδικας',
+    'επεξεργαστής',
+    // es-ES
+    'código',
+    'editor',
+    // fr-FR
+    'code',
+    'éditeur',
+    // he
+    'קוד',
+    'עורך',
+    // hi
+    'कोड',
+    'एडिटर',
+    // is
+    'kóði',
+    'ritill',
+    // nl
+    'code',
+    'editor',
+    // pl
+    'kod',
+    'edytor',
+    // pt-BR
+    'código',
+    'editor',
+    // ru
+    'код',
+    'редактор',
+    // uk
+    'код',
+    'редактор',
+    // zh-CN
+    '代码',
+    '编辑器',
   ];
 }

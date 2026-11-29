@@ -30,19 +30,54 @@ export class CastIconComponent extends IconComponentBase {
   static readonly slug = 'cast';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cast',
     'stream',
     'broadcast',
     'chromecast',
     'screen',
     'mirror',
-    'diffusion',
-    'transmettre',
-    'transmisión',
-    'transmitir',
+    // ar
+    'بث',
+    'إذاعة',
+    // de
+    'übertragung',
+    'senden',
+    // el
     'μετάδοση',
     'αναμετάδοση',
+    // es-ES
+    'transmisión',
+    'transmitir',
+    // fr-FR
+    'diffusion',
+    'transmettre',
+    // he
+    'שידור',
+    'הקרנה',
+    // hi
+    'प्रसारण',
+    'कास्ट',
+    // is
+    'varpa',
+    'útsending',
+    // nl
+    'casten',
+    'uitzenden',
+    // pl
     'transmisja',
     'nadawanie',
+    // pt-BR
+    'transmitir',
+    'transmissão',
+    // ru
+    'трансляция',
+    'вещание',
+    // uk
+    'трансляція',
+    'мовлення',
+    // zh-CN
+    '投屏',
+    '广播',
   ];
 }

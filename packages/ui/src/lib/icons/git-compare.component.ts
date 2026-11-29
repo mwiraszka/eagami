@@ -35,14 +35,39 @@ export class GitCompareIconComponent extends IconComponentBase {
   static readonly slug = 'git-compare';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'git-compare',
     'git',
     'compare',
     'diff',
     'branch',
-    'comparer',
-    'comparar',
+    // ar
+    'مقارنة',
+    // de
+    'vergleichen',
+    // el
     'σύγκριση',
+    // es-ES
+    'comparar',
+    // fr-FR
+    'comparer',
+    // he
+    'השוואה',
+    // hi
+    'तुलना',
+    // is
+    'bera saman',
+    // nl
+    'vergelijken',
+    // pl
     'porównaj',
+    // pt-BR
+    'comparar',
+    // ru
+    'сравнение',
+    // uk
+    'порівняння',
+    // zh-CN
+    '比较',
   ];
 }

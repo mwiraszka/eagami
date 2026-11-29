@@ -27,17 +27,42 @@ export class RepeatIconComponent extends IconComponentBase {
   static readonly slug = 'repeat';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'repeat',
     'loop',
     'cycle',
     'replay',
     'again',
-    'répéter',
-    'repetir',
-    'επανάληψη',
-    'powtórz',
-    'powtarzaj',
     'music',
     'audio',
+    // ar
+    'تكرار',
+    // de
+    'wiederholen',
+    // el
+    'επανάληψη',
+    // es-ES
+    'repetir',
+    // fr-FR
+    'répéter',
+    // he
+    'חזרה',
+    // hi
+    'दोहराएँ',
+    // is
+    'endurtaka',
+    // nl
+    'herhalen',
+    // pl
+    'powtórz',
+    'powtarzaj',
+    // pt-BR
+    'repetir',
+    // ru
+    'повтор',
+    // uk
+    'повтор',
+    // zh-CN
+    '重复',
   ];
 }

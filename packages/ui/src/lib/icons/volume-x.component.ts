@@ -34,6 +34,7 @@ export class VolumeXIconComponent extends IconComponentBase {
   static readonly slug = 'volume-x';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'volume-x',
     'volume',
     'x',
@@ -41,13 +42,37 @@ export class VolumeXIconComponent extends IconComponentBase {
     'silent',
     'off',
     'sound',
-    'muet',
-    'silencio',
-    'mudo',
-    'σίγαση',
-    'wyciszony',
-    'cisza',
     'music',
     'audio',
+    // ar
+    'كتم الصوت',
+    // de
+    'stumm',
+    // el
+    'σίγαση',
+    // es-ES
+    'silencio',
+    'mudo',
+    // fr-FR
+    'muet',
+    // he
+    'השתקה',
+    // hi
+    'म्यूट',
+    // is
+    'hljóðlaust',
+    // nl
+    'gedempt',
+    // pl
+    'wyciszony',
+    'cisza',
+    // pt-BR
+    'mudo',
+    // ru
+    'без звука',
+    // uk
+    'без звуку',
+    // zh-CN
+    '静音',
   ];
 }

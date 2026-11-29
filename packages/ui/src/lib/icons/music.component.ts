@@ -32,17 +32,52 @@ export class MusicIconComponent extends IconComponentBase {
   static readonly slug = 'music';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'music',
     'note',
     'audio',
     'song',
     'sound',
-    'musique',
-    'música',
-    'canción',
+    // ar
+    'موسيقى',
+    'أغنية',
+    // de
+    'musik',
+    'lied',
+    // el
     'μουσική',
     'τραγούδι',
+    // es-ES
+    'música',
+    'canción',
+    // fr-FR
+    'musique',
+    // he
+    'מוזיקה',
+    'שיר',
+    // hi
+    'संगीत',
+    'गाना',
+    // is
+    'tónlist',
+    'lag',
+    // nl
+    'muziek',
+    'lied',
+    // pl
     'muzyka',
     'piosenka',
+    // pt-BR
+    'música',
+    'canção',
+    // ru
+    'музыка',
+    'песня',
+    // uk
+    'музика',
+    'пісня',
+    // zh-CN
+    '音乐',
+    '歌曲',
   ];
 }

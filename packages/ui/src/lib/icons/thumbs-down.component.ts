@@ -25,20 +25,55 @@ export class ThumbsDownIconComponent extends IconComponentBase {
   static readonly slug = 'thumbs-down';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'thumbs-down',
     'thumbs',
     'down',
     'dislike',
     'no',
     'negative',
-    'pouce',
-    'bas',
+    // ar
+    'إبهام',
+    'أسفل',
+    // de
+    'daumen',
+    'runter',
+    // el
+    'αντίχειρας',
+    'κάτω',
+    // es-ES
     'pulgar',
     'abajo',
     'no me gusta',
-    'αντίχειρας',
-    'κάτω',
+    // fr-FR
+    'pouce',
+    'bas',
+    // he
+    'אגודל',
+    'למטה',
+    // hi
+    'अंगूठा',
+    'नीचे',
+    // is
+    'þumall',
+    'niður',
+    // nl
+    'duim',
+    'omlaag',
+    // pl
     'kciuk',
     'dół',
+    // pt-BR
+    'polegar',
+    'para baixo',
+    // ru
+    'палец',
+    'вниз',
+    // uk
+    'палець',
+    'вниз',
+    // zh-CN
+    '拇指',
+    '向下',
   ];
 }

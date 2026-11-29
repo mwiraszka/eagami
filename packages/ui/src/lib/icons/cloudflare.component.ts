@@ -25,10 +25,53 @@ export class CloudflareIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloudflare',
     'cdn',
     'cloud',
     'hosting',
     'dns',
+    // ar
+    'سحابة',
+    'استضافة',
+    // de
+    'cloud',
+    'hosting',
+    // el
+    'σύννεφο',
+    'φιλοξενία',
+    // es-ES
+    'nube',
+    'alojamiento',
+    // fr-FR
+    'nuage',
+    'hébergement',
+    // he
+    'ענן',
+    'אחסון',
+    // hi
+    'क्लाउड',
+    'होस्टिंग',
+    // is
+    'ský',
+    'hýsing',
+    // nl
+    'cloud',
+    'hosting',
+    // pl
+    'chmura',
+    'hosting',
+    // pt-BR
+    'nuvem',
+    'hospedagem',
+    // ru
+    'облако',
+    'хостинг',
+    // uk
+    'хмара',
+    'хостинг',
+    // zh-CN
+    '云',
+    '托管',
   ];
 }

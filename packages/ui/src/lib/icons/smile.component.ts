@@ -38,19 +38,54 @@ export class SmileIconComponent extends IconComponentBase {
   static readonly slug = 'smile';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'smile',
     'happy',
     'face',
     'emoji',
     'positive',
-    'sourire',
-    'visage',
+    // ar
+    'ابتسامة',
+    'سعيد',
+    // de
+    'lächeln',
+    'glücklich',
+    // el
+    'χαμόγελο',
+    'χαρούμενος',
+    // es-ES
     'sonrisa',
     'feliz',
     'cara',
-    'χαμόγελο',
-    'χαρούμενος',
+    // fr-FR
+    'sourire',
+    'visage',
+    // he
+    'חיוך',
+    'שמח',
+    // hi
+    'मुस्कान',
+    'खुश',
+    // is
+    'bros',
+    'glaður',
+    // nl
+    'glimlach',
+    'blij',
+    // pl
     'uśmiech',
     'twarz',
+    // pt-BR
+    'sorriso',
+    'feliz',
+    // ru
+    'улыбка',
+    'счастливый',
+    // uk
+    'усмішка',
+    'щасливий',
+    // zh-CN
+    '微笑',
+    '开心',
   ];
 }

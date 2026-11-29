@@ -47,17 +47,52 @@ export class CrosshairIconComponent extends IconComponentBase {
   static readonly slug = 'crosshair';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'crosshair',
     'target',
     'aim',
     'focus',
     'precision',
-    'cible',
-    'mira',
-    'objetivo',
+    // ar
+    'هدف',
+    'تصويب',
+    // de
+    'ziel',
+    'fadenkreuz',
+    // el
     'στόχος',
     'σταυρόνημα',
+    // es-ES
+    'mira',
+    'objetivo',
+    // fr-FR
+    'cible',
+    // he
+    'מטרה',
+    'כוונת',
+    // hi
+    'लक्ष्य',
+    'क्रॉसहेयर',
+    // is
+    'skotmark',
+    'sigti',
+    // nl
+    'doel',
+    'vizier',
+    // pl
     'celownik',
     'cel',
+    // pt-BR
+    'alvo',
+    'mira',
+    // ru
+    'цель',
+    'прицел',
+    // uk
+    'ціль',
+    'приціл',
+    // zh-CN
+    '目标',
+    '准星',
   ];
 }

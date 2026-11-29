@@ -25,18 +25,53 @@ export class KeyIconComponent extends IconComponentBase {
   static readonly slug = 'key';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'key',
     'lock',
     'password',
     'security',
     'access',
-    'clé',
-    'mot de passe',
-    'llave',
-    'clave',
+    // ar
+    'مفتاح',
+    'كلمة مرور',
+    // de
+    'schlüssel',
+    'passwort',
+    // el
     'κλειδί',
     'κωδικός',
+    // es-ES
+    'llave',
+    'clave',
+    // fr-FR
+    'clé',
+    'mot de passe',
+    // he
+    'מפתח',
+    'סיסמה',
+    // hi
+    'चाबी',
+    'पासवर्ड',
+    // is
+    'lykill',
+    'lykilorð',
+    // nl
+    'sleutel',
+    'wachtwoord',
+    // pl
     'klucz',
     'hasło',
+    // pt-BR
+    'chave',
+    'senha',
+    // ru
+    'ключ',
+    'пароль',
+    // uk
+    'ключ',
+    'пароль',
+    // zh-CN
+    '钥匙',
+    '密码',
   ];
 }

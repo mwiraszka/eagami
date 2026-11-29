@@ -35,19 +35,54 @@ export class AlertOctagonIconComponent extends IconComponentBase {
   static readonly slug = 'alert-octagon';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'alert-octagon',
     'alert',
     'octagon',
     'warning',
     'stop',
     'danger',
-    'alerte',
-    'octogone',
-    'alerta',
-    'octágono',
+    // ar
+    'تنبيه',
+    'مثمن',
+    // de
+    'warnung',
+    'achteck',
+    // el
     'ειδοποίηση',
     'οκτάγωνο',
+    // es-ES
+    'alerta',
+    'octágono',
+    // fr-FR
+    'alerte',
+    'octogone',
+    // he
+    'התראה',
+    'מתומן',
+    // hi
+    'चेतावनी',
+    'अष्टभुज',
+    // is
+    'viðvörun',
+    'átthyrningur',
+    // nl
+    'waarschuwing',
+    'achthoek',
+    // pl
     'alarm',
     'ostrzeżenie',
+    // pt-BR
+    'alerta',
+    'octógono',
+    // ru
+    'оповещение',
+    'восьмиугольник',
+    // uk
+    'сповіщення',
+    'восьмикутник',
+    // zh-CN
+    '提醒',
+    '八边形',
   ];
 }

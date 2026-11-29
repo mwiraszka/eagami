@@ -29,13 +29,38 @@ export class UnderlineIconComponent extends IconComponentBase {
   static readonly slug = 'underline';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'underline',
     'text',
     'format',
     'style',
-    'souligné',
-    'subrayado',
+    // ar
+    'تسطير',
+    // de
+    'unterstrichen',
+    // el
     'υπογράμμιση',
+    // es-ES
+    'subrayado',
+    // fr-FR
+    'souligné',
+    // he
+    'קו תחתון',
+    // hi
+    'रेखांकन',
+    // is
+    'undirstrikað',
+    // nl
+    'onderstrepen',
+    // pl
     'podkreślenie',
+    // pt-BR
+    'sublinhado',
+    // ru
+    'подчеркивание',
+    // uk
+    'підкреслення',
+    // zh-CN
+    '下划线',
   ];
 }

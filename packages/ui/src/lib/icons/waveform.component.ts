@@ -53,14 +53,39 @@ export class WaveformIconComponent extends IconComponentBase {
   static readonly slug = 'waveform';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'waveform',
     'audio',
     'amplitude',
     'sound wave',
     'levels',
-    "forme d'onde",
-    'forma de onda',
+    // ar
+    'شكل الموجة',
+    // de
+    'wellenform',
+    // el
     'κυματομορφή',
+    // es-ES
+    'forma de onda',
+    // fr-FR
+    "forme d'onde",
+    // he
+    'צורת גל',
+    // hi
+    'तरंग रूप',
+    // is
+    'bylgjuform',
+    // nl
+    'golfvorm',
+    // pl
     'przebieg dźwięku',
+    // pt-BR
+    'forma de onda',
+    // ru
+    'форма волны',
+    // uk
+    'форма хвилі',
+    // zh-CN
+    '波形',
   ];
 }

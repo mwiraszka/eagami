@@ -31,16 +31,45 @@ export class TimerIconComponent extends IconComponentBase {
   static readonly slug = 'timer';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'timer',
     'stopwatch',
     'countdown',
     'time',
-    'minuteur',
-    'chronomètre',
+    // ar
+    'مؤقت',
+    // de
+    'timer',
+    'stoppuhr',
+    // el
+    'χρονόμετρο',
+    // es-ES
     'temporizador',
     'cronómetro',
-    'χρονόμετρο',
+    // fr-FR
+    'minuteur',
+    'chronomètre',
+    // he
+    'טיימר',
+    // hi
+    'टाइमर',
+    // is
+    'tímamælir',
+    'skeiðklukka',
+    // nl
+    'timer',
+    'stopwatch',
+    // pl
     'minutnik',
     'stoper',
+    // pt-BR
+    'temporizador',
+    'cronômetro',
+    // ru
+    'таймер',
+    // uk
+    'таймер',
+    // zh-CN
+    '计时器',
   ];
 }

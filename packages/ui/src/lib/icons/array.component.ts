@@ -38,6 +38,7 @@ export class ArrayIconComponent extends IconComponentBase {
   static readonly slug = 'array';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'array',
     'stack',
     'pile',
@@ -46,13 +47,47 @@ export class ArrayIconComponent extends IconComponentBase {
     'layers',
     'collection',
     'list',
-    'tableau',
-    'cartes',
-    'matriz',
-    'pila',
+    // ar
+    'مصفوفة',
+    'كومة',
+    // de
+    'array',
+    'stapel',
+    // el
     'πίνακας',
     'στοίβα',
+    // es-ES
+    'matriz',
+    'pila',
+    // fr-FR
+    'tableau',
+    'cartes',
+    // he
+    'מערך',
+    'ערימה',
+    // hi
+    'सरणी',
+    'ढेर',
+    // is
+    'fylki',
+    'stafli',
+    // nl
+    'reeks',
+    'stapel',
+    // pl
     'tablica',
     'stos',
+    // pt-BR
+    'matriz',
+    'pilha',
+    // ru
+    'массив',
+    'стопка',
+    // uk
+    'масив',
+    'стос',
+    // zh-CN
+    '数组',
+    '堆叠',
   ];
 }

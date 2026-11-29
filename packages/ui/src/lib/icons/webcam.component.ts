@@ -32,15 +32,40 @@ export class WebcamIconComponent extends IconComponentBase {
   static readonly slug = 'webcam';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'webcam',
     'camera',
     'video call',
     'stream',
     'conference',
-    'caméra web',
-    'cámara web',
-    'κάμερα web',
-    'kamera internetowa',
     'video',
+    // ar
+    'كاميرا ويب',
+    // de
+    'webcam',
+    // el
+    'κάμερα web',
+    // es-ES
+    'cámara web',
+    // fr-FR
+    'caméra web',
+    // he
+    'מצלמת רשת',
+    // hi
+    'वेबकैम',
+    // is
+    'vefmyndavél',
+    // nl
+    'webcam',
+    // pl
+    'kamera internetowa',
+    // pt-BR
+    'webcam',
+    // ru
+    'веб-камера',
+    // uk
+    'вебкамера',
+    // zh-CN
+    '网络摄像头',
   ];
 }

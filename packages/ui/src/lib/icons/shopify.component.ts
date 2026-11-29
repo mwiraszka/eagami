@@ -23,11 +23,54 @@ export class ShopifyIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shopify',
     'ecommerce',
     'store',
     'commerce',
     'shop',
+    // ar
+    'متجر',
+    'تجارة إلكترونية',
+    // de
+    'shop',
+    'onlinehandel',
+    // el
+    'κατάστημα',
+    'ηλεκτρονικό εμπόριο',
+    // es-ES
+    'tienda',
+    'comercio electrónico',
+    // fr-FR
+    'boutique',
+    'commerce en ligne',
+    // he
+    'חנות',
+    'מסחר מקוון',
+    // hi
+    'स्टोर',
+    'ई-कॉमर्स',
+    // is
+    'verslun',
+    'netverslun',
+    // nl
+    'winkel',
+    'webwinkel',
+    // pl
+    'sklep',
+    'handel elektroniczny',
+    // pt-BR
+    'loja',
+    'comércio eletrônico',
+    // ru
+    'магазин',
+    'электронная коммерция',
+    // uk
+    'магазин',
+    'електронна комерція',
+    // zh-CN
+    '商店',
+    '电子商务',
   ];
   readonly brand = input<boolean>(false);
 }

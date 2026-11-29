@@ -24,6 +24,7 @@ export class HalfHeartIconComponent extends IconComponentBase {
   static readonly slug = 'half-heart';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'half-heart',
     'half',
     'left',
@@ -32,17 +33,61 @@ export class HalfHeartIconComponent extends IconComponentBase {
     'heart',
     'love',
     'shape',
-    'demi-cœur',
-    'demi',
-    'gauche',
-    'medio-corazón',
-    'medio',
-    'izquierda',
+    // ar
+    'نصف قلب',
+    'نصف',
+    'يسار',
+    // de
+    'halbes herz',
+    'halb',
+    'links',
+    // el
     'μισή-καρδιά',
     'μισό',
     'αριστερά',
+    // es-ES
+    'medio-corazón',
+    'medio',
+    'izquierda',
+    // fr-FR
+    'demi-cœur',
+    'demi',
+    'gauche',
+    // he
+    'חצי לב',
+    'חצי',
+    'שמאל',
+    // hi
+    'आधा दिल',
+    'आधा',
+    'बाएँ',
+    // is
+    'hálft hjarta',
+    'hálfur',
+    'vinstri',
+    // nl
+    'half hart',
+    'half',
+    'links',
+    // pl
     'pół-serca',
     'pół',
     'lewa',
+    // pt-BR
+    'meio coração',
+    'metade',
+    'esquerda',
+    // ru
+    'половина сердца',
+    'половина',
+    'слева',
+    // uk
+    'половина серця',
+    'половина',
+    'ліворуч',
+    // zh-CN
+    '半颗心',
+    '一半',
+    '左',
   ];
 }

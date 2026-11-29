@@ -30,6 +30,7 @@ export class DribbbleIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'dribbble',
     'design',
     'designer',
@@ -39,5 +40,47 @@ export class DribbbleIconComponent extends IconComponentBase {
     'creative',
     'basketball',
     'ball',
+    // ar
+    'تصميم',
+    'كرة السلة',
+    // de
+    'design',
+    'basketball',
+    // el
+    'σχέδιο',
+    'μπάσκετ',
+    // es-ES
+    'diseño',
+    'baloncesto',
+    // fr-FR
+    'design',
+    'ballon de basket',
+    // he
+    'עיצוב',
+    'כדורסל',
+    // hi
+    'डिज़ाइन',
+    'बास्केटबॉल',
+    // is
+    'hönnun',
+    'körfubolti',
+    // nl
+    'ontwerp',
+    'basketbal',
+    // pl
+    'projektowanie',
+    'koszykówka',
+    // pt-BR
+    'design',
+    'basquete',
+    // ru
+    'дизайн',
+    'баскетбол',
+    // uk
+    'дизайн',
+    'баскетбол',
+    // zh-CN
+    '设计',
+    '篮球',
   ];
 }

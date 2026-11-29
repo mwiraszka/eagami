@@ -35,18 +35,53 @@ export class MinusSquareIconComponent extends IconComponentBase {
   static readonly slug = 'minus-square';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'minus-square',
     'minus',
     'square',
     'remove',
     'subtract',
     'delete',
-    'moins',
-    'menos',
-    'eliminar',
+    // ar
+    'ناقص',
+    'إزالة',
+    // de
+    'minus',
+    'entfernen',
+    // el
     'μείον',
     'αφαίρεση',
+    // es-ES
+    'menos',
+    'eliminar',
+    // fr-FR
+    'moins',
+    // he
+    'מינוס',
+    'הסרה',
+    // hi
+    'ऋण',
+    'हटाना',
+    // is
+    'mínus',
+    'fjarlægja',
+    // nl
+    'min',
+    'verwijderen',
+    // pl
     'minus',
     'usuń',
+    // pt-BR
+    'menos',
+    'remover',
+    // ru
+    'минус',
+    'удаление',
+    // uk
+    'мінус',
+    'видалення',
+    // zh-CN
+    '减号',
+    '移除',
   ];
 }

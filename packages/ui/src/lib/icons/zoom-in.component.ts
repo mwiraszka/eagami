@@ -42,18 +42,53 @@ export class ZoomInIconComponent extends IconComponentBase {
   static readonly slug = 'zoom-in';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'zoom-in',
     'zoom',
     'in',
     'magnify',
     'enlarge',
     'closer',
-    'agrandir',
-    'acercar',
-    'ampliar',
+    // ar
+    'تكبير',
+    'تقريب',
+    // de
+    'vergrößern',
+    'heranzoomen',
+    // el
     'μεγέθυνση',
     'εστίαση',
+    // es-ES
+    'acercar',
+    'ampliar',
+    // fr-FR
+    'agrandir',
+    // he
+    'הגדלה',
+    'התקרבות',
+    // hi
+    'ज़ूम इन',
+    'बड़ा करें',
+    // is
+    'auka aðdrátt',
+    'stækka',
+    // nl
+    'inzoomen',
+    'vergroten',
+    // pl
     'powiększ',
     'przybliż',
+    // pt-BR
+    'ampliar',
+    'aproximar',
+    // ru
+    'увеличить',
+    'приближение',
+    // uk
+    'збільшити',
+    'наближення',
+    // zh-CN
+    '放大',
+    '缩放',
   ];
 }

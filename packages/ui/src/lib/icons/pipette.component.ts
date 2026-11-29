@@ -28,19 +28,54 @@ export class PipetteIconComponent extends IconComponentBase {
   static readonly slug = 'pipette';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pipette',
     'eyedropper',
     'color picker',
     'sample',
     'dropper',
     'pick color',
-    'compte-gouttes',
-    'sélecteur de couleur',
-    'cuentagotas',
-    'selector de color',
+    // ar
+    'ماصة',
+    'منتقي الألوان',
+    // de
+    'pipette',
+    'farbauswahl',
+    // el
     'σταγονόμετρο',
     'επιλογή χρώματος',
+    // es-ES
+    'cuentagotas',
+    'selector de color',
+    // fr-FR
+    'compte-gouttes',
+    'sélecteur de couleur',
+    // he
+    'טפטפת',
+    'בחירת צבע',
+    // hi
+    'पिपेट',
+    'रंग चुनें',
+    // is
+    'pípetta',
+    'litaval',
+    // nl
+    'pipet',
+    'kleurkiezer',
+    // pl
     'pipeta',
     'próbnik koloru',
+    // pt-BR
+    'conta-gotas',
+    'seletor de cores',
+    // ru
+    'пипетка',
+    'выбор цвета',
+    // uk
+    'піпетка',
+    'вибір кольору',
+    // zh-CN
+    '吸管',
+    '取色器',
   ];
 }

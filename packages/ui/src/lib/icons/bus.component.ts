@@ -37,19 +37,54 @@ export class BusIconComponent extends IconComponentBase {
   static readonly slug = 'bus';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bus',
     'coach',
     'transit',
     'public transport',
     'commute',
     'travel',
-    'autocar',
-    'transport en commun',
-    'autobús',
-    'transporte público',
+    // ar
+    'حافلة',
+    'مواصلات',
+    // de
+    'bus',
+    'nahverkehr',
+    // el
     'λεωφορείο',
     'συγκοινωνία',
+    // es-ES
+    'autobús',
+    'transporte público',
+    // fr-FR
+    'autocar',
+    'transport en commun',
+    // he
+    'אוטובוס',
+    'תחבורה ציבורית',
+    // hi
+    'बस',
+    'परिवहन',
+    // is
+    'strætó',
+    'almenningssamgöngur',
+    // nl
+    'bus',
+    'openbaar vervoer',
+    // pl
     'autobus',
     'komunikacja',
+    // pt-BR
+    'ônibus',
+    'transporte público',
+    // ru
+    'автобус',
+    'транспорт',
+    // uk
+    'автобус',
+    'транспорт',
+    // zh-CN
+    '公交车',
+    '交通',
   ];
 }

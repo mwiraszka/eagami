@@ -28,17 +28,52 @@ export class CompassIconComponent extends IconComponentBase {
   static readonly slug = 'compass';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'compass',
     'navigation',
     'direction',
     'map',
     'north',
-    'boussole',
-    'brújula',
-    'navegación',
+    // ar
+    'بوصلة',
+    'ملاحة',
+    // de
+    'kompass',
+    'navigation',
+    // el
     'πυξίδα',
     'πλοήγηση',
+    // es-ES
+    'brújula',
+    'navegación',
+    // fr-FR
+    'boussole',
+    // he
+    'מצפן',
+    'ניווט',
+    // hi
+    'कम्पास',
+    'नेविगेशन',
+    // is
+    'áttaviti',
+    'leiðsögn',
+    // nl
+    'kompas',
+    'navigatie',
+    // pl
     'kompas',
     'nawigacja',
+    // pt-BR
+    'bússola',
+    'navegação',
+    // ru
+    'компас',
+    'навигация',
+    // uk
+    'компас',
+    'навігація',
+    // zh-CN
+    '指南针',
+    '导航',
   ];
 }

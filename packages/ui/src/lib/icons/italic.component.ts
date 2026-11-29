@@ -38,14 +38,39 @@ export class ItalicIconComponent extends IconComponentBase {
   static readonly slug = 'italic';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'italic',
     'text',
     'format',
     'slant',
     'style',
-    'italique',
-    'cursiva',
+    // ar
+    'مائل',
+    // de
+    'kursiv',
+    // el
     'πλάγια',
+    // es-ES
+    'cursiva',
+    // fr-FR
+    'italique',
+    // he
+    'נטוי',
+    // hi
+    'इटैलिक',
+    // is
+    'skáletrað',
+    // nl
+    'cursief',
+    // pl
     'kursywa',
+    // pt-BR
+    'itálico',
+    // ru
+    'курсив',
+    // uk
+    'курсив',
+    // zh-CN
+    '斜体',
   ];
 }

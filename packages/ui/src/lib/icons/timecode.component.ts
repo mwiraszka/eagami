@@ -68,14 +68,39 @@ export class TimecodeIconComponent extends IconComponentBase {
   static readonly slug = 'timecode';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'timecode',
     'timestamp',
     'duration',
     'runtime',
     'position',
-    'code temporel',
-    'código de tiempo',
+    // ar
+    'رمز زمني',
+    // de
+    'timecode',
+    // el
     'χρονοκώδικας',
+    // es-ES
+    'código de tiempo',
+    // fr-FR
+    'code temporel',
+    // he
+    'קוד זמן',
+    // hi
+    'टाइमकोड',
+    // is
+    'tímakóði',
+    // nl
+    'tijdcode',
+    // pl
     'kod czasowy',
+    // pt-BR
+    'código de tempo',
+    // ru
+    'таймкод',
+    // uk
+    'таймкод',
+    // zh-CN
+    '时间码',
   ];
 }

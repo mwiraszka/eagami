@@ -37,17 +37,43 @@ export class PauseCircleIconComponent extends IconComponentBase {
   static readonly slug = 'pause-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pause-circle',
     'pause',
     'circle',
     'stop',
     'media',
     'player',
-    'pausa',
-    'παύση',
-    'pauza',
-    'wstrzymaj',
     'music',
     'audio',
+    // ar
+    'إيقاف مؤقت',
+    // de
+    'pause',
+    // el
+    'παύση',
+    // es-ES
+    'pausa',
+    // fr-FR
+    'pause',
+    // he
+    'השהיה',
+    // hi
+    'विराम',
+    // is
+    'hlé',
+    // nl
+    'pauze',
+    // pl
+    'pauza',
+    'wstrzymaj',
+    // pt-BR
+    'pausa',
+    // ru
+    'пауза',
+    // uk
+    'пауза',
+    // zh-CN
+    '暂停',
   ];
 }

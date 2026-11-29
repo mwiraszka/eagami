@@ -34,6 +34,7 @@ export class RadioTowerIconComponent extends IconComponentBase {
   static readonly slug = 'radio-tower';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'radio-tower',
     'radio',
     'tower',
@@ -41,13 +42,47 @@ export class RadioTowerIconComponent extends IconComponentBase {
     'antenna',
     'signal',
     'transmitter',
-    'émetteur',
+    // ar
+    'برج إذاعة',
+    'هوائي',
+    // de
+    'funkturm',
     'antenne',
-    'torre de radio',
-    'antena',
+    // el
     'πύργος ραδιοφώνου',
     'κεραία',
+    // es-ES
+    'torre de radio',
+    'antena',
+    // fr-FR
+    'émetteur',
+    'antenne',
+    // he
+    'מגדל רדיו',
+    'אנטנה',
+    // hi
+    'रेडियो टावर',
+    'एंटीना',
+    // is
+    'útvarpsmastur',
+    'loftnet',
+    // nl
+    'zendmast',
+    'antenne',
+    // pl
     'nadajnik',
     'wieża radiowa',
+    // pt-BR
+    'torre de rádio',
+    'antena',
+    // ru
+    'радиовышка',
+    'антенна',
+    // uk
+    'радіовежа',
+    'антена',
+    // zh-CN
+    '无线电塔',
+    '天线',
   ];
 }

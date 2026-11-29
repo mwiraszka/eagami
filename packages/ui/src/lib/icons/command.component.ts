@@ -25,16 +25,51 @@ export class CommandIconComponent extends IconComponentBase {
   static readonly slug = 'command';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'command',
     'keyboard',
     'shortcut',
     'cmd',
     'mac',
-    'commande',
-    'comando',
+    // ar
+    'أمر',
+    'لوحة المفاتيح',
+    // de
+    'befehl',
+    'tastatur',
+    // el
     'εντολή',
     'πληκτρολόγιο',
+    // es-ES
+    'comando',
+    // fr-FR
+    'commande',
+    // he
+    'פקודה',
+    'מקלדת',
+    // hi
+    'कमांड',
+    'कीबोर्ड',
+    // is
+    'skipun',
+    'lyklaborð',
+    // nl
+    'opdracht',
+    'toetsenbord',
+    // pl
     'komenda',
     'klawisz',
+    // pt-BR
+    'comando',
+    'teclado',
+    // ru
+    'команда',
+    'клавиатура',
+    // uk
+    'команда',
+    'клавіатура',
+    // zh-CN
+    '命令',
+    '键盘',
   ];
 }

@@ -25,17 +25,52 @@ export class FolderIconComponent extends IconComponentBase {
   static readonly slug = 'folder';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'folder',
     'directory',
     'files',
     'storage',
-    'dossier',
-    'répertoire',
-    'carpeta',
-    'directorio',
+    // ar
+    'مجلد',
+    'دليل',
+    // de
+    'ordner',
+    'verzeichnis',
+    // el
     'φάκελος',
     'κατάλογος',
+    // es-ES
+    'carpeta',
+    'directorio',
+    // fr-FR
+    'dossier',
+    'répertoire',
+    // he
+    'תיקייה',
+    'ספרייה',
+    // hi
+    'फ़ोल्डर',
+    'निर्देशिका',
+    // is
+    'mappa',
+    'skráasafn',
+    // nl
+    'map',
+    'directory',
+    // pl
     'folder',
     'katalog',
+    // pt-BR
+    'pasta',
+    'diretório',
+    // ru
+    'папка',
+    'каталог',
+    // uk
+    'тека',
+    'каталог',
+    // zh-CN
+    '文件夹',
+    '目录',
   ];
 }

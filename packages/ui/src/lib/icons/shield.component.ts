@@ -24,18 +24,53 @@ export class ShieldIconComponent extends IconComponentBase {
   static readonly slug = 'shield';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shield',
     'security',
     'protect',
     'safe',
     'guard',
-    'bouclier',
-    'protection',
-    'escudo',
-    'seguridad',
+    // ar
+    'درع',
+    'حماية',
+    // de
+    'schild',
+    'schutz',
+    // el
     'ασπίδα',
     'προστασία',
+    // es-ES
+    'escudo',
+    'seguridad',
+    // fr-FR
+    'bouclier',
+    'protection',
+    // he
+    'מגן',
+    'הגנה',
+    // hi
+    'ढाल',
+    'सुरक्षा',
+    // is
+    'skjöldur',
+    'vernd',
+    // nl
+    'schild',
+    'bescherming',
+    // pl
     'tarcza',
     'ochrona',
+    // pt-BR
+    'escudo',
+    'proteção',
+    // ru
+    'щит',
+    'защита',
+    // uk
+    'щит',
+    'захист',
+    // zh-CN
+    '盾牌',
+    '保护',
   ];
 }

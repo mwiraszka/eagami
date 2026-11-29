@@ -32,19 +32,54 @@ export class MonitorPlayIconComponent extends IconComponentBase {
   static readonly slug = 'monitor-play';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'monitor-play',
     'monitor',
     'play',
     'screen',
     'video',
     'stream',
-    'écran',
-    'lecture',
-    'pantalla',
-    'reproducir',
+    // ar
+    'شاشة',
+    'تشغيل',
+    // de
+    'bildschirm',
+    'wiedergabe',
+    // el
     'οθόνη',
     'αναπαραγωγή',
+    // es-ES
+    'pantalla',
+    'reproducir',
+    // fr-FR
+    'écran',
+    'lecture',
+    // he
+    'מסך',
+    'הפעלה',
+    // hi
+    'स्क्रीन',
+    'चलाएँ',
+    // is
+    'skjár',
+    'spila',
+    // nl
+    'scherm',
+    'afspelen',
+    // pl
     'ekran',
     'odtwarzanie',
+    // pt-BR
+    'tela',
+    'reproduzir',
+    // ru
+    'экран',
+    'воспроизведение',
+    // uk
+    'екран',
+    'відтворення',
+    // zh-CN
+    '屏幕',
+    '播放',
   ];
 }

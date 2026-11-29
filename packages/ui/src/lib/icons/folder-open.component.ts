@@ -25,13 +25,38 @@ export class FolderOpenIconComponent extends IconComponentBase {
   static readonly slug = 'folder-open';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'folder-open',
     'folder',
     'directory',
     'open',
-    'dossier',
-    'carpeta',
+    // ar
+    'مجلد',
+    // de
+    'ordner',
+    // el
     'φάκελος',
+    // es-ES
+    'carpeta',
+    // fr-FR
+    'dossier',
+    // he
+    'תיקייה',
+    // hi
+    'फ़ोल्डर',
+    // is
+    'mappa',
+    // nl
+    'map',
+    // pl
     'katalog',
+    // pt-BR
+    'pasta',
+    // ru
+    'папка',
+    // uk
+    'тека',
+    // zh-CN
+    '文件夹',
   ];
 }

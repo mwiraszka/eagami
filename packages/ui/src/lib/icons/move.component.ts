@@ -37,15 +37,40 @@ export class MoveIconComponent extends IconComponentBase {
   static readonly slug = 'move';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'move',
     'drag',
     'arrows',
     'reposition',
     'shift',
-    'déplacer',
-    'mover',
+    // ar
+    'نقل',
+    // de
+    'verschieben',
+    // el
     'μετακίνηση',
+    // es-ES
+    'mover',
+    // fr-FR
+    'déplacer',
+    // he
+    'הזזה',
+    // hi
+    'खिसकाएँ',
+    // is
+    'færa',
+    // nl
+    'verplaatsen',
+    // pl
     'przenieś',
     'przesuń',
+    // pt-BR
+    'mover',
+    // ru
+    'перемещение',
+    // uk
+    'переміщення',
+    // zh-CN
+    '移动',
   ];
 }

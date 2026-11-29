@@ -31,17 +31,52 @@ export class WifiIconComponent extends IconComponentBase {
   static readonly slug = 'wifi';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'wifi',
     'wireless',
     'internet',
     'signal',
     'network',
-    'sans-fil',
-    'inalámbrico',
-    'señal',
+    // ar
+    'لاسلكي',
+    'إشارة',
+    // de
+    'wlan',
+    'signal',
+    // el
     'ασύρματο',
     'σήμα',
+    // es-ES
+    'inalámbrico',
+    'señal',
+    // fr-FR
+    'sans-fil',
+    // he
+    'אלחוטי',
+    'אות',
+    // hi
+    'वायरलेस',
+    'सिग्नल',
+    // is
+    'þráðlaust net',
+    'merki',
+    // nl
+    'wifi',
+    'signaal',
+    // pl
     'bezprzewodowy',
     'sygnał',
+    // pt-BR
+    'wi-fi',
+    'sinal',
+    // ru
+    'беспроводной',
+    'сигнал',
+    // uk
+    'бездротовий',
+    'сигнал',
+    // zh-CN
+    '无线',
+    '信号',
   ];
 }

@@ -54,19 +54,54 @@ export class CloudSnowIconComponent extends IconComponentBase {
   static readonly slug = 'cloud-snow';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloud-snow',
     'cloud',
     'snow',
     'weather',
     'winter',
     'blizzard',
-    'neige',
-    'hiver',
-    'nieve',
-    'invierno',
+    // ar
+    'ثلج',
+    'شتاء',
+    // de
+    'schnee',
+    'winter',
+    // el
     'χιόνι',
     'χειμώνας',
+    // es-ES
+    'nieve',
+    'invierno',
+    // fr-FR
+    'neige',
+    'hiver',
+    // he
+    'שלג',
+    'חורף',
+    // hi
+    'बर्फ़',
+    'सर्दी',
+    // is
+    'snjór',
+    'vetur',
+    // nl
+    'sneeuw',
+    'winter',
+    // pl
     'śnieg',
     'zima',
+    // pt-BR
+    'neve',
+    'inverno',
+    // ru
+    'снег',
+    'зима',
+    // uk
+    'сніг',
+    'зима',
+    // zh-CN
+    '雪',
+    '冬天',
   ];
 }

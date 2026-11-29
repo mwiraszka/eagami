@@ -28,18 +28,54 @@ export class ContrastIconComponent extends IconComponentBase {
   static readonly slug = 'contrast';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'contrast',
     'adjust',
     'edit',
     'photo',
     'filter',
     'tone',
-    'contraste',
-    'ajuster',
-    'ajustar',
+    // ar
+    'تباين',
+    'ضبط',
+    // de
+    'kontrast',
+    'anpassen',
+    // el
     'αντίθεση',
     'ρύθμιση',
+    // es-ES
+    'contraste',
+    'ajustar',
+    // fr-FR
+    'contraste',
+    'ajuster',
+    // he
+    'ניגודיות',
+    'כוונון',
+    // hi
+    'कंट्रास्ट',
+    'समायोजन',
+    // is
+    'birtuskil',
+    'stilla',
+    // nl
+    'contrast',
+    'aanpassen',
+    // pl
     'kontrast',
     'dostosuj',
+    // pt-BR
+    'contraste',
+    'ajuste',
+    // ru
+    'контраст',
+    'настройка',
+    // uk
+    'контраст',
+    'налаштування',
+    // zh-CN
+    '对比度',
+    '调整',
   ];
 }

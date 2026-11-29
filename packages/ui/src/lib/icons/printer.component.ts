@@ -31,17 +31,52 @@ export class PrinterIconComponent extends IconComponentBase {
   static readonly slug = 'printer';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'printer',
     'print',
     'document',
     'paper',
     'office',
-    'imprimante',
-    'imprimir',
-    'impresora',
+    // ar
+    'طابعة',
+    'طباعة',
+    // de
+    'drucker',
+    'drucken',
+    // el
     'εκτυπωτής',
     'εκτύπωση',
+    // es-ES
+    'imprimir',
+    'impresora',
+    // fr-FR
+    'imprimante',
+    // he
+    'מדפסת',
+    'הדפסה',
+    // hi
+    'प्रिंटर',
+    'प्रिंट',
+    // is
+    'prentari',
+    'prenta',
+    // nl
+    'printer',
+    'afdrukken',
+    // pl
     'drukarka',
     'drukuj',
+    // pt-BR
+    'impressora',
+    'imprimir',
+    // ru
+    'принтер',
+    'печать',
+    // uk
+    'принтер',
+    'друк',
+    // zh-CN
+    '打印机',
+    '打印',
   ];
 }

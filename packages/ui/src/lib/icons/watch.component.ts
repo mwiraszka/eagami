@@ -30,16 +30,51 @@ export class WatchIconComponent extends IconComponentBase {
   static readonly slug = 'watch';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'watch',
     'time',
     'clock',
     'wristwatch',
     'smartwatch',
-    'montre',
-    'reloj',
+    // ar
+    'ساعة يد',
+    'وقت',
+    // de
+    'uhr',
+    'zeit',
+    // el
     'ρολόι',
     'ώρα',
+    // es-ES
+    'reloj',
+    // fr-FR
+    'montre',
+    // he
+    'שעון',
+    'זמן',
+    // hi
+    'घड़ी',
+    'समय',
+    // is
+    'úr',
+    'tími',
+    // nl
+    'horloge',
+    'tijd',
+    // pl
     'zegarek',
     'czas',
+    // pt-BR
+    'relógio',
+    'tempo',
+    // ru
+    'часы',
+    'время',
+    // uk
+    'годинник',
+    'час',
+    // zh-CN
+    '手表',
+    '时间',
   ];
 }

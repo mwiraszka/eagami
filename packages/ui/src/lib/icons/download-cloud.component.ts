@@ -30,18 +30,53 @@ export class DownloadCloudIconComponent extends IconComponentBase {
   static readonly slug = 'download-cloud';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'download-cloud',
     'download',
     'cloud',
     'save',
     'sync',
-    'télécharger',
-    'nuage',
-    'descargar',
-    'nube',
+    // ar
+    'تنزيل',
+    'سحابة',
+    // de
+    'herunterladen',
+    'wolke',
+    // el
     'λήψη',
     'σύννεφο',
+    // es-ES
+    'descargar',
+    'nube',
+    // fr-FR
+    'télécharger',
+    'nuage',
+    // he
+    'הורדה',
+    'ענן',
+    // hi
+    'डाउनलोड',
+    'बादल',
+    // is
+    'niðurhal',
+    'ský',
+    // nl
+    'downloaden',
+    'wolk',
+    // pl
     'pobierz',
     'chmura',
+    // pt-BR
+    'baixar',
+    'nuvem',
+    // ru
+    'загрузка',
+    'облако',
+    // uk
+    'завантаження',
+    'хмара',
+    // zh-CN
+    '下载',
+    '云',
   ];
 }

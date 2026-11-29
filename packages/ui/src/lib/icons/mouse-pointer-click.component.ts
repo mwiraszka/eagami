@@ -30,19 +30,54 @@ export class MousePointerClickIconComponent extends IconComponentBase {
   static readonly slug = 'mouse-pointer-click';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mouse-pointer-click',
     'click',
     'cursor',
     'pointer',
     'select',
     'tap',
-    'cliquer',
-    'curseur',
-    'clic',
-    'puntero',
+    // ar
+    'نقرة',
+    'مؤشر',
+    // de
+    'klick',
+    'zeiger',
+    // el
     'κλικ',
     'δείκτης',
+    // es-ES
+    'clic',
+    'puntero',
+    // fr-FR
+    'cliquer',
+    'curseur',
+    // he
+    'לחיצה',
+    'סמן',
+    // hi
+    'क्लिक',
+    'पॉइंटर',
+    // is
+    'smellur',
+    'bendill',
+    // nl
+    'klik',
+    'aanwijzer',
+    // pl
     'kliknięcie',
     'kursor',
+    // pt-BR
+    'clique',
+    'ponteiro',
+    // ru
+    'клик',
+    'указатель',
+    // uk
+    'клік',
+    'вказівник',
+    // zh-CN
+    '点击',
+    '指针',
   ];
 }

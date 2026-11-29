@@ -31,16 +31,51 @@ export class TvIconComponent extends IconComponentBase {
   static readonly slug = 'tv';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'tv',
     'television',
     'screen',
     'display',
     'monitor',
-    'télévision',
-    'televisión',
+    // ar
+    'تلفاز',
+    'شاشة',
+    // de
+    'fernseher',
+    'bildschirm',
+    // el
     'τηλεόραση',
     'οθόνη',
+    // es-ES
+    'televisión',
+    // fr-FR
+    'télévision',
+    // he
+    'טלוויזיה',
+    'מסך',
+    // hi
+    'टीवी',
+    'स्क्रीन',
+    // is
+    'sjónvarp',
+    'skjár',
+    // nl
+    'televisie',
+    'scherm',
+    // pl
     'telewizor',
     'telewizja',
+    // pt-BR
+    'televisão',
+    'tela',
+    // ru
+    'телевизор',
+    'экран',
+    // uk
+    'телевізор',
+    'екран',
+    // zh-CN
+    '电视',
+    '屏幕',
   ];
 }

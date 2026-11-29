@@ -31,18 +31,53 @@ export class VideoIconComponent extends IconComponentBase {
   static readonly slug = 'video';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'video',
     'camera',
     'film',
     'movie',
     'record',
-    'vidéo',
-    'caméra',
-    'vídeo',
-    'cámara',
+    // ar
+    'فيديو',
+    'كاميرا',
+    // de
+    'video',
+    'kamera',
+    // el
     'βίντεο',
     'κάμερα',
+    // es-ES
+    'vídeo',
+    'cámara',
+    // fr-FR
+    'vidéo',
+    'caméra',
+    // he
+    'וידאו',
+    'מצלמה',
+    // hi
+    'वीडियो',
+    'कैमरा',
+    // is
+    'myndskeið',
+    'myndavél',
+    // nl
+    'video',
+    'camera',
+    // pl
     'wideo',
     'kamera',
+    // pt-BR
+    'vídeo',
+    'câmera',
+    // ru
+    'видео',
+    'камера',
+    // uk
+    'відео',
+    'камера',
+    // zh-CN
+    '视频',
+    '摄像头',
   ];
 }

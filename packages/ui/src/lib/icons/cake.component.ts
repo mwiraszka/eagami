@@ -32,19 +32,54 @@ export class CakeIconComponent extends IconComponentBase {
   static readonly slug = 'cake';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cake',
     'birthday',
     'dessert',
     'celebration',
     'party',
     'anniversary',
-    'gâteau',
-    'anniversaire',
-    'pastel',
-    'cumpleaños',
+    // ar
+    'كعكة',
+    'عيد ميلاد',
+    // de
+    'kuchen',
+    'geburtstag',
+    // el
     'τούρτα',
     'γενέθλια',
+    // es-ES
+    'pastel',
+    'cumpleaños',
+    // fr-FR
+    'gâteau',
+    'anniversaire',
+    // he
+    'עוגה',
+    'יום הולדת',
+    // hi
+    'केक',
+    'जन्मदिन',
+    // is
+    'kaka',
+    'afmæli',
+    // nl
+    'taart',
+    'verjaardag',
+    // pl
     'tort',
     'urodziny',
+    // pt-BR
+    'bolo',
+    'aniversário',
+    // ru
+    'торт',
+    'день рождения',
+    // uk
+    'торт',
+    'день народження',
+    // zh-CN
+    '蛋糕',
+    '生日',
   ];
 }

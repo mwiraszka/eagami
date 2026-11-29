@@ -24,6 +24,7 @@ export class HalfCircleIconComponent extends IconComponentBase {
   static readonly slug = 'half-circle';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'half-circle',
     'half',
     'left',
@@ -32,17 +33,61 @@ export class HalfCircleIconComponent extends IconComponentBase {
     'circle',
     'round',
     'shape',
-    'demi-cercle',
-    'demi',
-    'gauche',
-    'medio-círculo',
-    'medio',
-    'izquierda',
+    // ar
+    'نصف دائرة',
+    'نصف',
+    'يسار',
+    // de
+    'halbkreis',
+    'halb',
+    'links',
+    // el
     'μισός-κύκλος',
     'μισό',
     'αριστερά',
+    // es-ES
+    'medio-círculo',
+    'medio',
+    'izquierda',
+    // fr-FR
+    'demi-cercle',
+    'demi',
+    'gauche',
+    // he
+    'חצי עיגול',
+    'חצי',
+    'שמאל',
+    // hi
+    'अर्धवृत्त',
+    'आधा',
+    'बाएँ',
+    // is
+    'hálfhringur',
+    'hálfur',
+    'vinstri',
+    // nl
+    'halve cirkel',
+    'half',
+    'links',
+    // pl
     'pół-koła',
     'pół',
     'lewa',
+    // pt-BR
+    'semicírculo',
+    'metade',
+    'esquerda',
+    // ru
+    'полукруг',
+    'половина',
+    'слева',
+    // uk
+    'півколо',
+    'половина',
+    'ліворуч',
+    // zh-CN
+    '半圆',
+    '一半',
+    '左',
   ];
 }

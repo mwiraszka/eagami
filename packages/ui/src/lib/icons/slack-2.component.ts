@@ -38,6 +38,7 @@ export class Slack2IconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'slack-2',
     'slack',
     'chat',
@@ -45,5 +46,47 @@ export class Slack2IconComponent extends IconComponentBase {
     'workspace',
     'team',
     'mark',
+    // ar
+    'دردشة',
+    'فريق',
+    // de
+    'chat',
+    'team',
+    // el
+    'συνομιλία',
+    'ομάδα',
+    // es-ES
+    'chat',
+    'equipo',
+    // fr-FR
+    'discussion',
+    'équipe',
+    // he
+    "צ'אט",
+    'צוות',
+    // hi
+    'चैट',
+    'टीम',
+    // is
+    'spjall',
+    'teymi',
+    // nl
+    'chat',
+    'team',
+    // pl
+    'czat',
+    'zespół',
+    // pt-BR
+    'bate-papo',
+    'equipe',
+    // ru
+    'чат',
+    'команда',
+    // uk
+    'чат',
+    'команда',
+    // zh-CN
+    '聊天',
+    '团队',
   ];
 }

@@ -29,18 +29,53 @@ export class UserCheckIconComponent extends IconComponentBase {
   static readonly slug = 'user-check';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'user-check',
     'user',
     'check',
     'verified',
     'approved',
     'confirm',
-    'utilisateur',
-    'usuario',
-    'verificado',
+    // ar
+    'مستخدم',
+    'تأكيد',
+    // de
+    'benutzer',
+    'bestätigung',
+    // el
     'χρήστης',
     'επιβεβαίωση',
+    // es-ES
+    'usuario',
+    'verificado',
+    // fr-FR
+    'utilisateur',
+    // he
+    'משתמש',
+    'אישור',
+    // hi
+    'उपयोगकर्ता',
+    'पुष्टि',
+    // is
+    'notandi',
+    'staðfesting',
+    // nl
+    'gebruiker',
+    'bevestiging',
+    // pl
     'użytkownik',
     'zatwierdź',
+    // pt-BR
+    'usuário',
+    'confirmação',
+    // ru
+    'пользователь',
+    'подтверждение',
+    // uk
+    'користувач',
+    'підтвердження',
+    // zh-CN
+    '用户',
+    '确认',
   ];
 }

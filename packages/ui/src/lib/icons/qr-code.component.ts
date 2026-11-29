@@ -48,13 +48,39 @@ export class QrCodeIconComponent extends IconComponentBase {
   static readonly slug = 'qr-code';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'qr-code',
     'qr',
     'code',
     'scan',
     'barcode',
-    'código',
+    // ar
+    'رمز',
+    // de
+    'code',
+    // el
     'κωδικός',
+    // es-ES
+    'código',
+    // fr-FR
+    'code',
+    // he
+    'קוד',
+    // hi
+    'कोड',
+    // is
+    'kóði',
+    // nl
+    'code',
+    // pl
     'kod',
+    // pt-BR
+    'código',
+    // ru
+    'код',
+    // uk
+    'код',
+    // zh-CN
+    '二维码',
   ];
 }

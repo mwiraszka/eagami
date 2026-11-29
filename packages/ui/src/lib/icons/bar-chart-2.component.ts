@@ -38,6 +38,7 @@ export class BarChart2IconComponent extends IconComponentBase {
   static readonly slug = 'bar-chart-2';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bar-chart-2',
     'bar',
     'chart',
@@ -45,12 +46,46 @@ export class BarChart2IconComponent extends IconComponentBase {
     'graph',
     'statistics',
     'analytics',
-    'graphique',
-    'gráfico',
-    'estadísticas',
+    // ar
+    'رسم بياني',
+    'إحصاءات',
+    // de
+    'diagramm',
+    'statistik',
+    // el
     'γράφημα',
     'στατιστικά',
+    // es-ES
+    'gráfico',
+    'estadísticas',
+    // fr-FR
+    'graphique',
+    // he
+    'תרשים',
+    'סטטיסטיקה',
+    // hi
+    'चार्ट',
+    'आँकड़े',
+    // is
+    'graf',
+    'tölfræði',
+    // nl
+    'grafiek',
+    'statistieken',
+    // pl
     'wykres',
     'statystyki',
+    // pt-BR
+    'gráfico',
+    'estatísticas',
+    // ru
+    'график',
+    'статистика',
+    // uk
+    'графік',
+    'статистика',
+    // zh-CN
+    '图表',
+    '统计',
   ];
 }

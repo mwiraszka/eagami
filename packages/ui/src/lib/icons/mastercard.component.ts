@@ -32,9 +32,52 @@ export class MastercardIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mastercard',
     'card',
     'payment',
     'credit',
+    // ar
+    'بطاقة',
+    'دفع',
+    // de
+    'karte',
+    'zahlung',
+    // el
+    'κάρτα',
+    'πληρωμή',
+    // es-ES
+    'tarjeta',
+    'pago',
+    // fr-FR
+    'carte',
+    'paiement',
+    // he
+    'כרטיס',
+    'תשלום',
+    // hi
+    'कार्ड',
+    'भुगतान',
+    // is
+    'kort',
+    'greiðsla',
+    // nl
+    'kaart',
+    'betaling',
+    // pl
+    'karta',
+    'płatność',
+    // pt-BR
+    'cartão',
+    'pagamento',
+    // ru
+    'карта',
+    'оплата',
+    // uk
+    'картка',
+    'оплата',
+    // zh-CN
+    '银行卡',
+    '支付',
   ];
 }

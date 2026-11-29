@@ -31,14 +31,39 @@ export class ImagePlusIconComponent extends IconComponentBase {
   static readonly slug = 'image-plus';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'image-plus',
     'add image',
     'add photo',
     'upload picture',
     'gallery',
-    'ajouter une image',
-    'añadir imagen',
+    // ar
+    'إضافة صورة',
+    // de
+    'bild hinzufügen',
+    // el
     'προσθήκη εικόνας',
+    // es-ES
+    'añadir imagen',
+    // fr-FR
+    'ajouter une image',
+    // he
+    'הוספת תמונה',
+    // hi
+    'छवि जोड़ें',
+    // is
+    'bæta við mynd',
+    // nl
+    'afbeelding toevoegen',
+    // pl
     'dodaj obraz',
+    // pt-BR
+    'adicionar imagem',
+    // ru
+    'добавить изображение',
+    // uk
+    'додати зображення',
+    // zh-CN
+    '添加图片',
   ];
 }

@@ -39,18 +39,53 @@ export class BugIconComponent extends IconComponentBase {
   static readonly slug = 'bug';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bug',
     'insect',
     'issue',
     'error',
     'debug',
-    'bogue',
-    'insecte',
-    'bicho',
-    'fallo',
+    // ar
+    'خطأ برمجي',
+    'حشرة',
+    // de
+    'fehler',
+    'insekt',
+    // el
     'σφάλμα',
     'έντομο',
+    // es-ES
+    'bicho',
+    'fallo',
+    // fr-FR
+    'bogue',
+    'insecte',
+    // he
+    'באג',
+    'חרק',
+    // hi
+    'बग',
+    'कीड़ा',
+    // is
+    'villa',
+    'skordýr',
+    // nl
+    'bug',
+    'insect',
+    // pl
     'błąd',
     'owad',
+    // pt-BR
+    'bug',
+    'inseto',
+    // ru
+    'ошибка',
+    'насекомое',
+    // uk
+    'помилка',
+    'комаха',
+    // zh-CN
+    '漏洞',
+    '虫子',
   ];
 }

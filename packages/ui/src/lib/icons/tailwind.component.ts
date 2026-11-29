@@ -23,11 +23,54 @@ export class TailwindIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'tailwind',
     'tailwindcss',
     'css',
     'framework',
     'styling',
+    // ar
+    'أوراق الأنماط',
+    'تنسيق',
+    // de
+    'stylesheets',
+    'styling',
+    // el
+    'φύλλα στυλ',
+    'μορφοποίηση',
+    // es-ES
+    'hojas de estilo',
+    'estilos',
+    // fr-FR
+    'feuilles de style',
+    'mise en forme',
+    // he
+    'גיליונות סגנון',
+    'עיצוב',
+    // hi
+    'स्टाइलशीट',
+    'स्टाइलिंग',
+    // is
+    'stílsnið',
+    'útlit',
+    // nl
+    'stylesheets',
+    'opmaak',
+    // pl
+    'arkusze stylów',
+    'style',
+    // pt-BR
+    'folhas de estilo',
+    'estilização',
+    // ru
+    'таблицы стилей',
+    'стили',
+    // uk
+    'таблиці стилів',
+    'стилі',
+    // zh-CN
+    '样式表',
+    '样式',
   ];
   readonly brand = input<boolean>(false);
 }

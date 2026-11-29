@@ -31,16 +31,41 @@ export class CopyIconComponent extends IconComponentBase {
   static readonly slug = 'copy';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'copy',
     'duplicate',
     'clone',
     'paste',
     'clipboard',
-    'copier',
+    // ar
+    'نسخ',
+    // de
+    'kopieren',
+    // el
+    'αντιγραφή',
+    // es-ES
     'copiar',
     'duplicar',
-    'αντιγραφή',
+    // fr-FR
+    'copier',
+    // he
+    'העתקה',
+    // hi
+    'कॉपी',
+    // is
+    'afrita',
+    // nl
+    'kopiëren',
+    // pl
     'kopiuj',
     'duplikuj',
+    // pt-BR
+    'copiar',
+    // ru
+    'копировать',
+    // uk
+    'копіювати',
+    // zh-CN
+    '复制',
   ];
 }

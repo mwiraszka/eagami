@@ -37,18 +37,53 @@ export class TruckIconComponent extends IconComponentBase {
   static readonly slug = 'truck';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'truck',
     'delivery',
     'shipping',
     'vehicle',
     'transport',
-    'camion',
-    'livraison',
-    'camión',
-    'envío',
+    // ar
+    'شاحنة',
+    'توصيل',
+    // de
+    'lastwagen',
+    'lieferung',
+    // el
     'φορτηγό',
     'παράδοση',
+    // es-ES
+    'camión',
+    'envío',
+    // fr-FR
+    'camion',
+    'livraison',
+    // he
+    'משאית',
+    'משלוח',
+    // hi
+    'ट्रक',
+    'डिलीवरी',
+    // is
+    'vörubíll',
+    'afhending',
+    // nl
+    'vrachtwagen',
+    'bezorging',
+    // pl
     'ciężarówka',
     'dostawa',
+    // pt-BR
+    'caminhão',
+    'entrega',
+    // ru
+    'грузовик',
+    'доставка',
+    // uk
+    'вантажівка',
+    'доставка',
+    // zh-CN
+    '卡车',
+    '配送',
   ];
 }

@@ -30,16 +30,51 @@ export class TagIconComponent extends IconComponentBase {
   static readonly slug = 'tag';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'tag',
     'label',
     'price',
     'category',
     'sticker',
-    'étiquette',
-    'etiqueta',
+    // ar
+    'وسم',
+    'فئة',
+    // de
+    'etikett',
+    'kategorie',
+    // el
     'ετικέτα',
     'κατηγορία',
+    // es-ES
+    'etiqueta',
+    // fr-FR
+    'étiquette',
+    // he
+    'תגית',
+    'קטגוריה',
+    // hi
+    'टैग',
+    'श्रेणी',
+    // is
+    'merki',
+    'flokkur',
+    // nl
+    'label',
+    'categorie',
+    // pl
     'etykieta',
     'metka',
+    // pt-BR
+    'etiqueta',
+    'categoria',
+    // ru
+    'метка',
+    'категория',
+    // uk
+    'мітка',
+    'категорія',
+    // zh-CN
+    '标签',
+    '类别',
   ];
 }

@@ -29,18 +29,43 @@ export class SkipBackIconComponent extends IconComponentBase {
   static readonly slug = 'skip-back';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'skip-back',
     'skip',
     'back',
     'previous',
     'media',
     'player',
-    'précédent',
-    'anterior',
-    'προηγούμενο',
-    'poprzedni',
-    'cofnij',
     'music',
     'audio',
+    // ar
+    'السابق',
+    // de
+    'zurück',
+    // el
+    'προηγούμενο',
+    // es-ES
+    'anterior',
+    // fr-FR
+    'précédent',
+    // he
+    'הקודם',
+    // hi
+    'पिछला',
+    // is
+    'fyrra',
+    // nl
+    'vorige',
+    // pl
+    'poprzedni',
+    'cofnij',
+    // pt-BR
+    'anterior',
+    // ru
+    'предыдущий',
+    // uk
+    'попередній',
+    // zh-CN
+    '上一个',
   ];
 }

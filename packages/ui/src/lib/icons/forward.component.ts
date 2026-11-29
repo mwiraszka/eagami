@@ -25,14 +25,39 @@ export class ForwardIconComponent extends IconComponentBase {
   static readonly slug = 'forward';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'forward',
     'send',
     'message',
     'email',
     'share',
-    'transférer',
-    'reenviar',
+    // ar
+    'إعادة توجيه',
+    // de
+    'weiterleiten',
+    // el
     'προώθηση',
+    // es-ES
+    'reenviar',
+    // fr-FR
+    'transférer',
+    // he
+    'העברה',
+    // hi
+    'आगे भेजें',
+    // is
+    'áframsenda',
+    // nl
+    'doorsturen',
+    // pl
     'przekaż',
+    // pt-BR
+    'encaminhar',
+    // ru
+    'переслать',
+    // uk
+    'переслати',
+    // zh-CN
+    '转发',
   ];
 }

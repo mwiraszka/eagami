@@ -27,19 +27,54 @@ export class TagsIconComponent extends IconComponentBase {
   static readonly slug = 'tags';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'tags',
     'labels',
     'categories',
     'keywords',
     'tagging',
     'price',
-    'étiquettes',
-    'catégories',
-    'etiquetas',
-    'categorías',
+    // ar
+    'وسوم',
+    'فئات',
+    // de
+    'etiketten',
+    'kategorien',
+    // el
     'ετικέτες',
     'κατηγορίες',
+    // es-ES
+    'etiquetas',
+    'categorías',
+    // fr-FR
+    'étiquettes',
+    'catégories',
+    // he
+    'תגיות',
+    'קטגוריות',
+    // hi
+    'टैग',
+    'श्रेणियाँ',
+    // is
+    'merki',
+    'flokkar',
+    // nl
+    'labels',
+    'categorieën',
+    // pl
     'etykiety',
     'kategorie',
+    // pt-BR
+    'etiquetas',
+    'categorias',
+    // ru
+    'метки',
+    'категории',
+    // uk
+    'мітки',
+    'категорії',
+    // zh-CN
+    '标签',
+    '类别',
   ];
 }

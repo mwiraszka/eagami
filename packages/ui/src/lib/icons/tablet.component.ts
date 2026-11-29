@@ -35,16 +35,51 @@ export class TabletIconComponent extends IconComponentBase {
   static readonly slug = 'tablet';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'tablet',
     'device',
     'ipad',
     'screen',
     'mobile',
-    'tableta',
-    'tableta',
+    // ar
+    'جهاز لوحي',
+    'جهاز',
+    // de
+    'tablet',
+    'gerät',
+    // el
     'ταμπλέτα',
     'συσκευή',
+    // es-ES
+    'tableta',
+    // fr-FR
+    'tablette',
+    // he
+    'טאבלט',
+    'מכשיר',
+    // hi
+    'टैबलेट',
+    'डिवाइस',
+    // is
+    'spjaldtölva',
+    'tæki',
+    // nl
+    'tablet',
+    'apparaat',
+    // pl
     'tablet',
     'urządzenie',
+    // pt-BR
+    'tablet',
+    'dispositivo',
+    // ru
+    'планшет',
+    'устройство',
+    // uk
+    'планшет',
+    'пристрій',
+    // zh-CN
+    '平板电脑',
+    '设备',
   ];
 }

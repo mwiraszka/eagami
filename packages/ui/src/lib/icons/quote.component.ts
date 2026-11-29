@@ -25,17 +25,53 @@ export class QuoteIconComponent extends IconComponentBase {
   static readonly slug = 'quote';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'quote',
     'blockquote',
     'citation',
     'text',
     'format',
-    'guillemets',
-    'cita',
-    'comillas',
+    // ar
+    'اقتباس',
+    'علامات تنصيص',
+    // de
+    'zitat',
+    'anführungszeichen',
+    // el
     'παράθεση',
     'εισαγωγικά',
+    // es-ES
+    'cita',
+    'comillas',
+    // fr-FR
+    'guillemets',
+    'citation',
+    // he
+    'ציטוט',
+    'מירכאות',
+    // hi
+    'उद्धरण',
+    'उद्धरण चिह्न',
+    // is
+    'tilvitnun',
+    'gæsalappir',
+    // nl
+    'citaat',
+    'aanhalingstekens',
+    // pl
     'cytat',
     'cudzysłów',
+    // pt-BR
+    'citação',
+    'aspas',
+    // ru
+    'цитата',
+    'кавычки',
+    // uk
+    'цитата',
+    'лапки',
+    // zh-CN
+    '引用',
+    '引号',
   ];
 }

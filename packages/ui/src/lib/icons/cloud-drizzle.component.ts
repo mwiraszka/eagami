@@ -54,18 +54,53 @@ export class CloudDrizzleIconComponent extends IconComponentBase {
   static readonly slug = 'cloud-drizzle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloud-drizzle',
     'cloud',
     'drizzle',
     'rain',
     'weather',
     'shower',
-    'bruine',
-    'pluie',
-    'llovizna',
+    // ar
+    'رذاذ',
+    'مطر',
+    // de
+    'nieselregen',
+    'regen',
+    // el
     'ψιχάλισμα',
     'βροχή',
+    // es-ES
+    'llovizna',
+    // fr-FR
+    'bruine',
+    'pluie',
+    // he
+    'טפטוף',
+    'גשם',
+    // hi
+    'बूंदाबांदी',
+    'बारिश',
+    // is
+    'úði',
+    'rigning',
+    // nl
+    'motregen',
+    'regen',
+    // pl
     'mżawka',
     'deszcz',
+    // pt-BR
+    'garoa',
+    'chuva',
+    // ru
+    'морось',
+    'дождь',
+    // uk
+    'мряка',
+    'дощ',
+    // zh-CN
+    '毛毛雨',
+    '雨',
   ];
 }

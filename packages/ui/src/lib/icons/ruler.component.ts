@@ -34,19 +34,54 @@ export class RulerIconComponent extends IconComponentBase {
   static readonly slug = 'ruler';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'ruler',
     'measure',
     'length',
     'dimensions',
     'size',
     'units',
-    'règle',
-    'mesure',
-    'regla',
-    'medida',
+    // ar
+    'مسطرة',
+    'قياس',
+    // de
+    'lineal',
+    'messen',
+    // el
     'χάρακας',
     'μέτρηση',
+    // es-ES
+    'regla',
+    'medida',
+    // fr-FR
+    'règle',
+    'mesure',
+    // he
+    'סרגל',
+    'מדידה',
+    // hi
+    'रूलर',
+    'माप',
+    // is
+    'reglustika',
+    'mæling',
+    // nl
+    'liniaal',
+    'meten',
+    // pl
     'linijka',
     'pomiar',
+    // pt-BR
+    'régua',
+    'medida',
+    // ru
+    'линейка',
+    'измерение',
+    // uk
+    'лінійка',
+    'вимірювання',
+    // zh-CN
+    '尺子',
+    '测量',
   ];
 }

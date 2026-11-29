@@ -33,17 +33,52 @@ export class XIconComponent extends IconComponentBase {
   static readonly slug = 'x';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'x',
     'close',
     'cancel',
     'cross',
     'remove',
     'exit',
-    'fermer',
-    'cerrar',
+    // ar
+    'إغلاق',
+    'إلغاء',
+    // de
+    'schließen',
+    'abbrechen',
+    // el
     'κλείσιμο',
     'άκυρο',
+    // es-ES
+    'cerrar',
+    // fr-FR
+    'fermer',
+    // he
+    'סגירה',
+    'ביטול',
+    // hi
+    'बंद करें',
+    'रद्द करें',
+    // is
+    'loka',
+    'hætta við',
+    // nl
+    'sluiten',
+    'annuleren',
+    // pl
     'zamknij',
     'anuluj',
+    // pt-BR
+    'fechar',
+    'cancelar',
+    // ru
+    'закрыть',
+    'отмена',
+    // uk
+    'закрити',
+    'скасування',
+    // zh-CN
+    '关闭',
+    '取消',
   ];
 }

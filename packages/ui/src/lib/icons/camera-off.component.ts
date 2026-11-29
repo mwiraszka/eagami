@@ -30,19 +30,54 @@ export class CameraOffIconComponent extends IconComponentBase {
   static readonly slug = 'camera-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'camera-off',
     'camera',
     'off',
     'disabled',
     'photo',
     'mute',
-    'appareil photo',
-    'désactivé',
-    'cámara',
-    'apagado',
+    // ar
+    'كاميرا',
+    'معطلة',
+    // de
+    'kamera',
+    'deaktiviert',
+    // el
     'κάμερα',
     'απενεργοποιημένη',
+    // es-ES
+    'cámara',
+    'apagado',
+    // fr-FR
+    'appareil photo',
+    'désactivé',
+    // he
+    'מצלמה',
+    'מושבתת',
+    // hi
+    'कैमरा',
+    'बंद',
+    // is
+    'myndavél',
+    'óvirk',
+    // nl
+    'camera',
+    'uitgeschakeld',
+    // pl
     'aparat',
     'wyłączony',
+    // pt-BR
+    'câmera',
+    'desativada',
+    // ru
+    'камера',
+    'отключена',
+    // uk
+    'камера',
+    'вимкнена',
+    // zh-CN
+    '摄像头',
+    '已关闭',
   ];
 }

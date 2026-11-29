@@ -25,19 +25,54 @@ export class ChevronsUpDownIconComponent extends IconComponentBase {
   static readonly slug = 'chevrons-up-down';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'chevrons-up-down',
     'chevrons',
     'up',
     'down',
     'sort',
     'expand',
-    'haut',
-    'bas',
-    'arriba',
-    'abajo',
+    // ar
+    'أعلى',
+    'أسفل',
+    // de
+    'oben',
+    'unten',
+    // el
     'πάνω',
     'κάτω',
+    // es-ES
+    'arriba',
+    'abajo',
+    // fr-FR
+    'haut',
+    'bas',
+    // he
+    'למעלה',
+    'למטה',
+    // hi
+    'ऊपर',
+    'नीचे',
+    // is
+    'upp',
+    'niður',
+    // nl
+    'omhoog',
+    'omlaag',
+    // pl
     'góra',
     'dół',
+    // pt-BR
+    'cima',
+    'baixo',
+    // ru
+    'вверх',
+    'вниз',
+    // uk
+    'вгору',
+    'вниз',
+    // zh-CN
+    '向上',
+    '向下',
   ];
 }

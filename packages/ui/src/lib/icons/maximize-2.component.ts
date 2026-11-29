@@ -35,15 +35,40 @@ export class Maximize2IconComponent extends IconComponentBase {
   static readonly slug = 'maximize-2';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'maximize-2',
     'maximize',
     '2',
     'expand',
     'fullscreen',
     'enlarge',
-    'agrandir',
-    'maximizar',
+    // ar
+    'تكبير',
+    // de
+    'maximieren',
+    // el
     'μεγιστοποίηση',
+    // es-ES
+    'maximizar',
+    // fr-FR
+    'agrandir',
+    // he
+    'הגדלה',
+    // hi
+    'बड़ा करें',
+    // is
+    'hámarka',
+    // nl
+    'maximaliseren',
+    // pl
     'maksymalizuj',
+    // pt-BR
+    'maximizar',
+    // ru
+    'развернуть',
+    // uk
+    'розгорнути',
+    // zh-CN
+    '最大化',
   ];
 }

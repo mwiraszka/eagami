@@ -25,6 +25,7 @@ export class ChevronsLeftIconComponent extends IconComponentBase {
   static readonly slug = 'chevrons-left';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'chevrons-left',
     'chevrons',
     'left',
@@ -32,9 +33,33 @@ export class ChevronsLeftIconComponent extends IconComponentBase {
     'back',
     'previous',
     'double',
-    'gauche',
-    'izquierda',
+    // ar
+    'يسار',
+    // de
+    'links',
+    // el
     'αριστερά',
+    // es-ES
+    'izquierda',
+    // fr-FR
+    'gauche',
+    // he
+    'שמאלה',
+    // hi
+    'बाएँ',
+    // is
+    'vinstri',
+    // nl
+    'links',
+    // pl
     'lewo',
+    // pt-BR
+    'esquerda',
+    // ru
+    'влево',
+    // uk
+    'ліворуч',
+    // zh-CN
+    '向左',
   ];
 }

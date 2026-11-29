@@ -27,15 +27,40 @@ export class SparklesIconComponent extends IconComponentBase {
   static readonly slug = 'sparkles';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sparkles',
     'sparkle',
     'shine',
     'magic',
     'ai',
     'glitter',
-    'étincelles',
-    'destellos',
+    // ar
+    'بريق',
+    // de
+    'funkeln',
+    // el
     'λάμψη',
+    // es-ES
+    'destellos',
+    // fr-FR
+    'étincelles',
+    // he
+    'נצנוץ',
+    // hi
+    'चमक',
+    // is
+    'glitur',
+    // nl
+    'glinstering',
+    // pl
     'iskry',
+    // pt-BR
+    'brilho',
+    // ru
+    'блеск',
+    // uk
+    'блиск',
+    // zh-CN
+    '闪光',
   ];
 }

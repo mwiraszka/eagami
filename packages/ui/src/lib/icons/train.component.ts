@@ -39,19 +39,54 @@ export class TrainIconComponent extends IconComponentBase {
   static readonly slug = 'train';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'train',
     'railway',
     'rail',
     'metro',
     'subway',
     'transit',
-    'métro',
-    'gare',
-    'tren',
-    'ferrocarril',
+    // ar
+    'قطار',
+    'سكة حديد',
+    // de
+    'zug',
+    'eisenbahn',
+    // el
     'τρένο',
     'σιδηρόδρομος',
+    // es-ES
+    'tren',
+    'ferrocarril',
+    // fr-FR
+    'métro',
+    'gare',
+    // he
+    'רכבת',
+    'מסילת ברזל',
+    // hi
+    'ट्रेन',
+    'रेलवे',
+    // is
+    'lest',
+    'járnbraut',
+    // nl
+    'trein',
+    'spoorweg',
+    // pl
     'pociąg',
     'kolej',
+    // pt-BR
+    'trem',
+    'ferrovia',
+    // ru
+    'поезд',
+    'железная дорога',
+    // uk
+    'потяг',
+    'залізниця',
+    // zh-CN
+    '火车',
+    '铁路',
   ];
 }

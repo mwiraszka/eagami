@@ -31,13 +31,38 @@ export class FilePdfIconComponent extends IconComponentBase {
   // Letterforms need a lighter stroke to stay legible inside the file body
   static override readonly defaultStrokeWidth = 1.5;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file pdf',
     'document',
     'acrobat',
     'portable document',
-    'fichier pdf',
-    'archivo pdf',
+    // ar
+    'ملف pdf',
+    // de
+    'pdf-datei',
+    // el
     'αρχείο pdf',
+    // es-ES
+    'archivo pdf',
+    // fr-FR
+    'fichier pdf',
+    // he
+    'קובץ pdf',
+    // hi
+    'pdf फ़ाइल',
+    // is
+    'pdf-skjal',
+    // nl
+    'pdf-bestand',
+    // pl
     'plik pdf',
+    // pt-BR
+    'arquivo pdf',
+    // ru
+    'файл pdf',
+    // uk
+    'файл pdf',
+    // zh-CN
+    'pdf 文件',
   ];
 }

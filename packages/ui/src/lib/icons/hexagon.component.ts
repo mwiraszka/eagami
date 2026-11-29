@@ -24,13 +24,38 @@ export class HexagonIconComponent extends IconComponentBase {
   static readonly slug = 'hexagon';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'hexagon',
     'six-sided',
     'polygon',
     'shape',
-    'hexagone',
-    'hexágono',
+    // ar
+    'مسدس',
+    // de
+    'sechseck',
+    // el
     'εξάγωνο',
+    // es-ES
+    'hexágono',
+    // fr-FR
+    'hexagone',
+    // he
+    'משושה',
+    // hi
+    'षट्भुज',
+    // is
+    'sexhyrningur',
+    // nl
+    'zeshoek',
+    // pl
     'sześciokąt',
+    // pt-BR
+    'hexágono',
+    // ru
+    'шестиугольник',
+    // uk
+    'шестикутник',
+    // zh-CN
+    '六边形',
   ];
 }

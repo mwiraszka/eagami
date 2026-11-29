@@ -38,19 +38,54 @@ export class NetworkIconComponent extends IconComponentBase {
   static readonly slug = 'network';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'network',
     'connection',
     'topology',
     'infrastructure',
     'nodes',
     'lan',
-    'réseau',
-    'connexion',
-    'red',
-    'conexión',
+    // ar
+    'شبكة',
+    'اتصال',
+    // de
+    'netzwerk',
+    'verbindung',
+    // el
     'δίκτυο',
     'σύνδεση',
+    // es-ES
+    'red',
+    'conexión',
+    // fr-FR
+    'réseau',
+    'connexion',
+    // he
+    'רשת',
+    'חיבור',
+    // hi
+    'नेटवर्क',
+    'कनेक्शन',
+    // is
+    'net',
+    'tenging',
+    // nl
+    'netwerk',
+    'verbinding',
+    // pl
     'sieć',
     'połączenie',
+    // pt-BR
+    'rede',
+    'conexão',
+    // ru
+    'сеть',
+    'подключение',
+    // uk
+    'мережа',
+    'підключення',
+    // zh-CN
+    '网络',
+    '连接',
   ];
 }
