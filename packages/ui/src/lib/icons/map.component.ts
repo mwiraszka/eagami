@@ -34,17 +34,52 @@ export class MapIconComponent extends IconComponentBase {
   static readonly slug = 'map';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'map',
     'location',
     'navigation',
     'directions',
     'geography',
-    'carte',
-    'mapa',
-    'ubicación',
+    // ar
+    'خريطة',
+    'موقع',
+    // de
+    'karte',
+    'standort',
+    // el
     'χάρτης',
     'τοποθεσία',
+    // es-ES
+    'mapa',
+    'ubicación',
+    // fr-FR
+    'carte',
+    // he
+    'מפה',
+    'מיקום',
+    // hi
+    'नक्शा',
+    'स्थान',
+    // is
+    'kort',
+    'staðsetning',
+    // nl
+    'kaart',
+    'locatie',
+    // pl
     'mapa',
     'lokalizacja',
+    // pt-BR
+    'mapa',
+    'localização',
+    // ru
+    'карта',
+    'местоположение',
+    // uk
+    'мапа',
+    'місцезнаходження',
+    // zh-CN
+    '地图',
+    '位置',
   ];
 }

@@ -26,17 +26,42 @@ export class PinIconComponent extends IconComponentBase {
   static readonly slug = 'pin';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pin',
     'pushpin',
     'tack',
     'attach',
     'save',
-    'épingle',
-    'punaise',
+    // ar
+    'دبوس',
+    // de
+    'stecknadel',
+    // el
+    'καρφίτσα',
+    // es-ES
     'chincheta',
     'alfiler',
-    'καρφίτσα',
+    // fr-FR
+    'épingle',
+    'punaise',
+    // he
+    'נעץ',
+    // hi
+    'पिन',
+    // is
+    'pinni',
+    // nl
+    'punaise',
+    // pl
     'pinezka',
     'przypnij',
+    // pt-BR
+    'alfinete',
+    // ru
+    'булавка',
+    // uk
+    'шпилька',
+    // zh-CN
+    '图钉',
   ];
 }

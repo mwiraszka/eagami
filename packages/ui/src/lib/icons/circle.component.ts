@@ -27,15 +27,40 @@ export class CircleIconComponent extends IconComponentBase {
   static readonly slug = 'circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'circle',
     'round',
     'oval',
     'disc',
     'shape',
-    'cercle',
-    'círculo',
+    // ar
+    'دائرة',
+    // de
+    'kreis',
+    // el
     'κύκλος',
+    // es-ES
+    'círculo',
+    // fr-FR
+    'cercle',
+    // he
+    'עיגול',
+    // hi
+    'वृत्त',
+    // is
+    'hringur',
+    // nl
+    'cirkel',
+    // pl
     'okrąg',
     'koło',
+    // pt-BR
+    'círculo',
+    // ru
+    'круг',
+    // uk
+    'коло',
+    // zh-CN
+    '圆形',
   ];
 }

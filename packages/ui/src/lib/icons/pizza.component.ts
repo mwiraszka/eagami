@@ -37,19 +37,54 @@ export class PizzaIconComponent extends IconComponentBase {
   static readonly slug = 'pizza';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pizza',
     'food',
     'slice',
     'takeout',
     'restaurant',
     'meal',
-    'pizzeria',
-    'repas',
-    'pizzería',
-    'comida',
+    // ar
+    'بيتزا',
+    'طعام',
+    // de
+    'pizza',
+    'essen',
+    // el
     'πίτσα',
     'φαγητό',
+    // es-ES
+    'pizzería',
+    'comida',
+    // fr-FR
+    'pizzeria',
+    'repas',
+    // he
+    'פיצה',
+    'אוכל',
+    // hi
+    'पिज़्ज़ा',
+    'खाना',
+    // is
+    'pítsa',
+    'matur',
+    // nl
+    'pizza',
+    'eten',
+    // pl
     'jedzenie',
     'posiłek',
+    // pt-BR
+    'pizza',
+    'comida',
+    // ru
+    'пицца',
+    'еда',
+    // uk
+    'піца',
+    'їжа',
+    // zh-CN
+    '披萨',
+    '食物',
   ];
 }

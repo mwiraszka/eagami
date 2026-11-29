@@ -41,13 +41,38 @@ export class CalculatorIconComponent extends IconComponentBase {
   static readonly slug = 'calculator';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'calculator',
     'math',
     'count',
     'calculate',
-    'calculatrice',
-    'calculadora',
+    // ar
+    'آلة حاسبة',
+    // de
+    'taschenrechner',
+    // el
     'αριθμομηχανή',
+    // es-ES
+    'calculadora',
+    // fr-FR
+    'calculatrice',
+    // he
+    'מחשבון',
+    // hi
+    'कैलकुलेटर',
+    // is
+    'reiknivél',
+    // nl
+    'rekenmachine',
+    // pl
     'kalkulator',
+    // pt-BR
+    'calculadora',
+    // ru
+    'калькулятор',
+    // uk
+    'калькулятор',
+    // zh-CN
+    '计算器',
   ];
 }

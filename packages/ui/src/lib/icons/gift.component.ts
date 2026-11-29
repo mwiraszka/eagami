@@ -36,17 +36,52 @@ export class GiftIconComponent extends IconComponentBase {
   static readonly slug = 'gift';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'gift',
     'present',
     'birthday',
     'box',
     'reward',
-    'cadeau',
-    'regalo',
-    'sorpresa',
+    // ar
+    'هدية',
+    'مفاجأة',
+    // de
+    'geschenk',
+    'überraschung',
+    // el
     'δώρο',
     'έκπληξη',
+    // es-ES
+    'regalo',
+    'sorpresa',
+    // fr-FR
+    'cadeau',
+    // he
+    'מתנה',
+    'הפתעה',
+    // hi
+    'उपहार',
+    'आश्चर्य',
+    // is
+    'gjöf',
+    'óvænt',
+    // nl
+    'cadeau',
+    'verrassing',
+    // pl
     'prezent',
     'podarunek',
+    // pt-BR
+    'presente',
+    'surpresa',
+    // ru
+    'подарок',
+    'сюрприз',
+    // uk
+    'подарунок',
+    'сюрприз',
+    // zh-CN
+    '礼物',
+    '惊喜',
   ];
 }

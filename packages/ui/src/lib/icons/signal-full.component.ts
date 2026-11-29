@@ -27,6 +27,7 @@ export class SignalFullIconComponent extends IconComponentBase {
   static readonly slug = 'signal-full';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'signal-full',
     'full signal',
     'excellent',
@@ -37,13 +38,47 @@ export class SignalFullIconComponent extends IconComponentBase {
     'network',
     'mobile',
     'bars',
-    'réseau',
-    'réception',
-    'señal',
-    'cobertura',
+    // ar
+    'إشارة',
+    'استقبال',
+    // de
+    'signal',
+    'empfang',
+    // el
     'σήμα',
     'λήψη',
+    // es-ES
+    'señal',
+    'cobertura',
+    // fr-FR
+    'réseau',
+    'réception',
+    // he
+    'אות',
+    'קליטה',
+    // hi
+    'सिग्नल',
+    'रिसेप्शन',
+    // is
+    'merki',
+    'samband',
+    // nl
+    'signaal',
+    'ontvangst',
+    // pl
     'sygnał',
     'zasięg',
+    // pt-BR
+    'sinal',
+    'recepção',
+    // ru
+    'сигнал',
+    'прием',
+    // uk
+    'сигнал',
+    'прийом',
+    // zh-CN
+    '信号',
+    '接收',
   ];
 }

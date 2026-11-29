@@ -27,13 +27,39 @@ export class DoubleExclamationMarkIconComponent extends IconComponentBase {
   static readonly slug = 'double-exclamation-mark';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'double exclamation mark',
     'exclamation marks',
     'brilliant',
     'emphasis',
     'chess',
-    'double point d’exclamation',
-    'doble signo de exclamación',
+    // ar
+    'علامتا تعجب',
+    // de
+    'doppeltes ausrufezeichen',
+    // el
     'διπλό θαυμαστικό',
+    // es-ES
+    'doble signo de exclamación',
+    // fr-FR
+    'double point d’exclamation',
+    // he
+    'סימן קריאה כפול',
+    // hi
+    'दोहरा विस्मयादिबोधक चिह्न',
+    // is
+    'tvöfalt upphrópunarmerki',
+    // nl
+    'dubbel uitroepteken',
+    // pl
+    'podwójny wykrzyknik',
+    // pt-BR
+    'duplo ponto de exclamação',
+    // ru
+    'двойной восклицательный знак',
+    // uk
+    'подвійний знак оклику',
+    // zh-CN
+    '双感叹号',
   ];
 }

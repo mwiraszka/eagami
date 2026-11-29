@@ -30,14 +30,39 @@ export class BrainIconComponent extends IconComponentBase {
   static readonly slug = 'brain';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'brain',
     'mind',
     'intelligence',
     'think',
     'ai',
-    'cerveau',
-    'cerebro',
+    // ar
+    'دماغ',
+    // de
+    'gehirn',
+    // el
     'εγκέφαλος',
+    // es-ES
+    'cerebro',
+    // fr-FR
+    'cerveau',
+    // he
+    'מוח',
+    // hi
+    'दिमाग',
+    // is
+    'heili',
+    // nl
+    'hersenen',
+    // pl
     'mózg',
+    // pt-BR
+    'cérebro',
+    // ru
+    'мозг',
+    // uk
+    'мозок',
+    // zh-CN
+    '大脑',
   ];
 }

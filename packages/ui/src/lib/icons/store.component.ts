@@ -28,19 +28,54 @@ export class StoreIconComponent extends IconComponentBase {
   static readonly slug = 'store';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'store',
     'shop',
     'retail',
     'storefront',
     'marketplace',
     'business',
-    'magasin',
-    'boutique',
-    'tienda',
-    'comercio',
+    // ar
+    'متجر',
+    'محل',
+    // de
+    'geschäft',
+    'laden',
+    // el
     'κατάστημα',
     'μαγαζί',
+    // es-ES
+    'tienda',
+    'comercio',
+    // fr-FR
+    'magasin',
+    'boutique',
+    // he
+    'חנות',
+    'עסק',
+    // hi
+    'दुकान',
+    'स्टोर',
+    // is
+    'verslun',
+    'búð',
+    // nl
+    'winkel',
+    'zaak',
+    // pl
     'sklep',
     'handel',
+    // pt-BR
+    'loja',
+    'comércio',
+    // ru
+    'магазин',
+    'лавка',
+    // uk
+    'магазин',
+    'крамниця',
+    // zh-CN
+    '商店',
+    '店铺',
   ];
 }

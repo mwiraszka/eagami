@@ -27,12 +27,38 @@ export class ScanIconComponent extends IconComponentBase {
   static readonly slug = 'scan';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'scan',
     'scanner',
     'frame',
     'focus',
-    'escanear',
+    // ar
+    'مسح ضوئي',
+    // de
+    'scannen',
+    // el
     'σάρωση',
+    // es-ES
+    'escanear',
+    // fr-FR
+    'numériser',
+    // he
+    'סריקה',
+    // hi
+    'स्कैन',
+    // is
+    'skanna',
+    // nl
+    'scannen',
+    // pl
     'skanowanie',
+    // pt-BR
+    'digitalizar',
+    // ru
+    'сканирование',
+    // uk
+    'сканування',
+    // zh-CN
+    '扫描',
   ];
 }

@@ -30,14 +30,39 @@ export class ImageSearchIconComponent extends IconComponentBase {
   static readonly slug = 'image-search';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'image-search',
     'find image',
     'search photo',
     'magnifier',
     'gallery',
-    'rechercher une image',
-    'buscar imagen',
+    // ar
+    'بحث عن صورة',
+    // de
+    'bildsuche',
+    // el
     'αναζήτηση εικόνας',
+    // es-ES
+    'buscar imagen',
+    // fr-FR
+    'rechercher une image',
+    // he
+    'חיפוש תמונה',
+    // hi
+    'छवि खोज',
+    // is
+    'myndaleit',
+    // nl
+    'afbeelding zoeken',
+    // pl
     'szukaj obrazu',
+    // pt-BR
+    'pesquisar imagem',
+    // ru
+    'поиск изображений',
+    // uk
+    'пошук зображень',
+    // zh-CN
+    '图片搜索',
   ];
 }

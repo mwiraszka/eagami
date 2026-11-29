@@ -28,16 +28,41 @@ export class ScreenShareIconComponent extends IconComponentBase {
   static readonly slug = 'screen-share';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'screen-share',
     'screen',
     'share',
     'present',
     'cast',
     'meeting',
-    "partage d'écran",
-    'compartir pantalla',
-    'κοινή χρήση οθόνης',
-    'udostępnianie ekranu',
     'video',
+    // ar
+    'مشاركة الشاشة',
+    // de
+    'bildschirmfreigabe',
+    // el
+    'κοινή χρήση οθόνης',
+    // es-ES
+    'compartir pantalla',
+    // fr-FR
+    "partage d'écran",
+    // he
+    'שיתוף מסך',
+    // hi
+    'स्क्रीन शेयर',
+    // is
+    'skjádeiling',
+    // nl
+    'scherm delen',
+    // pl
+    'udostępnianie ekranu',
+    // pt-BR
+    'compartilhar tela',
+    // ru
+    'демонстрация экрана',
+    // uk
+    'демонстрація екрана',
+    // zh-CN
+    '屏幕共享',
   ];
 }

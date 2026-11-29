@@ -41,19 +41,54 @@ export class PawIconComponent extends IconComponentBase {
   static readonly slug = 'paw';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'paw',
     'pet',
     'animal',
     'dog',
     'cat',
     'veterinary',
-    'patte',
-    'empreinte',
-    'huella',
-    'mascota',
+    // ar
+    'مخلب',
+    'حيوان أليف',
+    // de
+    'pfote',
+    'haustier',
+    // el
     'πατούσα',
     'κατοικίδιο',
+    // es-ES
+    'huella',
+    'mascota',
+    // fr-FR
+    'patte',
+    'empreinte',
+    // he
+    'כף רגל',
+    'חיית מחמד',
+    // hi
+    'पंजा',
+    'पालतू',
+    // is
+    'loppa',
+    'gæludýr',
+    // nl
+    'poot',
+    'huisdier',
+    // pl
     'łapa',
     'zwierzę',
+    // pt-BR
+    'pata',
+    'animal de estimação',
+    // ru
+    'лапа',
+    'питомец',
+    // uk
+    'лапа',
+    'улюбленець',
+    // zh-CN
+    '爪子',
+    '宠物',
   ];
 }

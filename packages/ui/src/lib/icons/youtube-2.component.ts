@@ -30,12 +30,55 @@ export class Youtube2IconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'youtube-2',
     'youtube',
     'video',
     'streaming',
     'social',
     'mark',
+    // ar
+    'فيديو',
+    'بث',
+    // de
+    'video',
+    'streaming',
+    // el
+    'βίντεο',
+    'ροή',
+    // es-ES
+    'vídeo',
+    'streaming',
+    // fr-FR
+    'vidéo',
+    'streaming',
+    // he
+    'וידאו',
+    'סטרימינג',
+    // hi
+    'वीडियो',
+    'स्ट्रीमिंग',
+    // is
+    'myndskeið',
+    'streymi',
+    // nl
+    'video',
+    'streaming',
+    // pl
+    'wideo',
+    'streaming',
+    // pt-BR
+    'vídeo',
+    'streaming',
+    // ru
+    'видео',
+    'стриминг',
+    // uk
+    'відео',
+    'стрімінг',
+    // zh-CN
+    '视频',
+    '流媒体',
   ];
   readonly brand = input<boolean>(false);
 }

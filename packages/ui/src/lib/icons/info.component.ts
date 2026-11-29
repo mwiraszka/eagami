@@ -37,14 +37,39 @@ export class InfoIconComponent extends IconComponentBase {
   static readonly slug = 'info';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'info',
     'information',
     'help',
     'about',
     'details',
+    // ar
+    'معلومات',
+    // de
     'information',
-    'información',
+    // el
     'πληροφορίες',
+    // es-ES
+    'información',
+    // fr-FR
+    'information',
+    // he
+    'מידע',
+    // hi
+    'जानकारी',
+    // is
+    'upplýsingar',
+    // nl
+    'informatie',
+    // pl
     'informacje',
+    // pt-BR
+    'informação',
+    // ru
+    'информация',
+    // uk
+    'інформація',
+    // zh-CN
+    '信息',
   ];
 }

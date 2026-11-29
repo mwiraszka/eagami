@@ -23,10 +23,53 @@ export class NotionIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'notion',
     'notes',
     'productivity',
     'workspace',
+    // ar
+    'ملاحظات',
+    'إنتاجية',
+    // de
+    'notizen',
+    'produktivität',
+    // el
+    'σημειώσεις',
+    'παραγωγικότητα',
+    // es-ES
+    'notas',
+    'productividad',
+    // fr-FR
+    'notes',
+    'productivité',
+    // he
+    'פתקים',
+    'פרודוקטיביות',
+    // hi
+    'नोट्स',
+    'उत्पादकता',
+    // is
+    'glósur',
+    'afköst',
+    // nl
+    'notities',
+    'productiviteit',
+    // pl
+    'notatki',
+    'produktywność',
+    // pt-BR
+    'notas',
+    'produtividade',
+    // ru
+    'заметки',
+    'продуктивность',
+    // uk
+    'нотатки',
+    'продуктивність',
+    // zh-CN
+    '笔记',
+    '效率',
   ];
   readonly brand = input<boolean>(false);
 }

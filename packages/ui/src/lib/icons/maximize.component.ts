@@ -25,17 +25,52 @@ export class MaximizeIconComponent extends IconComponentBase {
   static readonly slug = 'maximize';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'maximize',
     'expand',
     'fullscreen',
     'enlarge',
-    'agrandir',
-    'plein écran',
-    'maximizar',
-    'pantalla completa',
+    // ar
+    'تكبير',
+    'ملء الشاشة',
+    // de
+    'maximieren',
+    'vollbild',
+    // el
     'μεγιστοποίηση',
     'πλήρης οθόνη',
+    // es-ES
+    'maximizar',
+    'pantalla completa',
+    // fr-FR
+    'agrandir',
+    'plein écran',
+    // he
+    'הגדלה',
+    'מסך מלא',
+    // hi
+    'बड़ा करें',
+    'पूर्ण स्क्रीन',
+    // is
+    'hámarka',
+    'allur skjárinn',
+    // nl
+    'maximaliseren',
+    'volledig scherm',
+    // pl
     'maksymalizuj',
     'pełny ekran',
+    // pt-BR
+    'maximizar',
+    'tela cheia',
+    // ru
+    'развернуть',
+    'полноэкранный режим',
+    // uk
+    'розгорнути',
+    'повноекранний режим',
+    // zh-CN
+    '最大化',
+    '全屏',
   ];
 }

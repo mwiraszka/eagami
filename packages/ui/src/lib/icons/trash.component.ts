@@ -26,19 +26,54 @@ export class TrashIconComponent extends IconComponentBase {
   static readonly slug = 'trash';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'trash',
     'delete',
     'remove',
     'bin',
     'garbage',
     'waste',
-    'poubelle',
-    'supprimer',
-    'basura',
-    'eliminar',
+    // ar
+    'سلة المهملات',
+    'حذف',
+    // de
+    'papierkorb',
+    'löschen',
+    // el
     'κάδος',
     'διαγραφή',
+    // es-ES
+    'basura',
+    'eliminar',
+    // fr-FR
+    'poubelle',
+    'supprimer',
+    // he
+    'פח',
+    'מחיקה',
+    // hi
+    'कूड़ेदान',
+    'हटाना',
+    // is
+    'ruslafata',
+    'eyða',
+    // nl
+    'prullenbak',
+    'verwijderen',
+    // pl
     'kosz',
     'usuń',
+    // pt-BR
+    'lixeira',
+    'excluir',
+    // ru
+    'корзина',
+    'удаление',
+    // uk
+    'кошик',
+    'видалення',
+    // zh-CN
+    '垃圾桶',
+    '删除',
   ];
 }

@@ -26,19 +26,54 @@ export class ListFilterIconComponent extends IconComponentBase {
   static readonly slug = 'list-filter';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'list-filter',
     'filter',
     'refine',
     'narrow',
     'options',
     'sort',
-    'filtrer',
-    'affiner',
-    'filtrar',
-    'refinar',
+    // ar
+    'تصفية',
+    'فرز',
+    // de
+    'filter',
+    'filtern',
+    // el
     'φίλτρο',
     'φιλτράρισμα',
+    // es-ES
+    'filtrar',
+    'refinar',
+    // fr-FR
+    'filtrer',
+    'affiner',
+    // he
+    'מסנן',
+    'סינון',
+    // hi
+    'फ़िल्टर',
+    'छँटाई',
+    // is
+    'sía',
+    'sía lista',
+    // nl
+    'filter',
+    'filteren',
+    // pl
     'filtr',
     'filtruj',
+    // pt-BR
+    'filtro',
+    'filtrar',
+    // ru
+    'фильтр',
+    'фильтрация',
+    // uk
+    'фільтр',
+    'фільтрування',
+    // zh-CN
+    '筛选',
+    '过滤',
   ];
 }

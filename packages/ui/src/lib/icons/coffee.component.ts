@@ -40,16 +40,53 @@ export class CoffeeIconComponent extends IconComponentBase {
   static readonly slug = 'coffee';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'coffee',
     'drink',
     'cup',
     'cafe',
     'mug',
-    'café',
-    'taza',
+    // ar
+    'قهوة',
+    'كوب',
+    // de
+    'kaffee',
+    'tasse',
+    // el
     'καφές',
     'κούπα',
+    // es-ES
+    'café',
+    'taza',
+    // fr-FR
+    'café',
+    'tasse',
+    // he
+    'קפה',
+    'ספל',
+    // hi
+    'कॉफ़ी',
+    'मग',
+    // is
+    'kaffi',
+    'krús',
+    // nl
+    'koffie',
+    'mok',
+    // pl
     'kawa',
     'kubek',
+    // pt-BR
+    'café',
+    'caneca',
+    // ru
+    'кофе',
+    'кружка',
+    // uk
+    'кава',
+    'горнятко',
+    // zh-CN
+    '咖啡',
+    '杯子',
   ];
 }

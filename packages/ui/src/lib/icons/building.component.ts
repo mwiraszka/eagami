@@ -30,18 +30,53 @@ export class BuildingIconComponent extends IconComponentBase {
   static readonly slug = 'building';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'building',
     'office',
     'company',
     'organization',
     'apartment',
-    'immeuble',
-    'bâtiment',
-    'edificio',
-    'oficina',
+    // ar
+    'مبنى',
+    'مكتب',
+    // de
+    'gebäude',
+    'büro',
+    // el
     'κτίριο',
     'γραφείο',
+    // es-ES
+    'edificio',
+    'oficina',
+    // fr-FR
+    'immeuble',
+    'bâtiment',
+    // he
+    'בניין',
+    'משרד',
+    // hi
+    'इमारत',
+    'कार्यालय',
+    // is
+    'bygging',
+    'skrifstofa',
+    // nl
+    'gebouw',
+    'kantoor',
+    // pl
     'budynek',
     'biuro',
+    // pt-BR
+    'prédio',
+    'escritório',
+    // ru
+    'здание',
+    'офис',
+    // uk
+    'будівля',
+    'офіс',
+    // zh-CN
+    '建筑',
+    '办公室',
   ];
 }

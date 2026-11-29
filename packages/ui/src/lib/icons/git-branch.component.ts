@@ -37,15 +37,40 @@ export class GitBranchIconComponent extends IconComponentBase {
   static readonly slug = 'git-branch';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'git-branch',
     'git',
     'branch',
     'version',
     'control',
     'fork',
-    'branche',
-    'rama',
+    // ar
+    'فرع',
+    // de
+    'zweig',
+    // el
     'κλάδος',
+    // es-ES
+    'rama',
+    // fr-FR
+    'branche',
+    // he
+    'ענף',
+    // hi
+    'शाखा',
+    // is
+    'grein',
+    // nl
+    'vertakking',
+    // pl
     'gałąź',
+    // pt-BR
+    'ramo',
+    // ru
+    'ветка',
+    // uk
+    'гілка',
+    // zh-CN
+    '分支',
   ];
 }

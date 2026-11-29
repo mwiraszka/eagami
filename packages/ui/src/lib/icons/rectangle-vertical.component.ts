@@ -29,16 +29,52 @@ export class RectangleVerticalIconComponent extends IconComponentBase {
   static readonly slug = 'rectangle-vertical';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rectangle-vertical',
     'rectangle',
     'vertical',
     'portrait',
     'shape',
-    'portrait',
-    'vertical',
+    // ar
+    'عمودي',
+    'مستطيل',
+    // de
+    'vertikal',
+    'rechteck',
+    // el
     'κατακόρυφο',
     'ορθογώνιο',
+    // es-ES
+    'vertical',
+    'retrato',
+    // fr-FR
+    'portrait',
+    // he
+    'אנכי',
+    'מלבן',
+    // hi
+    'लंबवत',
+    'आयत',
+    // is
+    'lóðrétt',
+    'rétthyrningur',
+    // nl
+    'verticaal',
+    'rechthoek',
+    // pl
     'prostokąt',
     'pionowy',
+    // pt-BR
+    'vertical',
+    'retângulo',
+    // ru
+    'вертикальный',
+    'прямоугольник',
+    // uk
+    'вертикальний',
+    'прямокутник',
+    // zh-CN
+    '纵向',
+    '矩形',
   ];
 }

@@ -36,17 +36,52 @@ export class PercentIconComponent extends IconComponentBase {
   static readonly slug = 'percent';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'percent',
     'percentage',
     'discount',
     'sale',
     'math',
-    'pourcentage',
-    'porcentaje',
-    'descuento',
+    // ar
+    'نسبة مئوية',
+    'خصم',
+    // de
+    'prozent',
+    'rabatt',
+    // el
     'ποσοστό',
     'έκπτωση',
+    // es-ES
+    'porcentaje',
+    'descuento',
+    // fr-FR
+    'pourcentage',
+    // he
+    'אחוז',
+    'הנחה',
+    // hi
+    'प्रतिशत',
+    'छूट',
+    // is
+    'prósenta',
+    'afsláttur',
+    // nl
+    'procent',
+    'korting',
+    // pl
     'procent',
     'zniżka',
+    // pt-BR
+    'porcentagem',
+    'desconto',
+    // ru
+    'процент',
+    'скидка',
+    // uk
+    'відсоток',
+    'знижка',
+    // zh-CN
+    '百分比',
+    '折扣',
   ];
 }

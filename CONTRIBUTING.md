@@ -39,6 +39,7 @@ pnpm ui check-tokens    # the framework integration guides match the token sourc
 pnpm ui check-changelog # the release's changelog entry follows the conventions below
 pnpm ui check-css-order # SCSS declarations follow the property order below
 pnpm ui check-angular-apis # no NgClass, @HostListener or @HostBinding in the library
+pnpm ui check-icon-tags # every icon has search tags in every library locale
 
 pnpm ui <script>        # run any script in @eagami/ui
 pnpm website <script>   # run any script in the website
@@ -134,6 +135,7 @@ Accessibility is release-blocking: changes must keep the component conformant wi
 - Standalone components with `ChangeDetectionStrategy.OnPush`
 - Signals (`input()`, `model()`, `output()`, `signal()`, `computed()`); reach for RxJS only when something genuinely needs streams
 - Native class bindings (`[class]`, `[class.name]`) rather than `NgClass`, and the `host` metadata rather than `@HostListener` or `@HostBinding`. `pnpm ui check-angular-apis` fails on any of them in `packages/ui/src/lib`
+- Icon search tags are grouped by locale: an icon's `tags` array has a `// <locale>` comment for every message file in `packages/ui/src/lib/i18n/messages` (English first, then the rest alphabetically), each followed by at least one tag. `pnpm ui check-icon-tags` fails on a missing, empty or misordered group, so adding a locale to the library means tagging every icon in it
 - Selector prefix: `ea-` for library, `web-` for website
 - No inline styles; everything in `.scss`
 - No hard-coded color literals in component SCSS; use the tokens in `packages/ui/src/styles/tokens/_colors.scss` or `apps/website/src/styles/_variables.scss`

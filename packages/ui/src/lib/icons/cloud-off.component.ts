@@ -30,19 +30,54 @@ export class CloudOffIconComponent extends IconComponentBase {
   static readonly slug = 'cloud-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloud-off',
     'cloud',
     'off',
     'offline',
     'disconnected',
     'disabled',
-    'nuage',
-    'déconnecté',
-    'nube',
-    'desconectado',
+    // ar
+    'سحابة',
+    'غير متصل',
+    // de
+    'wolke',
+    'offline',
+    // el
     'σύννεφο',
     'εκτός σύνδεσης',
+    // es-ES
+    'nube',
+    'desconectado',
+    // fr-FR
+    'nuage',
+    'déconnecté',
+    // he
+    'ענן',
+    'לא מקוון',
+    // hi
+    'बादल',
+    'ऑफ़लाइन',
+    // is
+    'ský',
+    'ótengt',
+    // nl
+    'wolk',
+    'offline',
+    // pl
     'chmura',
     'wyłączony',
+    // pt-BR
+    'nuvem',
+    'offline',
+    // ru
+    'облако',
+    'офлайн',
+    // uk
+    'хмара',
+    'офлайн',
+    // zh-CN
+    '云',
+    '离线',
   ];
 }

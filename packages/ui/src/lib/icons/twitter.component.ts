@@ -26,6 +26,7 @@ export class TwitterIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'twitter',
     'social',
     'network',
@@ -34,5 +35,47 @@ export class TwitterIconComponent extends IconComponentBase {
     'x',
     'microblog',
     'feed',
+    // ar
+    'شبكة اجتماعية',
+    'طائر',
+    // de
+    'soziales netzwerk',
+    'vogel',
+    // el
+    'κοινωνικό δίκτυο',
+    'πουλί',
+    // es-ES
+    'red social',
+    'pájaro',
+    // fr-FR
+    'réseau social',
+    'oiseau',
+    // he
+    'רשת חברתית',
+    'ציפור',
+    // hi
+    'सोशल नेटवर्क',
+    'पक्षी',
+    // is
+    'samfélagsmiðill',
+    'fugl',
+    // nl
+    'sociaal netwerk',
+    'vogel',
+    // pl
+    'sieć społecznościowa',
+    'ptak',
+    // pt-BR
+    'rede social',
+    'pássaro',
+    // ru
+    'социальная сеть',
+    'птица',
+    // uk
+    'соціальна мережа',
+    'птах',
+    // zh-CN
+    '社交网络',
+    '鸟',
   ];
 }

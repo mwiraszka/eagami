@@ -25,18 +25,53 @@ export class BellIconComponent extends IconComponentBase {
   static readonly slug = 'bell';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bell',
     'notification',
     'alert',
     'ring',
     'reminder',
-    'cloche',
-    'notification',
-    'campana',
-    'notificación',
+    // ar
+    'جرس',
+    'إشعار',
+    // de
+    'glocke',
+    'benachrichtigung',
+    // el
     'καμπάνα',
     'ειδοποίηση',
+    // es-ES
+    'campana',
+    'notificación',
+    // fr-FR
+    'cloche',
+    'notification',
+    // he
+    'פעמון',
+    'התראה',
+    // hi
+    'घंटी',
+    'सूचना',
+    // is
+    'bjalla',
+    'tilkynning',
+    // nl
+    'bel',
+    'melding',
+    // pl
     'dzwonek',
     'powiadomienie',
+    // pt-BR
+    'sino',
+    'notificação',
+    // ru
+    'колокольчик',
+    'уведомление',
+    // uk
+    'дзвоник',
+    'сповіщення',
+    // zh-CN
+    '铃铛',
+    '通知',
   ];
 }

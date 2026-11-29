@@ -24,18 +24,53 @@ export class BookmarkIconComponent extends IconComponentBase {
   static readonly slug = 'bookmark';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bookmark',
     'save',
     'favorite',
     'mark',
     'tag',
-    'marque-page',
-    'favori',
-    'marcador',
-    'favorito',
+    // ar
+    'إشارة مرجعية',
+    'المفضلة',
+    // de
+    'lesezeichen',
+    'favorit',
+    // el
     'σελιδοδείκτης',
     'αγαπημένο',
+    // es-ES
+    'marcador',
+    'favorito',
+    // fr-FR
+    'marque-page',
+    'favori',
+    // he
+    'סימנייה',
+    'מועדפים',
+    // hi
+    'बुकमार्क',
+    'पसंदीदा',
+    // is
+    'bókamerki',
+    'eftirlæti',
+    // nl
+    'bladwijzer',
+    'favoriet',
+    // pl
     'zakładka',
     'ulubione',
+    // pt-BR
+    'marcador',
+    'favorito',
+    // ru
+    'закладка',
+    'избранное',
+    // uk
+    'закладка',
+    'обране',
+    // zh-CN
+    '书签',
+    '收藏',
   ];
 }

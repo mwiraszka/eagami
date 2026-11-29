@@ -31,5 +31,39 @@ export class FacebookIconComponent extends IconComponentBase {
   static readonly slug = 'facebook';
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['facebook', 'social', 'meta', 'network'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'facebook',
+    'social',
+    'meta',
+    'network',
+    // ar
+    'شبكة اجتماعية',
+    // de
+    'soziales netzwerk',
+    // el
+    'κοινωνικό δίκτυο',
+    // es-ES
+    'red social',
+    // fr-FR
+    'réseau social',
+    // he
+    'רשת חברתית',
+    // hi
+    'सोशल नेटवर्क',
+    // is
+    'samfélagsmiðill',
+    // nl
+    'sociaal netwerk',
+    // pl
+    'sieć społecznościowa',
+    // pt-BR
+    'rede social',
+    // ru
+    'социальная сеть',
+    // uk
+    'соціальна мережа',
+    // zh-CN
+    '社交网络',
+  ];
 }

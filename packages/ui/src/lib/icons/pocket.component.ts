@@ -26,14 +26,39 @@ export class PocketIconComponent extends IconComponentBase {
   static readonly slug = 'pocket';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pocket',
     'save',
     'read',
     'later',
     'bookmark',
-    'poche',
-    'bolsillo',
+    // ar
+    'جيب',
+    // de
+    'tasche',
+    // el
     'τσέπη',
+    // es-ES
+    'bolsillo',
+    // fr-FR
+    'poche',
+    // he
+    'כיס',
+    // hi
+    'जेब',
+    // is
+    'vasi',
+    // nl
+    'zak',
+    // pl
     'kieszeń',
+    // pt-BR
+    'bolso',
+    // ru
+    'карман',
+    // uk
+    'кишеня',
+    // zh-CN
+    '口袋',
   ];
 }

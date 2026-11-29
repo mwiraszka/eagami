@@ -27,19 +27,54 @@ export class UtensilsIconComponent extends IconComponentBase {
   static readonly slug = 'utensils';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'utensils',
     'restaurant',
     'food',
     'dining',
     'meal',
     'cutlery',
-    'couverts',
-    'repas',
-    'restaurante',
-    'cubiertos',
+    // ar
+    'مطعم',
+    'أدوات المائدة',
+    // de
+    'restaurant',
+    'besteck',
+    // el
     'εστιατόριο',
     'μαχαιροπίρουνα',
+    // es-ES
+    'restaurante',
+    'cubiertos',
+    // fr-FR
+    'couverts',
+    'repas',
+    // he
+    'מסעדה',
+    'סכו"ם',
+    // hi
+    'रेस्टोरेंट',
+    'बर्तन',
+    // is
+    'veitingastaður',
+    'hnífapör',
+    // nl
+    'restaurant',
+    'bestek',
+    // pl
     'restauracja',
     'sztućce',
+    // pt-BR
+    'restaurante',
+    'talheres',
+    // ru
+    'ресторан',
+    'столовые приборы',
+    // uk
+    'ресторан',
+    'столові прибори',
+    // zh-CN
+    '餐厅',
+    '餐具',
   ];
 }

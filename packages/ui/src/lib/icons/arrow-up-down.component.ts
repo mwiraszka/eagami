@@ -27,19 +27,54 @@ export class ArrowUpDownIconComponent extends IconComponentBase {
   static readonly slug = 'arrow-up-down';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'arrow-up-down',
     'arrow',
     'sort',
     'swap',
     'vertical',
     'reorder',
-    'flèche',
-    'trier',
-    'flecha',
-    'ordenar',
+    // ar
+    'سهم',
+    'فرز',
+    // de
+    'pfeil',
+    'sortieren',
+    // el
     'βέλος',
     'ταξινόμηση',
+    // es-ES
+    'flecha',
+    'ordenar',
+    // fr-FR
+    'flèche',
+    'trier',
+    // he
+    'חץ',
+    'מיון',
+    // hi
+    'तीर',
+    'क्रमबद्ध',
+    // is
+    'ör',
+    'raða',
+    // nl
+    'pijl',
+    'sorteren',
+    // pl
     'strzałka',
     'sortuj',
+    // pt-BR
+    'seta',
+    'ordenar',
+    // ru
+    'стрелка',
+    'сортировка',
+    // uk
+    'стрілка',
+    'сортування',
+    // zh-CN
+    '箭头',
+    '排序',
   ];
 }

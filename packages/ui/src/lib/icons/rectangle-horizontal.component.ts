@@ -29,17 +29,52 @@ export class RectangleHorizontalIconComponent extends IconComponentBase {
   static readonly slug = 'rectangle-horizontal';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rectangle-horizontal',
     'rectangle',
     'horizontal',
     'landscape',
     'shape',
-    'paysage',
+    // ar
+    'أفقي',
+    'مستطيل',
+    // de
     'horizontal',
-    'apaisado',
+    'rechteck',
+    // el
     'οριζόντιο',
     'ορθογώνιο',
+    // es-ES
+    'horizontal',
+    'apaisado',
+    // fr-FR
+    'paysage',
+    // he
+    'אופקי',
+    'מלבן',
+    // hi
+    'क्षैतिज',
+    'आयत',
+    // is
+    'lárétt',
+    'rétthyrningur',
+    // nl
+    'horizontaal',
+    'rechthoek',
+    // pl
     'prostokąt',
     'poziomy',
+    // pt-BR
+    'horizontal',
+    'retângulo',
+    // ru
+    'горизонтальный',
+    'прямоугольник',
+    // uk
+    'горизонтальний',
+    'прямокутник',
+    // zh-CN
+    '横向',
+    '矩形',
   ];
 }

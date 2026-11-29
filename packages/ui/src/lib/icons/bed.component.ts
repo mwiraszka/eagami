@@ -30,19 +30,54 @@ export class BedIconComponent extends IconComponentBase {
   static readonly slug = 'bed';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bed',
     'sleep',
     'hotel',
     'bedroom',
     'rest',
     'accommodation',
-    'lit',
-    'chambre',
-    'cama',
-    'dormitorio',
+    // ar
+    'سرير',
+    'غرفة نوم',
+    // de
+    'bett',
+    'schlafzimmer',
+    // el
     'κρεβάτι',
     'υπνοδωμάτιο',
+    // es-ES
+    'cama',
+    'dormitorio',
+    // fr-FR
+    'lit',
+    'chambre',
+    // he
+    'מיטה',
+    'חדר שינה',
+    // hi
+    'बिस्तर',
+    'शयनकक्ष',
+    // is
+    'rúm',
+    'svefnherbergi',
+    // nl
+    'bed',
+    'slaapkamer',
+    // pl
     'łóżko',
     'sypialnia',
+    // pt-BR
+    'cama',
+    'quarto',
+    // ru
+    'кровать',
+    'спальня',
+    // uk
+    'ліжко',
+    'спальня',
+    // zh-CN
+    '床',
+    '卧室',
   ];
 }

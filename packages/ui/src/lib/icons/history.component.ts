@@ -26,17 +26,42 @@ export class HistoryIconComponent extends IconComponentBase {
   static readonly slug = 'history';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'history',
     'recent',
     'clock',
     'time',
     'undo',
-    'historique',
-    'récent',
+    // ar
+    'السجل',
+    // de
+    'verlauf',
+    // el
+    'ιστορικό',
+    // es-ES
     'historial',
     'reciente',
-    'ιστορικό',
+    // fr-FR
+    'historique',
+    'récent',
+    // he
+    'היסטוריה',
+    // hi
+    'इतिहास',
+    // is
+    'saga',
+    // nl
+    'geschiedenis',
+    // pl
     'historia',
     'ostatnie',
+    // pt-BR
+    'histórico',
+    // ru
+    'история',
+    // uk
+    'історія',
+    // zh-CN
+    '历史记录',
   ];
 }

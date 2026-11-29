@@ -23,11 +23,54 @@ export class NpmIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'npm',
     'node',
     'package',
     'registry',
     'javascript',
+    // ar
+    'حزمة',
+    'سجل',
+    // de
+    'paket',
+    'registry',
+    // el
+    'πακέτο',
+    'μητρώο',
+    // es-ES
+    'paquete',
+    'registro',
+    // fr-FR
+    'paquet',
+    'registre',
+    // he
+    'חבילה',
+    'מאגר',
+    // hi
+    'पैकेज',
+    'रजिस्ट्री',
+    // is
+    'pakki',
+    'skrá',
+    // nl
+    'pakket',
+    'register',
+    // pl
+    'pakiet',
+    'rejestr',
+    // pt-BR
+    'pacote',
+    'registro',
+    // ru
+    'пакет',
+    'реестр',
+    // uk
+    'пакет',
+    'реєстр',
+    // zh-CN
+    '软件包',
+    '注册表',
   ];
   readonly brand = input<boolean>(false);
 }

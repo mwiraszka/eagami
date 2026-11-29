@@ -33,19 +33,54 @@ export class HelpCircleIconComponent extends IconComponentBase {
   static readonly slug = 'help-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'help-circle',
     'help',
     'circle',
     'question',
     'support',
     'info',
-    'aide',
-    'question',
-    'ayuda',
-    'pregunta',
+    // ar
+    'مساعدة',
+    'سؤال',
+    // de
+    'hilfe',
+    'frage',
+    // el
     'βοήθεια',
     'ερώτηση',
+    // es-ES
+    'ayuda',
+    'pregunta',
+    // fr-FR
+    'aide',
+    'question',
+    // he
+    'עזרה',
+    'שאלה',
+    // hi
+    'सहायता',
+    'प्रश्न',
+    // is
+    'hjálp',
+    'spurning',
+    // nl
+    'hulp',
+    'vraag',
+    // pl
     'pomoc',
     'pytanie',
+    // pt-BR
+    'ajuda',
+    'pergunta',
+    // ru
+    'помощь',
+    'вопрос',
+    // uk
+    'допомога',
+    'питання',
+    // zh-CN
+    '帮助',
+    '问题',
   ];
 }

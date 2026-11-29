@@ -32,14 +32,39 @@ export class ClipboardCheckIconComponent extends IconComponentBase {
   static readonly slug = 'clipboard-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'clipboard-check',
     'clipboard',
     'check',
     'done',
     'task',
-    'presse-papiers',
-    'portapapeles',
+    // ar
+    'حافظة',
+    // de
+    'zwischenablage',
+    // el
     'πρόχειρο',
+    // es-ES
+    'portapapeles',
+    // fr-FR
+    'presse-papiers',
+    // he
+    'לוח גזירים',
+    // hi
+    'क्लिपबोर्ड',
+    // is
+    'klippiborð',
+    // nl
+    'klembord',
+    // pl
     'schowek',
+    // pt-BR
+    'área de transferência',
+    // ru
+    'буфер обмена',
+    // uk
+    'буфер обміну',
+    // zh-CN
+    '剪贴板',
   ];
 }

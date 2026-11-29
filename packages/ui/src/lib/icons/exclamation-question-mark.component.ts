@@ -27,13 +27,39 @@ export class ExclamationQuestionMarkIconComponent extends IconComponentBase {
   static readonly slug = 'exclamation-question-mark';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'exclamation question mark',
     'interrobang',
     'interesting',
     'surprise',
     'chess',
-    'point d’exclamation et d’interrogation',
-    'signos de exclamación e interrogación',
+    // ar
+    'علامة تعجب واستفهام',
+    // de
+    'ausrufe- und fragezeichen',
+    // el
     'θαυμαστικό και ερωτηματικό',
+    // es-ES
+    'signos de exclamación e interrogación',
+    // fr-FR
+    'point d’exclamation et d’interrogation',
+    // he
+    'סימן קריאה ושאלה',
+    // hi
+    'विस्मय और प्रश्नचिह्न',
+    // is
+    'upphrópunar- og spurningarmerki',
+    // nl
+    'uitroep- en vraagteken',
+    // pl
+    'wykrzyknik i znak zapytania',
+    // pt-BR
+    'exclamação e interrogação',
+    // ru
+    'восклицательный и вопросительный знак',
+    // uk
+    'знак оклику і питання',
+    // zh-CN
+    '感叹问号',
   ];
 }

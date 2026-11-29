@@ -25,19 +25,53 @@ export class BracesIconComponent extends IconComponentBase {
   static readonly slug = 'braces';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'braces',
     'curly brackets',
     'code',
     'json',
     'object',
     'developer',
-    'accolades',
-    'objet',
-    'llaves',
-    'objeto',
+    // ar
+    'أقواس معقوفة',
+    'كائن',
+    // de
+    'geschweifte klammern',
+    'objekt',
+    // el
     'άγκιστρα',
     'αντικείμενο',
+    // es-ES
+    'llaves',
+    'objeto',
+    // fr-FR
+    'accolades',
+    'objet',
+    // he
+    'סוגריים מסולסלים',
+    'אובייקט',
+    // hi
+    'कोष्ठक',
+    'ऑब्जेक्ट',
+    // is
+    'slaufusvigar',
+    'hlutur',
+    // nl
+    'accolades',
+    'object',
+    // pl
     'nawiasy klamrowe',
     'obiekt',
+    // pt-BR
+    'chaves',
+    'objeto',
+    // ru
+    'фигурные скобки',
+    'объект',
+    // uk
+    'фігурні дужки',
+    // zh-CN
+    '花括号',
+    '对象',
   ];
 }

@@ -35,6 +35,7 @@ export class FolderPlusIconComponent extends IconComponentBase {
   static readonly slug = 'folder-plus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'folder-plus',
     'folder',
     'plus',
@@ -42,12 +43,47 @@ export class FolderPlusIconComponent extends IconComponentBase {
     'new',
     'create',
     'directory',
-    'dossier',
-    'nouveau',
-    'carpeta',
-    'nuevo',
+    // ar
+    'مجلد',
+    'جديد',
+    // de
+    'ordner',
+    'neu',
+    // el
     'φάκελος',
     'νέο',
+    // es-ES
+    'carpeta',
+    'nuevo',
+    // fr-FR
+    'dossier',
+    'nouveau',
+    // he
+    'תיקייה',
+    'חדשה',
+    // hi
+    'फ़ोल्डर',
+    'नया',
+    // is
+    'mappa',
+    'ný',
+    // nl
+    'map',
+    'nieuw',
+    // pl
+    'folder',
     'nowy',
+    // pt-BR
+    'pasta',
+    'nova',
+    // ru
+    'папка',
+    'новая',
+    // uk
+    'тека',
+    'нова',
+    // zh-CN
+    '文件夹',
+    '新建',
   ];
 }

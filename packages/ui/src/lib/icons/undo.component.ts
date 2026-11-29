@@ -25,13 +25,38 @@ export class UndoIconComponent extends IconComponentBase {
   static readonly slug = 'undo';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'undo',
     'back',
     'revert',
     'history',
-    'annuler',
-    'deshacer',
+    // ar
+    'تراجع',
+    // de
+    'rückgängig',
+    // el
     'αναίρεση',
+    // es-ES
+    'deshacer',
+    // fr-FR
+    'annuler',
+    // he
+    'ביטול',
+    // hi
+    'पूर्ववत करें',
+    // is
+    'afturkalla',
+    // nl
+    'ongedaan maken',
+    // pl
     'cofnij',
+    // pt-BR
+    'desfazer',
+    // ru
+    'отменить',
+    // uk
+    'скасувати',
+    // zh-CN
+    '撤销',
   ];
 }

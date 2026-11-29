@@ -35,19 +35,54 @@ export class BikeIconComponent extends IconComponentBase {
   static readonly slug = 'bike';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bike',
     'bicycle',
     'cycling',
     'cycle',
     'ride',
     'transport',
-    'vélo',
-    'bicyclette',
-    'bicicleta',
-    'ciclismo',
+    // ar
+    'دراجة',
+    'ركوب الدراجات',
+    // de
+    'fahrrad',
+    'radfahren',
+    // el
     'ποδήλατο',
     'ποδηλασία',
+    // es-ES
+    'bicicleta',
+    'ciclismo',
+    // fr-FR
+    'vélo',
+    'bicyclette',
+    // he
+    'אופניים',
+    'רכיבה',
+    // hi
+    'साइकिल',
+    'साइकिलिंग',
+    // is
+    'reiðhjól',
+    'hjólreiðar',
+    // nl
+    'fiets',
+    'fietsen',
+    // pl
     'rower',
     'kolarstwo',
+    // pt-BR
+    'bicicleta',
+    'ciclismo',
+    // ru
+    'велосипед',
+    'велоспорт',
+    // uk
+    'велосипед',
+    'велоспорт',
+    // zh-CN
+    '自行车',
+    '骑行',
   ];
 }

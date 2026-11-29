@@ -28,18 +28,53 @@ export class CloudSunIconComponent extends IconComponentBase {
   static readonly slug = 'cloud-sun';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloud-sun',
     'cloud',
     'sun',
     'weather',
     'partly cloudy',
-    'nuage',
-    'soleil',
-    'nube',
-    'sol',
+    // ar
+    'سحابة',
+    'شمس',
+    // de
+    'wolke',
+    'sonne',
+    // el
     'σύννεφο',
     'ήλιος',
+    // es-ES
+    'nube',
+    'sol',
+    // fr-FR
+    'nuage',
+    'soleil',
+    // he
+    'ענן',
+    'שמש',
+    // hi
+    'बादल',
+    'सूरज',
+    // is
+    'ský',
+    'sól',
+    // nl
+    'wolk',
+    'zon',
+    // pl
     'chmura',
     'słońce',
+    // pt-BR
+    'nuvem',
+    'sol',
+    // ru
+    'облако',
+    'солнце',
+    // uk
+    'хмара',
+    'сонце',
+    // zh-CN
+    '云',
+    '太阳',
   ];
 }

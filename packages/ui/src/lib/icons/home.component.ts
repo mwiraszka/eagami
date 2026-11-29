@@ -25,18 +25,53 @@ export class HomeIconComponent extends IconComponentBase {
   static readonly slug = 'home';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'home',
     'house',
     'main',
     'start',
     'dashboard',
-    'accueil',
-    'maison',
-    'inicio',
-    'casa',
+    // ar
+    'الرئيسية',
+    'منزل',
+    // de
+    'startseite',
+    'haus',
+    // el
     'αρχική',
     'σπίτι',
+    // es-ES
+    'inicio',
+    'casa',
+    // fr-FR
+    'accueil',
+    'maison',
+    // he
+    'דף הבית',
+    'בית',
+    // hi
+    'होम',
+    'घर',
+    // is
+    'heim',
+    'hús',
+    // nl
+    'startpagina',
+    'huis',
+    // pl
     'dom',
     'początek',
+    // pt-BR
+    'início',
+    'casa',
+    // ru
+    'главная',
+    'дом',
+    // uk
+    'головна',
+    'дім',
+    // zh-CN
+    '首页',
+    '家',
   ];
 }

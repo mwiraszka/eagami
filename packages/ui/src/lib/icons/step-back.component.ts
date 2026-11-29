@@ -25,15 +25,40 @@ export class StepBackIconComponent extends IconComponentBase {
   static readonly slug = 'step-back';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'step-back',
     'step',
     'frame',
     'previous',
     'back',
-    'image précédente',
-    'fotograma anterior',
-    'προηγούμενο καρέ',
-    'poprzednia klatka',
     'video',
+    // ar
+    'الإطار السابق',
+    // de
+    'vorheriges bild',
+    // el
+    'προηγούμενο καρέ',
+    // es-ES
+    'fotograma anterior',
+    // fr-FR
+    'image précédente',
+    // he
+    'הפריים הקודם',
+    // hi
+    'पिछला फ़्रेम',
+    // is
+    'fyrri rammi',
+    // nl
+    'vorig frame',
+    // pl
+    'poprzednia klatka',
+    // pt-BR
+    'quadro anterior',
+    // ru
+    'предыдущий кадр',
+    // uk
+    'попередній кадр',
+    // zh-CN
+    '上一帧',
   ];
 }

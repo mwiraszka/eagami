@@ -51,17 +51,54 @@ export class SoccerBallIconComponent extends IconComponentBase {
   static readonly slug = 'soccer-ball';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'soccer-ball',
     'soccer',
     'ball',
     'football',
     'sport',
-    'futbol',
-    'fútbol',
-    'pelota',
+    // ar
+    'كرة القدم',
+    'كرة',
+    // de
+    'fußball',
+    'ball',
+    // el
     'ποδόσφαιρο',
     'μπάλα',
+    // es-ES
+    'fútbol',
+    'pelota',
+    'futbol',
+    // fr-FR
+    'ballon',
+    'football',
+    // he
+    'כדורגל',
+    'כדור',
+    // hi
+    'फ़ुटबॉल',
+    'गेंद',
+    // is
+    'fótbolti',
+    'bolti',
+    // nl
+    'voetbal',
+    'bal',
+    // pl
     'piłka',
     'nożna',
+    // pt-BR
+    'futebol',
+    'bola',
+    // ru
+    'футбол',
+    "м'яч",
+    // uk
+    'футбол',
+    'мяч',
+    // zh-CN
+    '足球',
+    '球',
   ];
 }

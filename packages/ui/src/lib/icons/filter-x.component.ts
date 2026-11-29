@@ -26,14 +26,39 @@ export class FilterXIconComponent extends IconComponentBase {
   static readonly slug = 'filter-x';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'filter-x',
     'filter',
     'clear',
     'remove',
     'funnel',
-    'filtre',
-    'filtro',
+    // ar
+    'تصفية',
+    // de
+    'filter',
+    // el
     'φίλτρο',
+    // es-ES
+    'filtro',
+    // fr-FR
+    'filtre',
+    // he
+    'מסנן',
+    // hi
+    'फ़िल्टर',
+    // is
+    'sía',
+    // nl
+    'filter',
+    // pl
     'filtr',
+    // pt-BR
+    'filtro',
+    // ru
+    'фильтр',
+    // uk
+    'фільтр',
+    // zh-CN
+    '筛选',
   ];
 }

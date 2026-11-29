@@ -35,5 +35,53 @@ export class FigmaIconComponent extends IconComponentBase {
   static readonly slug = 'figma';
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['figma', 'design', 'ui', 'tool'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'figma',
+    'design',
+    'ui',
+    'tool',
+    // ar
+    'تصميم',
+    'أداة',
+    // de
+    'design',
+    'werkzeug',
+    // el
+    'σχεδιασμός',
+    'εργαλείο',
+    // es-ES
+    'diseño',
+    'herramienta',
+    // fr-FR
+    'design',
+    'outil',
+    // he
+    'עיצוב',
+    'כלי',
+    // hi
+    'डिज़ाइन',
+    'टूल',
+    // is
+    'hönnun',
+    'verkfæri',
+    // nl
+    'ontwerp',
+    'tool',
+    // pl
+    'projektowanie',
+    'narzędzie',
+    // pt-BR
+    'design',
+    'ferramenta',
+    // ru
+    'дизайн',
+    'инструмент',
+    // uk
+    'дизайн',
+    'інструмент',
+    // zh-CN
+    '设计',
+    '工具',
+  ];
 }

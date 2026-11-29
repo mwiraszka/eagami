@@ -42,10 +42,53 @@ export class LinkedinIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'linkedin',
     'social',
     'network',
     'professional',
     'job',
+    // ar
+    'شبكة مهنية',
+    'وظيفة',
+    // de
+    'berufliches netzwerk',
+    'job',
+    // el
+    'επαγγελματικό δίκτυο',
+    'εργασία',
+    // es-ES
+    'red profesional',
+    'empleo',
+    // fr-FR
+    'réseau professionnel',
+    'emploi',
+    // he
+    'רשת מקצועית',
+    'עבודה',
+    // hi
+    'पेशेवर नेटवर्क',
+    'नौकरी',
+    // is
+    'atvinnunet',
+    'starf',
+    // nl
+    'professioneel netwerk',
+    'baan',
+    // pl
+    'sieć zawodowa',
+    'praca',
+    // pt-BR
+    'rede profissional',
+    'emprego',
+    // ru
+    'профессиональная сеть',
+    'работа',
+    // uk
+    'професійна мережа',
+    'робота',
+    // zh-CN
+    '职业社交',
+    '工作',
   ];
 }

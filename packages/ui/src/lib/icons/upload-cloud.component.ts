@@ -31,19 +31,54 @@ export class UploadCloudIconComponent extends IconComponentBase {
   static readonly slug = 'upload-cloud';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'upload-cloud',
     'upload',
     'cloud',
     'send',
     'sync',
     'backup',
-    'téléverser',
-    'nuage',
-    'subir',
-    'nube',
+    // ar
+    'رفع',
+    'سحابة',
+    // de
+    'hochladen',
+    'wolke',
+    // el
     'μεταφόρτωση',
     'σύννεφο',
+    // es-ES
+    'subir',
+    'nube',
+    // fr-FR
+    'téléverser',
+    'nuage',
+    // he
+    'העלאה',
+    'ענן',
+    // hi
+    'अपलोड',
+    'बादल',
+    // is
+    'upphal',
+    'ský',
+    // nl
+    'uploaden',
+    'wolk',
+    // pl
     'prześlij',
     'chmura',
+    // pt-BR
+    'enviar',
+    'nuvem',
+    // ru
+    'выгрузка',
+    'облако',
+    // uk
+    'вивантаження',
+    'хмара',
+    // zh-CN
+    '上传',
+    '云',
   ];
 }

@@ -25,18 +25,53 @@ export class HeartIconComponent extends IconComponentBase {
   static readonly slug = 'heart';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'heart',
     'love',
     'like',
     'favorite',
     'romance',
-    'cœur',
-    'amour',
-    'corazón',
-    'amor',
+    // ar
+    'قلب',
+    'حب',
+    // de
+    'herz',
+    'liebe',
+    // el
     'καρδιά',
     'αγάπη',
+    // es-ES
+    'corazón',
+    'amor',
+    // fr-FR
+    'cœur',
+    'amour',
+    // he
+    'לב',
+    'אהבה',
+    // hi
+    'दिल',
+    'प्यार',
+    // is
+    'hjarta',
+    'ást',
+    // nl
+    'hart',
+    'liefde',
+    // pl
     'serce',
     'miłość',
+    // pt-BR
+    'coração',
+    'amor',
+    // ru
+    'сердце',
+    'любовь',
+    // uk
+    'серце',
+    'любов',
+    // zh-CN
+    '心',
+    '爱',
   ];
 }

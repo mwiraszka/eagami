@@ -31,17 +31,52 @@ export class UnlockIconComponent extends IconComponentBase {
   static readonly slug = 'unlock';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'unlock',
     'open',
     'security',
     'access',
     'password',
-    'déverrouiller',
-    'desbloquear',
-    'abierto',
+    // ar
+    'فتح القفل',
+    'فتح',
+    // de
+    'entsperren',
+    'öffnen',
+    // el
     'ξεκλείδωμα',
     'άνοιγμα',
+    // es-ES
+    'desbloquear',
+    'abierto',
+    // fr-FR
+    'déverrouiller',
+    // he
+    'ביטול נעילה',
+    'פתיחה',
+    // hi
+    'अनलॉक',
+    'खोलें',
+    // is
+    'aflæsa',
+    'opna',
+    // nl
+    'ontgrendelen',
+    'openen',
+    // pl
     'odblokuj',
     'otwórz',
+    // pt-BR
+    'desbloquear',
+    'abrir',
+    // ru
+    'разблокировать',
+    'открыть',
+    // uk
+    'розблокувати',
+    'відкрити',
+    // zh-CN
+    '解锁',
+    '打开',
   ];
 }

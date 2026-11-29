@@ -43,17 +43,52 @@ export class AlignRightIconComponent extends IconComponentBase {
   static readonly slug = 'align-right';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'align-right',
     'align',
     'right',
     'text',
     'format',
     'paragraph',
-    'droite',
-    'derecha',
+    // ar
+    'يمين',
+    'محاذاة',
+    // de
+    'rechts',
+    'ausrichtung',
+    // el
     'δεξιά',
     'στοίχιση',
+    // es-ES
+    'derecha',
+    // fr-FR
+    'droite',
+    // he
+    'ימין',
+    'יישור',
+    // hi
+    'दाएँ',
+    'संरेखण',
+    // is
+    'hægri',
+    'jöfnun',
+    // nl
+    'rechts',
+    'uitlijnen',
+    // pl
     'prawo',
     'wyrównaj',
+    // pt-BR
+    'direita',
+    'alinhar',
+    // ru
+    'справа',
+    'выравнивание',
+    // uk
+    'праворуч',
+    'вирівнювання',
+    // zh-CN
+    '右',
+    '对齐',
   ];
 }

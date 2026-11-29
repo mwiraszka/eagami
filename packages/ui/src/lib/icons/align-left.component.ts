@@ -43,17 +43,52 @@ export class AlignLeftIconComponent extends IconComponentBase {
   static readonly slug = 'align-left';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'align-left',
     'align',
     'left',
     'text',
     'format',
     'paragraph',
-    'gauche',
-    'izquierda',
+    // ar
+    'يسار',
+    'محاذاة',
+    // de
+    'links',
+    'ausrichtung',
+    // el
     'αριστερά',
     'στοίχιση',
+    // es-ES
+    'izquierda',
+    // fr-FR
+    'gauche',
+    // he
+    'שמאל',
+    'יישור',
+    // hi
+    'बाएँ',
+    'संरेखण',
+    // is
+    'vinstri',
+    'jöfnun',
+    // nl
+    'links',
+    'uitlijnen',
+    // pl
     'lewo',
     'wyrównaj',
+    // pt-BR
+    'esquerda',
+    'alinhar',
+    // ru
+    'слева',
+    'выравнивание',
+    // uk
+    'ліворуч',
+    'вирівнювання',
+    // zh-CN
+    '左',
+    '对齐',
   ];
 }

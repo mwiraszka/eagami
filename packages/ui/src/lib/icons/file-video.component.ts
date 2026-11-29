@@ -26,14 +26,39 @@ export class FileVideoIconComponent extends IconComponentBase {
   static readonly slug = 'file-video';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file video',
     'movie file',
     'clip',
     'mp4',
     'mov',
-    'fichier vidéo',
-    'archivo de vídeo',
+    // ar
+    'ملف فيديو',
+    // de
+    'videodatei',
+    // el
     'αρχείο βίντεο',
+    // es-ES
+    'archivo de vídeo',
+    // fr-FR
+    'fichier vidéo',
+    // he
+    'קובץ וידאו',
+    // hi
+    'वीडियो फ़ाइल',
+    // is
+    'myndskeiðsskrá',
+    // nl
+    'videobestand',
+    // pl
     'plik wideo',
+    // pt-BR
+    'arquivo de vídeo',
+    // ru
+    'видеофайл',
+    // uk
+    'відеофайл',
+    // zh-CN
+    '视频文件',
   ];
 }

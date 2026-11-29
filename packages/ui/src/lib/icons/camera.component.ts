@@ -30,17 +30,52 @@ export class CameraIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static override readonly defaultStrokeWidth = 1.5;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'camera',
     'photo',
     'photography',
     'picture',
     'snapshot',
-    'appareil photo',
-    'cámara',
+    // ar
+    'كاميرا',
+    'صورة',
+    // de
+    'kamera',
     'foto',
+    // el
     'κάμερα',
     'φωτογραφία',
+    // es-ES
+    'cámara',
+    'foto',
+    // fr-FR
+    'appareil photo',
+    // he
+    'מצלמה',
+    'תמונה',
+    // hi
+    'कैमरा',
+    'फ़ोटो',
+    // is
+    'myndavél',
+    'ljósmynd',
+    // nl
+    'camera',
+    'foto',
+    // pl
     'aparat',
     'zdjęcie',
+    // pt-BR
+    'câmera',
+    'foto',
+    // ru
+    'камера',
+    'фото',
+    // uk
+    'камера',
+    'фото',
+    // zh-CN
+    '相机',
+    '照片',
   ];
 }

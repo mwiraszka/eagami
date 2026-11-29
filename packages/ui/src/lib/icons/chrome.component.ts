@@ -47,13 +47,38 @@ export class ChromeIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'chrome',
     'browser',
     'google',
     'web',
-    'navigateur',
-    'navegador',
+    // ar
+    'متصفح',
+    // de
+    'browser',
+    // el
     'περιηγητής',
+    // es-ES
+    'navegador',
+    // fr-FR
+    'navigateur',
+    // he
+    'דפדפן',
+    // hi
+    'ब्राउज़र',
+    // is
+    'vafri',
+    // nl
+    'browser',
+    // pl
     'przeglądarka',
+    // pt-BR
+    'navegador',
+    // ru
+    'браузер',
+    // uk
+    'браузер',
+    // zh-CN
+    '浏览器',
   ];
 }

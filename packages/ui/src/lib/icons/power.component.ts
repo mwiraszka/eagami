@@ -29,18 +29,53 @@ export class PowerIconComponent extends IconComponentBase {
   static readonly slug = 'power';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'power',
     'on',
     'off',
     'shutdown',
     'energy',
     'switch',
-    'alimentation',
-    'encender',
-    'apagar',
+    // ar
+    'طاقة',
+    'تشغيل',
+    // de
+    'strom',
+    'energie',
+    // el
     'τροφοδοσία',
     'ενέργεια',
+    // es-ES
+    'encender',
+    'apagar',
+    // fr-FR
+    'alimentation',
+    // he
+    'הפעלה',
+    'אנרגיה',
+    // hi
+    'पावर',
+    'ऊर्जा',
+    // is
+    'afl',
+    'orka',
+    // nl
+    'stroom',
+    'energie',
+    // pl
     'zasilanie',
     'włącz',
+    // pt-BR
+    'energia',
+    'ligar',
+    // ru
+    'питание',
+    'энергия',
+    // uk
+    'живлення',
+    'енергія',
+    // zh-CN
+    '电源',
+    '能量',
   ];
 }

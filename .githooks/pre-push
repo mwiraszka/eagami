@@ -56,17 +56,18 @@ fi
 [ "$date_fail" -eq 0 ] || exit 1
 
 # Wording of the entry the release workflow will publish, the property order of
-# any stylesheet line this branch adds, and the Angular APIs the library keeps
-# out. All mirror ui-ci.yml so a push cannot fail CI on something a script can
-# decide here in a second.
+# any stylesheet line this branch adds, the Angular APIs the library keeps out,
+# and the icon tags every locale needs. All mirror ui-ci.yml so a push cannot
+# fail CI on something a script can decide here in a second.
 format_fail=0
 node packages/ui/scripts/check-changelog-format.mjs packages/ui/CHANGELOG.md >/dev/null || format_fail=1
 node packages/ui/scripts/check-changelog-format.mjs apps/website/CHANGELOG.md >/dev/null || format_fail=1
 node packages/ui/scripts/check-css-property-order.mjs --since=origin/main >/dev/null || format_fail=1
 node packages/ui/scripts/check-angular-apis.mjs >/dev/null || format_fail=1
+node packages/ui/scripts/check-icon-tags.mjs >/dev/null || format_fail=1
 if [ "$format_fail" -ne 0 ]; then
   echo "pre-push: convention checks failed; rerun for detail:" >&2
-  echo "    pnpm ui check-changelog && pnpm ui check-css-order && pnpm ui check-angular-apis" >&2
+  echo "    pnpm ui check-changelog && pnpm ui check-css-order && pnpm ui check-angular-apis && pnpm ui check-icon-tags" >&2
   exit 1
 fi
 

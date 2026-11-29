@@ -29,21 +29,67 @@ export class ThirdPlaceMedalIconComponent extends IconComponentBase {
   static readonly slug = 'third-place-medal';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'medal',
     'third place',
     'bronze',
     'rank',
     'podium',
     'award',
-    'médaille',
-    'troisième place',
-    'medalla',
-    'bronce',
-    'tercer lugar',
+    // ar
+    'ميدالية',
+    'برونزية',
+    'المركز الثالث',
+    // de
+    'medaille',
+    'bronze',
+    'dritter platz',
+    // el
     'μετάλλιο',
     'χάλκινο',
     'τρίτη θέση',
+    // es-ES
+    'medalla',
+    'bronce',
+    'tercer lugar',
+    // fr-FR
+    'médaille',
+    'troisième place',
+    // he
+    'מדליה',
+    'ארד',
+    'מקום שלישי',
+    // hi
+    'पदक',
+    'कांस्य',
+    'तीसरा स्थान',
+    // is
+    'medalía',
+    'brons',
+    'þriðja sæti',
+    // nl
+    'medaille',
+    'brons',
+    'derde plaats',
+    // pl
+    'medal',
     'brąz',
     'trzecie miejsce',
+    // pt-BR
+    'medalha',
+    'bronze',
+    'terceiro lugar',
+    // ru
+    'медаль',
+    'бронза',
+    'третье место',
+    // uk
+    'медаль',
+    'бронза',
+    'третє місце',
+    // zh-CN
+    '奖牌',
+    '铜牌',
+    '第三名',
   ];
 }

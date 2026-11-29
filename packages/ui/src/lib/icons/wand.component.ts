@@ -32,14 +32,39 @@ export class WandIconComponent extends IconComponentBase {
   static readonly slug = 'wand';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'wand',
     'magic',
     'wizard',
     'spell',
-    'baguette',
+    // ar
+    'عصا سحرية',
+    // de
+    'zauberstab',
+    // el
+    'ραβδί',
+    // es-ES
     'varita',
     'magia',
-    'ραβδί',
+    // fr-FR
+    'baguette',
+    // he
+    'שרביט',
+    // hi
+    'जादू की छड़ी',
+    // is
+    'töfrasproti',
+    // nl
+    'toverstaf',
+    // pl
     'różdżka',
+    // pt-BR
+    'varinha mágica',
+    // ru
+    'волшебная палочка',
+    // uk
+    'чарівна паличка',
+    // zh-CN
+    '魔杖',
   ];
 }

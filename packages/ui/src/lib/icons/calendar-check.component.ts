@@ -28,14 +28,39 @@ export class CalendarCheckIconComponent extends IconComponentBase {
   static readonly slug = 'calendar-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'calendar-check',
     'calendar',
     'check',
     'event',
     'scheduled',
-    'calendrier',
-    'calendario',
+    // ar
+    'تقويم',
+    // de
+    'kalender',
+    // el
     'ημερολόγιο',
+    // es-ES
+    'calendario',
+    // fr-FR
+    'calendrier',
+    // he
+    'לוח שנה',
+    // hi
+    'कैलेंडर',
+    // is
+    'dagatal',
+    // nl
+    'kalender',
+    // pl
     'kalendarz',
+    // pt-BR
+    'calendário',
+    // ru
+    'календарь',
+    // uk
+    'календар',
+    // zh-CN
+    '日历',
   ];
 }

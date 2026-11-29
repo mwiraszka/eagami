@@ -28,19 +28,54 @@ export class LandmarkIconComponent extends IconComponentBase {
   static readonly slug = 'landmark';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'landmark',
     'bank',
     'institution',
     'government',
     'museum',
     'courthouse',
-    'banque',
-    'bâtiment public',
-    'banco',
-    'institución',
+    // ar
+    'بنك',
+    'مؤسسة',
+    // de
+    'bank',
+    'institution',
+    // el
     'τράπεζα',
     'ίδρυμα',
+    // es-ES
+    'banco',
+    'institución',
+    // fr-FR
+    'banque',
+    'bâtiment public',
+    // he
+    'בנק',
+    'מוסד',
+    // hi
+    'बैंक',
+    'संस्था',
+    // is
+    'banki',
+    'stofnun',
+    // nl
+    'bank',
+    'instelling',
+    // pl
     'instytucja',
     'urząd',
+    // pt-BR
+    'banco',
+    'instituição',
+    // ru
+    'банк',
+    'учреждение',
+    // uk
+    'банк',
+    'установа',
+    // zh-CN
+    '银行',
+    '机构',
   ];
 }

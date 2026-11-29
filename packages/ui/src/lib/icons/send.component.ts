@@ -29,16 +29,41 @@ export class SendIconComponent extends IconComponentBase {
   static readonly slug = 'send';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'send',
     'submit',
     'message',
     'plane',
     'mail',
-    'envoyer',
-    'enviar',
+    // ar
+    'إرسال',
+    // de
+    'senden',
+    // el
     'αποστολή',
     'στείλε',
+    // es-ES
+    'enviar',
+    // fr-FR
+    'envoyer',
+    // he
+    'שליחה',
+    // hi
+    'भेजें',
+    // is
+    'senda',
+    // nl
+    'versturen',
+    // pl
     'wyślij',
     'nadaj',
+    // pt-BR
+    'enviar',
+    // ru
+    'отправить',
+    // uk
+    'надіслати',
+    // zh-CN
+    '发送',
   ];
 }

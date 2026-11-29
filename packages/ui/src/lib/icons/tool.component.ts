@@ -25,18 +25,53 @@ export class ToolIconComponent extends IconComponentBase {
   static readonly slug = 'tool';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'tool',
     'wrench',
     'fix',
     'repair',
     'settings',
-    'outil',
-    'clé',
-    'herramienta',
-    'llave',
+    // ar
+    'أداة',
+    'مفتاح ربط',
+    // de
+    'werkzeug',
+    'schraubenschlüssel',
+    // el
     'εργαλείο',
     'κλειδί',
+    // es-ES
+    'herramienta',
+    'llave',
+    // fr-FR
+    'outil',
+    'clé',
+    // he
+    'כלי',
+    'מפתח ברגים',
+    // hi
+    'औज़ार',
+    'रिंच',
+    // is
+    'verkfæri',
+    'skiptilykill',
+    // nl
+    'gereedschap',
+    'moersleutel',
+    // pl
     'narzędzie',
     'klucz',
+    // pt-BR
+    'ferramenta',
+    'chave inglesa',
+    // ru
+    'инструмент',
+    'ключ',
+    // uk
+    'інструмент',
+    'ключ',
+    // zh-CN
+    '工具',
+    '扳手',
   ];
 }

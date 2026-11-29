@@ -29,19 +29,54 @@ export class SettingsIconComponent extends IconComponentBase {
   static readonly slug = 'settings';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'settings',
     'gear',
     'cog',
     'preferences',
     'config',
     'options',
-    'paramètres',
-    'réglages',
-    'ajustes',
-    'configuración',
+    // ar
+    'إعدادات',
+    'خيارات',
+    // de
+    'einstellungen',
+    'optionen',
+    // el
     'ρυθμίσεις',
     'παράμετροι',
+    // es-ES
+    'ajustes',
+    'configuración',
+    // fr-FR
+    'paramètres',
+    'réglages',
+    // he
+    'הגדרות',
+    'העדפות',
+    // hi
+    'सेटिंग्स',
+    'विकल्प',
+    // is
+    'stillingar',
+    'valkostir',
+    // nl
+    'instellingen',
+    'opties',
+    // pl
     'ustawienia',
     'opcje',
+    // pt-BR
+    'configurações',
+    'opções',
+    // ru
+    'настройки',
+    'параметры',
+    // uk
+    'налаштування',
+    'параметри',
+    // zh-CN
+    '设置',
+    '选项',
   ];
 }

@@ -28,19 +28,54 @@ export class MapPinIconComponent extends IconComponentBase {
   static readonly slug = 'map-pin';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'map-pin',
     'map',
     'pin',
     'location',
     'marker',
     'place',
-    'épingle',
-    'marqueur',
-    'ubicación',
-    'marcador',
+    // ar
+    'دبوس',
+    'موقع',
+    // de
+    'stecknadel',
+    'standort',
+    // el
     'καρφίτσα',
     'τοποθεσία',
+    // es-ES
+    'ubicación',
+    'marcador',
+    // fr-FR
+    'épingle',
+    'marqueur',
+    // he
+    'נעץ',
+    'מיקום',
+    // hi
+    'पिन',
+    'स्थान',
+    // is
+    'pinni',
+    'staðsetning',
+    // nl
+    'speld',
+    'locatie',
+    // pl
     'pinezka',
     'lokalizacja',
+    // pt-BR
+    'alfinete',
+    'localização',
+    // ru
+    'метка',
+    'местоположение',
+    // uk
+    'мітка',
+    'місцезнаходження',
+    // zh-CN
+    '图钉',
+    '位置',
   ];
 }

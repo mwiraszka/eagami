@@ -25,19 +25,54 @@ export class TableIconComponent extends IconComponentBase {
   static readonly slug = 'table';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'table',
     'grid',
     'data',
     'spreadsheet',
     'rows',
     'columns',
-    'tableau',
-    'grille',
-    'tabla',
-    'cuadrícula',
+    // ar
+    'جدول',
+    'شبكة',
+    // de
+    'tabelle',
+    'raster',
+    // el
     'πίνακας',
     'πλέγμα',
+    // es-ES
+    'tabla',
+    'cuadrícula',
+    // fr-FR
+    'tableau',
+    'grille',
+    // he
+    'טבלה',
+    'רשת',
+    // hi
+    'तालिका',
+    'ग्रिड',
+    // is
+    'tafla',
+    'net',
+    // nl
+    'tabel',
+    'raster',
+    // pl
     'tabela',
     'siatka',
+    // pt-BR
+    'tabela',
+    'grade',
+    // ru
+    'таблица',
+    'сетка',
+    // uk
+    'таблиця',
+    'сітка',
+    // zh-CN
+    '表格',
+    '网格',
   ];
 }

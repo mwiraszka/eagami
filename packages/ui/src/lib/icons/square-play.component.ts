@@ -30,15 +30,40 @@ export class SquarePlayIconComponent extends IconComponentBase {
   static readonly slug = 'square-play';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'square-play',
     'play',
     'square',
     'video',
     'thumbnail',
-    'lecture',
-    'reproducir',
-    'αναπαραγωγή',
-    'odtwórz',
     'media',
+    // ar
+    'تشغيل',
+    // de
+    'wiedergabe',
+    // el
+    'αναπαραγωγή',
+    // es-ES
+    'reproducir',
+    // fr-FR
+    'lecture',
+    // he
+    'הפעלה',
+    // hi
+    'चलाएँ',
+    // is
+    'spila',
+    // nl
+    'afspelen',
+    // pl
+    'odtwórz',
+    // pt-BR
+    'reproduzir',
+    // ru
+    'воспроизведение',
+    // uk
+    'відтворення',
+    // zh-CN
+    '播放',
   ];
 }

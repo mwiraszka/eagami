@@ -35,17 +35,52 @@ export class SmartphoneIconComponent extends IconComponentBase {
   static readonly slug = 'smartphone';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'smartphone',
     'phone',
     'mobile',
     'device',
     'cell',
-    'téléphone',
-    'móvil',
-    'celular',
+    // ar
+    'هاتف ذكي',
+    'جهاز',
+    // de
+    'smartphone',
+    'gerät',
+    // el
     'κινητό',
     'συσκευή',
+    // es-ES
+    'móvil',
+    'celular',
+    // fr-FR
+    'téléphone',
+    // he
+    'סמארטפון',
+    'מכשיר',
+    // hi
+    'स्मार्टफ़ोन',
+    'डिवाइस',
+    // is
+    'snjallsími',
+    'tæki',
+    // nl
+    'smartphone',
+    'apparaat',
+    // pl
     'smartfon',
     'komórka',
+    // pt-BR
+    'celular',
+    'dispositivo',
+    // ru
+    'смартфон',
+    'устройство',
+    // uk
+    'смартфон',
+    'пристрій',
+    // zh-CN
+    '手机',
+    '设备',
   ];
 }

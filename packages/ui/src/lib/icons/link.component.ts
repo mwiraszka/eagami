@@ -25,18 +25,53 @@ export class LinkIconComponent extends IconComponentBase {
   static readonly slug = 'link';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'link',
     'chain',
     'url',
     'connect',
     'hyperlink',
-    'lien',
-    'chaîne',
-    'enlace',
-    'cadena',
+    // ar
+    'رابط',
+    'سلسلة',
+    // de
+    'link',
+    'kette',
+    // el
     'σύνδεσμος',
     'αλυσίδα',
+    // es-ES
+    'enlace',
+    'cadena',
+    // fr-FR
+    'lien',
+    'chaîne',
+    // he
+    'קישור',
+    'שרשרת',
+    // hi
+    'लिंक',
+    'चेन',
+    // is
+    'tengill',
+    'keðja',
+    // nl
+    'link',
+    'ketting',
+    // pl
     'link',
     'połączenie',
+    // pt-BR
+    'link',
+    'corrente',
+    // ru
+    'ссылка',
+    'цепь',
+    // uk
+    'посилання',
+    'ланцюг',
+    // zh-CN
+    '链接',
+    '链条',
   ];
 }

@@ -25,18 +25,54 @@ export class PieChartIconComponent extends IconComponentBase {
   static readonly slug = 'pie-chart';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pie-chart',
     'pie',
     'chart',
     'graph',
     'statistics',
     'analytics',
-    'circulaire',
-    'gráfico',
-    'circular',
+    // ar
+    'رسم بياني',
+    'دائري',
+    // de
+    'diagramm',
+    'kreisdiagramm',
+    // el
     'γράφημα',
     'πίτα',
+    // es-ES
+    'gráfico',
+    'circular',
+    // fr-FR
+    'circulaire',
+    'graphique',
+    // he
+    'תרשים',
+    'עוגה',
+    // hi
+    'चार्ट',
+    'पाई',
+    // is
+    'graf',
+    'kökurit',
+    // nl
+    'grafiek',
+    'cirkeldiagram',
+    // pl
     'wykres',
     'kołowy',
+    // pt-BR
+    'gráfico',
+    'pizza',
+    // ru
+    'диаграмма',
+    'круговая',
+    // uk
+    'діаграма',
+    'кругова',
+    // zh-CN
+    '图表',
+    '饼图',
   ];
 }

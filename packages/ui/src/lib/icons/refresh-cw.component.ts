@@ -26,6 +26,7 @@ export class RefreshCwIconComponent extends IconComponentBase {
   static readonly slug = 'refresh-cw';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'refresh-cw',
     'refresh',
     'cw',
@@ -33,11 +34,35 @@ export class RefreshCwIconComponent extends IconComponentBase {
     'sync',
     'update',
     'rotate',
-    'actualiser',
+    // ar
+    'تحديث',
+    // de
+    'aktualisieren',
+    // el
+    'ανανέωση',
+    // es-ES
     'actualizar',
     'recargar',
-    'ανανέωση',
+    // fr-FR
+    'actualiser',
+    // he
+    'רענון',
+    // hi
+    'रीफ़्रेश',
+    // is
+    'endurnýja',
+    // nl
+    'vernieuwen',
+    // pl
     'odśwież',
     'załaduj',
+    // pt-BR
+    'atualizar',
+    // ru
+    'обновить',
+    // uk
+    'оновити',
+    // zh-CN
+    '刷新',
   ];
 }

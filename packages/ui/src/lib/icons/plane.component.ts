@@ -25,18 +25,53 @@ export class PlaneIconComponent extends IconComponentBase {
   static readonly slug = 'plane';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'plane',
     'airplane',
     'flight',
     'travel',
     'airport',
-    'avion',
-    'vol',
-    'avión',
-    'vuelo',
+    // ar
+    'طائرة',
+    'رحلة',
+    // de
+    'flugzeug',
+    'flug',
+    // el
     'αεροπλάνο',
     'πτήση',
+    // es-ES
+    'avión',
+    'vuelo',
+    // fr-FR
+    'avion',
+    'vol',
+    // he
+    'מטוס',
+    'טיסה',
+    // hi
+    'हवाई जहाज़',
+    'उड़ान',
+    // is
+    'flugvél',
+    'flug',
+    // nl
+    'vliegtuig',
+    'vlucht',
+    // pl
     'samolot',
     'lot',
+    // pt-BR
+    'avião',
+    'voo',
+    // ru
+    'самолет',
+    'полет',
+    // uk
+    'літак',
+    'політ',
+    // zh-CN
+    '飞机',
+    '航班',
   ];
 }

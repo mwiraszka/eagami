@@ -28,17 +28,53 @@ export class ListOrderedIconComponent extends IconComponentBase {
   static readonly slug = 'list-ordered';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'list-ordered',
     'list',
     'numbered',
     'ordered',
     'format',
+    // ar
+    'قائمة',
+    'مرقمة',
+    // de
     'liste',
-    'numérotée',
-    'lista',
-    'numerada',
+    'nummeriert',
+    // el
     'λίστα',
     'αριθμημένη',
+    // es-ES
+    'lista',
+    'numerada',
+    // fr-FR
+    'liste',
+    'numérotée',
+    // he
+    'רשימה',
+    'ממוספרת',
+    // hi
+    'सूची',
+    'क्रमांकित',
+    // is
+    'listi',
+    'númeraður',
+    // nl
+    'lijst',
+    'genummerd',
+    // pl
+    'lista',
     'numerowana',
+    // pt-BR
+    'lista',
+    'numerada',
+    // ru
+    'список',
+    'нумерованный',
+    // uk
+    'список',
+    'нумерований',
+    // zh-CN
+    '列表',
+    '编号',
   ];
 }

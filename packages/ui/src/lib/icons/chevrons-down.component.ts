@@ -25,15 +25,40 @@ export class ChevronsDownIconComponent extends IconComponentBase {
   static readonly slug = 'chevrons-down';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'chevrons-down',
     'chevrons',
     'down',
     'arrow',
     'expand',
     'double',
-    'bas',
-    'abajo',
+    // ar
+    'أسفل',
+    // de
+    'unten',
+    // el
     'κάτω',
+    // es-ES
+    'abajo',
+    // fr-FR
+    'bas',
+    // he
+    'למטה',
+    // hi
+    'नीचे',
+    // is
+    'niður',
+    // nl
+    'omlaag',
+    // pl
     'dół',
+    // pt-BR
+    'baixo',
+    // ru
+    'вниз',
+    // uk
+    'вниз',
+    // zh-CN
+    '向下',
   ];
 }

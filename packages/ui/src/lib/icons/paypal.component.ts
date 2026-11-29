@@ -28,9 +28,52 @@ export class PaypalIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'paypal',
     'payment',
     'money',
     'checkout',
+    // ar
+    'دفع',
+    'مال',
+    // de
+    'zahlung',
+    'geld',
+    // el
+    'πληρωμή',
+    'χρήματα',
+    // es-ES
+    'pago',
+    'dinero',
+    // fr-FR
+    'paiement',
+    'argent',
+    // he
+    'תשלום',
+    'כסף',
+    // hi
+    'भुगतान',
+    'पैसा',
+    // is
+    'greiðsla',
+    'peningar',
+    // nl
+    'betaling',
+    'geld',
+    // pl
+    'płatność',
+    'pieniądze',
+    // pt-BR
+    'pagamento',
+    'dinheiro',
+    // ru
+    'оплата',
+    'деньги',
+    // uk
+    'оплата',
+    'гроші',
+    // zh-CN
+    '支付',
+    '钱',
   ];
 }

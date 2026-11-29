@@ -26,14 +26,39 @@ export class WalletIconComponent extends IconComponentBase {
   static readonly slug = 'wallet';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'wallet',
     'money',
     'payment',
     'cash',
     'finance',
-    'portefeuille',
-    'cartera',
+    // ar
+    'محفظة',
+    // de
+    'geldbörse',
+    // el
     'πορτοφόλι',
+    // es-ES
+    'cartera',
+    // fr-FR
+    'portefeuille',
+    // he
+    'ארנק',
+    // hi
+    'बटुआ',
+    // is
+    'veski',
+    // nl
+    'portemonnee',
+    // pl
     'portfel',
+    // pt-BR
+    'carteira',
+    // ru
+    'кошелек',
+    // uk
+    'гаманець',
+    // zh-CN
+    '钱包',
   ];
 }

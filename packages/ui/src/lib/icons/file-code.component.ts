@@ -27,18 +27,53 @@ export class FileCodeIconComponent extends IconComponentBase {
   static readonly slug = 'file-code';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file-code',
     'file',
     'code',
     'source',
     'script',
-    'document',
-    'fichier',
-    'archivo',
-    'código',
+    // ar
+    'ملف',
+    'كود',
+    // de
+    'datei',
+    'code',
+    // el
     'αρχείο',
     'κώδικας',
+    // es-ES
+    'archivo',
+    'código',
+    // fr-FR
+    'document',
+    'fichier',
+    // he
+    'קובץ',
+    'קוד',
+    // hi
+    'फ़ाइल',
+    'कोड',
+    // is
+    'skrá',
+    'kóði',
+    // nl
+    'bestand',
+    'code',
+    // pl
     'plik',
     'kod',
+    // pt-BR
+    'arquivo',
+    'código',
+    // ru
+    'файл',
+    'код',
+    // uk
+    'файл',
+    'код',
+    // zh-CN
+    '文件',
+    '代码',
   ];
 }

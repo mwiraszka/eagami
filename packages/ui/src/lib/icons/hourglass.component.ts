@@ -27,19 +27,54 @@ export class HourglassIconComponent extends IconComponentBase {
   static readonly slug = 'hourglass';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'hourglass',
     'time',
     'wait',
     'pending',
     'loading',
     'timer',
-    'sablier',
-    'attente',
-    'reloj de arena',
-    'espera',
+    // ar
+    'ساعة رملية',
+    'انتظار',
+    // de
+    'sanduhr',
+    'warten',
+    // el
     'κλεψύδρα',
     'αναμονή',
+    // es-ES
+    'reloj de arena',
+    'espera',
+    // fr-FR
+    'sablier',
+    'attente',
+    // he
+    'שעון חול',
+    'המתנה',
+    // hi
+    'रेतघड़ी',
+    'प्रतीक्षा',
+    // is
+    'stundaglas',
+    'bið',
+    // nl
+    'zandloper',
+    'wachten',
+    // pl
     'klepsydra',
     'oczekiwanie',
+    // pt-BR
+    'ampulheta',
+    'espera',
+    // ru
+    'песочные часы',
+    'ожидание',
+    // uk
+    'пісочний годинник',
+    'очікування',
+    // zh-CN
+    '沙漏',
+    '等待',
   ];
 }

@@ -30,6 +30,7 @@ export class LogInIconComponent extends IconComponentBase {
   static readonly slug = 'log-in';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'log-in',
     'log',
     'in',
@@ -37,12 +38,46 @@ export class LogInIconComponent extends IconComponentBase {
     'sign in',
     'enter',
     'access',
-    'connexion',
-    'iniciar sesión',
-    'entrar',
+    // ar
+    'تسجيل الدخول',
+    'دخول',
+    // de
+    'anmelden',
+    'einloggen',
+    // el
     'σύνδεση',
     'είσοδος',
+    // es-ES
+    'iniciar sesión',
+    'entrar',
+    // fr-FR
+    'connexion',
+    // he
+    'התחברות',
+    'כניסה',
+    // hi
+    'लॉग इन',
+    'प्रवेश',
+    // is
+    'innskráning',
+    'skrá inn',
+    // nl
+    'inloggen',
+    'aanmelden',
+    // pl
     'logowanie',
     'zaloguj',
+    // pt-BR
+    'entrar',
+    'login',
+    // ru
+    'вход',
+    'войти',
+    // uk
+    'вхід',
+    'увійти',
+    // zh-CN
+    '登录',
+    '进入',
   ];
 }

@@ -75,18 +75,53 @@ export class CpuIconComponent extends IconComponentBase {
   static readonly slug = 'cpu';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cpu',
     'processor',
     'chip',
     'computer',
     'hardware',
-    'processeur',
-    'puce',
-    'procesador',
+    // ar
+    'معالج',
+    'شريحة',
+    // de
+    'prozessor',
     'chip',
+    // el
     'επεξεργαστής',
     'τσιπ',
+    // es-ES
+    'procesador',
+    'chip',
+    // fr-FR
+    'processeur',
+    'puce',
+    // he
+    'מעבד',
+    'שבב',
+    // hi
+    'प्रोसेसर',
+    'चिप',
+    // is
+    'örgjörvi',
+    'flaga',
+    // nl
+    'processor',
+    'chip',
+    // pl
     'procesor',
     'układ',
+    // pt-BR
+    'processador',
+    'chip',
+    // ru
+    'процессор',
+    'чип',
+    // uk
+    'процесор',
+    'чип',
+    // zh-CN
+    '处理器',
+    '芯片',
   ];
 }

@@ -33,17 +33,52 @@ export class PlusIconComponent extends IconComponentBase {
   static readonly slug = 'plus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'plus',
     'add',
     'new',
     'create',
     'positive',
-    'ajouter',
-    'añadir',
-    'agregar',
+    // ar
+    'زائد',
+    'إضافة',
+    // de
+    'plus',
+    'hinzufügen',
+    // el
     'συν',
     'προσθήκη',
+    // es-ES
+    'añadir',
+    'agregar',
+    // fr-FR
+    'ajouter',
+    // he
+    'פלוס',
+    'הוספה',
+    // hi
+    'धन',
+    'जोड़ना',
+    // is
+    'plús',
+    'bæta við',
+    // nl
+    'plus',
+    'toevoegen',
+    // pl
     'dodaj',
     'plus',
+    // pt-BR
+    'mais',
+    'adicionar',
+    // ru
+    'плюс',
+    'добавление',
+    // uk
+    'плюс',
+    'додавання',
+    // zh-CN
+    '加号',
+    '添加',
   ];
 }

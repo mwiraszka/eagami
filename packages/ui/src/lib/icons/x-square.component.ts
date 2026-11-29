@@ -40,18 +40,53 @@ export class XSquareIconComponent extends IconComponentBase {
   static readonly slug = 'x-square';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'x-square',
     'x',
     'square',
     'close',
     'cancel',
     'remove',
-    'fermer',
-    'cerrar',
-    'cancelar',
+    // ar
+    'إغلاق',
+    'إلغاء',
+    // de
+    'schließen',
+    'abbrechen',
+    // el
     'κλείσιμο',
     'άκυρο',
+    // es-ES
+    'cerrar',
+    'cancelar',
+    // fr-FR
+    'fermer',
+    // he
+    'סגירה',
+    'ביטול',
+    // hi
+    'बंद करें',
+    'रद्द करें',
+    // is
+    'loka',
+    'hætta við',
+    // nl
+    'sluiten',
+    'annuleren',
+    // pl
     'zamknij',
     'anuluj',
+    // pt-BR
+    'fechar',
+    'cancelar',
+    // ru
+    'закрыть',
+    'отмена',
+    // uk
+    'закрити',
+    'скасування',
+    // zh-CN
+    '关闭',
+    '取消',
   ];
 }

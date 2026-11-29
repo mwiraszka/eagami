@@ -26,16 +26,51 @@ export class LayersIconComponent extends IconComponentBase {
   static readonly slug = 'layers';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'layers',
     'stack',
     'levels',
     'design',
     'overlay',
-    'calques',
-    'capas',
+    // ar
+    'طبقات',
+    'مستويات',
+    // de
+    'ebenen',
+    'schichten',
+    // el
     'στρώματα',
     'επίπεδα',
+    // es-ES
+    'capas',
+    // fr-FR
+    'calques',
+    // he
+    'שכבות',
+    'רמות',
+    // hi
+    'परतें',
+    'स्तर',
+    // is
+    'lög',
+    'stig',
+    // nl
+    'lagen',
+    'niveaus',
+    // pl
     'warstwy',
     'stos',
+    // pt-BR
+    'camadas',
+    'níveis',
+    // ru
+    'слои',
+    'уровни',
+    // uk
+    'шари',
+    'рівні',
+    // zh-CN
+    '图层',
+    '层级',
   ];
 }

@@ -23,10 +23,53 @@ export class WhatsappIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'whatsapp',
     'chat',
     'messaging',
     'social',
+    // ar
+    'مراسلة',
+    'دردشة',
+    // de
+    'messenger',
+    'chat',
+    // el
+    'μηνύματα',
+    'συνομιλία',
+    // es-ES
+    'mensajería',
+    'chat',
+    // fr-FR
+    'messagerie',
+    'discussion',
+    // he
+    'מסרים',
+    "צ'אט",
+    // hi
+    'मैसेजिंग',
+    'चैट',
+    // is
+    'skilaboð',
+    'spjall',
+    // nl
+    'berichten',
+    'chat',
+    // pl
+    'komunikator',
+    'czat',
+    // pt-BR
+    'mensagens',
+    'bate-papo',
+    // ru
+    'мессенджер',
+    'чат',
+    // uk
+    'месенджер',
+    'чат',
+    // zh-CN
+    '即时通讯',
+    '聊天',
   ];
   readonly brand = input<boolean>(false);
 }

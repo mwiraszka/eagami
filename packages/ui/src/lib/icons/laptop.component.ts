@@ -30,15 +30,40 @@ export class LaptopIconComponent extends IconComponentBase {
   static readonly slug = 'laptop';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'laptop',
     'computer',
     'notebook',
     'portable',
     'device',
     'screen',
-    'ordinateur portable',
-    'portátil',
-    'φορητός υπολογιστής',
+    // ar
+    'حاسوب محمول',
+    // de
     'laptop',
+    // el
+    'φορητός υπολογιστής',
+    // es-ES
+    'portátil',
+    // fr-FR
+    'ordinateur portable',
+    // he
+    'מחשב נייד',
+    // hi
+    'लैपटॉप',
+    // is
+    'fartölva',
+    // nl
+    'laptop',
+    // pl
+    'laptop',
+    // pt-BR
+    'notebook',
+    // ru
+    'ноутбук',
+    // uk
+    'ноутбук',
+    // zh-CN
+    '笔记本电脑',
   ];
 }

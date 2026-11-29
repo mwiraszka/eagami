@@ -57,18 +57,53 @@ export class ApertureIconComponent extends IconComponentBase {
   static readonly slug = 'aperture';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'aperture',
     'camera',
     'lens',
     'photo',
     'photography',
-    'ouverture',
-    'objectif',
-    'apertura',
-    'lente',
+    // ar
+    'فتحة العدسة',
+    'عدسة',
+    // de
+    'blende',
+    'objektiv',
+    // el
     'διάφραγμα',
     'φακός',
+    // es-ES
+    'apertura',
+    'lente',
+    // fr-FR
+    'ouverture',
+    'objectif',
+    // he
+    'צמצם',
+    'עדשה',
+    // hi
+    'एपर्चर',
+    'लेंस',
+    // is
+    'ljósop',
+    'linsa',
+    // nl
+    'diafragma',
+    'lens',
+    // pl
     'przysłona',
     'obiektyw',
+    // pt-BR
+    'abertura',
+    'lente',
+    // ru
+    'диафрагма',
+    'объектив',
+    // uk
+    'діафрагма',
+    'лінза',
+    // zh-CN
+    '光圈',
+    '镜头',
   ];
 }

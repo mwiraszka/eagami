@@ -25,17 +25,52 @@ export class CandleIconComponent extends IconComponentBase {
   static readonly slug = 'candle';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'candle',
     'light',
     'flame',
     'wax',
-    'bougie',
+    // ar
+    'شمعة',
+    'لهب',
+    // de
+    'kerze',
     'flamme',
-    'vela',
-    'llama',
+    // el
     'κερί',
     'φλόγα',
+    // es-ES
+    'vela',
+    'llama',
+    // fr-FR
+    'bougie',
+    'flamme',
+    // he
+    'נר',
+    'להבה',
+    // hi
+    'मोमबत्ती',
+    'लौ',
+    // is
+    'kerti',
+    'logi',
+    // nl
+    'kaars',
+    'vlam',
+    // pl
     'świeca',
     'płomień',
+    // pt-BR
+    'vela',
+    'chama',
+    // ru
+    'свеча',
+    'пламя',
+    // uk
+    'свічка',
+    'вогонь',
+    // zh-CN
+    '蜡烛',
+    '火焰',
   ];
 }

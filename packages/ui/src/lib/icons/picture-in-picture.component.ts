@@ -35,14 +35,39 @@ export class PictureInPictureIconComponent extends IconComponentBase {
   static readonly slug = 'picture-in-picture';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'picture in picture',
     'pip',
     'floating player',
     'overlay',
     'mini player',
-    'incrustation',
-    'imagen en imagen',
+    // ar
+    'صورة داخل صورة',
+    // de
+    'bild im bild',
+    // el
     'εικόνα σε εικόνα',
+    // es-ES
+    'imagen en imagen',
+    // fr-FR
+    'incrustation',
+    // he
+    'תמונה בתוך תמונה',
+    // hi
+    'चित्र में चित्र',
+    // is
+    'mynd í mynd',
+    // nl
+    'beeld-in-beeld',
+    // pl
     'obraz w obrazie',
+    // pt-BR
+    'picture-in-picture',
+    // ru
+    'картинка в картинке',
+    // uk
+    'картинка в картинці',
+    // zh-CN
+    '画中画',
   ];
 }

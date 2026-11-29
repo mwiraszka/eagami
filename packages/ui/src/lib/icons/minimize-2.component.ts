@@ -35,15 +35,40 @@ export class Minimize2IconComponent extends IconComponentBase {
   static readonly slug = 'minimize-2';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'minimize-2',
     'minimize',
     '2',
     'shrink',
     'reduce',
     'collapse',
-    'réduire',
-    'minimizar',
+    // ar
+    'تصغير',
+    // de
+    'minimieren',
+    // el
     'ελαχιστοποίηση',
+    // es-ES
+    'minimizar',
+    // fr-FR
+    'réduire',
+    // he
+    'מזעור',
+    // hi
+    'छोटा करें',
+    // is
+    'lágmarka',
+    // nl
+    'minimaliseren',
+    // pl
     'minimalizuj',
+    // pt-BR
+    'minimizar',
+    // ru
+    'свернуть',
+    // uk
+    'згорнути',
+    // zh-CN
+    '最小化',
   ];
 }

@@ -26,14 +26,39 @@ export class TrimIconComponent extends IconComponentBase {
   static readonly slug = 'trim';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'trim',
     'clip',
     'in point',
     'out point',
     'cut range',
-    'rogner',
-    'recortar',
+    // ar
+    'قص',
+    // de
+    'zuschneiden',
+    // el
     'περικοπή',
+    // es-ES
+    'recortar',
+    // fr-FR
+    'rogner',
+    // he
+    'קיצוץ',
+    // hi
+    'ट्रिम',
+    // is
+    'snyrta',
+    // nl
+    'bijsnijden',
+    // pl
     'przycinanie',
+    // pt-BR
+    'aparar',
+    // ru
+    'обрезка',
+    // uk
+    'обрізка',
+    // zh-CN
+    '修剪',
   ];
 }

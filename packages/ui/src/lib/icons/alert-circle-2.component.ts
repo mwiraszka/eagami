@@ -28,6 +28,7 @@ export class AlertCircle2IconComponent extends IconComponentBase {
   static readonly slug = 'alert-circle-2';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'alert-circle-2',
     'alert',
     'circle',
@@ -36,13 +37,47 @@ export class AlertCircle2IconComponent extends IconComponentBase {
     'notification',
     'solid',
     'filled',
-    'alerte',
-    'avertissement',
-    'alerta',
-    'aviso',
+    // ar
+    'تنبيه',
+    'انتباه',
+    // de
+    'warnung',
+    'achtung',
+    // el
     'ειδοποίηση',
     'προσοχή',
+    // es-ES
+    'alerta',
+    'aviso',
+    // fr-FR
+    'alerte',
+    'avertissement',
+    // he
+    'התראה',
+    'זהירות',
+    // hi
+    'चेतावनी',
+    'सावधान',
+    // is
+    'viðvörun',
+    'athugið',
+    // nl
+    'waarschuwing',
+    'let op',
+    // pl
     'alarm',
     'ostrzeżenie',
+    // pt-BR
+    'alerta',
+    'atenção',
+    // ru
+    'оповещение',
+    'внимание',
+    // uk
+    'сповіщення',
+    'увага',
+    // zh-CN
+    '提醒',
+    '注意',
   ];
 }

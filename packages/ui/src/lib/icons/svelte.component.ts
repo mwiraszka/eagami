@@ -23,11 +23,54 @@ export class SvelteIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'svelte',
     'framework',
     'javascript',
     'frontend',
     'web',
+    // ar
+    'إطار عمل',
+    'واجهة أمامية',
+    // de
+    'framework',
+    'frontend',
+    // el
+    'πλαίσιο',
+    'ιστός',
+    // es-ES
+    'framework',
+    'front-end',
+    // fr-FR
+    'framework',
+    'front-end',
+    // he
+    'פריימוורק',
+    'פרונטאנד',
+    // hi
+    'फ्रेमवर्क',
+    'फ्रंटएंड',
+    // is
+    'rammi',
+    'framendi',
+    // nl
+    'framework',
+    'frontend',
+    // pl
+    'framework',
+    'frontend',
+    // pt-BR
+    'framework',
+    'front-end',
+    // ru
+    'фреймворк',
+    'фронтенд',
+    // uk
+    'фреймворк',
+    'фронтенд',
+    // zh-CN
+    '框架',
+    '前端',
   ];
   readonly brand = input<boolean>(false);
 }

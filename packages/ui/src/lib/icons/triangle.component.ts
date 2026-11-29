@@ -25,16 +25,51 @@ export class TriangleIconComponent extends IconComponentBase {
   static readonly slug = 'triangle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'triangle',
     'shape',
     'arrow',
     'play',
     'three',
-    'triangle',
-    'triángulo',
+    // ar
+    'مثلث',
+    'شكل',
+    // de
+    'dreieck',
+    'form',
+    // el
     'τρίγωνο',
     'σχήμα',
+    // es-ES
+    'triángulo',
+    // fr-FR
+    'triangle',
+    // he
+    'משולש',
+    'צורה',
+    // hi
+    'त्रिभुज',
+    'आकार',
+    // is
+    'þríhyrningur',
+    'form',
+    // nl
+    'driehoek',
+    'vorm',
+    // pl
     'trójkąt',
     'kształt',
+    // pt-BR
+    'triângulo',
+    'forma',
+    // ru
+    'треугольник',
+    'фигура',
+    // uk
+    'трикутник',
+    'фігура',
+    // zh-CN
+    '三角形',
+    '形状',
   ];
 }

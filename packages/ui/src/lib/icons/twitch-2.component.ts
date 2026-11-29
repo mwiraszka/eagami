@@ -30,12 +30,55 @@ export class Twitch2IconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'twitch-2',
     'twitch',
     'streaming',
     'gaming',
     'video',
     'mark',
+    // ar
+    'بث مباشر',
+    'ألعاب',
+    // de
+    'streaming',
+    'gaming',
+    // el
+    'ροή',
+    'παιχνίδια',
+    // es-ES
+    'streaming',
+    'videojuegos',
+    // fr-FR
+    'streaming',
+    'jeux vidéo',
+    // he
+    'סטרימינג',
+    'משחקים',
+    // hi
+    'स्ट्रीमिंग',
+    'गेमिंग',
+    // is
+    'streymi',
+    'tölvuleikir',
+    // nl
+    'streaming',
+    'gamen',
+    // pl
+    'streaming',
+    'gry',
+    // pt-BR
+    'streaming',
+    'jogos',
+    // ru
+    'стриминг',
+    'игры',
+    // uk
+    'стрімінг',
+    'ігри',
+    // zh-CN
+    '直播',
+    '游戏',
   ];
   readonly brand = input<boolean>(false);
 }

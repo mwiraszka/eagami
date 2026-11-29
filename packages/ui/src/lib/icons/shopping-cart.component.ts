@@ -32,19 +32,54 @@ export class ShoppingCartIconComponent extends IconComponentBase {
   static readonly slug = 'shopping-cart';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shopping-cart',
     'shopping',
     'cart',
     'store',
     'checkout',
     'buy',
-    'panier',
-    'caddie',
-    'carrito',
-    'compras',
+    // ar
+    'عربة تسوق',
+    'تسوق',
+    // de
+    'warenkorb',
+    'einkaufen',
+    // el
     'καλάθι',
     'αγορές',
+    // es-ES
+    'carrito',
+    'compras',
+    // fr-FR
+    'panier',
+    'caddie',
+    // he
+    'עגלת קניות',
+    'קניות',
+    // hi
+    'शॉपिंग कार्ट',
+    'खरीदारी',
+    // is
+    'innkaupakerra',
+    'innkaup',
+    // nl
+    'winkelwagen',
+    'winkelen',
+    // pl
     'koszyk',
     'zakupy',
+    // pt-BR
+    'carrinho',
+    'compras',
+    // ru
+    'корзина',
+    'покупки',
+    // uk
+    'кошик',
+    'покупки',
+    // zh-CN
+    '购物车',
+    '购物',
   ];
 }

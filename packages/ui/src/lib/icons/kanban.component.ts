@@ -41,19 +41,54 @@ export class KanbanIconComponent extends IconComponentBase {
   static readonly slug = 'kanban';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'kanban',
     'board',
     'columns',
     'tasks',
     'project',
     'workflow',
-    'tableau',
-    'tâches',
-    'tablero',
-    'tareas',
+    // ar
+    'لوحة',
+    'مهام',
+    // de
+    'board',
+    'aufgaben',
+    // el
     'πίνακας',
     'εργασίες',
+    // es-ES
+    'tablero',
+    'tareas',
+    // fr-FR
+    'tableau',
+    'tâches',
+    // he
+    'לוח',
+    'משימות',
+    // hi
+    'बोर्ड',
+    'कार्य',
+    // is
+    'tafla',
+    'verkefni',
+    // nl
+    'bord',
+    'taken',
+    // pl
     'tablica',
     'zadania',
+    // pt-BR
+    'quadro',
+    'tarefas',
+    // ru
+    'доска',
+    'задачи',
+    // uk
+    'дошка',
+    'завдання',
+    // zh-CN
+    '看板',
+    '任务',
   ];
 }

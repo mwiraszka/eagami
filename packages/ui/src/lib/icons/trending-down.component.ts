@@ -25,6 +25,7 @@ export class TrendingDownIconComponent extends IconComponentBase {
   static readonly slug = 'trending-down';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'trending-down',
     'trending',
     'down',
@@ -32,13 +33,47 @@ export class TrendingDownIconComponent extends IconComponentBase {
     'graph',
     'arrow',
     'statistics',
-    'tendance',
-    'baisse',
-    'tendencia',
-    'bajada',
+    // ar
+    'اتجاه',
+    'هبوط',
+    // de
+    'trend',
+    'fallend',
+    // el
     'τάση',
     'κάτω',
+    // es-ES
+    'tendencia',
+    'bajada',
+    // fr-FR
+    'tendance',
+    'baisse',
+    // he
+    'מגמה',
+    'ירידה',
+    // hi
+    'रुझान',
+    'गिरावट',
+    // is
+    'þróun',
+    'lækkun',
+    // nl
+    'trend',
+    'dalend',
+    // pl
     'trend',
     'spadek',
+    // pt-BR
+    'tendência',
+    'queda',
+    // ru
+    'тренд',
+    'вниз',
+    // uk
+    'тренд',
+    'вниз',
+    // zh-CN
+    '趋势',
+    '下降',
   ];
 }

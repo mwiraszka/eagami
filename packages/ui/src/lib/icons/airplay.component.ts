@@ -26,14 +26,39 @@ export class AirplayIconComponent extends IconComponentBase {
   static readonly slug = 'airplay';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'airplay',
     'cast',
     'stream',
     'mirror',
     'screen',
-    'diffusion',
-    'transmisión',
+    // ar
+    'بث',
+    // de
+    'übertragung',
+    // el
     'μετάδοση',
+    // es-ES
+    'transmisión',
+    // fr-FR
+    'diffusion',
+    // he
+    'שידור',
+    // hi
+    'प्रसारण',
+    // is
+    'útsending',
+    // nl
+    'uitzenden',
+    // pl
     'transmisja',
+    // pt-BR
+    'transmissão',
+    // ru
+    'трансляция',
+    // uk
+    'трансляція',
+    // zh-CN
+    '投屏',
   ];
 }

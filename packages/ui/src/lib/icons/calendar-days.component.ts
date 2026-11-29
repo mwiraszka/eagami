@@ -38,14 +38,39 @@ export class CalendarDaysIconComponent extends IconComponentBase {
   static readonly slug = 'calendar-days';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'calendar-days',
     'calendar',
     'date',
     'schedule',
     'month',
-    'calendrier',
-    'calendario',
+    // ar
+    'تقويم',
+    // de
+    'kalender',
+    // el
     'ημερολόγιο',
+    // es-ES
+    'calendario',
+    // fr-FR
+    'calendrier',
+    // he
+    'לוח שנה',
+    // hi
+    'कैलेंडर',
+    // is
+    'dagatal',
+    // nl
+    'kalender',
+    // pl
     'kalendarz',
+    // pt-BR
+    'calendário',
+    // ru
+    'календарь',
+    // uk
+    'календар',
+    // zh-CN
+    '日历',
   ];
 }

@@ -33,14 +33,40 @@ export class MicroscopeIconComponent extends IconComponentBase {
   static readonly slug = 'microscope';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'microscope',
     'science',
     'lab',
     'biology',
     'research',
     'analysis',
-    'microscopio',
-    'μικροσκόπιο',
+    // ar
+    'مجهر',
+    // de
     'mikroskop',
+    // el
+    'μικροσκόπιο',
+    // es-ES
+    'microscopio',
+    // fr-FR
+    'microscope',
+    // he
+    'מיקרוסקופ',
+    // hi
+    'सूक्ष्मदर्शी',
+    // is
+    'smásjá',
+    // nl
+    'microscoop',
+    // pl
+    'mikroskop',
+    // pt-BR
+    'microscópio',
+    // ru
+    'микроскоп',
+    // uk
+    'мікроскоп',
+    // zh-CN
+    '显微镜',
   ];
 }

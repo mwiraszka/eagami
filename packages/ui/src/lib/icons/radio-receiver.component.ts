@@ -36,15 +36,40 @@ export class RadioReceiverIconComponent extends IconComponentBase {
   static readonly slug = 'radio-receiver';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'radio-receiver',
     'radio',
     'receiver',
     'tuner',
     'stereo',
-    'récepteur',
-    'receptor',
-    'δέκτης',
-    'odbiornik',
     'audio',
+    // ar
+    'جهاز استقبال',
+    // de
+    'empfänger',
+    // el
+    'δέκτης',
+    // es-ES
+    'receptor',
+    // fr-FR
+    'récepteur',
+    // he
+    'מקלט',
+    // hi
+    'रिसीवर',
+    // is
+    'viðtæki',
+    // nl
+    'ontvanger',
+    // pl
+    'odbiornik',
+    // pt-BR
+    'receptor',
+    // ru
+    'приемник',
+    // uk
+    'приймач',
+    // zh-CN
+    '收音机',
   ];
 }

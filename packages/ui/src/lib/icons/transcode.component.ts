@@ -31,14 +31,39 @@ export class TranscodeIconComponent extends IconComponentBase {
   static readonly slug = 'transcode';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'transcode',
     'convert',
     'encode',
     're-encode',
     'format change',
-    'transcodage',
-    'transcodificar',
+    // ar
+    'تحويل الترميز',
+    // de
+    'transkodieren',
+    // el
     'μετακωδικοποίηση',
+    // es-ES
+    'transcodificar',
+    // fr-FR
+    'transcodage',
+    // he
+    'המרת קידוד',
+    // hi
+    'ट्रांसकोड',
+    // is
+    'umkóða',
+    // nl
+    'transcoderen',
+    // pl
     'transkodowanie',
+    // pt-BR
+    'transcodificar',
+    // ru
+    'перекодирование',
+    // uk
+    'перекодування',
+    // zh-CN
+    '转码',
   ];
 }

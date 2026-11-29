@@ -28,12 +28,39 @@ export class BitcoinIconComponent extends IconComponentBase {
   static readonly slug = 'bitcoin';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bitcoin',
     'crypto',
     'cryptocurrency',
     'btc',
     'currency',
+    // ar
+    'عملة مشفرة',
+    // de
+    'kryptowährung',
+    // el
     'κρυπτονόμισμα',
+    // es-ES
+    'criptomoneda',
+    // fr-FR
+    'cryptomonnaie',
+    // he
+    'מטבע קריפטו',
+    // hi
+    'क्रिप्टोकरेंसी',
+    // is
+    'rafmynt',
+    // nl
+    'cryptovaluta',
+    // pl
     'kryptowaluta',
+    // pt-BR
+    'criptomoeda',
+    // ru
+    'криптовалюта',
+    // uk
+    'криптовалюта',
+    // zh-CN
+    '加密货币',
   ];
 }

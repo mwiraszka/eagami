@@ -31,18 +31,53 @@ export class UploadIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static override readonly defaultStrokeWidth = 1.5;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'upload',
     'send',
     'arrow',
     'share',
     'submit',
-    'téléverser',
-    'envoyer',
-    'subir',
-    'cargar',
+    // ar
+    'رفع',
+    'تحميل',
+    // de
+    'hochladen',
+    'senden',
+    // el
     'μεταφόρτωση',
     'ανέβασμα',
+    // es-ES
+    'subir',
+    'cargar',
+    // fr-FR
+    'téléverser',
+    'envoyer',
+    // he
+    'העלאה',
+    'להעלות',
+    // hi
+    'अपलोड',
+    'भेजें',
+    // is
+    'upphal',
+    'hlaða upp',
+    // nl
+    'uploaden',
+    'versturen',
+    // pl
     'prześlij',
     'wgraj',
+    // pt-BR
+    'enviar',
+    'upload',
+    // ru
+    'выгрузка',
+    'загрузить',
+    // uk
+    'вивантаження',
+    'завантажити',
+    // zh-CN
+    '上传',
+    '发送',
   ];
 }

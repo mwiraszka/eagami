@@ -25,16 +25,51 @@ export class MinimizeIconComponent extends IconComponentBase {
   static readonly slug = 'minimize';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'minimize',
     'shrink',
     'reduce',
     'collapse',
-    'réduire',
-    'minimizar',
-    'reducir',
+    // ar
+    'تصغير',
+    'تقليص',
+    // de
+    'minimieren',
+    'verkleinern',
+    // el
     'ελαχιστοποίηση',
     'σμίκρυνση',
+    // es-ES
+    'minimizar',
+    'reducir',
+    // fr-FR
+    'réduire',
+    // he
+    'מזעור',
+    'הקטנה',
+    // hi
+    'छोटा करें',
+    'घटाएँ',
+    // is
+    'lágmarka',
+    'minnka',
+    // nl
+    'minimaliseren',
+    'verkleinen',
+    // pl
     'minimalizuj',
     'zmniejsz',
+    // pt-BR
+    'minimizar',
+    'reduzir',
+    // ru
+    'свернуть',
+    'уменьшить',
+    // uk
+    'згорнути',
+    'зменшити',
+    // zh-CN
+    '最小化',
+    '缩小',
   ];
 }

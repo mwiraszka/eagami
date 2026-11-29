@@ -32,6 +32,7 @@ export class TrophyIconComponent extends IconComponentBase {
   static readonly slug = 'trophy';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'trophy',
     'award',
     'prize',
@@ -39,13 +40,47 @@ export class TrophyIconComponent extends IconComponentBase {
     'winner',
     'sport',
     'champion',
-    'trophée',
-    'récompense',
-    'trofeo',
-    'premio',
+    // ar
+    'كأس',
+    'جائزة',
+    // de
+    'pokal',
+    'preis',
+    // el
     'τρόπαιο',
     'βραβείο',
+    // es-ES
+    'trofeo',
+    'premio',
+    // fr-FR
+    'trophée',
+    'récompense',
+    // he
+    'גביע',
+    'פרס',
+    // hi
+    'ट्रॉफ़ी',
+    'पुरस्कार',
+    // is
+    'bikar',
+    'verðlaun',
+    // nl
+    'trofee',
+    'prijs',
+    // pl
     'puchar',
     'nagroda',
+    // pt-BR
+    'troféu',
+    'prêmio',
+    // ru
+    'кубок',
+    'награда',
+    // uk
+    'кубок',
+    'нагорода',
+    // zh-CN
+    '奖杯',
+    '奖项',
   ];
 }

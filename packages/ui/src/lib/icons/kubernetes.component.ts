@@ -23,11 +23,54 @@ export class KubernetesIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'kubernetes',
     'k8s',
     'container',
     'devops',
     'orchestration',
+    // ar
+    'حاوية',
+    'تنسيق',
+    // de
+    'container',
+    'orchestrierung',
+    // el
+    'κοντέινερ',
+    'ενορχήστρωση',
+    // es-ES
+    'contenedor',
+    'orquestación',
+    // fr-FR
+    'conteneur',
+    'orchestration',
+    // he
+    'מכולה',
+    'תזמור',
+    // hi
+    'कंटेनर',
+    'ऑर्केस्ट्रेशन',
+    // is
+    'gámur',
+    'samhæfing',
+    // nl
+    'container',
+    'orkestratie',
+    // pl
+    'kontener',
+    'orkiestracja',
+    // pt-BR
+    'contêiner',
+    'orquestração',
+    // ru
+    'контейнер',
+    'оркестрация',
+    // uk
+    'контейнер',
+    'оркестрація',
+    // zh-CN
+    '容器',
+    '编排',
   ];
   readonly brand = input<boolean>(false);
 }

@@ -26,18 +26,53 @@ export class EuroIconComponent extends IconComponentBase {
   static readonly slug = 'euro';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'euro',
     'currency',
     'money',
     'price',
     'payment',
-    'devise',
-    'argent',
-    'moneda',
-    'dinero',
+    // ar
+    'يورو',
+    'عملة',
+    // de
+    'euro',
+    'währung',
+    // el
     'ευρώ',
     'νόμισμα',
+    // es-ES
+    'moneda',
+    'dinero',
+    // fr-FR
+    'devise',
+    'argent',
+    // he
+    'אירו',
+    'מטבע',
+    // hi
+    'यूरो',
+    'मुद्रा',
+    // is
+    'evra',
+    'gjaldmiðill',
+    // nl
+    'euro',
+    'valuta',
+    // pl
     'waluta',
     'pieniądze',
+    // pt-BR
+    'euro',
+    'moeda',
+    // ru
+    'евро',
+    'валюта',
+    // uk
+    'євро',
+    'валюта',
+    // zh-CN
+    '欧元',
+    '货币',
   ];
 }

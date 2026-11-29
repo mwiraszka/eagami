@@ -28,17 +28,42 @@ export class Repeat1IconComponent extends IconComponentBase {
   static readonly slug = 'repeat-1';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'repeat-1',
     'repeat',
     'loop',
     'once',
     'single',
     'track',
-    'répéter une fois',
-    'repetir una vez',
-    'επανάληψη μία φορά',
-    'powtórz raz',
     'music',
     'audio',
+    // ar
+    'تكرار مرة واحدة',
+    // de
+    'einmal wiederholen',
+    // el
+    'επανάληψη μία φορά',
+    // es-ES
+    'repetir una vez',
+    // fr-FR
+    'répéter une fois',
+    // he
+    'חזרה פעם אחת',
+    // hi
+    'एक बार दोहराएँ',
+    // is
+    'endurtaka einu sinni',
+    // nl
+    'één keer herhalen',
+    // pl
+    'powtórz raz',
+    // pt-BR
+    'repetir uma vez',
+    // ru
+    'повторить один раз',
+    // uk
+    'повторити один раз',
+    // zh-CN
+    '单曲循环',
   ];
 }

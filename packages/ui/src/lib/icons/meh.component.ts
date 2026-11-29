@@ -42,18 +42,53 @@ export class MehIconComponent extends IconComponentBase {
   static readonly slug = 'meh';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'meh',
     'neutral',
     'face',
     'emoji',
     'indifferent',
-    'neutre',
-    'visage',
+    // ar
+    'محايد',
+    'وجه',
+    // de
     'neutral',
-    'cara',
+    'gesicht',
+    // el
     'ουδέτερος',
     'πρόσωπο',
+    // es-ES
+    'neutral',
+    'cara',
+    // fr-FR
+    'neutre',
+    'visage',
+    // he
+    'ניטרלי',
+    'פרצוף',
+    // hi
+    'तटस्थ',
+    'चेहरा',
+    // is
+    'hlutlaus',
+    'andlit',
+    // nl
+    'neutraal',
+    'gezicht',
+    // pl
     'obojętny',
     'twarz',
+    // pt-BR
+    'neutro',
+    'rosto',
+    // ru
+    'нейтральный',
+    'лицо',
+    // uk
+    'нейтральний',
+    'обличчя',
+    // zh-CN
+    '中立',
+    '表情',
   ];
 }

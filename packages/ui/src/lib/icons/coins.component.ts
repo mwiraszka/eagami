@@ -30,14 +30,39 @@ export class CoinsIconComponent extends IconComponentBase {
   static readonly slug = 'coins';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'coins',
     'money',
     'currency',
     'cash',
     'finance',
-    'pièces',
-    'monedas',
+    // ar
+    'عملات معدنية',
+    // de
+    'münzen',
+    // el
     'νομίσματα',
+    // es-ES
+    'monedas',
+    // fr-FR
+    'pièces',
+    // he
+    'מטבעות',
+    // hi
+    'सिक्के',
+    // is
+    'mynt',
+    // nl
+    'munten',
+    // pl
     'monety',
+    // pt-BR
+    'moedas',
+    // ru
+    'монеты',
+    // uk
+    'монети',
+    // zh-CN
+    '硬币',
   ];
 }

@@ -30,6 +30,7 @@ export class Link2IconComponent extends IconComponentBase {
   static readonly slug = 'link-2';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'link-2',
     'link',
     '2',
@@ -37,10 +38,34 @@ export class Link2IconComponent extends IconComponentBase {
     'url',
     'connect',
     'hyperlink',
-    'lien',
-    'enlace',
+    // ar
+    'رابط',
+    // de
+    'link',
+    // el
     'σύνδεσμος',
+    // es-ES
+    'enlace',
+    // fr-FR
+    'lien',
+    // he
+    'קישור',
+    // hi
+    'लिंक',
+    // is
+    'tengill',
+    // nl
+    'link',
+    // pl
     'link',
     'połączenie',
+    // pt-BR
+    'link',
+    // ru
+    'ссылка',
+    // uk
+    'посилання',
+    // zh-CN
+    '链接',
   ];
 }

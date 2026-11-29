@@ -27,14 +27,39 @@ export class BellRingIconComponent extends IconComponentBase {
   static readonly slug = 'bell-ring';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bell-ring',
     'bell',
     'notification',
     'alert',
     'alarm',
-    'cloche',
-    'campana',
+    // ar
+    'جرس',
+    // de
+    'glocke',
+    // el
     'καμπάνα',
+    // es-ES
+    'campana',
+    // fr-FR
+    'cloche',
+    // he
+    'פעמון',
+    // hi
+    'घंटी',
+    // is
+    'bjalla',
+    // nl
+    'bel',
+    // pl
     'dzwonek',
+    // pt-BR
+    'sino',
+    // ru
+    'колокольчик',
+    // uk
+    'дзвоник',
+    // zh-CN
+    '铃铛',
   ];
 }

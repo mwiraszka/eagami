@@ -24,6 +24,7 @@ export class RightHalfStarIconComponent extends IconComponentBase {
   static readonly slug = 'right-half-star';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'right-half-star',
     'half-star',
     'half',
@@ -32,17 +33,61 @@ export class RightHalfStarIconComponent extends IconComponentBase {
     'rating',
     'star',
     'shape',
-    'demi-étoile',
-    'demi',
-    'droite',
-    'media-estrella',
-    'media',
-    'derecha',
+    // ar
+    'نصف نجمة',
+    'نصف',
+    'يمين',
+    // de
+    'halber stern',
+    'halb',
+    'rechts',
+    // el
     'μισό-αστέρι',
     'μισό',
     'δεξιά',
+    // es-ES
+    'media-estrella',
+    'media',
+    'derecha',
+    // fr-FR
+    'demi-étoile',
+    'demi',
+    'droite',
+    // he
+    'חצי כוכב',
+    'חצי',
+    'ימין',
+    // hi
+    'आधा तारा',
+    'आधा',
+    'दाएँ',
+    // is
+    'hálf stjarna',
+    'hálfur',
+    'hægri',
+    // nl
+    'halve ster',
+    'half',
+    'rechts',
+    // pl
     'pół-gwiazdy',
     'pół',
     'prawa',
+    // pt-BR
+    'meia estrela',
+    'metade',
+    'direita',
+    // ru
+    'половина звезды',
+    'половина',
+    'справа',
+    // uk
+    'половина зірки',
+    'половина',
+    'праворуч',
+    // zh-CN
+    '半颗星',
+    '一半',
+    '右',
   ];
 }

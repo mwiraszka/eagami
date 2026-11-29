@@ -25,6 +25,7 @@ export class CornerDownLeftIconComponent extends IconComponentBase {
   static readonly slug = 'corner-down-left';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'corner-down-left',
     'corner',
     'down',
@@ -32,17 +33,61 @@ export class CornerDownLeftIconComponent extends IconComponentBase {
     'arrow',
     'return',
     'enter',
-    'coin',
-    'bas',
-    'gauche',
-    'esquina',
-    'abajo',
-    'izquierda',
+    // ar
+    'زاوية',
+    'أسفل',
+    'يسار',
+    // de
+    'ecke',
+    'unten',
+    'links',
+    // el
     'γωνία',
     'κάτω',
     'αριστερά',
+    // es-ES
+    'esquina',
+    'abajo',
+    'izquierda',
+    // fr-FR
+    'coin',
+    'bas',
+    'gauche',
+    // he
+    'פינה',
+    'למטה',
+    'שמאלה',
+    // hi
+    'कोना',
+    'नीचे',
+    'बाएँ',
+    // is
+    'horn',
+    'niður',
+    'vinstri',
+    // nl
+    'hoek',
+    'omlaag',
+    'links',
+    // pl
     'róg',
     'dół',
     'lewo',
+    // pt-BR
+    'canto',
+    'baixo',
+    'esquerda',
+    // ru
+    'угол',
+    'вниз',
+    'влево',
+    // uk
+    'кут',
+    'вниз',
+    'ліворуч',
+    // zh-CN
+    '拐角',
+    '向下',
+    '向左',
   ];
 }

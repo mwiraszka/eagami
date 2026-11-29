@@ -38,6 +38,7 @@ export class UserPlusIconComponent extends IconComponentBase {
   static readonly slug = 'user-plus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'user-plus',
     'user',
     'plus',
@@ -45,12 +46,46 @@ export class UserPlusIconComponent extends IconComponentBase {
     'new',
     'invite',
     'follow',
-    'utilisateur',
-    'usuario',
-    'añadir',
+    // ar
+    'مستخدم',
+    'إضافة',
+    // de
+    'benutzer',
+    'hinzufügen',
+    // el
     'χρήστης',
     'προσθήκη',
+    // es-ES
+    'usuario',
+    'añadir',
+    // fr-FR
+    'utilisateur',
+    // he
+    'משתמש',
+    'הוספה',
+    // hi
+    'उपयोगकर्ता',
+    'जोड़ना',
+    // is
+    'notandi',
+    'bæta við',
+    // nl
+    'gebruiker',
+    'toevoegen',
+    // pl
     'użytkownik',
     'dodaj',
+    // pt-BR
+    'usuário',
+    'adicionar',
+    // ru
+    'пользователь',
+    'добавление',
+    // uk
+    'користувач',
+    'додавання',
+    // zh-CN
+    '用户',
+    '添加',
   ];
 }

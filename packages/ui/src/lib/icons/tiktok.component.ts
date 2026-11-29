@@ -22,6 +22,54 @@ export class TiktokIconComponent extends IconComponentBase {
   static readonly slug = 'tiktok';
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['tiktok', 'social', 'video', 'music'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'tiktok',
+    'social',
+    'video',
+    'music',
+    // ar
+    'فيديو',
+    'شبكة اجتماعية',
+    // de
+    'video',
+    'soziales netzwerk',
+    // el
+    'βίντεο',
+    'κοινωνικό δίκτυο',
+    // es-ES
+    'vídeo',
+    'red social',
+    // fr-FR
+    'vidéo',
+    'réseau social',
+    // he
+    'וידאו',
+    'רשת חברתית',
+    // hi
+    'वीडियो',
+    'सोशल नेटवर्क',
+    // is
+    'myndskeið',
+    'samfélagsmiðill',
+    // nl
+    'video',
+    'sociaal netwerk',
+    // pl
+    'wideo',
+    'sieć społecznościowa',
+    // pt-BR
+    'vídeo',
+    'rede social',
+    // ru
+    'видео',
+    'социальная сеть',
+    // uk
+    'відео',
+    'соціальна мережа',
+    // zh-CN
+    '视频',
+    '社交网络',
+  ];
   readonly brand = input<boolean>(false);
 }

@@ -35,16 +35,51 @@ export class BatteryIconComponent extends IconComponentBase {
   static readonly slug = 'battery';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'battery',
     'power',
     'energy',
-    'charge',
-    'batterie',
-    'batería',
-    'energía',
+    // ar
+    'بطارية',
+    'طاقة',
+    // de
+    'akku',
+    'energie',
+    // el
     'μπαταρία',
     'ενέργεια',
+    // es-ES
+    'batería',
+    'energía',
+    // fr-FR
+    'charge',
+    'batterie',
+    // he
+    'סוללה',
+    'אנרגיה',
+    // hi
+    'बैटरी',
+    'ऊर्जा',
+    // is
+    'rafhlaða',
+    'orka',
+    // nl
+    'batterij',
+    'energie',
+    // pl
     'bateria',
     'energia',
+    // pt-BR
+    'bateria',
+    'energia',
+    // ru
+    'батарея',
+    'энергия',
+    // uk
+    'батарея',
+    'енергія',
+    // zh-CN
+    '电池',
+    '电量',
   ];
 }

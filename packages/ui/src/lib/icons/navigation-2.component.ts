@@ -24,6 +24,7 @@ export class Navigation2IconComponent extends IconComponentBase {
   static readonly slug = 'navigation-2';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'navigation-2',
     'navigation',
     '2',
@@ -31,8 +32,33 @@ export class Navigation2IconComponent extends IconComponentBase {
     'direction',
     'gps',
     'arrow',
-    'navegación',
+    // ar
+    'ملاحة',
+    // de
+    'navigation',
+    // el
     'πλοήγηση',
+    // es-ES
+    'navegación',
+    // fr-FR
+    'navigation',
+    // he
+    'ניווט',
+    // hi
+    'नेविगेशन',
+    // is
+    'leiðsögn',
+    // nl
+    'navigatie',
+    // pl
     'nawigacja',
+    // pt-BR
+    'navegação',
+    // ru
+    'навигация',
+    // uk
+    'навігація',
+    // zh-CN
+    '导航',
   ];
 }

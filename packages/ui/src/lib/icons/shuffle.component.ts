@@ -40,18 +40,53 @@ export class ShuffleIconComponent extends IconComponentBase {
   static readonly slug = 'shuffle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shuffle',
     'random',
     'mix',
     'media',
-    'aléatoire',
-    'aleatorio',
-    'mezclar',
-    'τυχαία',
-    'ανακάτεμα',
-    'losowo',
-    'tasuj',
     'music',
     'audio',
+    // ar
+    'عشوائي',
+    'خلط',
+    // de
+    'zufällig',
+    'mischen',
+    // el
+    'τυχαία',
+    'ανακάτεμα',
+    // es-ES
+    'aleatorio',
+    'mezclar',
+    // fr-FR
+    'aléatoire',
+    // he
+    'אקראי',
+    'ערבוב',
+    // hi
+    'यादृच्छिक',
+    'फेरबदल',
+    // is
+    'handahófs',
+    'stokka',
+    // nl
+    'willekeurig',
+    'shuffle',
+    // pl
+    'losowo',
+    'tasuj',
+    // pt-BR
+    'aleatório',
+    'embaralhar',
+    // ru
+    'случайно',
+    'перемешать',
+    // uk
+    'випадково',
+    'перемішати',
+    // zh-CN
+    '随机',
+    '随机播放',
   ];
 }

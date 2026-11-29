@@ -36,14 +36,39 @@ export class AspectRatioIconComponent extends IconComponentBase {
   static readonly slug = 'aspect-ratio';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'aspect ratio',
     'frame',
     'dimensions',
     'widescreen',
     'scale',
-    "format d'image",
-    'relación de aspecto',
+    // ar
+    'نسبة العرض إلى الارتفاع',
+    // de
+    'seitenverhältnis',
+    // el
     'λόγος διαστάσεων',
+    // es-ES
+    'relación de aspecto',
+    // fr-FR
+    "format d'image",
+    // he
+    'יחס גובה-רוחב',
+    // hi
+    'आस्पेक्ट अनुपात',
+    // is
+    'myndhlutfall',
+    // nl
+    'beeldverhouding',
+    // pl
     'proporcje obrazu',
+    // pt-BR
+    'proporção',
+    // ru
+    'соотношение сторон',
+    // uk
+    'співвідношення сторін',
+    // zh-CN
+    '宽高比',
   ];
 }

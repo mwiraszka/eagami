@@ -26,18 +26,53 @@ export class ShieldAlertIconComponent extends IconComponentBase {
   static readonly slug = 'shield-alert';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shield-alert',
     'shield',
     'security',
     'warning',
     'risk',
-    'bouclier',
-    'alerte',
-    'escudo',
-    'alerta',
+    // ar
+    'درع',
+    'تحذير',
+    // de
+    'schild',
+    'warnung',
+    // el
     'ασπίδα',
     'προειδοποίηση',
+    // es-ES
+    'escudo',
+    'alerta',
+    // fr-FR
+    'bouclier',
+    'alerte',
+    // he
+    'מגן',
+    'אזהרה',
+    // hi
+    'ढाल',
+    'चेतावनी',
+    // is
+    'skjöldur',
+    'viðvörun',
+    // nl
+    'schild',
+    'waarschuwing',
+    // pl
     'tarcza',
     'ostrzeżenie',
+    // pt-BR
+    'escudo',
+    'aviso',
+    // ru
+    'щит',
+    'предупреждение',
+    // uk
+    'щит',
+    'попередження',
+    // zh-CN
+    '盾牌',
+    '警告',
   ];
 }

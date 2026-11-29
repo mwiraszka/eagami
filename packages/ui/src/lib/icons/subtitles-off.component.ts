@@ -29,6 +29,7 @@ export class SubtitlesOffIconComponent extends IconComponentBase {
   static readonly slug = 'subtitles-off';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'subtitles-off',
     'subtitles',
     'captions',
@@ -36,10 +37,34 @@ export class SubtitlesOffIconComponent extends IconComponentBase {
     'hide',
     'closed captions',
     'cc',
-    'sous-titres désactivés',
-    'subtítulos desactivados',
-    'υπότιτλοι απενεργοποιημένοι',
-    'napisy wyłączone',
     'video',
+    // ar
+    'الترجمة معطلة',
+    // de
+    'untertitel aus',
+    // el
+    'υπότιτλοι απενεργοποιημένοι',
+    // es-ES
+    'subtítulos desactivados',
+    // fr-FR
+    'sous-titres désactivés',
+    // he
+    'כתוביות כבויות',
+    // hi
+    'सबटाइटल बंद',
+    // is
+    'skjátextar óvirkir',
+    // nl
+    'ondertiteling uit',
+    // pl
+    'napisy wyłączone',
+    // pt-BR
+    'legendas desativadas',
+    // ru
+    'субтитры отключены',
+    // uk
+    'субтитри вимкнено',
+    // zh-CN
+    '字幕已关闭',
   ];
 }

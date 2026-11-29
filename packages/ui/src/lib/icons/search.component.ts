@@ -28,18 +28,53 @@ export class SearchIconComponent extends IconComponentBase {
   static readonly slug = 'search';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'search',
     'find',
     'magnify',
     'lookup',
     'query',
-    'recherche',
-    'chercher',
-    'buscar',
-    'búsqueda',
+    // ar
+    'بحث',
+    'اعثر',
+    // de
+    'suche',
+    'finden',
+    // el
     'αναζήτηση',
     'βρες',
+    // es-ES
+    'buscar',
+    'búsqueda',
+    // fr-FR
+    'recherche',
+    'chercher',
+    // he
+    'חיפוש',
+    'מצא',
+    // hi
+    'खोज',
+    'ढूँढें',
+    // is
+    'leit',
+    'finna',
+    // nl
+    'zoeken',
+    'vinden',
+    // pl
     'szukaj',
     'wyszukaj',
+    // pt-BR
+    'pesquisar',
+    'encontrar',
+    // ru
+    'поиск',
+    'найти',
+    // uk
+    'пошук',
+    'знайти',
+    // zh-CN
+    '搜索',
+    '查找',
   ];
 }

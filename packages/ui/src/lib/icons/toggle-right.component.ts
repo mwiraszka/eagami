@@ -34,18 +34,53 @@ export class ToggleRightIconComponent extends IconComponentBase {
   static readonly slug = 'toggle-right';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'toggle-right',
     'toggle',
     'right',
     'switch',
     'on',
-    'interrupteur',
-    'droite',
-    'interruptor',
-    'derecha',
+    // ar
+    'مفتاح تبديل',
+    'يمين',
+    // de
+    'schalter',
+    'rechts',
+    // el
     'διακόπτης',
     'δεξιά',
+    // es-ES
+    'interruptor',
+    'derecha',
+    // fr-FR
+    'interrupteur',
+    'droite',
+    // he
+    'מתג',
+    'ימין',
+    // hi
+    'टॉगल',
+    'दाएँ',
+    // is
+    'rofi',
+    'hægri',
+    // nl
+    'schakelaar',
+    'rechts',
+    // pl
     'przełącznik',
     'prawo',
+    // pt-BR
+    'interruptor',
+    'direita',
+    // ru
+    'переключатель',
+    'справа',
+    // uk
+    'перемикач',
+    'праворуч',
+    // zh-CN
+    '开关',
+    '右',
   ];
 }

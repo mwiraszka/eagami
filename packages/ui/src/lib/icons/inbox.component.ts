@@ -26,16 +26,41 @@ export class InboxIconComponent extends IconComponentBase {
   static readonly slug = 'inbox';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'inbox',
     'mail',
     'messages',
     'tray',
     'email',
-    'boîte de réception',
+    // ar
+    'البريد الوارد',
+    // de
+    'posteingang',
+    // el
+    'εισερχόμενα',
+    // es-ES
     'bandeja',
     'entrada',
-    'εισερχόμενα',
+    // fr-FR
+    'boîte de réception',
+    // he
+    'דואר נכנס',
+    // hi
+    'इनबॉक्स',
+    // is
+    'innhólf',
+    // nl
+    'inbox',
+    // pl
     'skrzynka',
     'odbiorcze',
+    // pt-BR
+    'caixa de entrada',
+    // ru
+    'входящие',
+    // uk
+    'вхідні',
+    // zh-CN
+    '收件箱',
   ];
 }

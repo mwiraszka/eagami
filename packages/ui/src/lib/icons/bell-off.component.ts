@@ -32,17 +32,42 @@ export class BellOffIconComponent extends IconComponentBase {
   static readonly slug = 'bell-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bell-off',
     'bell',
     'off',
     'mute',
     'silent',
     'notification',
-    'silence',
+    // ar
+    'كتم الصوت',
+    // de
+    'stumm',
+    // el
+    'σίγαση',
+    // es-ES
     'silencio',
     'mudo',
-    'σίγαση',
+    // fr-FR
+    'silence',
+    // he
+    'השתקה',
+    // hi
+    'म्यूट',
+    // is
+    'hljóðlaust',
+    // nl
+    'gedempt',
+    // pl
     'wyciszony',
     'cisza',
+    // pt-BR
+    'silenciado',
+    // ru
+    'без звука',
+    // uk
+    'без звуку',
+    // zh-CN
+    '静音',
   ];
 }

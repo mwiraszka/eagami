@@ -43,16 +43,41 @@ export class AlignJustifyIconComponent extends IconComponentBase {
   static readonly slug = 'align-justify';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'align-justify',
     'align',
     'justify',
     'text',
     'format',
     'paragraph',
-    'justifier',
-    'justificar',
+    // ar
+    'ضبط النص',
+    // de
+    'blocksatz',
+    // el
     'πλήρης στοίχιση',
+    // es-ES
+    'justificar',
+    // fr-FR
+    'justifier',
+    // he
+    'יישור לשני הצדדים',
+    // hi
+    'पूर्ण संरेखण',
+    // is
+    'jafna báðum megin',
+    // nl
+    'uitvullen',
+    // pl
     'wyjustuj',
     'justowanie',
+    // pt-BR
+    'justificar',
+    // ru
+    'выравнивание по ширине',
+    // uk
+    'вирівнювання за шириною',
+    // zh-CN
+    '两端对齐',
   ];
 }

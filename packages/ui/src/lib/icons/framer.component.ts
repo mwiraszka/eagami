@@ -25,6 +25,7 @@ export class FramerIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'framer',
     'design',
     'prototype',
@@ -33,5 +34,47 @@ export class FramerIconComponent extends IconComponentBase {
     'animation',
     'motion',
     'web',
+    // ar
+    'نموذج أولي',
+    'رسوم متحركة',
+    // de
+    'prototyp',
+    'animation',
+    // el
+    'πρωτότυπο',
+    'κίνηση',
+    // es-ES
+    'prototipo',
+    'animación',
+    // fr-FR
+    'prototype',
+    'animation',
+    // he
+    'אב טיפוס',
+    'הנפשה',
+    // hi
+    'प्रोटोटाइप',
+    'एनिमेशन',
+    // is
+    'frumgerð',
+    'hreyfimynd',
+    // nl
+    'prototype',
+    'animatie',
+    // pl
+    'prototyp',
+    'animacja',
+    // pt-BR
+    'protótipo',
+    'animação',
+    // ru
+    'прототип',
+    'анимация',
+    // uk
+    'прототип',
+    'анімація',
+    // zh-CN
+    '原型',
+    '动画',
   ];
 }

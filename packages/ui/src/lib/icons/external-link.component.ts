@@ -30,19 +30,54 @@ export class ExternalLinkIconComponent extends IconComponentBase {
   static readonly slug = 'external-link';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'external-link',
     'external',
     'link',
     'open',
     'new',
     'tab',
-    'lien',
-    'externe',
-    'enlace',
-    'externo',
+    // ar
+    'خارجي',
+    'رابط',
+    // de
+    'extern',
+    'link',
+    // el
     'εξωτερικός',
     'σύνδεσμος',
+    // es-ES
+    'enlace',
+    'externo',
+    // fr-FR
+    'lien',
+    'externe',
+    // he
+    'חיצוני',
+    'קישור',
+    // hi
+    'बाहरी',
+    'लिंक',
+    // is
+    'ytri',
+    'tengill',
+    // nl
+    'extern',
+    'link',
+    // pl
     'zewnętrzny',
     'link',
+    // pt-BR
+    'externo',
+    'link',
+    // ru
+    'внешняя',
+    'ссылка',
+    // uk
+    'зовнішнє',
+    'посилання',
+    // zh-CN
+    '外部',
+    '链接',
   ];
 }

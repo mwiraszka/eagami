@@ -29,14 +29,39 @@ export class FingerprintIconComponent extends IconComponentBase {
   static readonly slug = 'fingerprint';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'fingerprint',
     'biometric',
     'identity',
     'security',
     'touch',
-    'empreinte',
-    'huella',
+    // ar
+    'بصمة',
+    // de
+    'fingerabdruck',
+    // el
     'δακτυλικό',
+    // es-ES
+    'huella',
+    // fr-FR
+    'empreinte',
+    // he
+    'טביעת אצבע',
+    // hi
+    'फ़िंगरप्रिंट',
+    // is
+    'fingrafar',
+    // nl
+    'vingerafdruk',
+    // pl
     'odcisk',
+    // pt-BR
+    'impressão digital',
+    // ru
+    'отпечаток пальца',
+    // uk
+    'відбиток пальця',
+    // zh-CN
+    '指纹',
   ];
 }

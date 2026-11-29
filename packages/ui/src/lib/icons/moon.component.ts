@@ -24,18 +24,53 @@ export class MoonIconComponent extends IconComponentBase {
   static readonly slug = 'moon';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'moon',
     'night',
     'dark',
     'theme',
     'sleep',
-    'lune',
-    'nuit',
-    'luna',
-    'noche',
+    // ar
+    'قمر',
+    'ليل',
+    // de
+    'mond',
+    'nacht',
+    // el
     'φεγγάρι',
     'νύχτα',
+    // es-ES
+    'luna',
+    'noche',
+    // fr-FR
+    'lune',
+    'nuit',
+    // he
+    'ירח',
+    'לילה',
+    // hi
+    'चाँद',
+    'रात',
+    // is
+    'tungl',
+    'nótt',
+    // nl
+    'maan',
+    'nacht',
+    // pl
     'księżyc',
     'noc',
+    // pt-BR
+    'lua',
+    'noite',
+    // ru
+    'луна',
+    'ночь',
+    // uk
+    'місяць',
+    'ніч',
+    // zh-CN
+    '月亮',
+    '夜晚',
   ];
 }

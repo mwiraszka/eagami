@@ -38,19 +38,54 @@ export class NewspaperIconComponent extends IconComponentBase {
   static readonly slug = 'newspaper';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'newspaper',
     'news',
     'article',
     'press',
     'headline',
     'journal',
-    'presse',
-    'actualités',
-    'periódico',
-    'noticias',
+    // ar
+    'صحيفة',
+    'أخبار',
+    // de
+    'zeitung',
+    'nachrichten',
+    // el
     'εφημερίδα',
     'ειδήσεις',
+    // es-ES
+    'periódico',
+    'noticias',
+    // fr-FR
+    'presse',
+    'actualités',
+    // he
+    'עיתון',
+    'חדשות',
+    // hi
+    'अख़बार',
+    'समाचार',
+    // is
+    'dagblað',
+    'fréttir',
+    // nl
+    'krant',
+    'nieuws',
+    // pl
     'gazeta',
     'wiadomości',
+    // pt-BR
+    'jornal',
+    'notícias',
+    // ru
+    'газета',
+    'новости',
+    // uk
+    'газета',
+    'новини',
+    // zh-CN
+    '报纸',
+    '新闻',
   ];
 }

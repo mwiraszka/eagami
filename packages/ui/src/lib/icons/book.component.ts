@@ -25,18 +25,53 @@ export class BookIconComponent extends IconComponentBase {
   static readonly slug = 'book';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'book',
     'read',
     'library',
     'literature',
     'study',
-    'livre',
-    'lecture',
-    'libro',
-    'leer',
+    // ar
+    'كتاب',
+    'قراءة',
+    // de
+    'buch',
+    'lesen',
+    // el
     'βιβλίο',
     'ανάγνωση',
+    // es-ES
+    'libro',
+    'leer',
+    // fr-FR
+    'livre',
+    'lecture',
+    // he
+    'ספר',
+    'קריאה',
+    // hi
+    'किताब',
+    'पढ़ना',
+    // is
+    'bók',
+    'lestur',
+    // nl
+    'boek',
+    'lezen',
+    // pl
     'książka',
     'czytać',
+    // pt-BR
+    'livro',
+    'leitura',
+    // ru
+    'книга',
+    'чтение',
+    // uk
+    'книга',
+    'читання',
+    // zh-CN
+    '书',
+    '阅读',
   ];
 }

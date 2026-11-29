@@ -25,19 +25,54 @@ export class StickyNoteIconComponent extends IconComponentBase {
   static readonly slug = 'sticky-note';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sticky-note',
     'note',
     'memo',
     'reminder',
     'post-it',
     'annotation',
-    'note adhésive',
-    'mémo',
-    'nota adhesiva',
-    'recordatorio',
+    // ar
+    'ملاحظة لاصقة',
+    'تذكير',
+    // de
+    'haftnotiz',
+    'erinnerung',
+    // el
     'αυτοκόλλητη σημείωση',
     'υπενθύμιση',
+    // es-ES
+    'nota adhesiva',
+    'recordatorio',
+    // fr-FR
+    'note adhésive',
+    'mémo',
+    // he
+    'פתק דביק',
+    'תזכורת',
+    // hi
+    'स्टिकी नोट',
+    'रिमाइंडर',
+    // is
+    'minnismiði',
+    'áminning',
+    // nl
+    'plakbriefje',
+    'herinnering',
+    // pl
     'karteczka',
     'notatka',
+    // pt-BR
+    'nota adesiva',
+    'lembrete',
+    // ru
+    'стикер',
+    'напоминание',
+    // uk
+    'стікер',
+    'нагадування',
+    // zh-CN
+    '便签',
+    '提醒',
   ];
 }

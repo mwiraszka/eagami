@@ -29,17 +29,42 @@ export class MicVocalIconComponent extends IconComponentBase {
   static readonly slug = 'mic-vocal';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mic-vocal',
     'mic',
     'microphone',
     'vocal',
     'karaoke',
     'singer',
-    'micro',
-    'micrófono',
-    'μικρόφωνο',
-    'mikrofon',
     'music',
     'audio',
+    // ar
+    'ميكروفون',
+    // de
+    'mikrofon',
+    // el
+    'μικρόφωνο',
+    // es-ES
+    'micrófono',
+    // fr-FR
+    'micro',
+    // he
+    'מיקרופון',
+    // hi
+    'माइक्रोफ़ोन',
+    // is
+    'hljóðnemi',
+    // nl
+    'microfoon',
+    // pl
+    'mikrofon',
+    // pt-BR
+    'microfone',
+    // ru
+    'микрофон',
+    // uk
+    'мікрофон',
+    // zh-CN
+    '麦克风',
   ];
 }

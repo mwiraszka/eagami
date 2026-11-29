@@ -33,17 +33,52 @@ export class AnchorIconComponent extends IconComponentBase {
   static readonly slug = 'anchor';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'anchor',
     'ship',
     'boat',
     'marine',
-    'ancre',
-    'bateau',
-    'ancla',
-    'barco',
+    // ar
+    'مرساة',
+    'سفينة',
+    // de
+    'anker',
+    'schiff',
+    // el
     'άγκυρα',
     'πλοίο',
+    // es-ES
+    'ancla',
+    'barco',
+    // fr-FR
+    'ancre',
+    'bateau',
+    // he
+    'עוגן',
+    'ספינה',
+    // hi
+    'लंगर',
+    'जहाज़',
+    // is
+    'akkeri',
+    'skip',
+    // nl
+    'anker',
+    'schip',
+    // pl
     'kotwica',
     'statek',
+    // pt-BR
+    'âncora',
+    'navio',
+    // ru
+    'якорь',
+    'корабль',
+    // uk
+    'якір',
+    'корабель',
+    // zh-CN
+    '锚',
+    '船',
   ];
 }

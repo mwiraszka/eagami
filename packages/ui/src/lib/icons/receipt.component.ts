@@ -26,13 +26,38 @@ export class ReceiptIconComponent extends IconComponentBase {
   static readonly slug = 'receipt';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'receipt',
     'invoice',
     'bill',
     'payment',
-    'reçu',
-    'recibo',
+    // ar
+    'إيصال',
+    // de
+    'quittung',
+    // el
     'απόδειξη',
+    // es-ES
+    'recibo',
+    // fr-FR
+    'reçu',
+    // he
+    'קבלה',
+    // hi
+    'रसीद',
+    // is
+    'kvittun',
+    // nl
+    'bon',
+    // pl
     'paragon',
+    // pt-BR
+    'recibo',
+    // ru
+    'чек',
+    // uk
+    'чек',
+    // zh-CN
+    '收据',
   ];
 }

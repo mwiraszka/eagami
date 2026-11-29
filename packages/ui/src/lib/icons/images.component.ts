@@ -35,14 +35,39 @@ export class ImagesIconComponent extends IconComponentBase {
   static readonly slug = 'images';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'images',
     'gallery',
     'photos',
     'album',
     'library',
+    // ar
+    'معرض الصور',
+    // de
     'galerie',
-    'galería',
+    // el
     'συλλογή εικόνων',
+    // es-ES
+    'galería',
+    // fr-FR
+    'galerie',
+    // he
+    'גלריה',
+    // hi
+    'गैलरी',
+    // is
+    'myndasafn',
+    // nl
+    'galerij',
+    // pl
     'galeria',
+    // pt-BR
+    'galeria',
+    // ru
+    'галерея',
+    // uk
+    'галерея',
+    // zh-CN
+    '图库',
   ];
 }

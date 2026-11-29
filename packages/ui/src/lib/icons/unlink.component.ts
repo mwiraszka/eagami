@@ -29,18 +29,53 @@ export class UnlinkIconComponent extends IconComponentBase {
   static readonly slug = 'unlink';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'unlink',
     'link',
     'detach',
     'disconnect',
     'remove',
-    'dissocier',
-    'lien',
-    'desvincular',
-    'enlace',
+    // ar
+    'إلغاء الربط',
+    'رابط',
+    // de
+    'verknüpfung lösen',
+    'link',
+    // el
     'αποσύνδεση',
     'σύνδεσμος',
+    // es-ES
+    'desvincular',
+    'enlace',
+    // fr-FR
+    'dissocier',
+    'lien',
+    // he
+    'ביטול קישור',
+    'קישור',
+    // hi
+    'अनलिंक',
+    'लिंक',
+    // is
+    'aftengja',
+    'tengill',
+    // nl
+    'ontkoppelen',
+    'link',
+    // pl
     'odłącz',
     'link',
+    // pt-BR
+    'desvincular',
+    'link',
+    // ru
+    'отвязать',
+    'ссылка',
+    // uk
+    "відв'язати",
+    'посилання',
+    // zh-CN
+    '取消链接',
+    '链接',
   ];
 }

@@ -25,14 +25,40 @@ export class QuestionMarkIconComponent extends IconComponentBase {
   static readonly slug = 'question-mark';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'question mark',
     'question',
     'query',
     'unknown',
     'mistake',
     'chess',
-    'point d’interrogation',
-    'signo de interrogación',
+    // ar
+    'علامة استفهام',
+    // de
+    'fragezeichen',
+    // el
     'ερωτηματικό',
+    // es-ES
+    'signo de interrogación',
+    // fr-FR
+    'point d’interrogation',
+    // he
+    'סימן שאלה',
+    // hi
+    'प्रश्नचिह्न',
+    // is
+    'spurningarmerki',
+    // nl
+    'vraagteken',
+    // pl
+    'znak zapytania',
+    // pt-BR
+    'ponto de interrogação',
+    // ru
+    'вопросительный знак',
+    // uk
+    'знак питання',
+    // zh-CN
+    '问号',
   ];
 }

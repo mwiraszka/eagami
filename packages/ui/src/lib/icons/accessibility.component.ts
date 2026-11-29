@@ -31,14 +31,39 @@ export class AccessibilityIconComponent extends IconComponentBase {
   static readonly slug = 'accessibility';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'accessibility',
     'a11y',
     'inclusive',
     'disability',
     'person',
-    'accessibilité',
-    'accesibilidad',
+    // ar
+    'إمكانية الوصول',
+    // de
+    'barrierefreiheit',
+    // el
     'προσβασιμότητα',
+    // es-ES
+    'accesibilidad',
+    // fr-FR
+    'accessibilité',
+    // he
+    'נגישות',
+    // hi
+    'सुलभता',
+    // is
+    'aðgengi',
+    // nl
+    'toegankelijkheid',
+    // pl
     'dostępność',
+    // pt-BR
+    'acessibilidade',
+    // ru
+    'доступность',
+    // uk
+    'доступність',
+    // zh-CN
+    '无障碍',
   ];
 }

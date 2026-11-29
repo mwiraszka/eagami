@@ -24,17 +24,52 @@ export class UmbrellaIconComponent extends IconComponentBase {
   static readonly slug = 'umbrella';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'umbrella',
     'rain',
     'weather',
     'protection',
-    'parapluie',
-    'pluie',
-    'paraguas',
-    'lluvia',
+    // ar
+    'مظلة',
+    'مطر',
+    // de
+    'regenschirm',
+    'regen',
+    // el
     'ομπρέλα',
     'βροχή',
+    // es-ES
+    'paraguas',
+    'lluvia',
+    // fr-FR
+    'parapluie',
+    'pluie',
+    // he
+    'מטרייה',
+    'גשם',
+    // hi
+    'छाता',
+    'बारिश',
+    // is
+    'regnhlíf',
+    'rigning',
+    // nl
+    'paraplu',
+    'regen',
+    // pl
     'parasol',
     'deszcz',
+    // pt-BR
+    'guarda-chuva',
+    'chuva',
+    // ru
+    'зонт',
+    'дождь',
+    // uk
+    'парасолька',
+    'дощ',
+    // zh-CN
+    '雨伞',
+    '雨',
   ];
 }

@@ -30,18 +30,53 @@ export class DatabaseIconComponent extends IconComponentBase {
   static readonly slug = 'database';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'database',
     'storage',
     'data',
     'server',
     'sql',
-    'base de données',
-    'données',
-    'base de datos',
-    'datos',
+    // ar
+    'قاعدة بيانات',
+    'بيانات',
+    // de
+    'datenbank',
+    'daten',
+    // el
     'βάση δεδομένων',
     'δεδομένα',
+    // es-ES
+    'base de datos',
+    'datos',
+    // fr-FR
+    'base de données',
+    'données',
+    // he
+    'מסד נתונים',
+    'נתונים',
+    // hi
+    'डेटाबेस',
+    'डेटा',
+    // is
+    'gagnagrunnur',
+    'gögn',
+    // nl
+    'database',
+    'gegevens',
+    // pl
     'baza danych',
     'dane',
+    // pt-BR
+    'banco de dados',
+    'dados',
+    // ru
+    'база данных',
+    'данные',
+    // uk
+    'база даних',
+    'дані',
+    // zh-CN
+    '数据库',
+    '数据',
   ];
 }

@@ -137,6 +137,11 @@ jobs:
       - name: Check Angular APIs
         run: pnpm --filter @eagami/ui check-angular-apis
 
+      # Icon search works in every locale the library ships messages for, so each
+      # icon carries a tag group per locale
+      - name: Check icon tags
+        run: pnpm --filter @eagami/ui check-icon-tags
+
       # Bundle-size budget. The FESM is the npm-published bundle that
       # consumers tree-shake from, so its raw size is a useful regression
       # guard. Budget is set generously above the current size; bump it
@@ -146,7 +151,7 @@ jobs:
         run: |
           BUNDLE=packages/ui/dist/eagami-ui/fesm2022/eagami-ui.mjs
           SIZE=$(wc -c < "$BUNDLE")
-          BUDGET=3000000
+          BUDGET=3500000
           printf "Bundle: %d bytes\nBudget: %d bytes\n" "$SIZE" "$BUDGET"
           if [ "$SIZE" -gt "$BUDGET" ]; then
             echo "::error::@eagami/ui bundle ($SIZE bytes) exceeds the $BUDGET-byte budget. Either trim or raise the budget intentionally in .github/workflows/ui-ci.yml."

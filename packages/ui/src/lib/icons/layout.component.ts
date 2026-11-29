@@ -40,17 +40,52 @@ export class LayoutIconComponent extends IconComponentBase {
   static readonly slug = 'layout';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'layout',
     'grid',
     'design',
     'structure',
     'template',
-    'mise en page',
-    'diseño',
-    'plantilla',
+    // ar
+    'تخطيط',
+    'تصميم',
+    // de
+    'layout',
+    'design',
+    // el
     'διάταξη',
     'σχέδιο',
+    // es-ES
+    'diseño',
+    'plantilla',
+    // fr-FR
+    'mise en page',
+    // he
+    'פריסה',
+    'עיצוב',
+    // hi
+    'लेआउट',
+    'डिज़ाइन',
+    // is
+    'uppsetning',
+    'hönnun',
+    // nl
+    'indeling',
+    'ontwerp',
+    // pl
     'układ',
     'szablon',
+    // pt-BR
+    'layout',
+    'design',
+    // ru
+    'макет',
+    'дизайн',
+    // uk
+    'макет',
+    'дизайн',
+    // zh-CN
+    '布局',
+    '设计',
   ];
 }

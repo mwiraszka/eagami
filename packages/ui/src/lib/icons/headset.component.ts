@@ -27,16 +27,41 @@ export class HeadsetIconComponent extends IconComponentBase {
   static readonly slug = 'headset';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'headset',
     'headphones',
     'microphone',
     'support',
     'call',
     'gaming',
-    'casque',
-    'auriculares',
-    'ακουστικά',
-    'słuchawki',
     'audio',
+    // ar
+    'سماعة رأس',
+    // de
+    'headset',
+    // el
+    'ακουστικά',
+    // es-ES
+    'auriculares',
+    // fr-FR
+    'casque',
+    // he
+    'אוזניות עם מיקרופון',
+    // hi
+    'हेडसेट',
+    // is
+    'höfuðtól',
+    // nl
+    'headset',
+    // pl
+    'słuchawki',
+    // pt-BR
+    'headset',
+    // ru
+    'гарнитура',
+    // uk
+    'гарнітура',
+    // zh-CN
+    '耳麦',
   ];
 }

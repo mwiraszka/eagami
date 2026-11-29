@@ -33,18 +33,53 @@ export class UserMinusIconComponent extends IconComponentBase {
   static readonly slug = 'user-minus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'user-minus',
     'user',
     'minus',
     'remove',
     'delete',
     'unfollow',
-    'utilisateur',
-    'usuario',
-    'eliminar',
+    // ar
+    'مستخدم',
+    'إزالة',
+    // de
+    'benutzer',
+    'entfernen',
+    // el
     'χρήστης',
     'αφαίρεση',
+    // es-ES
+    'usuario',
+    'eliminar',
+    // fr-FR
+    'utilisateur',
+    // he
+    'משתמש',
+    'הסרה',
+    // hi
+    'उपयोगकर्ता',
+    'हटाना',
+    // is
+    'notandi',
+    'fjarlægja',
+    // nl
+    'gebruiker',
+    'verwijderen',
+    // pl
     'użytkownik',
     'usuń',
+    // pt-BR
+    'usuário',
+    'remover',
+    // ru
+    'пользователь',
+    'удаление',
+    // uk
+    'користувач',
+    'видалення',
+    // zh-CN
+    '用户',
+    '移除',
   ];
 }

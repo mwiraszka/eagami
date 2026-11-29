@@ -26,18 +26,53 @@ export class MailIconComponent extends IconComponentBase {
   static readonly slug = 'mail';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mail',
     'email',
     'message',
     'envelope',
     'letter',
-    'courrier',
-    'enveloppe',
-    'correo',
-    'mensaje',
+    // ar
+    'بريد',
+    'ظرف',
+    // de
+    'post',
+    'umschlag',
+    // el
     'αλληλογραφία',
     'φάκελος',
+    // es-ES
+    'correo',
+    'mensaje',
+    // fr-FR
+    'courrier',
+    'enveloppe',
+    // he
+    'דואר',
+    'מעטפה',
+    // hi
+    'मेल',
+    'लिफ़ाफ़ा',
+    // is
+    'póstur',
+    'umslag',
+    // nl
+    'post',
+    'envelop',
+    // pl
     'poczta',
     'wiadomość',
+    // pt-BR
+    'correio',
+    'envelope',
+    // ru
+    'почта',
+    'конверт',
+    // uk
+    'пошта',
+    'конверт',
+    // zh-CN
+    '邮件',
+    '信封',
   ];
 }

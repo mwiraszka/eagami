@@ -25,14 +25,39 @@ export class CrownIconComponent extends IconComponentBase {
   static readonly slug = 'crown';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'crown',
     'king',
     'premium',
     'royal',
     'vip',
-    'couronne',
-    'corona',
+    // ar
+    'تاج',
+    // de
+    'krone',
+    // el
     'στέμμα',
+    // es-ES
+    'corona',
+    // fr-FR
+    'couronne',
+    // he
+    'כתר',
+    // hi
+    'मुकुट',
+    // is
+    'kóróna',
+    // nl
+    'kroon',
+    // pl
     'korona',
+    // pt-BR
+    'coroa',
+    // ru
+    'корона',
+    // uk
+    'корона',
+    // zh-CN
+    '皇冠',
   ];
 }

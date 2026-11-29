@@ -26,19 +26,54 @@ export class HeartPulseIconComponent extends IconComponentBase {
   static readonly slug = 'heart-pulse';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'heart-pulse',
     'health',
     'heartbeat',
     'pulse',
     'medical',
     'vital signs',
-    'santé',
-    'pouls',
-    'salud',
-    'pulso',
+    // ar
+    'صحة',
+    'نبض',
+    // de
+    'gesundheit',
+    'puls',
+    // el
     'υγεία',
     'παλμός',
+    // es-ES
+    'salud',
+    'pulso',
+    // fr-FR
+    'santé',
+    'pouls',
+    // he
+    'בריאות',
+    'דופק',
+    // hi
+    'स्वास्थ्य',
+    'नब्ज़',
+    // is
+    'heilsa',
+    'púls',
+    // nl
+    'gezondheid',
+    'hartslag',
+    // pl
     'zdrowie',
     'puls',
+    // pt-BR
+    'saúde',
+    'pulso',
+    // ru
+    'здоровье',
+    'пульс',
+    // uk
+    "здоров'я",
+    'пульс',
+    // zh-CN
+    '健康',
+    '脉搏',
   ];
 }

@@ -40,18 +40,53 @@ export class HardDriveIconComponent extends IconComponentBase {
   static readonly slug = 'hard-drive';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'hard-drive',
     'hard',
     'drive',
     'storage',
     'disk',
     'memory',
-    'disque dur',
-    'almacenamiento',
-    'disco duro',
+    // ar
+    'قرص صلب',
+    'تخزين',
+    // de
+    'festplatte',
+    'speicher',
+    // el
     'σκληρός δίσκος',
     'αποθήκευση',
+    // es-ES
+    'almacenamiento',
+    'disco duro',
+    // fr-FR
+    'disque dur',
+    // he
+    'כונן קשיח',
+    'אחסון',
+    // hi
+    'हार्ड ड्राइव',
+    'भंडारण',
+    // is
+    'harður diskur',
+    'geymsla',
+    // nl
+    'harde schijf',
+    'opslag',
+    // pl
     'dysk twardy',
     'pamięć',
+    // pt-BR
+    'disco rígido',
+    'armazenamento',
+    // ru
+    'жесткий диск',
+    'хранилище',
+    // uk
+    'жорсткий диск',
+    'сховище',
+    // zh-CN
+    '硬盘',
+    '存储',
   ];
 }

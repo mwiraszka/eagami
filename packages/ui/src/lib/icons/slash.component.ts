@@ -32,15 +32,40 @@ export class SlashIconComponent extends IconComponentBase {
   static readonly slug = 'slash';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'slash',
     'cancel',
     'forbidden',
     'no',
     'disabled',
-    'barre',
-    'barra',
+    // ar
+    'شرطة مائلة',
+    // de
+    'schrägstrich',
+    // el
     'πλάγια',
+    // es-ES
+    'barra',
+    // fr-FR
+    'barre',
+    // he
+    'לוכסן',
+    // hi
+    'स्लैश',
+    // is
+    'skástrik',
+    // nl
+    'schuine streep',
+    // pl
     'ukośnik',
     'zakaz',
+    // pt-BR
+    'barra',
+    // ru
+    'косая черта',
+    // uk
+    'скісна риска',
+    // zh-CN
+    '斜杠',
   ];
 }

@@ -32,19 +32,54 @@ export class RouteIconComponent extends IconComponentBase {
   static readonly slug = 'route';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'route',
     'directions',
     'path',
     'journey',
     'delivery',
     'navigation',
-    'itinéraire',
-    'trajet',
-    'ruta',
-    'trayecto',
+    // ar
+    'مسار',
+    'اتجاهات',
+    // de
+    'route',
+    'wegbeschreibung',
+    // el
     'διαδρομή',
     'κατευθύνσεις',
+    // es-ES
+    'ruta',
+    'trayecto',
+    // fr-FR
+    'itinéraire',
+    'trajet',
+    // he
+    'מסלול',
+    'הוראות הגעה',
+    // hi
+    'मार्ग',
+    'दिशा',
+    // is
+    'leið',
+    'leiðarlýsing',
+    // nl
+    'route',
+    'routebeschrijving',
+    // pl
     'trasa',
     'droga',
+    // pt-BR
+    'rota',
+    'direções',
+    // ru
+    'маршрут',
+    'направления',
+    // uk
+    'маршрут',
+    'напрямки',
+    // zh-CN
+    '路线',
+    '方向',
   ];
 }

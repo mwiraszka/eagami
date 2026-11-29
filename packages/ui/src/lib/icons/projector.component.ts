@@ -37,15 +37,40 @@ export class ProjectorIconComponent extends IconComponentBase {
   static readonly slug = 'projector';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'projector',
     'beamer',
     'presentation',
     'cinema',
     'screen',
-    'projecteur',
-    'proyector',
-    'προβολέας',
-    'projektor',
     'video',
+    // ar
+    'جهاز عرض',
+    // de
+    'projektor',
+    // el
+    'προβολέας',
+    // es-ES
+    'proyector',
+    // fr-FR
+    'projecteur',
+    // he
+    'מקרן',
+    // hi
+    'प्रोजेक्टर',
+    // is
+    'skjávarpi',
+    // nl
+    'projector',
+    // pl
+    'projektor',
+    // pt-BR
+    'projetor',
+    // ru
+    'проектор',
+    // uk
+    'проєктор',
+    // zh-CN
+    '投影仪',
   ];
 }

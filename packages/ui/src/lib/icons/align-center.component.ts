@@ -43,6 +43,7 @@ export class AlignCenterIconComponent extends IconComponentBase {
   static readonly slug = 'align-center';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'align-center',
     'align',
     'center',
@@ -50,11 +51,45 @@ export class AlignCenterIconComponent extends IconComponentBase {
     'text',
     'format',
     'paragraph',
-    'centrer',
-    'centrado',
+    // ar
+    'محاذاة',
+    'وسط',
+    // de
+    'ausrichtung',
+    'zentriert',
+    // el
     'στοίχιση',
     'κέντρο',
+    // es-ES
+    'centrado',
+    // fr-FR
+    'centrer',
+    // he
+    'יישור',
+    'מרכז',
+    // hi
+    'संरेखण',
+    'केंद्र',
+    // is
+    'jöfnun',
+    'miðja',
+    // nl
+    'uitlijnen',
+    'gecentreerd',
+    // pl
     'wyśrodkuj',
     'środek',
+    // pt-BR
+    'alinhar',
+    'centro',
+    // ru
+    'выравнивание',
+    'центр',
+    // uk
+    'вирівнювання',
+    'центр',
+    // zh-CN
+    '对齐',
+    '居中',
   ];
 }

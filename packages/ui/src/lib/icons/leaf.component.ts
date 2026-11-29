@@ -25,14 +25,39 @@ export class LeafIconComponent extends IconComponentBase {
   static readonly slug = 'leaf';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'leaf',
     'nature',
     'eco',
     'plant',
     'organic',
-    'feuille',
-    'hoja',
+    // ar
+    'ورقة شجر',
+    // de
+    'blatt',
+    // el
     'φύλλο',
+    // es-ES
+    'hoja',
+    // fr-FR
+    'feuille',
+    // he
+    'עלה',
+    // hi
+    'पत्ता',
+    // is
+    'laufblað',
+    // nl
+    'blad',
+    // pl
     'liść',
+    // pt-BR
+    'folha',
+    // ru
+    'лист',
+    // uk
+    'листок',
+    // zh-CN
+    '叶子',
   ];
 }

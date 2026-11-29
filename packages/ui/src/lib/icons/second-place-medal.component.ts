@@ -29,6 +29,7 @@ export class SecondPlaceMedalIconComponent extends IconComponentBase {
   static readonly slug = 'second-place-medal';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'medal',
     'second place',
     'silver',
@@ -36,16 +37,61 @@ export class SecondPlaceMedalIconComponent extends IconComponentBase {
     'rank',
     'podium',
     'award',
-    'médaille',
-    'argent',
-    'deuxième place',
-    'medalla',
-    'plata',
-    'segundo lugar',
+    // ar
+    'ميدالية',
+    'فضية',
+    'المركز الثاني',
+    // de
+    'medaille',
+    'silber',
+    'zweiter platz',
+    // el
     'μετάλλιο',
     'ασημένιο',
     'δεύτερη θέση',
+    // es-ES
+    'medalla',
+    'plata',
+    'segundo lugar',
+    // fr-FR
+    'médaille',
+    'argent',
+    'deuxième place',
+    // he
+    'מדליה',
+    'כסף',
+    'מקום שני',
+    // hi
+    'पदक',
+    'रजत',
+    'दूसरा स्थान',
+    // is
+    'medalía',
+    'silfur',
+    'annað sæti',
+    // nl
+    'medaille',
+    'zilver',
+    'tweede plaats',
+    // pl
+    'medal',
     'srebro',
     'drugie miejsce',
+    // pt-BR
+    'medalha',
+    'prata',
+    'segundo lugar',
+    // ru
+    'медаль',
+    'серебро',
+    'второе место',
+    // uk
+    'медаль',
+    'срібло',
+    'друге місце',
+    // zh-CN
+    '奖牌',
+    '银牌',
+    '第二名',
   ];
 }

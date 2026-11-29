@@ -23,11 +23,54 @@ export class WordpressIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'wordpress',
     'cms',
     'blog',
     'website',
     'publishing',
+    // ar
+    'مدونة',
+    'موقع ويب',
+    // de
+    'blog',
+    'webseite',
+    // el
+    'ιστολόγιο',
+    'ιστότοπος',
+    // es-ES
+    'blog',
+    'sitio web',
+    // fr-FR
+    'blog',
+    'site web',
+    // he
+    'בלוג',
+    'אתר',
+    // hi
+    'ब्लॉग',
+    'वेबसाइट',
+    // is
+    'blogg',
+    'vefsíða',
+    // nl
+    'blog',
+    'website',
+    // pl
+    'blog',
+    'strona internetowa',
+    // pt-BR
+    'blog',
+    'site',
+    // ru
+    'блог',
+    'сайт',
+    // uk
+    'блог',
+    'сайт',
+    // zh-CN
+    '博客',
+    '网站',
   ];
   readonly brand = input<boolean>(false);
 }

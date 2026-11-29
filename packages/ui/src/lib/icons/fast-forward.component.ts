@@ -25,19 +25,54 @@ export class FastForwardIconComponent extends IconComponentBase {
   static readonly slug = 'fast-forward';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'fast-forward',
     'fast',
     'forward',
     'play',
     'skip',
     'speed',
-    'avance rapide',
-    'rápido',
-    'γρήγορη μετάβαση',
-    'μπροστά',
-    'przewiń',
-    'do przodu',
     'music',
     'audio',
+    // ar
+    'تقديم سريع',
+    'للأمام',
+    // de
+    'vorspulen',
+    'vorwärts',
+    // el
+    'γρήγορη μετάβαση',
+    'μπροστά',
+    // es-ES
+    'rápido',
+    // fr-FR
+    'avance rapide',
+    // he
+    'הרצה קדימה',
+    'קדימה',
+    // hi
+    'तेज़ आगे',
+    'आगे',
+    // is
+    'spóla áfram',
+    'áfram',
+    // nl
+    'vooruitspoelen',
+    'vooruit',
+    // pl
+    'przewiń',
+    'do przodu',
+    // pt-BR
+    'avançar',
+    'adiante',
+    // ru
+    'перемотка',
+    'вперед',
+    // uk
+    'перемотування',
+    'вперед',
+    // zh-CN
+    '快进',
+    '前进',
   ];
 }

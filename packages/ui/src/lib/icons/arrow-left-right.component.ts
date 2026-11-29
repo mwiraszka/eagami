@@ -27,19 +27,54 @@ export class ArrowLeftRightIconComponent extends IconComponentBase {
   static readonly slug = 'arrow-left-right';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'arrow-left-right',
     'arrow',
     'swap',
     'exchange',
     'horizontal',
     'compare',
-    'flèche',
-    'échanger',
-    'flecha',
-    'intercambiar',
+    // ar
+    'سهم',
+    'تبديل',
+    // de
+    'pfeil',
+    'tauschen',
+    // el
     'βέλος',
     'ανταλλαγή',
+    // es-ES
+    'flecha',
+    'intercambiar',
+    // fr-FR
+    'flèche',
+    'échanger',
+    // he
+    'חץ',
+    'החלפה',
+    // hi
+    'तीर',
+    'अदला-बदली',
+    // is
+    'ör',
+    'skipta',
+    // nl
+    'pijl',
+    'wisselen',
+    // pl
     'strzałka',
     'zamień',
+    // pt-BR
+    'seta',
+    'trocar',
+    // ru
+    'стрелка',
+    'обмен',
+    // uk
+    'стрілка',
+    'обмін',
+    // zh-CN
+    '箭头',
+    '交换',
   ];
 }

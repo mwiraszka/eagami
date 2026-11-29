@@ -34,19 +34,54 @@ export class GlobeIconComponent extends IconComponentBase {
   static readonly slug = 'globe';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'globe',
     'world',
     'earth',
     'international',
     'language',
     'web',
-    'monde',
-    'terre',
-    'mundo',
-    'tierra',
+    // ar
+    'عالم',
+    'أرض',
+    // de
+    'welt',
+    'erde',
+    // el
     'κόσμος',
     'γη',
+    // es-ES
+    'mundo',
+    'tierra',
+    // fr-FR
+    'monde',
+    'terre',
+    // he
+    'עולם',
+    'כדור הארץ',
+    // hi
+    'दुनिया',
+    'पृथ्वी',
+    // is
+    'heimur',
+    'jörð',
+    // nl
+    'wereld',
+    'aarde',
+    // pl
     'świat',
     'ziemia',
+    // pt-BR
+    'mundo',
+    'terra',
+    // ru
+    'мир',
+    'земля',
+    // uk
+    'світ',
+    'земля',
+    // zh-CN
+    '世界',
+    '地球',
   ];
 }

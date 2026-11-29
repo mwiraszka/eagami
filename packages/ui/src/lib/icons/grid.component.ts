@@ -43,15 +43,40 @@ export class GridIconComponent extends IconComponentBase {
   static readonly slug = 'grid';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'grid',
     'layout',
     'tiles',
     'gallery',
     'cells',
-    'grille',
-    'cuadrícula',
+    // ar
+    'شبكة',
+    // de
+    'raster',
+    // el
     'πλέγμα',
+    // es-ES
+    'cuadrícula',
+    // fr-FR
+    'grille',
+    // he
+    'רשת',
+    // hi
+    'ग्रिड',
+    // is
+    'net',
+    // nl
+    'raster',
+    // pl
     'siatka',
     'układ',
+    // pt-BR
+    'grade',
+    // ru
+    'сетка',
+    // uk
+    'сітка',
+    // zh-CN
+    '网格',
   ];
 }

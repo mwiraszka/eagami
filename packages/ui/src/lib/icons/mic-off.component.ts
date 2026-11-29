@@ -40,19 +40,44 @@ export class MicOffIconComponent extends IconComponentBase {
   static readonly slug = 'mic-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mic-off',
     'mic',
     'off',
     'mute',
     'microphone',
     'silent',
-    'muet',
-    'silencio',
-    'mudo',
-    'σίγαση',
-    'wyciszony',
-    'mikrofon',
     'music',
     'audio',
+    // ar
+    'كتم الصوت',
+    // de
+    'stumm',
+    // el
+    'σίγαση',
+    // es-ES
+    'silencio',
+    'mudo',
+    // fr-FR
+    'muet',
+    // he
+    'השתקה',
+    // hi
+    'म्यूट',
+    // is
+    'hljóðlaust',
+    // nl
+    'gedempt',
+    // pl
+    'wyciszony',
+    'mikrofon',
+    // pt-BR
+    'silenciado',
+    // ru
+    'без звука',
+    // uk
+    'без звуку',
+    // zh-CN
+    '静音',
   ];
 }

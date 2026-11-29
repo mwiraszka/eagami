@@ -28,19 +28,54 @@ export class SchoolIconComponent extends IconComponentBase {
   static readonly slug = 'school';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'school',
     'education',
     'building',
     'campus',
     'learning',
     'class',
-    'école',
-    'éducation',
-    'escuela',
-    'colegio',
+    // ar
+    'مدرسة',
+    'تعليم',
+    // de
+    'schule',
+    'bildung',
+    // el
     'σχολείο',
     'εκπαίδευση',
+    // es-ES
+    'escuela',
+    'colegio',
+    // fr-FR
+    'école',
+    'éducation',
+    // he
+    'בית ספר',
+    'חינוך',
+    // hi
+    'स्कूल',
+    'शिक्षा',
+    // is
+    'skóli',
+    'menntun',
+    // nl
+    'school',
+    'onderwijs',
+    // pl
     'szkoła',
     'edukacja',
+    // pt-BR
+    'escola',
+    'educação',
+    // ru
+    'школа',
+    'образование',
+    // uk
+    'школа',
+    'освіта',
+    // zh-CN
+    '学校',
+    '教育',
   ];
 }

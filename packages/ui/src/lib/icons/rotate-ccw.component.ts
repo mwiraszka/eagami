@@ -25,16 +25,41 @@ export class RotateCcwIconComponent extends IconComponentBase {
   static readonly slug = 'rotate-ccw';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rotate-ccw',
     'rotate',
     'ccw',
     'counterclockwise',
     'undo',
     'turn',
-    'tourner',
-    'girar',
+    // ar
+    'تدوير',
+    // de
+    'drehen',
+    // el
     'περιστροφή',
+    // es-ES
+    'girar',
+    // fr-FR
+    'tourner',
+    // he
+    'סיבוב',
+    // hi
+    'घुमाएँ',
+    // is
+    'snúa',
+    // nl
+    'draaien',
+    // pl
     'obróć',
     'cofnij',
+    // pt-BR
+    'girar',
+    // ru
+    'поворот',
+    // uk
+    'поворот',
+    // zh-CN
+    '旋转',
   ];
 }

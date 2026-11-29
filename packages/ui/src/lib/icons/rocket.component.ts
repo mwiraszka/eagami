@@ -31,14 +31,39 @@ export class RocketIconComponent extends IconComponentBase {
   static readonly slug = 'rocket';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rocket',
     'launch',
     'startup',
     'space',
     'boost',
-    'fusée',
-    'cohete',
+    // ar
+    'صاروخ',
+    // de
+    'rakete',
+    // el
     'πύραυλος',
+    // es-ES
+    'cohete',
+    // fr-FR
+    'fusée',
+    // he
+    'טיל',
+    // hi
+    'रॉकेट',
+    // is
+    'eldflaug',
+    // nl
+    'raket',
+    // pl
     'rakieta',
+    // pt-BR
+    'foguete',
+    // ru
+    'ракета',
+    // uk
+    'ракета',
+    // zh-CN
+    '火箭',
   ];
 }

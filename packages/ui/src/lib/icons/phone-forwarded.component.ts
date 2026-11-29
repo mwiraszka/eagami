@@ -31,19 +31,54 @@ export class PhoneForwardedIconComponent extends IconComponentBase {
   static readonly slug = 'phone-forwarded';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'phone-forwarded',
     'phone',
     'forwarded',
     'call',
     'redirect',
     'transfer',
-    'téléphone',
-    'transféré',
-    'teléfono',
-    'desviado',
+    // ar
+    'هاتف',
+    'تحويل',
+    // de
+    'telefon',
+    'weitergeleitet',
+    // el
     'τηλέφωνο',
     'προώθηση',
+    // es-ES
+    'teléfono',
+    'desviado',
+    // fr-FR
+    'téléphone',
+    'transféré',
+    // he
+    'טלפון',
+    'העברה',
+    // hi
+    'फ़ोन',
+    'फ़ॉरवर्ड',
+    // is
+    'sími',
+    'áframsent',
+    // nl
+    'telefoon',
+    'doorgeschakeld',
+    // pl
     'telefon',
     'przekierowane',
+    // pt-BR
+    'telefone',
+    'encaminhada',
+    // ru
+    'телефон',
+    'переадресация',
+    // uk
+    'телефон',
+    'переадресація',
+    // zh-CN
+    '电话',
+    '转接',
   ];
 }

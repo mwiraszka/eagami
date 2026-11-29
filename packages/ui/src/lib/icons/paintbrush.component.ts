@@ -26,19 +26,54 @@ export class PaintbrushIconComponent extends IconComponentBase {
   static readonly slug = 'paintbrush';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'paintbrush',
     'brush',
     'paint',
     'design',
     'customize',
     'art',
-    'pinceau',
-    'peinture',
-    'pincel',
-    'pintura',
+    // ar
+    'فرشاة',
+    'رسم',
+    // de
+    'pinsel',
+    'malen',
+    // el
     'πινέλο',
     'ζωγραφική',
+    // es-ES
+    'pincel',
+    'pintura',
+    // fr-FR
+    'pinceau',
+    'peinture',
+    // he
+    'מכחול',
+    'ציור',
+    // hi
+    'पेंटब्रश',
+    'चित्रकारी',
+    // is
+    'pensill',
+    'málun',
+    // nl
+    'penseel',
+    'schilderen',
+    // pl
     'pędzel',
     'malowanie',
+    // pt-BR
+    'pincel',
+    'pintura',
+    // ru
+    'кисть',
+    'рисование',
+    // uk
+    'пензель',
+    'малювання',
+    // zh-CN
+    '画笔',
+    '绘画',
   ];
 }

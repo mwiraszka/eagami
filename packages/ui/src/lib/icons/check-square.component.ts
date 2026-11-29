@@ -25,6 +25,7 @@ export class CheckSquareIconComponent extends IconComponentBase {
   static readonly slug = 'check-square';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'check-square',
     'check',
     'square',
@@ -32,13 +33,47 @@ export class CheckSquareIconComponent extends IconComponentBase {
     'confirm',
     'done',
     'checkbox',
-    'coche',
-    'valider',
-    'marca',
-    'confirmar',
+    // ar
+    'علامة صح',
+    'تأكيد',
+    // de
+    'häkchen',
+    'bestätigung',
+    // el
     'τσεκ',
     'επιβεβαίωση',
+    // es-ES
+    'marca',
+    'confirmar',
+    // fr-FR
+    'coche',
+    'valider',
+    // he
+    'וי',
+    'אישור',
+    // hi
+    'सही का निशान',
+    'पुष्टि',
+    // is
+    'hak',
+    'staðfesting',
+    // nl
+    'vinkje',
+    'bevestiging',
+    // pl
     'zaznacz',
     'potwierdź',
+    // pt-BR
+    'visto',
+    'confirmação',
+    // ru
+    'галочка',
+    'подтверждение',
+    // uk
+    'галочка',
+    'підтвердження',
+    // zh-CN
+    '勾选',
+    '确认',
   ];
 }

@@ -25,6 +25,7 @@ export class CloudLightningIconComponent extends IconComponentBase {
   static readonly slug = 'cloud-lightning';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloud-lightning',
     'cloud',
     'lightning',
@@ -32,13 +33,47 @@ export class CloudLightningIconComponent extends IconComponentBase {
     'thunder',
     'weather',
     'bolt',
-    'éclair',
-    'orage',
-    'relámpago',
-    'tormenta',
+    // ar
+    'برق',
+    'عاصفة',
+    // de
+    'blitz',
+    'gewitter',
+    // el
     'αστραπή',
     'καταιγίδα',
+    // es-ES
+    'relámpago',
+    'tormenta',
+    // fr-FR
+    'éclair',
+    'orage',
+    // he
+    'ברק',
+    'סערה',
+    // hi
+    'बिजली',
+    'तूफ़ान',
+    // is
+    'elding',
+    'þrumuveður',
+    // nl
+    'bliksem',
+    'onweer',
+    // pl
     'błyskawica',
     'burza',
+    // pt-BR
+    'relâmpago',
+    'tempestade',
+    // ru
+    'молния',
+    'гроза',
+    // uk
+    'блискавка',
+    'гроза',
+    // zh-CN
+    '闪电',
+    '雷暴',
   ];
 }

@@ -26,17 +26,52 @@ export class HeadphonesIconComponent extends IconComponentBase {
   static readonly slug = 'headphones';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'headphones',
     'audio',
     'music',
     'listen',
     'sound',
-    'casque',
-    'écouteurs',
-    'auriculares',
+    // ar
+    'سماعات',
+    'موسيقى',
+    // de
+    'kopfhörer',
+    'musik',
+    // el
     'ακουστικά',
     'μουσική',
+    // es-ES
+    'auriculares',
+    // fr-FR
+    'casque',
+    'écouteurs',
+    // he
+    'אוזניות',
+    'מוזיקה',
+    // hi
+    'हेडफ़ोन',
+    'संगीत',
+    // is
+    'heyrnartól',
+    'tónlist',
+    // nl
+    'koptelefoon',
+    'muziek',
+    // pl
     'słuchawki',
     'audio',
+    // pt-BR
+    'fones de ouvido',
+    'música',
+    // ru
+    'наушники',
+    'музыка',
+    // uk
+    'навушники',
+    'музика',
+    // zh-CN
+    '耳机',
+    '音乐',
   ];
 }

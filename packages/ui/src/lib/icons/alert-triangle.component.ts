@@ -35,18 +35,53 @@ export class AlertTriangleIconComponent extends IconComponentBase {
   static readonly slug = 'alert-triangle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'alert-triangle',
     'alert',
     'triangle',
     'warning',
     'caution',
-    'danger',
-    'alerte',
-    'triángulo',
-    'alerta',
+    // ar
+    'تنبيه',
+    'مثلث',
+    // de
+    'warnung',
+    'dreieck',
+    // el
     'ειδοποίηση',
     'τρίγωνο',
+    // es-ES
+    'triángulo',
+    'alerta',
+    // fr-FR
+    'danger',
+    'alerte',
+    // he
+    'התראה',
+    'משולש',
+    // hi
+    'चेतावनी',
+    'त्रिभुज',
+    // is
+    'viðvörun',
+    'þríhyrningur',
+    // nl
+    'waarschuwing',
+    'driehoek',
+    // pl
     'alarm',
     'ostrzeżenie',
+    // pt-BR
+    'alerta',
+    'triângulo',
+    // ru
+    'оповещение',
+    'треугольник',
+    // uk
+    'сповіщення',
+    'трикутник',
+    // zh-CN
+    '提醒',
+    '三角形',
   ];
 }

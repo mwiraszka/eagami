@@ -35,19 +35,55 @@ export class MicIconComponent extends IconComponentBase {
   static readonly slug = 'mic';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mic',
     'microphone',
     'audio',
     'record',
     'voice',
     'sound',
-    'micro',
-    'micrófono',
-    'voz',
+    'music',
+    // ar
+    'ميكروفون',
+    'صوت',
+    // de
+    'mikrofon',
+    'stimme',
+    // el
     'μικρόφωνο',
     'φωνή',
+    // es-ES
+    'micrófono',
+    'voz',
+    // fr-FR
+    'micro',
+    'voix',
+    // he
+    'מיקרופון',
+    'קול',
+    // hi
+    'माइक्रोफ़ोन',
+    'आवाज़',
+    // is
+    'hljóðnemi',
+    'rödd',
+    // nl
+    'microfoon',
+    'stem',
+    // pl
     'mikrofon',
     'głos',
-    'music',
+    // pt-BR
+    'microfone',
+    'voz',
+    // ru
+    'микрофон',
+    'голос',
+    // uk
+    'мікрофон',
+    'голос',
+    // zh-CN
+    '麦克风',
+    '语音',
   ];
 }

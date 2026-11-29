@@ -24,19 +24,55 @@ export class PlayIconComponent extends IconComponentBase {
   static readonly slug = 'play';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'play',
     'start',
     'media',
     'player',
     'video',
-    'lecture',
-    'reproducir',
-    'iniciar',
-    'αναπαραγωγή',
-    'παίξε',
-    'odtwórz',
-    'graj',
     'music',
     'audio',
+    // ar
+    'تشغيل',
+    'بدء',
+    // de
+    'wiedergabe',
+    'abspielen',
+    // el
+    'αναπαραγωγή',
+    'παίξε',
+    // es-ES
+    'reproducir',
+    'iniciar',
+    // fr-FR
+    'lecture',
+    'jouer',
+    // he
+    'הפעלה',
+    'נגן',
+    // hi
+    'चलाएँ',
+    'शुरू करें',
+    // is
+    'spila',
+    'leika',
+    // nl
+    'afspelen',
+    'spelen',
+    // pl
+    'odtwórz',
+    'graj',
+    // pt-BR
+    'reproduzir',
+    'tocar',
+    // ru
+    'воспроизведение',
+    'играть',
+    // uk
+    'відтворення',
+    'грати',
+    // zh-CN
+    '播放',
+    '开始',
   ];
 }

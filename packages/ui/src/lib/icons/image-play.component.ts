@@ -30,15 +30,40 @@ export class ImagePlayIconComponent extends IconComponentBase {
   static readonly slug = 'image-play';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'image-play',
     'image',
     'play',
     'gif',
     'animated',
     'motion',
-    'image animée',
-    'imagen animada',
+    // ar
+    'صورة متحركة',
+    // de
+    'animiertes bild',
+    // el
     'κινούμενη εικόνα',
+    // es-ES
+    'imagen animada',
+    // fr-FR
+    'image animée',
+    // he
+    'תמונה מונפשת',
+    // hi
+    'एनिमेटेड छवि',
+    // is
+    'hreyfimynd',
+    // nl
+    'geanimeerde afbeelding',
+    // pl
     'animowany obraz',
+    // pt-BR
+    'imagem animada',
+    // ru
+    'анимация',
+    // uk
+    'анімація',
+    // zh-CN
+    '动图',
   ];
 }

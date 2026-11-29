@@ -31,17 +31,52 @@ export class DiscIconComponent extends IconComponentBase {
   static readonly slug = 'disc';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'disc',
     'cd',
     'dvd',
     'record',
     'music',
     'album',
-    'disque',
-    'disco',
+    // ar
+    'قرص',
+    'موسيقى',
+    // de
+    'scheibe',
+    'musik',
+    // el
     'δίσκος',
     'μουσική',
+    // es-ES
+    'disco',
+    // fr-FR
+    'disque',
+    // he
+    'דיסק',
+    'מוזיקה',
+    // hi
+    'डिस्क',
+    'संगीत',
+    // is
+    'diskur',
+    'tónlist',
+    // nl
+    'schijf',
+    'muziek',
+    // pl
     'płyta',
     'dysk',
+    // pt-BR
+    'disco',
+    'música',
+    // ru
+    'диск',
+    'музыка',
+    // uk
+    'диск',
+    'музика',
+    // zh-CN
+    '光盘',
+    '音乐',
   ];
 }

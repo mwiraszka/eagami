@@ -55,17 +55,52 @@ export class SunsetIconComponent extends IconComponentBase {
   static readonly slug = 'sunset';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sunset',
     'sun',
     'evening',
     'dusk',
     'weather',
-    'coucher du soleil',
-    'atardecer',
-    'puesta',
+    // ar
+    'غروب',
+    'غسق',
+    // de
+    'sonnenuntergang',
+    'dämmerung',
+    // el
     'δύση',
     'σούρουπο',
+    // es-ES
+    'atardecer',
+    'puesta',
+    // fr-FR
+    'coucher du soleil',
+    // he
+    'שקיעה',
+    'דמדומים',
+    // hi
+    'सूर्यास्त',
+    'शाम',
+    // is
+    'sólsetur',
+    'rökkur',
+    // nl
+    'zonsondergang',
+    'schemering',
+    // pl
     'zachód',
     'wieczór',
+    // pt-BR
+    'pôr do sol',
+    'crepúsculo',
+    // ru
+    'закат',
+    'сумерки',
+    // uk
+    'захід сонця',
+    'сутінки',
+    // zh-CN
+    '日落',
+    '黄昏',
   ];
 }

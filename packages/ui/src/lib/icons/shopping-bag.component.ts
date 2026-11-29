@@ -30,19 +30,54 @@ export class ShoppingBagIconComponent extends IconComponentBase {
   static readonly slug = 'shopping-bag';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'shopping-bag',
     'shopping',
     'bag',
     'store',
     'purchase',
     'buy',
-    'sac',
-    'achats',
-    'bolsa',
-    'compras',
+    // ar
+    'حقيبة تسوق',
+    'تسوق',
+    // de
+    'einkaufstasche',
+    'einkaufen',
+    // el
     'τσάντα',
     'αγορές',
+    // es-ES
+    'bolsa',
+    'compras',
+    // fr-FR
+    'sac',
+    'achats',
+    // he
+    'שקית',
+    'קניות',
+    // hi
+    'थैला',
+    'खरीदारी',
+    // is
+    'innkaupapoki',
+    'innkaup',
+    // nl
+    'boodschappentas',
+    'winkelen',
+    // pl
     'torba',
     'zakupy',
+    // pt-BR
+    'sacola',
+    'compras',
+    // ru
+    'сумка',
+    'покупки',
+    // uk
+    'сумка',
+    'покупки',
+    // zh-CN
+    '购物袋',
+    '购物',
   ];
 }

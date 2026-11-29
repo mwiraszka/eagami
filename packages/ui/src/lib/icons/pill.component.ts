@@ -30,19 +30,54 @@ export class PillIconComponent extends IconComponentBase {
   static readonly slug = 'pill';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pill',
     'medicine',
     'medication',
     'capsule',
     'drug',
     'pharmacy',
-    'médicament',
-    'pilule',
-    'pastilla',
-    'medicamento',
+    // ar
+    'حبة دواء',
+    'دواء',
+    // de
+    'tablette',
+    'medikament',
+    // el
     'χάπι',
     'φάρμακο',
+    // es-ES
+    'pastilla',
+    'medicamento',
+    // fr-FR
+    'médicament',
+    'pilule',
+    // he
+    'כדור',
+    'תרופה',
+    // hi
+    'गोली',
+    'दवा',
+    // is
+    'tafla',
+    'lyf',
+    // nl
+    'pil',
+    'medicijn',
+    // pl
     'tabletka',
     'lek',
+    // pt-BR
+    'comprimido',
+    'remédio',
+    // ru
+    'таблетка',
+    'лекарство',
+    // uk
+    'пігулка',
+    'ліки',
+    // zh-CN
+    '药片',
+    '药物',
   ];
 }

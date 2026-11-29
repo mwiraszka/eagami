@@ -39,14 +39,39 @@ export class PlaylistIconComponent extends IconComponentBase {
   static readonly slug = 'playlist';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'playlist',
     'queue',
     'tracks',
     'up next',
     'sequence',
-    'liste de lecture',
-    'lista de reproducción',
+    // ar
+    'قائمة تشغيل',
+    // de
+    'wiedergabeliste',
+    // el
     'λίστα αναπαραγωγής',
+    // es-ES
+    'lista de reproducción',
+    // fr-FR
+    'liste de lecture',
+    // he
+    'רשימת השמעה',
+    // hi
+    'प्लेलिस्ट',
+    // is
+    'spilunarlisti',
+    // nl
+    'afspeellijst',
+    // pl
     'playlista',
+    // pt-BR
+    'playlist',
+    // ru
+    'плейлист',
+    // uk
+    'плейлист',
+    // zh-CN
+    '播放列表',
   ];
 }

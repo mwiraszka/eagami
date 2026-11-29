@@ -26,14 +26,39 @@ export class MailCheckIconComponent extends IconComponentBase {
   static readonly slug = 'mail-check';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mail-check',
     'mail',
     'email',
     'envelope',
     'delivered',
-    'courrier',
-    'correo',
+    // ar
+    'بريد',
+    // de
+    'post',
+    // el
     'αλληλογραφία',
+    // es-ES
+    'correo',
+    // fr-FR
+    'courrier',
+    // he
+    'דואר',
+    // hi
+    'मेल',
+    // is
+    'póstur',
+    // nl
+    'post',
+    // pl
     'poczta',
+    // pt-BR
+    'correio',
+    // ru
+    'почта',
+    // uk
+    'пошта',
+    // zh-CN
+    '邮件',
   ];
 }

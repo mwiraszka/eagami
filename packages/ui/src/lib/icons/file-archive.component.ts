@@ -28,19 +28,54 @@ export class FileArchiveIconComponent extends IconComponentBase {
   static readonly slug = 'file-archive';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'file-archive',
     'archive',
     'zip',
     'compressed',
     'rar',
     'document',
-    'fichier zip',
-    'compressé',
-    'archivo comprimido',
-    'comprimido',
+    // ar
+    'ملف مضغوط',
+    'أرشيف',
+    // de
+    'archiv',
+    'komprimierte datei',
+    // el
     'συμπιεσμένο αρχείο',
     'αρχειοθέτηση',
+    // es-ES
+    'archivo comprimido',
+    'comprimido',
+    // fr-FR
+    'fichier zip',
+    'compressé',
+    // he
+    'קובץ דחוס',
+    'ארכיון',
+    // hi
+    'संपीड़ित फ़ाइल',
+    'संग्रह',
+    // is
+    'þjappað skjal',
+    'skjalasafn',
+    // nl
+    'archief',
+    'gecomprimeerd bestand',
+    // pl
     'archiwum',
     'plik skompresowany',
+    // pt-BR
+    'arquivo compactado',
+    'arquivo',
+    // ru
+    'архив',
+    'сжатый файл',
+    // uk
+    'архів',
+    'стиснений файл',
+    // zh-CN
+    '压缩文件',
+    '归档',
   ];
 }

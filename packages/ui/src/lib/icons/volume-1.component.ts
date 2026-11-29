@@ -25,18 +25,55 @@ export class Volume1IconComponent extends IconComponentBase {
   static readonly slug = 'volume-1';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'volume-1',
     'volume',
     '1',
     'sound',
     'audio',
     'low',
-    'son',
-    'sonido',
+    'music',
+    // ar
+    'مستوى الصوت',
+    'صوت',
+    // de
+    'lautstärke',
+    'ton',
+    // el
     'ένταση',
     'ήχος',
+    // es-ES
+    'sonido',
+    'volumen',
+    // fr-FR
+    'son',
+    'volume',
+    // he
+    'עוצמת קול',
+    'צליל',
+    // hi
+    'वॉल्यूम',
+    'ध्वनि',
+    // is
+    'hljóðstyrkur',
+    'hljóð',
+    // nl
+    'volume',
+    'geluid',
+    // pl
     'głośność',
     'dźwięk',
-    'music',
+    // pt-BR
+    'volume',
+    'som',
+    // ru
+    'громкость',
+    'звук',
+    // uk
+    'гучність',
+    'звук',
+    // zh-CN
+    '音量',
+    '声音',
   ];
 }

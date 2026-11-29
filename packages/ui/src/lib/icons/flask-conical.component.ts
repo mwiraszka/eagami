@@ -26,6 +26,7 @@ export class FlaskConicalIconComponent extends IconComponentBase {
   static readonly slug = 'flask-conical';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'flask-conical',
     'flask',
     'lab',
@@ -33,13 +34,47 @@ export class FlaskConicalIconComponent extends IconComponentBase {
     'science',
     'beta',
     'chemistry',
-    'fiole',
-    'laboratoire',
-    'matraz',
-    'laboratorio',
+    // ar
+    'دورق',
+    'مختبر',
+    // de
+    'kolben',
+    'labor',
+    // el
     'φιάλη',
     'εργαστήριο',
+    // es-ES
+    'matraz',
+    'laboratorio',
+    // fr-FR
+    'fiole',
+    'laboratoire',
+    // he
+    'מבחנה',
+    'מעבדה',
+    // hi
+    'फ्लास्क',
+    'प्रयोगशाला',
+    // is
+    'kolba',
+    'rannsóknarstofa',
+    // nl
+    'kolf',
+    'laboratorium',
+    // pl
     'kolba',
     'laboratorium',
+    // pt-BR
+    'frasco',
+    'laboratório',
+    // ru
+    'колба',
+    'лаборатория',
+    // uk
+    'колба',
+    'лабораторія',
+    // zh-CN
+    '烧瓶',
+    '实验室',
   ];
 }

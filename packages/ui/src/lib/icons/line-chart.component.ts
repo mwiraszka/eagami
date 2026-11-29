@@ -25,19 +25,54 @@ export class LineChartIconComponent extends IconComponentBase {
   static readonly slug = 'line-chart';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'line-chart',
     'chart',
     'graph',
     'trend',
     'analytics',
     'statistics',
-    'graphique linéaire',
-    'statistiques',
-    'gráfico de líneas',
-    'estadísticas',
+    // ar
+    'رسم بياني خطي',
+    'إحصاءات',
+    // de
+    'liniendiagramm',
+    'statistik',
+    // el
     'γραμμικό γράφημα',
     'στατιστικά',
+    // es-ES
+    'gráfico de líneas',
+    'estadísticas',
+    // fr-FR
+    'graphique linéaire',
+    'statistiques',
+    // he
+    'תרשים קווי',
+    'סטטיסטיקה',
+    // hi
+    'लाइन चार्ट',
+    'आँकड़े',
+    // is
+    'línurit',
+    'tölfræði',
+    // nl
+    'lijngrafiek',
+    'statistieken',
+    // pl
     'wykres liniowy',
     'statystyki',
+    // pt-BR
+    'gráfico de linhas',
+    'estatísticas',
+    // ru
+    'линейный график',
+    'статистика',
+    // uk
+    'лінійний графік',
+    'статистика',
+    // zh-CN
+    '折线图',
+    '统计',
   ];
 }

@@ -29,17 +29,53 @@ export class CookieIconComponent extends IconComponentBase {
   static readonly slug = 'cookie';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cookie',
     'consent',
     'privacy',
     'biscuit',
     'tracking',
-    'consentement',
-    'galleta',
-    'consentimiento',
+    // ar
+    'ملف تعريف الارتباط',
+    'موافقة',
+    // de
+    'keks',
+    'einwilligung',
+    // el
     'μπισκότο',
     'συγκατάθεση',
+    // es-ES
+    'galleta',
+    'consentimiento',
+    // fr-FR
+    'consentement',
+    'témoin',
+    // he
+    'עוגייה',
+    'הסכמה',
+    // hi
+    'कुकी',
+    'सहमति',
+    // is
+    'smákaka',
+    'samþykki',
+    // nl
+    'koekje',
+    'toestemming',
+    // pl
     'ciasteczko',
     'zgoda',
+    // pt-BR
+    'biscoito',
+    'consentimento',
+    // ru
+    'печенье',
+    'согласие',
+    // uk
+    'печиво',
+    'згода',
+    // zh-CN
+    '饼干',
+    '同意',
   ];
 }

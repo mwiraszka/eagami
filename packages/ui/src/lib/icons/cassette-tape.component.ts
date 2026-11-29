@@ -38,17 +38,42 @@ export class CassetteTapeIconComponent extends IconComponentBase {
   static readonly slug = 'cassette-tape';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cassette-tape',
     'cassette',
     'tape',
     'retro',
     'mixtape',
     'recording',
-    'cassette audio',
-    'casete',
-    'κασέτα',
-    'kaseta',
     'music',
     'audio',
+    // ar
+    'شريط كاسيت',
+    // de
+    'kassette',
+    // el
+    'κασέτα',
+    // es-ES
+    'casete',
+    // fr-FR
+    'cassette audio',
+    // he
+    'קלטת',
+    // hi
+    'कैसेट',
+    // is
+    'kassetta',
+    // nl
+    'cassette',
+    // pl
+    'kaseta',
+    // pt-BR
+    'fita cassete',
+    // ru
+    'кассета',
+    // uk
+    'касета',
+    // zh-CN
+    '磁带',
   ];
 }

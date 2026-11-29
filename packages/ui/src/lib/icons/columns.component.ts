@@ -25,16 +25,51 @@ export class ColumnsIconComponent extends IconComponentBase {
   static readonly slug = 'columns';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'columns',
     'layout',
     'split',
     'grid',
     'panel',
-    'colonnes',
-    'columnas',
+    // ar
+    'أعمدة',
+    'تخطيط',
+    // de
+    'spalten',
+    'layout',
+    // el
     'στήλες',
     'διάταξη',
+    // es-ES
+    'columnas',
+    // fr-FR
+    'colonnes',
+    // he
+    'עמודות',
+    'פריסה',
+    // hi
+    'कॉलम',
+    'लेआउट',
+    // is
+    'dálkar',
+    'uppsetning',
+    // nl
+    'kolommen',
+    'indeling',
+    // pl
     'kolumny',
     'układ',
+    // pt-BR
+    'colunas',
+    'layout',
+    // ru
+    'столбцы',
+    'макет',
+    // uk
+    'стовпці',
+    'макет',
+    // zh-CN
+    '列',
+    '布局',
   ];
 }

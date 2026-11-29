@@ -33,11 +33,54 @@ export class GithubIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'feather';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'github',
     'git',
     'repository',
     'repo',
     'source code',
     'version control',
+    // ar
+    'مستودع',
+    'شيفرة مصدرية',
+    // de
+    'repository',
+    'quellcode',
+    // el
+    'αποθετήριο',
+    'πηγαίος κώδικας',
+    // es-ES
+    'repositorio',
+    'código fuente',
+    // fr-FR
+    'dépôt',
+    'code source',
+    // he
+    'מאגר',
+    'קוד מקור',
+    // hi
+    'रिपॉज़िटरी',
+    'सोर्स कोड',
+    // is
+    'geymsla',
+    'frumkóði',
+    // nl
+    'repository',
+    'broncode',
+    // pl
+    'repozytorium',
+    'kod źródłowy',
+    // pt-BR
+    'repositório',
+    'código-fonte',
+    // ru
+    'репозиторий',
+    'исходный код',
+    // uk
+    'репозиторій',
+    'вихідний код',
+    // zh-CN
+    '代码仓库',
+    '源代码',
   ];
 }

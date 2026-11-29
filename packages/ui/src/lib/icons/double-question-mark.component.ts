@@ -27,13 +27,39 @@ export class DoubleQuestionMarkIconComponent extends IconComponentBase {
   static readonly slug = 'double-question-mark';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'double question mark',
     'question marks',
     'blunder',
     'confusion',
     'chess',
-    'double point d’interrogation',
-    'doble signo de interrogación',
+    // ar
+    'علامتا استفهام',
+    // de
+    'doppeltes fragezeichen',
+    // el
     'διπλό ερωτηματικό',
+    // es-ES
+    'doble signo de interrogación',
+    // fr-FR
+    'double point d’interrogation',
+    // he
+    'סימן שאלה כפול',
+    // hi
+    'दोहरा प्रश्नचिह्न',
+    // is
+    'tvöfalt spurningarmerki',
+    // nl
+    'dubbel vraagteken',
+    // pl
+    'podwójny znak zapytania',
+    // pt-BR
+    'duplo ponto de interrogação',
+    // ru
+    'двойной вопросительный знак',
+    // uk
+    'подвійний знак питання',
+    // zh-CN
+    '双问号',
   ];
 }

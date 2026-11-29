@@ -45,14 +45,39 @@ export class Share2IconComponent extends IconComponentBase {
   static readonly slug = 'share-2';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'share-2',
     'share',
     'network',
     'social',
     'nodes',
-    'partager',
-    'compartir',
+    // ar
+    'مشاركة',
+    // de
+    'teilen',
+    // el
     'κοινοποίηση',
+    // es-ES
+    'compartir',
+    // fr-FR
+    'partager',
+    // he
+    'שיתוף',
+    // hi
+    'शेयर करें',
+    // is
+    'deila',
+    // nl
+    'delen',
+    // pl
     'udostępnij',
+    // pt-BR
+    'compartilhar',
+    // ru
+    'поделиться',
+    // uk
+    'поділитися',
+    // zh-CN
+    '分享',
   ];
 }

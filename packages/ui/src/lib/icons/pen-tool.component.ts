@@ -30,6 +30,7 @@ export class PenToolIconComponent extends IconComponentBase {
   static readonly slug = 'pen-tool';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pen-tool',
     'pen',
     'tool',
@@ -37,13 +38,47 @@ export class PenToolIconComponent extends IconComponentBase {
     'draw',
     'bezier',
     'design',
-    'stylo',
-    'dessiner',
-    'pluma',
-    'dibujar',
+    // ar
+    'قلم',
+    'رسم',
+    // de
+    'stift',
+    'zeichnung',
+    // el
     'στυλό',
     'σχέδιο',
+    // es-ES
+    'pluma',
+    'dibujar',
+    // fr-FR
+    'stylo',
+    'dessiner',
+    // he
+    'עט',
+    'שרטוט',
+    // hi
+    'पेन',
+    'ड्रॉइंग',
+    // is
+    'penni',
+    'teikning',
+    // nl
+    'pen',
+    'tekening',
+    // pl
     'pióro',
     'rysować',
+    // pt-BR
+    'caneta',
+    'desenho',
+    // ru
+    'перо',
+    'рисунок',
+    // uk
+    'перо',
+    'малюнок',
+    // zh-CN
+    '钢笔',
+    '绘图',
   ];
 }

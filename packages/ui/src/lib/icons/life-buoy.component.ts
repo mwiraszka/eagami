@@ -56,19 +56,54 @@ export class LifeBuoyIconComponent extends IconComponentBase {
   static readonly slug = 'life-buoy';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'life-buoy',
     'life',
     'buoy',
     'help',
     'support',
     'rescue',
-    'bouée',
-    'sauvetage',
-    'salvavidas',
-    'ayuda',
+    // ar
+    'طوق نجاة',
+    'مساعدة',
+    // de
+    'rettungsring',
+    'hilfe',
+    // el
     'σωσίβιο',
     'βοήθεια',
+    // es-ES
+    'salvavidas',
+    'ayuda',
+    // fr-FR
+    'bouée',
+    'sauvetage',
+    // he
+    'גלגל הצלה',
+    'עזרה',
+    // hi
+    'लाइफ़बॉय',
+    'सहायता',
+    // is
+    'bjarghringur',
+    'hjálp',
+    // nl
+    'reddingsboei',
+    'hulp',
+    // pl
     'koło ratunkowe',
     'pomoc',
+    // pt-BR
+    'boia salva-vidas',
+    'ajuda',
+    // ru
+    'спасательный круг',
+    'помощь',
+    // uk
+    'рятувальний круг',
+    'допомога',
+    // zh-CN
+    '救生圈',
+    '帮助',
   ];
 }

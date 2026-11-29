@@ -24,15 +24,40 @@ export class ChevronRightIconComponent extends IconComponentBase {
   static readonly slug = 'chevron-right';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'chevron-right',
     'chevron',
     'right',
     'arrow',
     'forward',
     'next',
-    'droite',
-    'derecha',
+    // ar
+    'يمين',
+    // de
+    'rechts',
+    // el
     'δεξιά',
+    // es-ES
+    'derecha',
+    // fr-FR
+    'droite',
+    // he
+    'ימינה',
+    // hi
+    'दाएँ',
+    // is
+    'hægri',
+    // nl
+    'rechts',
+    // pl
     'prawo',
+    // pt-BR
+    'direita',
+    // ru
+    'вправо',
+    // uk
+    'праворуч',
+    // zh-CN
+    '向右',
   ];
 }

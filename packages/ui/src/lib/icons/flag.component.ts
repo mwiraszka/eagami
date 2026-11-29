@@ -29,15 +29,40 @@ export class FlagIconComponent extends IconComponentBase {
   static readonly slug = 'flag';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'flag',
     'mark',
     'report',
     'country',
     'banner',
-    'drapeau',
-    'bandera',
+    // ar
+    'علم',
+    // de
+    'flagge',
+    // el
     'σημαία',
+    // es-ES
+    'bandera',
+    // fr-FR
+    'drapeau',
+    // he
+    'דגל',
+    // hi
+    'झंडा',
+    // is
+    'fáni',
+    // nl
+    'vlag',
+    // pl
     'flaga',
     'oznacz',
+    // pt-BR
+    'bandeira',
+    // ru
+    'флаг',
+    // uk
+    'прапор',
+    // zh-CN
+    '旗帜',
   ];
 }

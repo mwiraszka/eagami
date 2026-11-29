@@ -26,18 +26,53 @@ export class StrikethroughIconComponent extends IconComponentBase {
   static readonly slug = 'strikethrough';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'strikethrough',
     'text',
     'format',
     'cross out',
     'delete',
-    'barré',
-    'texte',
-    'tachado',
-    'texto',
+    // ar
+    'يتوسطه خط',
+    'نص',
+    // de
+    'durchgestrichen',
+    'text',
+    // el
     'διαγραφή',
     'κείμενο',
+    // es-ES
+    'tachado',
+    'texto',
+    // fr-FR
+    'barré',
+    'texte',
+    // he
+    'קו חוצה',
+    'טקסט',
+    // hi
+    'स्ट्राइकथ्रू',
+    'टेक्स्ट',
+    // is
+    'yfirstrikað',
+    'texti',
+    // nl
+    'doorgehaald',
+    'tekst',
+    // pl
     'przekreślenie',
     'tekst',
+    // pt-BR
+    'tachado',
+    'texto',
+    // ru
+    'зачеркнутый',
+    'текст',
+    // uk
+    'закреслений',
+    'текст',
+    // zh-CN
+    '删除线',
+    '文本',
   ];
 }

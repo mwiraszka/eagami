@@ -25,19 +25,54 @@ export class MailOpenIconComponent extends IconComponentBase {
   static readonly slug = 'mail-open';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'mail-open',
     'email',
     'read',
     'opened',
     'envelope',
     'message',
-    'courriel lu',
-    'enveloppe',
-    'correo leído',
-    'sobre',
+    // ar
+    'مقروء',
+    'ظرف',
+    // de
+    'gelesen',
+    'umschlag',
+    // el
     'αναγνωσμένο',
     'φάκελος',
+    // es-ES
+    'correo leído',
+    'sobre',
+    // fr-FR
+    'courriel lu',
+    'enveloppe',
+    // he
+    'נקרא',
+    'מעטפה',
+    // hi
+    'पढ़ा गया',
+    'लिफ़ाफ़ा',
+    // is
+    'lesið',
+    'umslag',
+    // nl
+    'gelezen',
+    'envelop',
+    // pl
     'przeczytana wiadomość',
     'koperta',
+    // pt-BR
+    'lido',
+    'envelope',
+    // ru
+    'прочитано',
+    'конверт',
+    // uk
+    'прочитано',
+    'конверт',
+    // zh-CN
+    '已读',
+    '信封',
   ];
 }

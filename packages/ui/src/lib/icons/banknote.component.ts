@@ -35,19 +35,54 @@ export class BanknoteIconComponent extends IconComponentBase {
   static readonly slug = 'banknote';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'banknote',
     'cash',
     'money',
     'bill',
     'currency',
     'payment',
-    'billet',
-    'argent',
-    'billete',
-    'dinero',
+    // ar
+    'ورقة نقدية',
+    'مال',
+    // de
+    'banknote',
+    'geld',
+    // el
     'χαρτονόμισμα',
     'χρήματα',
+    // es-ES
+    'billete',
+    'dinero',
+    // fr-FR
+    'billet',
+    'argent',
+    // he
+    'שטר',
+    'כסף',
+    // hi
+    'नोट',
+    'पैसा',
+    // is
+    'peningaseðill',
+    'peningar',
+    // nl
+    'bankbiljet',
+    'geld',
+    // pl
     'banknot',
     'pieniądze',
+    // pt-BR
+    'cédula',
+    'dinheiro',
+    // ru
+    'банкнота',
+    'деньги',
+    // uk
+    'банкнота',
+    'гроші',
+    // zh-CN
+    '纸币',
+    '钱',
   ];
 }

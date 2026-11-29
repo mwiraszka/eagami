@@ -31,14 +31,39 @@ export class SubtitlesIconComponent extends IconComponentBase {
   static readonly slug = 'subtitles';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'subtitles',
     'captions',
     'closed captions',
     'cc',
     'accessibility',
-    'sous-titres',
-    'subtítulos',
+    // ar
+    'ترجمة نصية',
+    // de
+    'untertitel',
+    // el
     'υπότιτλοι',
+    // es-ES
+    'subtítulos',
+    // fr-FR
+    'sous-titres',
+    // he
+    'כתוביות',
+    // hi
+    'सबटाइटल',
+    // is
+    'skjátextar',
+    // nl
+    'ondertiteling',
+    // pl
     'napisy',
+    // pt-BR
+    'legendas',
+    // ru
+    'субтитры',
+    // uk
+    'субтитри',
+    // zh-CN
+    '字幕',
   ];
 }

@@ -28,19 +28,54 @@ export class DumbbellIconComponent extends IconComponentBase {
   static readonly slug = 'dumbbell';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'dumbbell',
     'gym',
     'fitness',
     'workout',
     'exercise',
     'weights',
-    'haltère',
-    'musculation',
-    'mancuerna',
-    'gimnasio',
+    // ar
+    'دمبل',
+    'صالة رياضية',
+    // de
+    'hantel',
+    'fitnessstudio',
+    // el
     'αλτήρας',
     'γυμναστήριο',
+    // es-ES
+    'mancuerna',
+    'gimnasio',
+    // fr-FR
+    'haltère',
+    'musculation',
+    // he
+    'משקולת',
+    'חדר כושר',
+    // hi
+    'डम्बल',
+    'जिम',
+    // is
+    'lóð',
+    'líkamsrækt',
+    // nl
+    'halter',
+    'sportschool',
+    // pl
     'hantla',
     'siłownia',
+    // pt-BR
+    'haltere',
+    'academia',
+    // ru
+    'гантель',
+    'спортзал',
+    // uk
+    'гантель',
+    'спортзал',
+    // zh-CN
+    '哑铃',
+    '健身房',
   ];
 }

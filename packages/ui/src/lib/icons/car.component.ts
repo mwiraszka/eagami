@@ -34,19 +34,54 @@ export class CarIconComponent extends IconComponentBase {
   static readonly slug = 'car';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'car',
     'vehicle',
     'drive',
     'transport',
     'automobile',
     'parking',
-    'voiture',
-    'véhicule',
-    'coche',
-    'vehículo',
+    // ar
+    'سيارة',
+    'مركبة',
+    // de
+    'auto',
+    'fahrzeug',
+    // el
     'αυτοκίνητο',
     'όχημα',
+    // es-ES
+    'coche',
+    'vehículo',
+    // fr-FR
+    'voiture',
+    'véhicule',
+    // he
+    'מכונית',
+    'רכב',
+    // hi
+    'कार',
+    'वाहन',
+    // is
+    'bíll',
+    'ökutæki',
+    // nl
+    'auto',
+    'voertuig',
+    // pl
     'samochód',
     'pojazd',
+    // pt-BR
+    'carro',
+    'veículo',
+    // ru
+    'автомобиль',
+    'машина',
+    // uk
+    'автомобіль',
+    'машина',
+    // zh-CN
+    '汽车',
+    '车辆',
   ];
 }

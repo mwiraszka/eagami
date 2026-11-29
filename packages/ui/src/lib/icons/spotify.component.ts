@@ -23,10 +23,53 @@ export class SpotifyIconComponent extends IconComponentBase {
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'spotify',
     'music',
     'streaming',
     'audio',
+    // ar
+    'موسيقى',
+    'بث',
+    // de
+    'musik',
+    'streaming',
+    // el
+    'μουσική',
+    'ροή',
+    // es-ES
+    'música',
+    'streaming',
+    // fr-FR
+    'musique',
+    'streaming',
+    // he
+    'מוזיקה',
+    'סטרימינג',
+    // hi
+    'संगीत',
+    'स्ट्रीमिंग',
+    // is
+    'tónlist',
+    'streymi',
+    // nl
+    'muziek',
+    'streaming',
+    // pl
+    'muzyka',
+    'streaming',
+    // pt-BR
+    'música',
+    'streaming',
+    // ru
+    'музыка',
+    'стриминг',
+    // uk
+    'музика',
+    'стрімінг',
+    // zh-CN
+    '音乐',
+    '流媒体',
   ];
   readonly brand = input<boolean>(false);
 }

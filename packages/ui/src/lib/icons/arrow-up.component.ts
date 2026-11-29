@@ -29,18 +29,53 @@ export class ArrowUpIconComponent extends IconComponentBase {
   static readonly slug = 'arrow-up';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'arrow-up',
     'arrow',
     'up',
     'north',
     'ascend',
-    'flèche',
-    'haut',
-    'flecha',
-    'arriba',
+    // ar
+    'سهم',
+    'أعلى',
+    // de
+    'pfeil',
+    'oben',
+    // el
     'βέλος',
     'πάνω',
+    // es-ES
+    'flecha',
+    'arriba',
+    // fr-FR
+    'flèche',
+    'haut',
+    // he
+    'חץ',
+    'למעלה',
+    // hi
+    'तीर',
+    'ऊपर',
+    // is
+    'ör',
+    'upp',
+    // nl
+    'pijl',
+    'omhoog',
+    // pl
     'strzałka',
     'góra',
+    // pt-BR
+    'seta',
+    'cima',
+    // ru
+    'стрелка',
+    'вверх',
+    // uk
+    'стрілка',
+    'вгору',
+    // zh-CN
+    '箭头',
+    '向上',
   ];
 }

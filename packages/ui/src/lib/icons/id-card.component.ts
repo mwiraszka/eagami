@@ -38,19 +38,54 @@ export class IdCardIconComponent extends IconComponentBase {
   static readonly slug = 'id-card';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'id-card',
     'identity',
     'identification',
     'badge',
     'license',
     'profile',
-    'carte d’identité',
-    'identité',
-    'documento de identidad',
-    'identificación',
+    // ar
+    'هوية',
+    'بطاقة',
+    // de
+    'ausweis',
+    'karte',
+    // el
     'ταυτότητα',
     'κάρτα',
+    // es-ES
+    'documento de identidad',
+    'identificación',
+    // fr-FR
+    'carte d’identité',
+    'identité',
+    // he
+    'תעודת זהות',
+    'כרטיס',
+    // hi
+    'पहचान पत्र',
+    'कार्ड',
+    // is
+    'skilríki',
+    'kort',
+    // nl
+    'identiteitskaart',
+    'kaart',
+    // pl
     'dowód osobisty',
     'tożsamość',
+    // pt-BR
+    'identidade',
+    'cartão',
+    // ru
+    'удостоверение',
+    'карта',
+    // uk
+    'посвідчення',
+    'картка',
+    // zh-CN
+    '身份证',
+    '卡片',
   ];
 }

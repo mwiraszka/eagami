@@ -29,19 +29,54 @@ export class ArrowRightIconComponent extends IconComponentBase {
   static readonly slug = 'arrow-right';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'arrow-right',
     'arrow',
     'right',
     'east',
     'forward',
     'next',
-    'flèche',
-    'droite',
-    'flecha',
-    'derecha',
+    // ar
+    'سهم',
+    'يمين',
+    // de
+    'pfeil',
+    'rechts',
+    // el
     'βέλος',
     'δεξιά',
+    // es-ES
+    'flecha',
+    'derecha',
+    // fr-FR
+    'flèche',
+    'droite',
+    // he
+    'חץ',
+    'ימינה',
+    // hi
+    'तीर',
+    'दाएँ',
+    // is
+    'ör',
+    'hægri',
+    // nl
+    'pijl',
+    'rechts',
+    // pl
     'strzałka',
     'prawo',
+    // pt-BR
+    'seta',
+    'direita',
+    // ru
+    'стрелка',
+    'вправо',
+    // uk
+    'стрілка',
+    'праворуч',
+    // zh-CN
+    '箭头',
+    '向右',
   ];
 }

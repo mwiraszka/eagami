@@ -65,15 +65,53 @@ export class FilmIconComponent extends IconComponentBase {
   static readonly slug = 'film';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'film',
     'movie',
     'video',
     'cinema',
     'reel',
-    'película',
-    'cine',
+    // ar
+    'فيلم',
+    'سينما',
+    // de
+    'film',
+    'kino',
+    // el
     'ταινία',
     'σινεμά',
+    // es-ES
+    'película',
+    'cine',
+    // fr-FR
+    'film',
+    'cinéma',
+    // he
+    'סרט',
+    'קולנוע',
+    // hi
+    'फ़िल्म',
+    'सिनेमा',
+    // is
+    'kvikmynd',
+    'bíó',
+    // nl
+    'film',
+    'bioscoop',
+    // pl
     'kino',
+    'film',
+    // pt-BR
+    'filme',
+    'cinema',
+    // ru
+    'фильм',
+    'кино',
+    // uk
+    'фільм',
+    'кіно',
+    // zh-CN
+    '电影',
+    '影院',
   ];
 }

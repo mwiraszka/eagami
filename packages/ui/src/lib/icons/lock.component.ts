@@ -31,18 +31,53 @@ export class LockIconComponent extends IconComponentBase {
   static readonly slug = 'lock';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'lock',
     'secure',
     'password',
     'private',
     'closed',
-    'verrou',
-    'cadenas',
-    'candado',
-    'cerrado',
+    // ar
+    'قفل',
+    'آمن',
+    // de
+    'schloss',
+    'sicher',
+    // el
     'κλειδαριά',
     'ασφαλές',
+    // es-ES
+    'candado',
+    'cerrado',
+    // fr-FR
+    'verrou',
+    'cadenas',
+    // he
+    'מנעול',
+    'מאובטח',
+    // hi
+    'ताला',
+    'सुरक्षित',
+    // is
+    'lás',
+    'öruggt',
+    // nl
+    'slot',
+    'veilig',
+    // pl
     'kłódka',
     'zamknij',
+    // pt-BR
+    'cadeado',
+    'seguro',
+    // ru
+    'замок',
+    'безопасно',
+    // uk
+    'замок',
+    'безпечно',
+    // zh-CN
+    '锁',
+    '安全',
   ];
 }

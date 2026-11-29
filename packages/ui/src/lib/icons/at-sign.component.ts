@@ -28,14 +28,49 @@ export class AtSignIconComponent extends IconComponentBase {
   static readonly slug = 'at-sign';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'at-sign',
     'at',
     'sign',
     'email',
     'mention',
-    'arobase',
-    'arroba',
+    // ar
+    'علامة آت',
+    'بريد',
+    // de
+    'at-zeichen',
+    'e-mail',
+    // el
     'παπάκι',
+    // es-ES
+    'arroba',
+    // fr-FR
+    'arobase',
+    // he
+    'שטרודל',
+    'דואר',
+    // hi
+    'एट चिह्न',
+    'ईमेल',
+    // is
+    'att-merki',
+    'tölvupóstur',
+    // nl
+    'apenstaartje',
+    'e-mail',
+    // pl
     'małpa',
+    // pt-BR
+    'arroba',
+    'e-mail',
+    // ru
+    'собака',
+    'почта',
+    // uk
+    'равлик',
+    'пошта',
+    // zh-CN
+    '艾特',
+    '邮箱',
   ];
 }

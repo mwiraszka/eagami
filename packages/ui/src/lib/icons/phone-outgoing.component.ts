@@ -31,19 +31,54 @@ export class PhoneOutgoingIconComponent extends IconComponentBase {
   static readonly slug = 'phone-outgoing';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'phone-outgoing',
     'phone',
     'outgoing',
     'call',
     'outbound',
     'dial',
-    'téléphone',
-    'sortant',
-    'teléfono',
-    'saliente',
+    // ar
+    'هاتف',
+    'صادرة',
+    // de
+    'telefon',
+    'ausgehend',
+    // el
     'τηλέφωνο',
     'εξερχόμενη',
+    // es-ES
+    'teléfono',
+    'saliente',
+    // fr-FR
+    'téléphone',
+    'sortant',
+    // he
+    'טלפון',
+    'יוצאת',
+    // hi
+    'फ़ोन',
+    'जाने वाली',
+    // is
+    'sími',
+    'úthringing',
+    // nl
+    'telefoon',
+    'uitgaand',
+    // pl
     'telefon',
     'wychodzące',
+    // pt-BR
+    'telefone',
+    'efetuada',
+    // ru
+    'телефон',
+    'исходящий',
+    // uk
+    'телефон',
+    'вихідний',
+    // zh-CN
+    '电话',
+    '去电',
   ];
 }

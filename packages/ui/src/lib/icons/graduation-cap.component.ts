@@ -26,19 +26,54 @@ export class GraduationCapIconComponent extends IconComponentBase {
   static readonly slug = 'graduation-cap';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'graduation-cap',
     'education',
     'school',
     'university',
     'learning',
     'student',
-    'diplôme',
-    'éducation',
-    'graduación',
-    'educación',
+    // ar
+    'تخرج',
+    'تعليم',
+    // de
+    'abschluss',
+    'bildung',
+    // el
     'αποφοίτηση',
     'εκπαίδευση',
+    // es-ES
+    'graduación',
+    'educación',
+    // fr-FR
+    'diplôme',
+    'éducation',
+    // he
+    'סיום לימודים',
+    'חינוך',
+    // hi
+    'स्नातक',
+    'शिक्षा',
+    // is
+    'útskrift',
+    'menntun',
+    // nl
+    'afstuderen',
+    'onderwijs',
+    // pl
     'edukacja',
     'student',
+    // pt-BR
+    'formatura',
+    'educação',
+    // ru
+    'выпуск',
+    'образование',
+    // uk
+    'випуск',
+    'освіта',
+    // zh-CN
+    '毕业',
+    '教育',
   ];
 }

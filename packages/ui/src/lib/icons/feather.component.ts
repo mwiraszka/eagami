@@ -34,14 +34,50 @@ export class FeatherIconComponent extends IconComponentBase {
   static readonly slug = 'feather';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'light',
     'write',
     'quill',
     'plume',
-    'pluma',
+    // ar
+    'ريشة',
+    'كتابة',
+    // de
+    'feder',
+    'schreiben',
+    // el
     'φτερό',
     'πένα',
+    // es-ES
+    'pluma',
+    // fr-FR
+    'plume',
+    // he
+    'נוצה',
+    'כתיבה',
+    // hi
+    'पंख',
+    'लिखना',
+    // is
+    'fjöður',
+    'skrifa',
+    // nl
+    'veer',
+    'schrijven',
+    // pl
     'pióro',
     'lekki',
+    // pt-BR
+    'pena',
+    'escrever',
+    // ru
+    'перо',
+    'писать',
+    // uk
+    'перо',
+    'писати',
+    // zh-CN
+    '羽毛',
+    '写作',
   ];
 }

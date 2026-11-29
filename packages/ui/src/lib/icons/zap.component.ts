@@ -24,19 +24,54 @@ export class ZapIconComponent extends IconComponentBase {
   static readonly slug = 'zap';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'zap',
     'lightning',
     'bolt',
     'flash',
     'electric',
     'power',
-    'éclair',
-    'foudre',
-    'rayo',
-    'relámpago',
+    // ar
+    'برق',
+    'صاعقة',
+    // de
+    'blitz',
+    'strom',
+    // el
     'αστραπή',
     'κεραυνός',
+    // es-ES
+    'rayo',
+    'relámpago',
+    // fr-FR
+    'éclair',
+    'foudre',
+    // he
+    'ברק',
+    'הבזק',
+    // hi
+    'बिजली',
+    'वज्र',
+    // is
+    'elding',
+    'leiftur',
+    // nl
+    'bliksem',
+    'flits',
+    // pl
     'błyskawica',
     'piorun',
+    // pt-BR
+    'raio',
+    'relâmpago',
+    // ru
+    'молния',
+    'разряд',
+    // uk
+    'блискавка',
+    'розряд',
+    // zh-CN
+    '闪电',
+    '雷电',
   ];
 }

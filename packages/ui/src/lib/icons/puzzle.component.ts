@@ -25,19 +25,54 @@ export class PuzzleIconComponent extends IconComponentBase {
   static readonly slug = 'puzzle';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'puzzle',
     'extension',
     'plugin',
     'integration',
     'add-on',
     'module',
-    'casse-tête',
-    'module complémentaire',
-    'rompecabezas',
-    'complemento',
+    // ar
+    'أحجية',
+    'إضافة',
+    // de
+    'puzzle',
+    'erweiterung',
+    // el
     'παζλ',
     'πρόσθετο',
+    // es-ES
+    'rompecabezas',
+    'complemento',
+    // fr-FR
+    'casse-tête',
+    'module complémentaire',
+    // he
+    'פאזל',
+    'תוסף',
+    // hi
+    'पहेली',
+    'प्लगइन',
+    // is
+    'púsl',
+    'viðbót',
+    // nl
+    'puzzel',
+    'extensie',
+    // pl
     'układanka',
     'wtyczka',
+    // pt-BR
+    'quebra-cabeça',
+    'extensão',
+    // ru
+    'пазл',
+    'дополнение',
+    // uk
+    'пазл',
+    'доповнення',
+    // zh-CN
+    '拼图',
+    '插件',
   ];
 }

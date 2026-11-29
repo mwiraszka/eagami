@@ -67,17 +67,52 @@ export class SunIconComponent extends IconComponentBase {
   static readonly slug = 'sun';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'sun',
     'light',
     'day',
     'theme',
     'weather',
-    'soleil',
-    'sol',
-    'día',
+    // ar
+    'شمس',
+    'ضوء',
+    // de
+    'sonne',
+    'licht',
+    // el
     'ήλιος',
     'φως',
+    // es-ES
+    'sol',
+    'día',
+    // fr-FR
+    'soleil',
+    // he
+    'שמש',
+    'אור',
+    // hi
+    'सूरज',
+    'रोशनी',
+    // is
+    'sól',
+    'ljós',
+    // nl
+    'zon',
+    'licht',
+    // pl
     'słońce',
     'dzień',
+    // pt-BR
+    'sol',
+    'luz',
+    // ru
+    'солнце',
+    'свет',
+    // uk
+    'сонце',
+    'світло',
+    // zh-CN
+    '太阳',
+    '光',
   ];
 }

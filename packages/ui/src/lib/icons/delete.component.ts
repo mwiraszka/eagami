@@ -34,17 +34,42 @@ export class DeleteIconComponent extends IconComponentBase {
   static readonly slug = 'delete';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'delete',
     'remove',
     'erase',
     'backspace',
     'clear',
-    'supprimer',
-    'effacer',
+    // ar
+    'حذف',
+    // de
+    'löschen',
+    // el
+    'διαγραφή',
+    // es-ES
     'eliminar',
     'borrar',
-    'διαγραφή',
+    // fr-FR
+    'supprimer',
+    'effacer',
+    // he
+    'מחיקה',
+    // hi
+    'हटाएँ',
+    // is
+    'eyða',
+    // nl
+    'verwijderen',
+    // pl
     'usuń',
     'kasuj',
+    // pt-BR
+    'excluir',
+    // ru
+    'удалить',
+    // uk
+    'видалити',
+    // zh-CN
+    '删除',
   ];
 }

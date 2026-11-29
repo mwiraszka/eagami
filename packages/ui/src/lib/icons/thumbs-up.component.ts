@@ -25,6 +25,7 @@ export class ThumbsUpIconComponent extends IconComponentBase {
   static readonly slug = 'thumbs-up';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'thumbs-up',
     'thumbs',
     'up',
@@ -32,14 +33,48 @@ export class ThumbsUpIconComponent extends IconComponentBase {
     'yes',
     'approve',
     'positive',
-    'pouce',
-    'haut',
+    // ar
+    'إبهام',
+    'أعلى',
+    // de
+    'daumen',
+    'hoch',
+    // el
+    'αντίχειρας',
+    'πάνω',
+    // es-ES
     'pulgar',
     'arriba',
     'me gusta',
-    'αντίχειρας',
-    'πάνω',
+    // fr-FR
+    'pouce',
+    'haut',
+    // he
+    'אגודל',
+    'למעלה',
+    // hi
+    'अंगूठा',
+    'ऊपर',
+    // is
+    'þumall',
+    'upp',
+    // nl
+    'duim',
+    'omhoog',
+    // pl
     'kciuk',
     'góra',
+    // pt-BR
+    'polegar',
+    'para cima',
+    // ru
+    'палец',
+    'вверх',
+    // uk
+    'палець',
+    'вгору',
+    // zh-CN
+    '拇指',
+    '向上',
   ];
 }

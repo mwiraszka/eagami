@@ -39,12 +39,41 @@ export class BotIconComponent extends IconComponentBase {
   static readonly slug = 'bot';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'bot',
     'robot',
     'ai',
     'assistant',
     'chatbot',
+    // ar
+    'روبوت',
+    // de
+    'roboter',
+    // el
     'ρομπότ',
+    // es-ES
     'robot',
+    'asistente',
+    // fr-FR
+    'robot',
+    'assistant',
+    // he
+    'רובוט',
+    // hi
+    'रोबोट',
+    // is
+    'vélmenni',
+    // nl
+    'robot',
+    // pl
+    'robot',
+    // pt-BR
+    'robô',
+    // ru
+    'робот',
+    // uk
+    'робот',
+    // zh-CN
+    '机器人',
   ];
 }

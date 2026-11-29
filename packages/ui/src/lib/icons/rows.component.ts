@@ -35,15 +35,40 @@ export class RowsIconComponent extends IconComponentBase {
   static readonly slug = 'rows';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'rows',
     'layout',
     'stack',
     'split',
     'panels',
     'list view',
-    'rangées',
-    'filas',
+    // ar
+    'صفوف',
+    // de
+    'zeilen',
+    // el
     'σειρές',
+    // es-ES
+    'filas',
+    // fr-FR
+    'rangées',
+    // he
+    'שורות',
+    // hi
+    'पंक्तियाँ',
+    // is
+    'raðir',
+    // nl
+    'rijen',
+    // pl
     'wiersze',
+    // pt-BR
+    'linhas',
+    // ru
+    'строки',
+    // uk
+    'рядки',
+    // zh-CN
+    '行',
   ];
 }

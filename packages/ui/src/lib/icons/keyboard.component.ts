@@ -37,14 +37,39 @@ export class KeyboardIconComponent extends IconComponentBase {
   static readonly slug = 'keyboard';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'keyboard',
     'type',
     'typing',
     'input',
     'keys',
-    'clavier',
-    'teclado',
+    // ar
+    'لوحة المفاتيح',
+    // de
+    'tastatur',
+    // el
     'πληκτρολόγιο',
+    // es-ES
+    'teclado',
+    // fr-FR
+    'clavier',
+    // he
+    'מקלדת',
+    // hi
+    'कीबोर्ड',
+    // is
+    'lyklaborð',
+    // nl
+    'toetsenbord',
+    // pl
     'klawiatura',
+    // pt-BR
+    'teclado',
+    // ru
+    'клавиатура',
+    // uk
+    'клавіатура',
+    // zh-CN
+    '键盘',
   ];
 }

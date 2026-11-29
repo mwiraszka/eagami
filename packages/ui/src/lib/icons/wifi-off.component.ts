@@ -38,17 +38,52 @@ export class WifiOffIconComponent extends IconComponentBase {
   static readonly slug = 'wifi-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'wifi-off',
     'wifi',
     'off',
     'wireless',
     'disabled',
     'offline',
-    'sans-fil',
-    'inalámbrico',
+    // ar
+    'لاسلكي',
+    'غير متصل',
+    // de
+    'wlan',
+    'getrennt',
+    // el
     'ασύρματο',
     'εκτός',
+    // es-ES
+    'inalámbrico',
+    // fr-FR
+    'sans-fil',
+    // he
+    'אלחוטי',
+    'מנותק',
+    // hi
+    'वायरलेस',
+    'बंद',
+    // is
+    'þráðlaust net',
+    'aftengt',
+    // nl
+    'wifi',
+    'verbroken',
+    // pl
     'bezprzewodowy',
     'wyłączone',
+    // pt-BR
+    'wi-fi',
+    'desconectado',
+    // ru
+    'беспроводной',
+    'отключено',
+    // uk
+    'бездротовий',
+    'вимкнено',
+    // zh-CN
+    '无线',
+    '断开',
   ];
 }

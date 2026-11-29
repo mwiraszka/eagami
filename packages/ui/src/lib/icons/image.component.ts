@@ -35,17 +35,53 @@ export class ImageIconComponent extends IconComponentBase {
   static readonly slug = 'image';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'image',
     'picture',
     'photo',
     'gallery',
     'visual',
-    'photo',
-    'imagen',
+    // ar
+    'صورة',
+    'صورة فوتوغرافية',
+    // de
+    'bild',
     'foto',
+    // el
     'εικόνα',
     'φωτογραφία',
+    // es-ES
+    'imagen',
+    'foto',
+    // fr-FR
+    'image',
+    'photo',
+    // he
+    'תמונה',
+    'צילום',
+    // hi
+    'छवि',
+    'फ़ोटो',
+    // is
+    'mynd',
+    'ljósmynd',
+    // nl
+    'afbeelding',
+    'foto',
+    // pl
     'obraz',
     'zdjęcie',
+    // pt-BR
+    'imagem',
+    'foto',
+    // ru
+    'изображение',
+    'фото',
+    // uk
+    'зображення',
+    'фото',
+    // zh-CN
+    '图片',
+    '照片',
   ];
 }

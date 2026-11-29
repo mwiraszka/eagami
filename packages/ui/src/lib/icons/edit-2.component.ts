@@ -24,19 +24,54 @@ export class Edit2IconComponent extends IconComponentBase {
   static readonly slug = 'edit-2';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'edit-2',
     'edit',
     '2',
     'pencil',
     'modify',
     'write',
-    'éditer',
-    'crayon',
-    'editar',
-    'lápiz',
+    // ar
+    'تعديل',
+    'قلم رصاص',
+    // de
+    'bearbeiten',
+    'stift',
+    // el
     'επεξεργασία',
     'μολύβι',
+    // es-ES
+    'editar',
+    'lápiz',
+    // fr-FR
+    'éditer',
+    'crayon',
+    // he
+    'עריכה',
+    'עיפרון',
+    // hi
+    'संपादित करें',
+    'पेंसिल',
+    // is
+    'breyta',
+    'blýantur',
+    // nl
+    'bewerken',
+    'potlood',
+    // pl
     'edytuj',
     'ołówek',
+    // pt-BR
+    'editar',
+    'lápis',
+    // ru
+    'редактировать',
+    'карандаш',
+    // uk
+    'редагувати',
+    'олівець',
+    // zh-CN
+    '编辑',
+    '铅笔',
   ];
 }

@@ -38,18 +38,53 @@ export class UserXIconComponent extends IconComponentBase {
   static readonly slug = 'user-x';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'user-x',
     'user',
     'x',
     'remove',
     'delete',
     'block',
-    'utilisateur',
-    'usuario',
-    'bloquear',
+    // ar
+    'مستخدم',
+    'حظر',
+    // de
+    'benutzer',
+    'sperren',
+    // el
     'χρήστης',
     'αποκλεισμός',
+    // es-ES
+    'usuario',
+    'bloquear',
+    // fr-FR
+    'utilisateur',
+    // he
+    'משתמש',
+    'חסימה',
+    // hi
+    'उपयोगकर्ता',
+    'ब्लॉक',
+    // is
+    'notandi',
+    'loka á',
+    // nl
+    'gebruiker',
+    'blokkeren',
+    // pl
     'użytkownik',
     'zablokuj',
+    // pt-BR
+    'usuário',
+    'bloquear',
+    // ru
+    'пользователь',
+    'блокировка',
+    // uk
+    'користувач',
+    'блокування',
+    // zh-CN
+    '用户',
+    '屏蔽',
   ];
 }

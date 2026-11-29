@@ -24,17 +24,52 @@ export class CloudIconComponent extends IconComponentBase {
   static readonly slug = 'cloud';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'cloud',
     'weather',
     'sky',
     'storage',
-    'nuage',
-    'météo',
-    'nube',
-    'tiempo',
+    // ar
+    'سحابة',
+    'طقس',
+    // de
+    'wolke',
+    'wetter',
+    // el
     'σύννεφο',
     'καιρός',
+    // es-ES
+    'nube',
+    'tiempo',
+    // fr-FR
+    'nuage',
+    'météo',
+    // he
+    'ענן',
+    'מזג אוויר',
+    // hi
+    'बादल',
+    'मौसम',
+    // is
+    'ský',
+    'veður',
+    // nl
+    'wolk',
+    'weer',
+    // pl
     'chmura',
     'pogoda',
+    // pt-BR
+    'nuvem',
+    'clima',
+    // ru
+    'облако',
+    'погода',
+    // uk
+    'хмара',
+    'погода',
+    // zh-CN
+    '云',
+    '天气',
   ];
 }

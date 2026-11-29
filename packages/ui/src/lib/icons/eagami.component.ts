@@ -203,7 +203,53 @@ export class EagamiIconComponent extends IconComponentBase {
   static readonly slug = 'eagami';
   static readonly category: IconCategory = 'eagami';
   static readonly isBrand = true;
-  static readonly tags: ReadonlyArray<string> = ['logo', 'mark'];
+  static readonly tags: ReadonlyArray<string> = [
+    // en
+    'logo',
+    'mark',
+    // ar
+    'شعار',
+    'علامة',
+    // de
+    'logo',
+    'markenzeichen',
+    // el
+    'λογότυπο',
+    'σήμα',
+    // es-ES
+    'logotipo',
+    'marca',
+    // fr-FR
+    'logo',
+    'emblème',
+    // he
+    'לוגו',
+    'סמל',
+    // hi
+    'लोगो',
+    'चिह्न',
+    // is
+    'merki',
+    'lógó',
+    // nl
+    'logo',
+    'merkteken',
+    // pl
+    'logo',
+    'znak',
+    // pt-BR
+    'logotipo',
+    'marca',
+    // ru
+    'логотип',
+    'знак',
+    // uk
+    'логотип',
+    'знак',
+    // zh-CN
+    '标志',
+    '徽标',
+  ];
 
   /** Slowly swings the heron's raised leg back and forth. Off under reduced motion. */
   readonly animated = input<boolean>(false);

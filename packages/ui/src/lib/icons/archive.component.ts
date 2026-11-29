@@ -34,17 +34,52 @@ export class ArchiveIconComponent extends IconComponentBase {
   static readonly slug = 'archive';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'archive',
     'storage',
     'box',
     'save',
     'backup',
-    'archiver',
-    'archivar',
-    'almacenar',
+    // ar
+    'أرشيف',
+    'أرشفة',
+    // de
+    'archiv',
+    'archivieren',
+    // el
     'αρχείο',
     'αρχειοθέτηση',
+    // es-ES
+    'archivar',
+    'almacenar',
+    // fr-FR
+    'archiver',
+    // he
+    'ארכיון',
+    'העברה לארכיון',
+    // hi
+    'संग्रह',
+    'संग्रहित करें',
+    // is
+    'skjalasafn',
+    'setja í geymslu',
+    // nl
+    'archief',
+    'archiveren',
+    // pl
     'archiwum',
     'archiwizuj',
+    // pt-BR
+    'arquivo',
+    'arquivar',
+    // ru
+    'архив',
+    'архивировать',
+    // uk
+    'архів',
+    'архівувати',
+    // zh-CN
+    '归档',
+    '存档',
   ];
 }

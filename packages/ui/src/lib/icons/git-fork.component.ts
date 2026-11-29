@@ -37,19 +37,54 @@ export class GitForkIconComponent extends IconComponentBase {
   static readonly slug = 'git-fork';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'git-fork',
     'fork',
     'git',
     'branch',
     'repository',
     'version control',
-    'dupliquer',
-    'dépôt',
-    'bifurcación',
-    'repositorio',
+    // ar
+    'تفرع',
+    'مستودع',
+    // de
+    'fork',
+    'repository',
+    // el
     'διακλάδωση',
     'αποθετήριο',
+    // es-ES
+    'bifurcación',
+    'repositorio',
+    // fr-FR
+    'dupliquer',
+    'dépôt',
+    // he
+    'פיצול',
+    'מאגר',
+    // hi
+    'फ़ोर्क',
+    'रिपॉज़िटरी',
+    // is
+    'kvísl',
+    'geymsla',
+    // nl
+    'fork',
+    'repository',
+    // pl
     'rozwidlenie',
     'repozytorium',
+    // pt-BR
+    'fork',
+    'repositório',
+    // ru
+    'форк',
+    'репозиторий',
+    // uk
+    'форк',
+    'репозиторій',
+    // zh-CN
+    '分叉',
+    '仓库',
   ];
 }

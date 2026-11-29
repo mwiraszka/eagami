@@ -34,14 +34,39 @@ export class KeyframeIconComponent extends IconComponentBase {
   static readonly slug = 'keyframe';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'keyframe',
     'animation',
     'timeline marker',
     'tween',
     'waypoint',
-    'image clé',
-    'fotograma clave',
+    // ar
+    'إطار رئيسي',
+    // de
+    'schlüsselbild',
+    // el
     'καρέ-κλειδί',
+    // es-ES
+    'fotograma clave',
+    // fr-FR
+    'image clé',
+    // he
+    'פריים מפתח',
+    // hi
+    'कीफ़्रेम',
+    // is
+    'lykilrammi',
+    // nl
+    'keyframe',
+    // pl
     'klatka kluczowa',
+    // pt-BR
+    'quadro-chave',
+    // ru
+    'ключевой кадр',
+    // uk
+    'ключовий кадр',
+    // zh-CN
+    '关键帧',
   ];
 }

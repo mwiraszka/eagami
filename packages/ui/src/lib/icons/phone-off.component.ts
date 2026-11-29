@@ -30,6 +30,7 @@ export class PhoneOffIconComponent extends IconComponentBase {
   static readonly slug = 'phone-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'phone-off',
     'phone',
     'off',
@@ -37,13 +38,47 @@ export class PhoneOffIconComponent extends IconComponentBase {
     'hang up',
     'end',
     'disabled',
-    'téléphone',
-    'raccroché',
-    'teléfono',
-    'colgado',
+    // ar
+    'هاتف',
+    'إنهاء',
+    // de
+    'telefon',
+    'auflegen',
+    // el
     'τηλέφωνο',
     'τερματισμός',
+    // es-ES
+    'teléfono',
+    'colgado',
+    // fr-FR
+    'téléphone',
+    'raccroché',
+    // he
+    'טלפון',
+    'ניתוק',
+    // hi
+    'फ़ोन',
+    'समाप्त',
+    // is
+    'sími',
+    'leggja á',
+    // nl
+    'telefoon',
+    'ophangen',
+    // pl
     'telefon',
     'rozłączony',
+    // pt-BR
+    'telefone',
+    'desligar',
+    // ru
+    'телефон',
+    'завершить',
+    // uk
+    'телефон',
+    'завершити',
+    // zh-CN
+    '电话',
+    '挂断',
   ];
 }

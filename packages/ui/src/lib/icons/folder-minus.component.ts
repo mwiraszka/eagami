@@ -30,18 +30,54 @@ export class FolderMinusIconComponent extends IconComponentBase {
   static readonly slug = 'folder-minus';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'folder-minus',
     'folder',
     'minus',
     'remove',
     'delete',
     'directory',
-    'dossier',
-    'supprimer',
-    'carpeta',
-    'eliminar',
+    // ar
+    'مجلد',
+    'إزالة',
+    // de
+    'ordner',
+    'entfernen',
+    // el
     'φάκελος',
     'αφαίρεση',
+    // es-ES
+    'carpeta',
+    'eliminar',
+    // fr-FR
+    'dossier',
+    'supprimer',
+    // he
+    'תיקייה',
+    'הסרה',
+    // hi
+    'फ़ोल्डर',
+    'हटाएँ',
+    // is
+    'mappa',
+    'fjarlægja',
+    // nl
+    'map',
+    'verwijderen',
+    // pl
+    'folder',
     'usuń',
+    // pt-BR
+    'pasta',
+    'remover',
+    // ru
+    'папка',
+    'удалить',
+    // uk
+    'тека',
+    'видалити',
+    // zh-CN
+    '文件夹',
+    '删除',
   ];
 }

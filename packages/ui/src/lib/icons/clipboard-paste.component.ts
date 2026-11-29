@@ -33,17 +33,52 @@ export class ClipboardPasteIconComponent extends IconComponentBase {
   static readonly slug = 'clipboard-paste';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'clipboard-paste',
     'clipboard',
     'paste',
     'insert',
-    'presse-papiers',
-    'coller',
-    'portapapeles',
-    'pegar',
+    // ar
+    'حافظة',
+    'لصق',
+    // de
+    'zwischenablage',
+    'einfügen',
+    // el
     'πρόχειρο',
     'επικόλληση',
+    // es-ES
+    'portapapeles',
+    'pegar',
+    // fr-FR
+    'presse-papiers',
+    'coller',
+    // he
+    'לוח גזירים',
+    'הדבקה',
+    // hi
+    'क्लिपबोर्ड',
+    'चिपकाएँ',
+    // is
+    'klippiborð',
+    'líma',
+    // nl
+    'klembord',
+    'plakken',
+    // pl
     'schowek',
     'wklej',
+    // pt-BR
+    'área de transferência',
+    'colar',
+    // ru
+    'буфер обмена',
+    'вставить',
+    // uk
+    'буфер обміну',
+    'вставити',
+    // zh-CN
+    '剪贴板',
+    '粘贴',
   ];
 }

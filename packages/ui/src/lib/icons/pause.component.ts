@@ -33,16 +33,42 @@ export class PauseIconComponent extends IconComponentBase {
   static readonly slug = 'pause';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'pause',
     'stop',
     'media',
     'player',
     'wait',
-    'pausa',
-    'παύση',
-    'pauza',
-    'wstrzymaj',
     'music',
     'audio',
+    // ar
+    'إيقاف مؤقت',
+    // de
+    'pause',
+    // el
+    'παύση',
+    // es-ES
+    'pausa',
+    // fr-FR
+    'pause',
+    // he
+    'השהיה',
+    // hi
+    'विराम',
+    // is
+    'hlé',
+    // nl
+    'pauze',
+    // pl
+    'pauza',
+    'wstrzymaj',
+    // pt-BR
+    'pausa',
+    // ru
+    'пауза',
+    // uk
+    'пауза',
+    // zh-CN
+    '暂停',
   ];
 }

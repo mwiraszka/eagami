@@ -27,18 +27,53 @@ export class MegaphoneIconComponent extends IconComponentBase {
   static readonly slug = 'megaphone';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'megaphone',
     'announcement',
     'broadcast',
     'bullhorn',
     'marketing',
-    'mégaphone',
-    'annonce',
-    'megáfono',
-    'anuncio',
+    // ar
+    'مكبر صوت',
+    'إعلان',
+    // de
+    'megafon',
+    'ankündigung',
+    // el
     'μεγάφωνο',
     'ανακοίνωση',
+    // es-ES
+    'megáfono',
+    'anuncio',
+    // fr-FR
+    'mégaphone',
+    'annonce',
+    // he
+    'מגפון',
+    'הודעה',
+    // hi
+    'मेगाफ़ोन',
+    'घोषणा',
+    // is
+    'gjallarhorn',
+    'tilkynning',
+    // nl
+    'megafoon',
+    'aankondiging',
+    // pl
     'megafon',
     'ogłoszenie',
+    // pt-BR
+    'megafone',
+    'anúncio',
+    // ru
+    'мегафон',
+    'объявление',
+    // uk
+    'мегафон',
+    'оголошення',
+    // zh-CN
+    '扩音器',
+    '公告',
   ];
 }

@@ -25,6 +25,7 @@ export class MessageCircleIconComponent extends IconComponentBase {
   static readonly slug = 'message-circle';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'message-circle',
     'message',
     'circle',
@@ -32,12 +33,46 @@ export class MessageCircleIconComponent extends IconComponentBase {
     'comment',
     'bubble',
     'talk',
-    'messagerie',
-    'mensaje',
-    'comentario',
+    // ar
+    'رسالة',
+    'دردشة',
+    // de
+    'nachricht',
+    'chat',
+    // el
     'μήνυμα',
     'συνομιλία',
+    // es-ES
+    'mensaje',
+    'comentario',
+    // fr-FR
+    'messagerie',
+    // he
+    'הודעה',
+    "צ'אט",
+    // hi
+    'संदेश',
+    'चैट',
+    // is
+    'skilaboð',
+    'spjall',
+    // nl
+    'bericht',
+    'chat',
+    // pl
     'wiadomość',
     'czat',
+    // pt-BR
+    'mensagem',
+    'bate-papo',
+    // ru
+    'сообщение',
+    'чат',
+    // uk
+    'повідомлення',
+    'чат',
+    // zh-CN
+    '消息',
+    '聊天',
   ];
 }

@@ -37,18 +37,53 @@ export class ZoomOutIconComponent extends IconComponentBase {
   static readonly slug = 'zoom-out';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'zoom-out',
     'zoom',
     'out',
     'shrink',
     'reduce',
     'farther',
-    'réduire',
-    'alejar',
-    'reducir',
+    // ar
+    'تصغير',
+    'إبعاد',
+    // de
+    'verkleinern',
+    'herauszoomen',
+    // el
     'σμίκρυνση',
     'απομάκρυνση',
+    // es-ES
+    'alejar',
+    'reducir',
+    // fr-FR
+    'réduire',
+    // he
+    'הקטנה',
+    'התרחקות',
+    // hi
+    'ज़ूम आउट',
+    'छोटा करें',
+    // is
+    'minnka aðdrátt',
+    'minnka',
+    // nl
+    'uitzoomen',
+    'verkleinen',
+    // pl
     'pomniejsz',
     'oddal',
+    // pt-BR
+    'reduzir',
+    'afastar',
+    // ru
+    'уменьшить',
+    'отдаление',
+    // uk
+    'зменшити',
+    'віддалення',
+    // zh-CN
+    '缩小',
+    '缩放',
   ];
 }

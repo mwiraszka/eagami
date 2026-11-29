@@ -53,17 +53,52 @@ export class ListIconComponent extends IconComponentBase {
   static readonly slug = 'list';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'list',
     'menu',
     'items',
     'bullets',
     'todo',
+    // ar
+    'قائمة',
+    'فهرس',
+    // de
     'liste',
-    'lista',
-    'menú',
+    'aufzählung',
+    // el
     'λίστα',
     'κατάλογος',
+    // es-ES
+    'lista',
+    'menú',
+    // fr-FR
+    'liste',
+    // he
+    'רשימה',
+    'קטלוג',
+    // hi
+    'सूची',
+    'क्रम',
+    // is
+    'listi',
+    'upptalning',
+    // nl
+    'lijst',
+    'opsomming',
+    // pl
     'lista',
     'spis',
+    // pt-BR
+    'lista',
+    'relação',
+    // ru
+    'список',
+    'перечень',
+    // uk
+    'список',
+    'перелік',
+    // zh-CN
+    '列表',
+    '清单',
   ];
 }

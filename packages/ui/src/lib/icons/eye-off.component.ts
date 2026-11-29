@@ -30,19 +30,54 @@ export class EyeOffIconComponent extends IconComponentBase {
   static readonly slug = 'eye-off';
   static readonly category: IconCategory = 'feather';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'eye-off',
     'eye',
     'off',
     'hide',
     'hidden',
     'invisible',
-    'caché',
-    'masquer',
-    'oculto',
-    'esconder',
+    // ar
+    'مخفي',
+    'إخفاء',
+    // de
+    'versteckt',
+    'ausblenden',
+    // el
     'κρυφό',
     'απόκρυψη',
+    // es-ES
+    'oculto',
+    'esconder',
+    // fr-FR
+    'caché',
+    'masquer',
+    // he
+    'מוסתר',
+    'הסתרה',
+    // hi
+    'छिपा',
+    'छिपाएँ',
+    // is
+    'falið',
+    'fela',
+    // nl
+    'verborgen',
+    'verbergen',
+    // pl
     'ukryj',
     'niewidoczne',
+    // pt-BR
+    'oculto',
+    'ocultar',
+    // ru
+    'скрыто',
+    'скрыть',
+    // uk
+    'приховано',
+    'приховати',
+    // zh-CN
+    '隐藏',
+    '不可见',
   ];
 }

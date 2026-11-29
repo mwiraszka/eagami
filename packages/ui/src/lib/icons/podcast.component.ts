@@ -35,14 +35,39 @@ export class PodcastIconComponent extends IconComponentBase {
   static readonly slug = 'podcast';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'podcast',
     'broadcast',
     'episode',
     'show',
     'audio',
-    'balado',
-    'pódcast',
+    // ar
+    'بودكاست',
+    // de
+    'podcast',
+    // el
     'πόντκαστ',
+    // es-ES
+    'pódcast',
+    // fr-FR
+    'balado',
+    // he
+    'פודקאסט',
+    // hi
+    'पॉडकास्ट',
+    // is
+    'hlaðvarp',
+    // nl
+    'podcast',
+    // pl
     'podkast',
+    // pt-BR
+    'podcast',
+    // ru
+    'подкаст',
+    // uk
+    'подкаст',
+    // zh-CN
+    '播客',
   ];
 }

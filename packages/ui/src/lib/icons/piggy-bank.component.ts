@@ -28,19 +28,54 @@ export class PiggyBankIconComponent extends IconComponentBase {
   static readonly slug = 'piggy-bank';
   static readonly category: IconCategory = 'eagami';
   static readonly tags: ReadonlyArray<string> = [
+    // en
     'piggy-bank',
     'savings',
     'save',
     'money',
     'budget',
     'deposit',
-    'tirelire',
-    'épargne',
-    'hucha',
-    'ahorro',
+    // ar
+    'حصالة',
+    'ادخار',
+    // de
+    'sparschwein',
+    'sparen',
+    // el
     'κουμπαράς',
     'αποταμίευση',
+    // es-ES
+    'hucha',
+    'ahorro',
+    // fr-FR
+    'tirelire',
+    'épargne',
+    // he
+    'קופת חיסכון',
+    'חיסכון',
+    // hi
+    'गुल्लक',
+    'बचत',
+    // is
+    'sparibaukur',
+    'sparnaður',
+    // nl
+    'spaarvarken',
+    'sparen',
+    // pl
     'skarbonka',
     'oszczędności',
+    // pt-BR
+    'cofrinho',
+    'poupança',
+    // ru
+    'копилка',
+    'сбережения',
+    // uk
+    'скарбничка',
+    'заощадження',
+    // zh-CN
+    '存钱罐',
+    '储蓄',
   ];
 }
