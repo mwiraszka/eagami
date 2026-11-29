@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 
 import { EagamiI18nService } from '../i18n/i18n.service';
-import { AlertCircleIconComponent } from '../icons/alert-circle.component';
+import { AlertCircle2IconComponent } from '../icons/alert-circle-2.component';
 import { CheckIconComponent } from '../icons/check.component';
 import { InfoIconComponent } from '../icons/info.component';
 import { XIconComponent } from '../icons/x.component';
@@ -38,7 +38,7 @@ export type AlertLive = 'auto' | 'assertive' | 'polite' | 'off';
   styleUrl: './alert.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AlertCircleIconComponent,
+    AlertCircle2IconComponent,
     CheckIconComponent,
     InfoIconComponent,
     XIconComponent,

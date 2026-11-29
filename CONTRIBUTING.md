@@ -38,6 +38,7 @@ pnpm website check-i18n # every website locale file carries the same keys
 pnpm ui check-tokens    # the framework integration guides match the token source
 pnpm ui check-changelog # the release's changelog entry follows the conventions below
 pnpm ui check-css-order # SCSS declarations follow the property order below
+pnpm ui check-angular-apis # no NgClass, @HostListener or @HostBinding in the library
 
 pnpm ui <script>        # run any script in @eagami/ui
 pnpm website <script>   # run any script in the website
@@ -132,6 +133,7 @@ Accessibility is release-blocking: changes must keep the component conformant wi
 
 - Standalone components with `ChangeDetectionStrategy.OnPush`
 - Signals (`input()`, `model()`, `output()`, `signal()`, `computed()`); reach for RxJS only when something genuinely needs streams
+- Native class bindings (`[class]`, `[class.name]`) rather than `NgClass`, and the `host` metadata rather than `@HostListener` or `@HostBinding`. `pnpm ui check-angular-apis` fails on any of them in `packages/ui/src/lib`
 - Selector prefix: `ea-` for library, `web-` for website
 - No inline styles; everything in `.scss`
 - No hard-coded color literals in component SCSS; use the tokens in `packages/ui/src/styles/tokens/_colors.scss` or `apps/website/src/styles/_variables.scss`

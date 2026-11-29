@@ -110,7 +110,7 @@
   //      (or `--hint`) with `role="alert"` on the error variant and an `id`
   //      matching the field's `aria-describedby`.
   //   2. The first child of the error `<p>` is always
-  //      `<ea-icon-alert-circle class="ea-{name}-field__message-icon" />`.
+  //      `<ea-icon-alert-circle-2 class="ea-{name}-field__message-icon" />`.
   //      Hints render text-only (no icon).
   //   3. `__message` uses `display: flex; align-items: center; gap: var(--space-1)`
   //      plus the three `--text-helper-*` tokens above. Never hard-code a
@@ -120,7 +120,7 @@
   //   5. Error color is `var(--color-error-text)`. Hint color is component-
   //      specific (`--color-text-secondary` or `inherit`) but stays consistent
   //      within a component.
-  //   6. `AlertCircleIconComponent` must be in the component's `imports: [...]`.
+  //   6. `AlertCircle2IconComponent` must be in the component's `imports: [...]`.
   --text-helper-size: 0.8125rem; // 13px
   --text-helper-weight: var(--font-weight-regular);
   --text-helper-lh: var(--line-height-normal);

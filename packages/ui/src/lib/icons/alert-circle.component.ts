@@ -2,18 +2,41 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { type IconCategory, IconComponentBase } from './icon-category';
 
+/**
+ * Alert circle icon (Feather outline).
+ *
+ * @remarks
+ * The solid alert circle lives at `<ea-icon-alert-circle-2>` /
+ * `AlertCircle2IconComponent`.
+ */
 @Component({
   selector: 'ea-icon-alert-circle',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg
-      viewBox="0 0 16 16"
-      fill="currentColor"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
       aria-hidden="true"
       width="100%"
       height="100%">
-      <path
-        d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0V5zm.75 6.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+      <circle
+        cx="12"
+        cy="12"
+        r="10" />
+      <line
+        x1="12"
+        y1="8"
+        x2="12"
+        y2="12" />
+      <line
+        x1="12"
+        y1="16"
+        x2="12.01"
+        y2="16" />
     </svg>
   `,
 })

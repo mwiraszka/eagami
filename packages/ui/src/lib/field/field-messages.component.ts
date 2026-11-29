@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-import { AlertCircleIconComponent } from '../icons/alert-circle.component';
+import { AlertCircle2IconComponent } from '../icons/alert-circle-2.component';
 
 // Shared hint/error block for form-like components. Renders the error (with
 // alert icon and role="alert") when `error` is set, otherwise the hint. The
@@ -9,7 +9,7 @@ import { AlertCircleIconComponent } from '../icons/alert-circle.component';
 // field's flex flow.
 @Component({
   selector: 'ea-field-messages',
-  imports: [AlertCircleIconComponent],
+  imports: [AlertCircle2IconComponent],
   templateUrl: './field-messages.component.html',
   styleUrl: './field-messages.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
