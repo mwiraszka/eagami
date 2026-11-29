@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.93.0',
+    date: '2026-11-30',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Give every icon search tags in all 15 languages the library ships messages for, grouped by language, including the brand icons that had English tags only.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.92.0',
     date: '2026-11-29',
     sections: [
