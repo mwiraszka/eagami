@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.93.1',
+    date: '2026-11-30',
+    sections: [
+      {
+        heading: 'Fixed',
+        entries: [
+          "Name the transfer list's move buttons by target and source in Arabic, German, Dutch, Russian, Ukrainian and Chinese, where they said right and left and pointed the wrong way in right-to-left layouts.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.93.0',
     date: '2026-11-30',
     sections: [
