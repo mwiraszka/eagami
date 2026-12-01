@@ -10,9 +10,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -41,6 +43,7 @@ const SLUG = 'transfer-list';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TransferListComponent,
+    ReactiveFormsModule,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
   ],
@@ -54,7 +57,9 @@ export class TransferListDemoPageComponent {
 
   protected readonly extraAttributes = ['[items]="items"'];
 
-  protected readonly selectedIds = signal<readonly string[]>([]);
+  protected readonly control = new FormControl<readonly string[]>([], {
+    nonNullable: true,
+  });
 
   protected readonly items = computed<TransferListItem[]>(() => {
     const m = this.messages().ui.component.demos.transferList;
@@ -68,6 +73,16 @@ export class TransferListDemoPageComponent {
     ];
   });
 
+  constructor() {
+    effect(() => {
+      if (this.state().disabled) {
+        this.control.disable({ emitEvent: false });
+      } else {
+        this.control.enable({ emitEvent: false });
+      }
+    });
+  }
+
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(
       current =>
@@ -76,7 +91,7 @@ export class TransferListDemoPageComponent {
   }
 
   protected reset(): void {
-    this.selectedIds.set([]);
+    this.control.reset();
     this.state.set(this.initialState());
   }
 

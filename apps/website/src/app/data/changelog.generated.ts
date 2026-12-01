@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.94.0',
+    date: '2026-12-01',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Let the transfer list work with Angular forms: bind a form control to it, and moves update its value, mark it touched and dirty, and disabling the control locks both lists and every move button.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.93.1',
     date: '2026-11-30',
     sections: [
