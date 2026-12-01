@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { TransferListComponent } from './transfer-list.component';
 import type { TransferListItem } from './transfer-list.types';
@@ -432,6 +433,127 @@ describe('TransferListComponent', () => {
       keydown(getListItems('source')[4], 'Home');
 
       expect(document.activeElement?.textContent?.trim()).toBe('Alpha');
+    });
+  });
+
+  describe('Reactive forms', () => {
+    @Component({
+      imports: [TransferListComponent, ReactiveFormsModule],
+      template: `
+        <ea-transfer-list
+          [items]="items"
+          [formControl]="control" />
+      `,
+    })
+    class FormHostComponent {
+      items = ITEMS;
+      control = new FormControl<readonly string[] | null>(['b', 'e']);
+    }
+
+    let formFixture: ComponentFixture<FormHostComponent>;
+    let formHost: FormHostComponent;
+
+    function getFormItems(pane: 'source' | 'target'): HTMLElement[] {
+      const root: HTMLElement = formFixture.nativeElement;
+      const list = root.querySelectorAll('.ea-transfer-list__list')[
+        pane === 'source' ? 0 : 1
+      ];
+      return Array.from(list.querySelectorAll<HTMLElement>('.ea-transfer-list__item'));
+    }
+
+    function getFormButtons(): HTMLButtonElement[] {
+      const root: HTMLElement = formFixture.nativeElement;
+      return Array.from(
+        root.querySelectorAll<HTMLButtonElement>('.ea-transfer-list__button'),
+      );
+    }
+
+    function labels(pane: 'source' | 'target'): string[] {
+      return getFormItems(pane).map(el => el.textContent?.trim() ?? '');
+    }
+
+    function getFormButton(label: string): HTMLButtonElement | undefined {
+      return getFormButtons().find(button => button.getAttribute('aria-label') === label);
+    }
+
+    beforeEach(() => {
+      formFixture = TestBed.createComponent(FormHostComponent);
+      formHost = formFixture.componentInstance;
+      formFixture.detectChanges();
+    });
+
+    afterEach(() => {
+      formFixture.destroy();
+    });
+
+    it('puts the ids the form control holds on the target side', () => {
+      expect(labels('target')).toEqual(['Beta', 'Epsilon']);
+    });
+
+    it('moves everything back to the source once the form control is reset to null', () => {
+      formHost.control.reset();
+      formFixture.detectChanges();
+
+      expect(labels('target')).toEqual([]);
+      expect(labels('source')).toEqual(['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon']);
+    });
+
+    it('reports a move to the form control and marks it touched', () => {
+      getFormItems('source')[0].click();
+      formFixture.detectChanges();
+
+      getFormButton('Move selected to target')?.click();
+      formFixture.detectChanges();
+
+      expect(formHost.control.value).toEqual(['b', 'e', 'a']);
+      expect(formHost.control.touched).toBe(true);
+      expect(formHost.control.dirty).toBe(true);
+    });
+
+    it('locks both panes and every button while the form control is disabled', () => {
+      formHost.control.disable();
+      formFixture.detectChanges();
+
+      getFormItems('source')[0].click();
+      formFixture.detectChanges();
+
+      expect(getFormButtons().every(button => button.disabled)).toBe(true);
+      expect(
+        [...getFormItems('source'), ...getFormItems('target')].every(
+          item => item.getAttribute('aria-disabled') === 'true' && item.tabIndex === -1,
+        ),
+      ).toBe(true);
+      expect(getFormItems('source')[0].getAttribute('aria-selected')).toBe('false');
+    });
+
+    it('unlocks again once the form control is re-enabled', () => {
+      formHost.control.disable();
+      formFixture.detectChanges();
+
+      formHost.control.enable();
+      formFixture.detectChanges();
+
+      expect(getFormButton('Move all to target')?.disabled).toBe(false);
+      expect(getFormItems('source')[0].getAttribute('aria-disabled')).toBeNull();
+    });
+
+    it('marks the form control touched when focus leaves the transfer list', () => {
+      getFormItems('source')[0].dispatchEvent(
+        new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }),
+      );
+
+      expect(formHost.control.touched).toBe(true);
+    });
+
+    it('keeps the form control untouched while focus moves within the transfer list', () => {
+      getFormItems('source')[0].dispatchEvent(
+        new FocusEvent('focusout', {
+          bubbles: true,
+          relatedTarget: getFormItems('target')[0],
+        }),
+      );
+
+      expect(formHost.control.touched).toBe(false);
     });
   });
 });

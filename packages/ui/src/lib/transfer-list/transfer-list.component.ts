@@ -2,12 +2,15 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
+  forwardRef,
   inject,
   input,
   model,
   signal,
 } from '@angular/core';
+import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { ChevronLeftIconComponent } from '../icons/chevron-left.component';
@@ -30,7 +33,8 @@ export type TransferListHeadingLevel = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
  * four direction buttons to move them.
  *
  * Each pane is a `role="listbox"` with `aria-multiselectable="true"`; rows
- * are `role="option"` with `aria-selected`.
+ * are `role="option"` with `aria-selected`. Integrates with Angular forms via
+ * `ControlValueAccessor`, with the target ids as the form value.
  */
 @Component({
   selector: 'ea-transfer-list',
@@ -44,9 +48,17 @@ export type TransferListHeadingLevel = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
     ChevronsRightIconComponent,
     NgTemplateOutlet,
   ],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => TransferListComponent),
+      multi: true,
+    },
+  ],
 })
-export class TransferListComponent {
+export class TransferListComponent implements ControlValueAccessor {
   private readonly i18n = inject(EagamiI18nService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly items = input.required<readonly TransferListItem[]>();
 
@@ -73,6 +85,12 @@ export class TransferListComponent {
   readonly size = input<TransferListSize>('md');
 
   readonly disabled = input<boolean>(false);
+
+  private readonly _formDisabled = signal(false);
+  private onChange: (value: readonly string[]) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  protected readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
 
   protected readonly messages = this.i18n.messages;
 
@@ -111,7 +129,7 @@ export class TransferListComponent {
   });
 
   protected readonly canMoveRight = computed(() => {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return false;
     }
     const highlighted = this.leftHighlighted();
@@ -124,14 +142,14 @@ export class TransferListComponent {
   });
 
   protected readonly canMoveAllRight = computed(() => {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return false;
     }
     return this.sourceItems().some(i => !i.disabled);
   });
 
   protected readonly canMoveLeft = computed(() => {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return false;
     }
     const highlighted = this.rightHighlighted();
@@ -144,7 +162,7 @@ export class TransferListComponent {
   });
 
   protected readonly canMoveAllLeft = computed(() => {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return false;
     }
     return this.targetItems().some(i => !i.disabled);
@@ -165,8 +183,34 @@ export class TransferListComponent {
   protected readonly hostClasses = computed(() => [
     'ea-transfer-list',
     `ea-transfer-list--${this.size()}`,
-    this.disabled() ? 'ea-transfer-list--disabled' : '',
+    this.isDisabled() ? 'ea-transfer-list--disabled' : '',
   ]);
+
+  writeValue(val: readonly string[] | null | undefined): void {
+    this.selectedIds.set(val ?? []);
+  }
+
+  registerOnChange(fn: (value: readonly string[]) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this._formDisabled.set(isDisabled);
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    if (
+      event.relatedTarget instanceof Node &&
+      this.host.nativeElement.contains(event.relatedTarget)
+    ) {
+      return;
+    }
+    this.onTouched();
+  }
 
   protected isHighlighted(pane: 'source' | 'target', id: string): boolean {
     const set = pane === 'source' ? this.leftHighlighted() : this.rightHighlighted();
@@ -178,7 +222,7 @@ export class TransferListComponent {
     index: number,
     item: TransferListItem,
   ): number {
-    if (item.disabled || this.disabled()) {
+    if (item.disabled || this.isDisabled()) {
       return -1;
     }
     const activeIndex =
@@ -191,7 +235,7 @@ export class TransferListComponent {
     item: TransferListItem,
     event: MouseEvent,
   ): void {
-    if (this.disabled() || item.disabled) {
+    if (this.isDisabled() || item.disabled) {
       return;
     }
     this.setActive(pane, item.id);
@@ -329,7 +373,7 @@ export class TransferListComponent {
         .map(i => i.id),
     );
     const toMove = Array.from(highlighted).filter(id => sourceIds.has(id));
-    this.selectedIds.set([...this.selectedIds(), ...toMove]);
+    this.commit([...this.selectedIds(), ...toMove]);
     this.leftHighlighted.set(new Set<string>());
     this.announceMove(toMove.length, this.resolvedTargetLabel());
   }
@@ -341,7 +385,7 @@ export class TransferListComponent {
     const moveable = this.sourceItems()
       .filter(i => !i.disabled)
       .map(i => i.id);
-    this.selectedIds.set([...this.selectedIds(), ...moveable]);
+    this.commit([...this.selectedIds(), ...moveable]);
     this.leftHighlighted.set(new Set<string>());
     this.announceMove(moveable.length, this.resolvedTargetLabel());
   }
@@ -357,7 +401,7 @@ export class TransferListComponent {
         .map(i => i.id),
     );
     const toRemove = new Set(Array.from(highlighted).filter(id => targetIds.has(id)));
-    this.selectedIds.set(this.selectedIds().filter(id => !toRemove.has(id)));
+    this.commit(this.selectedIds().filter(id => !toRemove.has(id)));
     this.rightHighlighted.set(new Set<string>());
     this.announceMove(toRemove.size, this.resolvedSourceLabel());
   }
@@ -372,9 +416,15 @@ export class TransferListComponent {
         .map(i => i.id),
     );
     const movedCount = this.targetItems().filter(i => !i.disabled).length;
-    this.selectedIds.set(this.selectedIds().filter(id => stickyIds.has(id)));
+    this.commit(this.selectedIds().filter(id => stickyIds.has(id)));
     this.rightHighlighted.set(new Set<string>());
     this.announceMove(movedCount, this.resolvedSourceLabel());
+  }
+
+  private commit(next: readonly string[]): void {
+    this.selectedIds.set(next);
+    this.onChange(next);
+    this.onTouched();
   }
 
   private announceMove(count: number, listLabel: string): void {
