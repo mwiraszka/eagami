@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.94.0] - 2026-12-01
+
+### Added
+
+- Let the transfer list work with Angular forms: bind a form control to it, and moves update its value, mark it touched and dirty, and disabling the control locks both lists and every move button.
+
 ## [5.93.1] - 2026-11-30
 
 ### Fixed
@@ -2255,6 +2261,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.94.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.1...ui-v5.94.0
 [5.93.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.0...ui-v5.93.1
 [5.93.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.92.0...ui-v5.93.0
 [5.92.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.91.2...ui-v5.92.0
