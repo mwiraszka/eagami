@@ -2765,6 +2765,12 @@ export const esES: WebMessages = {
             opened: 'Se emite una vez que el cajón se ha mostrado.',
           },
           'data-table': {
+            selectable:
+              'Añade una columna inicial de casillas para seleccionar filas, encabezada por una casilla que selecciona o deselecciona todas las filas mostradas. Necesita trackBy, cuyos valores identifican la selección.',
+            selection:
+              'Los valores de trackBy de las filas seleccionadas, enlazable en ambos sentidos mediante [(selection)]. Las filas que salen de data, como las de otra página, siguen seleccionadas.',
+            rowLabel:
+              'Nombra una fila en la etiqueta de su casilla de selección; por defecto, la primera columna de la fila.',
             loading:
               'Muestra filas de marcador de posición en lugar de los datos mientras cargan y marca la tabla como ocupada para las tecnologías de asistencia.',
             loadingRowCount:

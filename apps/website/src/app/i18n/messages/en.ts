@@ -2618,6 +2618,12 @@ export const en: WebMessages = {
             opened: 'Fires once the drawer has been shown.',
           },
           'data-table': {
+            selectable:
+              'Adds a leading checkbox column for selecting rows, headed by a checkbox that selects or clears every row shown. Needs trackBy, whose values key the selection.',
+            selection:
+              'The trackBy values of the selected rows, two-way bindable via [(selection)]. Rows that leave data, such as those on another page, stay selected.',
+            rowLabel:
+              "Names a row in its selection checkbox's label, defaulting to the row's first column.",
             loading:
               'Shows placeholder rows in place of the data while it loads, and marks the table busy for assistive technology.',
             loadingRowCount: 'Number of placeholder rows shown while loading.',
