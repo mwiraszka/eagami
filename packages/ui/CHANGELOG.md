@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.95.0] - 2026-12-02
+
+### Added
+
+- Let the tree work with Angular forms: bind a form control to it, and picking a node updates its value and marks it touched and dirty, a value set on the control selects that node and expands its branch, and disabling the control locks the tree.
+
 ## [5.94.0] - 2026-12-01
 
 ### Added
@@ -2261,6 +2267,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.95.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.94.0...ui-v5.95.0
 [5.94.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.1...ui-v5.94.0
 [5.93.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.0...ui-v5.93.1
 [5.93.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.92.0...ui-v5.93.0
