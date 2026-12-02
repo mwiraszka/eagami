@@ -276,6 +276,15 @@
     );
   }
 
+  // A selected row keeps its tint over the stripes
+  &__body &__row--selected,
+  &--striped &__body &__row--selected:nth-child(even) {
+    background-color: var(
+      --ea-data-table-row-selected-background-color,
+      var(--color-brand-subtle)
+    );
+  }
+
   &--hoverable
     &__body
     &__row:not(&__row--empty):not(&__row--inert):not(&__row--placeholder):hover {
@@ -323,6 +332,41 @@
       bottom: 0;
       left: 0;
       content: '';
+    }
+  }
+
+  // Sized against the table scale rather than em, since a header cell's own font is
+  // smaller, so the column lines up from header to body
+  &__cell--select {
+    width: calc(var(--ea-data-table-font-size) * 1.25);
+    line-height: 1;
+  }
+
+  // The native checkbox lies transparent over the drawn one, which only shows its state
+  &__select {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    border-radius: var(--radius-sm);
+
+    &:has(.ea-data-table__select-input:focus-visible) {
+      @include ea.focus-ring;
+    }
+  }
+
+  &__select-input {
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+
+    &[aria-disabled='true'] {
+      cursor: default;
     }
   }
 

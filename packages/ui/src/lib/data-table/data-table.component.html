@@ -22,6 +22,7 @@
       [attr.role]="navigable() ? 'grid' : null"
       [attr.aria-label]="caption() ? null : (ariaLabel() ?? null)"
       [attr.aria-busy]="loading() ? 'true' : null"
+      [attr.aria-multiselectable]="navigable() && selectionColumn() ? 'true' : null"
       (keydown)="onGridKeydown($event)"
       (keyup)="clearKeyboardRequest()"
       (pointerdown)="clearKeyboardRequest()">
@@ -34,12 +35,42 @@
         <tr
           class="ea-data-table__row ea-data-table__row--header"
           [attr.role]="navigable() ? 'row' : null">
+          @if (selectionColumn()) {
+            <th
+              scope="col"
+              class="ea-data-table__cell ea-data-table__cell--header ea-data-table__cell--select"
+              [attr.role]="navigable() ? 'columnheader' : null">
+              <span class="ea-data-table__select">
+                <input
+                  type="checkbox"
+                  class="ea-data-table__select-input"
+                  [checked]="visibleSelection() === 'all'"
+                  [indeterminate]="visibleSelection() === 'some'"
+                  [attr.aria-label]="selectAllLabel()"
+                  [attr.aria-disabled]="noRowsToSelect() || null"
+                  [attr.data-ea-cell]="navigable() ? '0-0' : null"
+                  [attr.tabindex]="headerTabindex(0)"
+                  (focus)="onCellFocus(0, 0)"
+                  (click)="onSelectAllClick($event)"
+                  (change)="toggleVisibleRows()" />
+                <ea-checkbox
+                  inert
+                  aria-hidden="true"
+                  [size]="size()"
+                  [checked]="visibleSelection() === 'all'"
+                  [indeterminate]="visibleSelection() === 'some'"
+                  [disabled]="noRowsToSelect()" />
+              </span>
+            </th>
+          }
           @for (col of columns(); track col.key; let colIndex = $index) {
             <th
               scope="col"
               class="ea-data-table__cell ea-data-table__cell--header"
               [attr.role]="navigable() ? 'columnheader' : null"
-              [attr.data-ea-cell]="navigable() ? '0-' + colIndex : null"
+              [attr.data-ea-cell]="
+                navigable() ? '0-' + (colIndex + dataColumnOffset()) : null
+              "
               [class.ea-data-table__cell--sortable]="col.sortable"
               [class.ea-data-table__cell--sorted]="
                 sort().column === col.key && sort().direction
@@ -56,15 +87,15 @@
               "
               (keydown.enter)="onHeaderKeydown($event, col)"
               (keydown.space)="onHeaderKeydown($event, col)"
-              (focus)="onCellFocus(0, colIndex)"
-              [attr.tabindex]="headerTabindex(colIndex)">
+              (focus)="onCellFocus(0, colIndex + dataColumnOffset())"
+              [attr.tabindex]="headerTabindex(colIndex + dataColumnOffset())">
               @if (col.sortable) {
                 <button
                   type="button"
                   class="ea-data-table__sort-button"
                   [attr.tabindex]="navigable() ? -1 : null"
                   (click)="onHeaderClick(col)"
-                  (focus)="onCellFocus(0, colIndex)">
+                  (focus)="onCellFocus(0, colIndex + dataColumnOffset())">
                   @if (col.headerTemplate) {
                     <ng-container
                       [ngTemplateOutlet]="col.headerTemplate"
@@ -101,6 +132,11 @@
           aria-hidden="true">
           @for (row of sizingRows(); track $index) {
             <tr class="ea-data-table__row ea-data-table__row--sizing">
+              @if (selectionColumn()) {
+                <td
+                  class="ea-data-table__cell ea-data-table__cell--sizing ea-data-table__cell--select">
+                </td>
+              }
               @for (col of columns(); track col.key) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--sizing"
@@ -123,6 +159,12 @@
               class="ea-data-table__row ea-data-table__row--placeholder"
               aria-hidden="true"
               [attr.role]="navigable() ? 'row' : null">
+              @if (selectionColumn()) {
+                <td
+                  class="ea-data-table__cell ea-data-table__cell--select"
+                  [attr.role]="navigable() ? 'gridcell' : null">
+                </td>
+              }
               @for (col of columns(); track col.key) {
                 <td
                   class="ea-data-table__cell"
@@ -150,7 +192,7 @@
             <td
               class="ea-data-table__cell ea-data-table__cell--empty"
               [attr.role]="navigable() ? 'gridcell' : null"
-              [attr.colspan]="columns().length">
+              [attr.colspan]="gridColumnCount()">
               <div role="status">
                 @if (noDataTemplate()) {
                   <ng-container [ngTemplateOutlet]="noDataTemplate()!" />
@@ -170,13 +212,40 @@
               #rowEl
               class="ea-data-table__row"
               [class.ea-data-table__row--inert]="isInert(row)"
+              [class.ea-data-table__row--selected]="selectionColumn() && isSelected(row)"
               [attr.role]="navigable() ? 'row' : null"
+              [attr.aria-selected]="
+                navigable() && selectionColumn() ? isSelected(row) : null
+              "
               [attr.tabindex]="rowTabindex(row)"
               (click)="onRowActivate(row, $event)"
               (keydown.enter)="onRowActivate(row, $event)"
               (keydown.space)="onRowActivate(row, $event)"
+              (keydown.shift.space)="onRowSelectKey(row, $event)"
               (keydown)="onRowContextMenu(row, rowEl, $event)"
               (contextmenu)="onRowContextMenu(row, rowEl, $event)">
+              @if (selectionColumn()) {
+                <td
+                  class="ea-data-table__cell ea-data-table__cell--select"
+                  [attr.role]="navigable() ? 'gridcell' : null">
+                  <span class="ea-data-table__select">
+                    <input
+                      type="checkbox"
+                      class="ea-data-table__select-input"
+                      [checked]="isSelected(row)"
+                      [attr.aria-label]="rowSelectLabel(row)"
+                      [attr.data-ea-cell]="navigable() ? rowIndex + 1 + '-0' : null"
+                      [attr.tabindex]="bodyCellTabindex(rowIndex + 1, 0)"
+                      (focus)="onCellFocus(rowIndex + 1, 0)"
+                      (change)="toggleRow(row)" />
+                    <ea-checkbox
+                      inert
+                      aria-hidden="true"
+                      [size]="size()"
+                      [checked]="isSelected(row)" />
+                  </span>
+                </td>
+              }
               @for (col of columns(); track col.key; let colIndex = $index) {
                 <td
                   class="ea-data-table__cell"
@@ -184,9 +253,15 @@
                   [class.ea-data-table__cell--align-right]="col.align === 'right'"
                   [style.width]="col.width ?? null"
                   [attr.role]="navigable() ? 'gridcell' : null"
-                  [attr.data-ea-cell]="navigable() ? rowIndex + 1 + '-' + colIndex : null"
-                  [attr.tabindex]="bodyCellTabindex(rowIndex + 1, colIndex)"
-                  (focus)="onCellFocus(rowIndex + 1, colIndex)">
+                  [attr.data-ea-cell]="
+                    navigable()
+                      ? rowIndex + 1 + '-' + (colIndex + dataColumnOffset())
+                      : null
+                  "
+                  [attr.tabindex]="
+                    bodyCellTabindex(rowIndex + 1, colIndex + dataColumnOffset())
+                  "
+                  (focus)="onCellFocus(rowIndex + 1, colIndex + dataColumnOffset())">
                   @if (col.rowLink !== false && rowHref()?.(row); as url) {
                     <a
                       class="ea-data-table__row-link"

@@ -72,6 +72,8 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Engin gögn til staðar',
+    selectAllRows: 'Velja allar sýnilegar línur',
+    selectRow: label => `Velja ${label}`,
   },
   numberFormat: {
     decimal: ',',

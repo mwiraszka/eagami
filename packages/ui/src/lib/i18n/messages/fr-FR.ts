@@ -72,6 +72,8 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Aucune donnée disponible',
+    selectAllRows: 'Sélectionner toutes les lignes visibles',
+    selectRow: label => `Sélectionner ${label}`,
   },
   numberFormat: {
     decimal: ',',

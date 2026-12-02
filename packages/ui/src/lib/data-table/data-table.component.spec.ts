@@ -1127,6 +1127,246 @@ describe('DataTableComponent', () => {
     });
   });
 
+  describe('Row selection', () => {
+    function headerCheckbox(): HTMLInputElement {
+      return fixture.nativeElement.querySelector(
+        '.ea-data-table__head .ea-data-table__select-input',
+      );
+    }
+
+    function rowCheckboxes(): HTMLInputElement[] {
+      return Array.from(
+        fixture.nativeElement.querySelectorAll(
+          '.ea-data-table__body .ea-data-table__select-input',
+        ),
+      );
+    }
+
+    beforeEach(() => {
+      fixture.componentRef.setInput('trackBy', 'id');
+      fixture.componentRef.setInput('selectable', true);
+      fixture.detectChanges();
+    });
+
+    it('renders no checkbox column unless selectable', () => {
+      fixture.componentRef.setInput('selectable', false);
+      fixture.detectChanges();
+
+      expect(headerCheckbox()).toBeNull();
+      expect(rowCheckboxes()).toHaveLength(0);
+      expect(getCellsInRow(getBodyRows()[0])).toHaveLength(3);
+    });
+
+    it('leads every row with a checkbox cell', () => {
+      expect(getHeaderCells()).toHaveLength(4);
+      expect(rowCheckboxes()).toHaveLength(3);
+      getBodyRows().forEach(row => {
+        expect(getCellsInRow(row)).toHaveLength(4);
+      });
+    });
+
+    it('names the checkboxes from the locale, the first column and rowLabel', () => {
+      expect(headerCheckbox().getAttribute('aria-label')).toBe('Select all visible rows');
+      expect(rowCheckboxes()[0].getAttribute('aria-label')).toBe('Select 1');
+
+      fixture.componentRef.setInput('rowLabel', (row: TestRow) => row.name);
+      fixture.detectChanges();
+
+      expect(rowCheckboxes()[0].getAttribute('aria-label')).toBe('Select Charlie');
+    });
+
+    it('selects and clears a row by its trackBy value', () => {
+      rowCheckboxes()[1].click();
+      fixture.detectChanges();
+
+      expect(component.selection()).toEqual([2]);
+      expect(getBodyRows()[1].classList).toContain('ea-data-table__row--selected');
+      expect(rowCheckboxes()[1].checked).toBe(true);
+
+      rowCheckboxes()[1].click();
+      fixture.detectChanges();
+
+      expect(component.selection()).toEqual([]);
+      expect(getBodyRows()[1].classList).not.toContain('ea-data-table__row--selected');
+    });
+
+    it('shows a partly selected page as an indeterminate header checkbox', () => {
+      fixture.componentRef.setInput('selection', [2]);
+      fixture.detectChanges();
+
+      expect(headerCheckbox().indeterminate).toBe(true);
+      expect(headerCheckbox().checked).toBe(false);
+    });
+
+    it('selects every row shown from the header, keeping rows from elsewhere', () => {
+      fixture.componentRef.setInput('selection', [99, 2]);
+      fixture.detectChanges();
+
+      headerCheckbox().click();
+      fixture.detectChanges();
+
+      expect(component.selection()).toEqual([99, 2, 1, 3]);
+      expect(headerCheckbox().checked).toBe(true);
+      expect(headerCheckbox().indeterminate).toBe(false);
+    });
+
+    it('clears only the rows shown when they are all selected', () => {
+      fixture.componentRef.setInput('selection', [99, 1, 2, 3]);
+      fixture.detectChanges();
+
+      headerCheckbox().click();
+      fixture.detectChanges();
+
+      expect(component.selection()).toEqual([99]);
+    });
+
+    it('keeps a row selected across a sort', () => {
+      rowCheckboxes()[0].click();
+      fixture.detectChanges();
+
+      getSortButtons()[1].click();
+      fixture.detectChanges();
+
+      expect(getBodyRows()[2].classList).toContain('ea-data-table__row--selected');
+      expect(rowCheckboxes()[2].checked).toBe(true);
+    });
+
+    it('cancels a header click while there is nothing to select', () => {
+      fixture.componentRef.setInput('data', []);
+      fixture.detectChanges();
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+
+      headerCheckbox().dispatchEvent(click);
+      fixture.detectChanges();
+
+      expect(click.defaultPrevented).toBe(true);
+      expect(headerCheckbox().getAttribute('aria-disabled')).toBe('true');
+      expect(component.selection()).toEqual([]);
+    });
+
+    it('does not activate a clickable row through its checkbox', () => {
+      fixture.componentRef.setInput('clickable', true);
+      fixture.detectChanges();
+      const activated: TestRow[] = [];
+      component.rowActivate.subscribe(row => activated.push(row));
+
+      rowCheckboxes()[0].click();
+      fixture.detectChanges();
+
+      expect(activated).toEqual([]);
+      expect(component.selection()).toEqual([1]);
+    });
+
+    it('selects a focused clickable row with Shift+Space', () => {
+      fixture.componentRef.setInput('clickable', true);
+      fixture.detectChanges();
+      const row = getBodyRows()[2];
+      const keydown = new KeyboardEvent('keydown', {
+        key: ' ',
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+
+      row.dispatchEvent(keydown);
+      fixture.detectChanges();
+
+      expect(component.selection()).toEqual([3]);
+      expect(keydown.defaultPrevented).toBe(true);
+    });
+
+    it('throws when selectable is set without trackBy', () => {
+      fixture.componentRef.setInput('trackBy', undefined);
+
+      expect(() => fixture.detectChanges()).toThrowError(/needs `trackBy`/);
+    });
+
+    describe('in grid mode', () => {
+      function activeCell(): string | null {
+        return document.activeElement?.getAttribute('data-ea-cell') ?? null;
+      }
+
+      function gridKey(key: string, init: KeyboardEventInit = {}): void {
+        const table: HTMLElement = fixture.nativeElement.querySelector(
+          '.ea-data-table__table',
+        );
+        table.dispatchEvent(
+          new KeyboardEvent('keydown', { key, bubbles: true, ...init }),
+        );
+        fixture.detectChanges();
+      }
+
+      beforeEach(() => {
+        fixture.componentRef.setInput('navigable', true);
+        fixture.detectChanges();
+      });
+
+      it('makes the select-all checkbox the first cell and the only tab stop', () => {
+        expect(headerCheckbox().getAttribute('data-ea-cell')).toBe('0-0');
+        expect(headerCheckbox().getAttribute('tabindex')).toBe('0');
+        rowCheckboxes().forEach(checkbox => {
+          expect(checkbox.getAttribute('tabindex')).toBe('-1');
+        });
+      });
+
+      it('moves between the checkbox column and the data columns', () => {
+        gridKey('End', { ctrlKey: true });
+
+        expect(activeCell()).toBe('3-3');
+
+        gridKey('Home');
+
+        expect(activeCell()).toBe('3-0');
+        expect(document.activeElement).toBe(rowCheckboxes()[2]);
+      });
+
+      it('marks the grid multiselectable and each row selected or not', () => {
+        fixture.componentRef.setInput('selection', [1]);
+        fixture.detectChanges();
+        const table: HTMLElement = fixture.nativeElement.querySelector(
+          '.ea-data-table__table',
+        );
+
+        expect(table.getAttribute('aria-multiselectable')).toBe('true');
+        expect(getBodyRows().map(row => row.getAttribute('aria-selected'))).toEqual([
+          'true',
+          'false',
+          'false',
+        ]);
+      });
+
+      it('selects the row of the focused cell with Shift+Space', () => {
+        const cell = getCellsInRow(getBodyRows()[1])[2];
+        const keydown = new KeyboardEvent('keydown', {
+          key: ' ',
+          shiftKey: true,
+          bubbles: true,
+          cancelable: true,
+        });
+
+        cell.dispatchEvent(keydown);
+        fixture.detectChanges();
+
+        expect(component.selection()).toEqual([2]);
+      });
+
+      it('leaves Shift+Space on a checkbox to the checkbox', () => {
+        const keydown = new KeyboardEvent('keydown', {
+          key: ' ',
+          shiftKey: true,
+          bubbles: true,
+          cancelable: true,
+        });
+
+        rowCheckboxes()[0].dispatchEvent(keydown);
+        fixture.detectChanges();
+
+        expect(keydown.defaultPrevented).toBe(false);
+        expect(component.selection()).toEqual([]);
+      });
+    });
+  });
+
   describe('Sort comparator', () => {
     interface MixedRow {
       id: number;

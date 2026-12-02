@@ -33,7 +33,10 @@ const TEST_DATA: TestRow[] = [
       [rowHref]="rowHref"
       [clickable]="clickable"
       [navigable]="navigable"
-      [loading]="loading" />
+      [loading]="loading"
+      [trackBy]="trackBy"
+      [selectable]="selectable"
+      [selection]="selection" />
   `,
 })
 class HostComponent {
@@ -44,6 +47,9 @@ class HostComponent {
   clickable = false;
   navigable = false;
   loading = false;
+  trackBy: keyof TestRow = 'id';
+  selectable = false;
+  selection: number[] = [];
 }
 
 describe('DataTableComponent a11y', () => {
@@ -107,6 +113,53 @@ describe('DataTableComponent a11y', () => {
     const el = await render(host => {
       host.loading = true;
       host.navigable = true;
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with some rows selected', async () => {
+    const el = await render(host => {
+      host.selectable = true;
+      host.selection = [2];
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with rows selected in a navigable grid', async () => {
+    const el = await render(host => {
+      host.selectable = true;
+      host.selection = [1, 2, 3];
+      host.navigable = true;
+      host.clickable = true;
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with nothing to select', async () => {
+    const el = await render(host => {
+      host.selectable = true;
+      host.data = [];
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations while loading with selection', async () => {
+    const el = await render(host => {
+      host.selectable = true;
+      host.loading = true;
+      host.sizingRows = TEST_DATA;
     });
 
     const results = await axe(el);

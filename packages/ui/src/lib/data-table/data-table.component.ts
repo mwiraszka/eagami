@@ -18,6 +18,7 @@ import {
   viewChildren,
 } from '@angular/core';
 
+import { CheckboxComponent } from '../checkbox/checkbox.component';
 import {
   contextMenuPoint,
   isContextMenuShortcut,
@@ -105,6 +106,12 @@ export interface DataTableRowContextMenuEvent<T = Record<string, unknown>> {
   readonly event: MouseEvent | KeyboardEvent;
 }
 
+const SELECTION_NEEDS_TRACK_BY =
+  'ea-data-table: `selectable` needs `trackBy`, whose values key the selection';
+
+/** How many of the rows shown are selected. */
+type VisibleSelection = 'none' | 'some' | 'all';
+
 /** Current sort state: which column is sorted and in which direction. */
 export interface DataTableSortState {
   column: string;
@@ -113,15 +120,16 @@ export interface DataTableSortState {
 
 /**
  * Table for tabular data with sortable columns, sticky headers, and density
- * presets. Supports striping, borders, hoverable rows, and custom cell or
- * header templates via `ng-template`. Sort state is exposed as a two-way
- * `model()` binding.
+ * presets. Supports striping, borders, hoverable rows, row selection, and custom
+ * cell or header templates via `ng-template`. Sort and selection state are
+ * exposed as two-way `model()` bindings.
  */
 @Component({
   selector: 'ea-data-table',
   imports: [
     ArrowDownIconComponent,
     ArrowUpIconComponent,
+    CheckboxComponent,
     ChevronsUpDownIconComponent,
     NgTemplateOutlet,
     SkeletonComponent,
@@ -200,8 +208,21 @@ export class DataTableComponent<T = Record<string, unknown>> {
   readonly loading = input<boolean>(false);
   /** How many placeholder rows to show while `loading`. */
   readonly loadingRowCount = input<number>(5);
+  /**
+   * Adds a leading checkbox column for selecting rows, headed by a checkbox that
+   * selects or clears every row shown. Needs `trackBy`, whose values key the selection.
+   */
+  readonly selectable = input<boolean>(false);
+  /** Names a row in its selection checkbox's label; defaults to the row's first column. */
+  readonly rowLabel = input<((row: T) => string) | undefined>(undefined);
 
   readonly sort = model<DataTableSortState>({ column: '', direction: null });
+
+  /**
+   * The `trackBy` values of the selected rows, two-way bindable via `[(selection)]`.
+   * Rows that leave `data`, such as those on another page, stay selected.
+   */
+  readonly selection = model<readonly T[keyof T][]>([]);
 
   /** Fires whenever the sort column or direction changes via header click. */
   readonly sorted = output<DataTableSortState>();
@@ -237,6 +258,41 @@ export class DataTableComponent<T = Record<string, unknown>> {
     this.loading() ? 0 : this.sortedData().length,
   );
 
+  protected readonly selectionColumn = computed(() => {
+    if (this.selectable() && this.trackBy() === undefined) {
+      throw new Error(SELECTION_NEEDS_TRACK_BY);
+    }
+    return this.selectable();
+  });
+
+  // The selection column leads the grid, so data columns start one cell along
+  protected readonly dataColumnOffset = computed(() => (this.selectionColumn() ? 1 : 0));
+
+  protected readonly gridColumnCount = computed(
+    () => this.columns().length + this.dataColumnOffset(),
+  );
+
+  private readonly selectedKeys = computed(() => new Set<unknown>(this.selection()));
+
+  private readonly visibleKeys = computed(() =>
+    this.selectionColumn() && !this.loading()
+      ? this.sortedData().map(row => this.rowKey(row))
+      : [],
+  );
+
+  protected readonly visibleSelection = computed<VisibleSelection>(() => {
+    const keys = this.visibleKeys();
+    const selected = this.selectedKeys();
+    const count = keys.filter(key => selected.has(key)).length;
+    return count === 0 ? 'none' : count === keys.length ? 'all' : 'some';
+  });
+
+  protected readonly noRowsToSelect = computed(() => this.visibleKeys().length === 0);
+
+  protected readonly selectAllLabel = computed(
+    () => this.i18n.messages().dataTable.selectAllRows,
+  );
+
   readonly hostClasses = computed(() => ({
     [`ea-data-table--${this.density()}`]: true,
     [`ea-data-table--${this.size()}`]: true,
@@ -256,7 +312,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
     // data swaps) so a stale index can't strand focus outside the grid.
     effect(() => {
       const rows = this.bodyRowCount();
-      const cols = this.columns().length;
+      const cols = this.gridColumnCount();
       const { row, col } = untracked(this.activeCell);
       const nextRow = Math.min(row, rows);
       const nextCol = Math.min(col, Math.max(0, cols - 1));
@@ -457,6 +513,72 @@ export class DataTableComponent<T = Record<string, unknown>> {
     this.keyboardRequestPending = false;
   }
 
+  protected isSelected(row: T): boolean {
+    return this.selectedKeys().has(this.rowKey(row));
+  }
+
+  protected rowSelectLabel(row: T): string {
+    return this.i18n
+      .messages()
+      .dataTable.selectRow(this.rowLabel()?.(row) ?? this.firstColumnText(row));
+  }
+
+  protected toggleRow(row: T): void {
+    const key = this.rowKey(row);
+    const current = this.selection();
+    this.selection.set(
+      this.selectedKeys().has(key) ? current.filter(k => k !== key) : [...current, key],
+    );
+  }
+
+  // Selects every row shown unless they all are already, in which case it clears them;
+  // rows outside `data` keep their state either way
+  protected toggleVisibleRows(): void {
+    const visible = this.visibleKeys();
+    const current = this.selection();
+    if (this.visibleSelection() === 'all') {
+      const shown = new Set<unknown>(visible);
+      this.selection.set(current.filter(key => !shown.has(key)));
+      return;
+    }
+    const selected = this.selectedKeys();
+    this.selection.set([...current, ...visible.filter(key => !selected.has(key))]);
+  }
+
+  // Cancelling the click keeps the box from ticking while there is nothing to select
+  protected onSelectAllClick(event: MouseEvent): void {
+    if (this.noRowsToSelect()) {
+      event.preventDefault();
+    }
+  }
+
+  // Shift+Space selects the focused row, as in the grid pattern, unless a control of the
+  // cell's own has focus and takes the key itself
+  protected onRowSelectKey(row: T, event: Event): void {
+    if (!this.selectionColumn() || isFromCellControl(event)) {
+      return;
+    }
+    event.preventDefault();
+    this.toggleRow(row);
+  }
+
+  private rowKey(row: T): T[keyof T] {
+    const key = this.trackBy();
+    if (key === undefined) {
+      throw new Error(SELECTION_NEEDS_TRACK_BY);
+    }
+    return row[key];
+  }
+
+  private firstColumnText(row: T): string {
+    const col = this.columns()[0];
+    if (!col) {
+      return '';
+    }
+    const value = this.getCellValue(row, col.key);
+    return col.format ? col.format(value) : String(value ?? '');
+  }
+
   // Syncs roving focus when a cell is focused by mouse or keyboard tab
   onCellFocus(row: number, col: number): void {
     if (!this.navigable()) {
@@ -472,7 +594,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
     if (!this.navigable()) {
       return;
     }
-    const cols = this.columns().length;
+    const cols = this.gridColumnCount();
     const rows = this.bodyRowCount();
     if (cols === 0) {
       return;
