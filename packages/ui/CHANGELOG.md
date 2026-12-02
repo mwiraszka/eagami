@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.96.0] - 2026-12-02
+
+### Added
+
+- Add row selection to the data table: `selectable` leads each row with a checkbox, the header checkbox selects or clears every row shown and reads as partly checked while only some are, `[(selection)]` holds the selected rows' `trackBy` values across sorts and pages, Shift+Space selects a focused row, and `rowLabel` names each row's checkbox.
+
+### Changed
+
+- Give the context menu trigger directive its own Storybook stories and accessibility tests, with no change to the published API.
+
 ## [5.95.0] - 2026-12-02
 
 ### Added
@@ -2267,6 +2277,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.96.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.95.0...ui-v5.96.0
 [5.95.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.94.0...ui-v5.95.0
 [5.94.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.1...ui-v5.94.0
 [5.93.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.0...ui-v5.93.1
