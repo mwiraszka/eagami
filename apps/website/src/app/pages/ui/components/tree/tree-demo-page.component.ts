@@ -1,7 +1,14 @@
 import { TreeComponent, type TreeNode, type TreeSize } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -31,7 +38,12 @@ const SLUG = 'tree';
   selector: 'web-tree-demo-page',
   templateUrl: './tree-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TreeComponent, UiComponentDemoLayoutComponent, ComponentPlaygroundComponent],
+  imports: [
+    TreeComponent,
+    ReactiveFormsModule,
+    UiComponentDemoLayoutComponent,
+    ComponentPlaygroundComponent,
+  ],
 })
 export class TreeDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
@@ -49,6 +61,8 @@ export class TreeDemoPageComponent {
   );
 
   protected readonly extraAttributes = ['[nodes]="nodes"'];
+
+  protected readonly control = new FormControl<string | null>(null);
 
   // File paths are universal proper nouns, so this stays untranslated
   protected readonly nodes: TreeNode[] = [
@@ -81,11 +95,22 @@ export class TreeDemoPageComponent {
     { id: 'tsconfig.json', label: 'tsconfig.json' },
   ];
 
+  constructor() {
+    effect(() => {
+      if (this.state().disabled) {
+        this.control.disable({ emitEvent: false });
+      } else {
+        this.control.enable({ emitEvent: false });
+      }
+    });
+  }
+
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }) as TreeKnobState);
   }
 
   protected reset(): void {
+    this.control.reset();
     this.state.set(
       initialKnobState(
         this.knobs,

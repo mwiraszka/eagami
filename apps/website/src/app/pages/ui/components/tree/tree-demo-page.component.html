@@ -11,8 +11,8 @@
     (resetClicked)="reset()">
     <ea-tree
       [nodes]="nodes"
+      [formControl]="control"
       [size]="state().size"
-      [disabled]="state().disabled"
       [aria-label]="state().ariaLabel || fallbackAriaLabel"
       [expandedIds]="['src']" />
   </web-component-playground>
