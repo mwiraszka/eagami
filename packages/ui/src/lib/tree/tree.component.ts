@@ -5,6 +5,7 @@ import {
   type Signal,
   computed,
   effect,
+  forwardRef,
   inject,
   input,
   model,
@@ -12,6 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { isRtl } from '../direction';
 import { type EaSize } from '../sizes';
@@ -26,7 +28,9 @@ export type TreeSize = EaSize;
  * keyboard navigation (Arrow keys, Home, End, Enter / Space, and typeahead
  * on node labels). Selection and expansion state are model signals: pass
  * `[selectedId]` / `[expandedIds]` to control them, or bind
- * `[(selectedId)]` / `[(expandedIds)]` for two-way sync.
+ * `[(selectedId)]` / `[(expandedIds)]` for two-way sync. Integrates with
+ * Angular forms via `ControlValueAccessor`, with the selected id as the form
+ * value.
  *
  * The component implements the ARIA `tree` pattern:
  * - The outer `<ul>` carries `role="tree"`
@@ -40,8 +44,15 @@ export type TreeSize = EaSize;
   styleUrl: './tree.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TreeNodeComponent],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => TreeComponent),
+      multi: true,
+    },
+  ],
 })
-export class TreeComponent {
+export class TreeComponent implements ControlValueAccessor {
   private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly nodes = input.required<readonly TreeNode[]>();
@@ -60,6 +71,12 @@ export class TreeComponent {
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
 
   readonly nodeClick = output<TreeNode>();
+
+  private readonly _formDisabled = signal(false);
+  private onChange: (value: string | null) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  protected readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
 
   private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
 
@@ -93,7 +110,7 @@ export class TreeComponent {
   protected readonly hostClasses = computed(() => [
     'ea-tree',
     `ea-tree--${this.size()}`,
-    this.disabled() ? 'ea-tree--disabled' : '',
+    this.isDisabled() ? 'ea-tree--disabled' : '',
   ]);
 
   constructor() {
@@ -123,17 +140,38 @@ export class TreeComponent {
     });
   }
 
+  writeValue(val: string | null | undefined): void {
+    this.selectedId.set(val ?? null);
+  }
+
+  registerOnChange(fn: (value: string | null) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this._formDisabled.set(isDisabled);
+  }
+
   protected onNodeSelect(node: TreeNode): void {
-    if (this.disabled() || node.disabled) {
+    if (this.isDisabled() || node.disabled) {
       return;
     }
+    const changed = this.selectedId() !== node.id;
     this.selectedId.set(node.id);
     this._focusedId.set(node.id);
+    if (changed) {
+      this.onChange(node.id);
+    }
+    this.onTouched();
     this.nodeClick.emit(node);
   }
 
   protected onNodeToggle(id: string): void {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return;
     }
     const current = new Set(this.expandedIds());
@@ -146,7 +184,7 @@ export class TreeComponent {
   }
 
   protected onKeydown(event: KeyboardEvent): void {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return;
     }
 
@@ -272,6 +310,16 @@ export class TreeComponent {
     }
   }
 
+  protected onTreeFocusOut(event: FocusEvent): void {
+    if (
+      event.relatedTarget instanceof Node &&
+      this.hostEl.nativeElement.contains(event.relatedTarget)
+    ) {
+      return;
+    }
+    this.onTouched();
+  }
+
   private focusNode(id: string): void {
     this._focusedId.set(id);
     queueMicrotask(() => {
@@ -310,7 +358,7 @@ export class TreeComponent {
   }
 
   private isNodeDisabled(id: string): boolean {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return true;
     }
     const node = this.findNode(id);
