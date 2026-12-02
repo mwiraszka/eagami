@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { REAL_GET_COMPUTED_STYLE } from '../../test-setup';
 import { TreeComponent } from './tree.component';
@@ -449,6 +450,130 @@ describe('TreeComponent', () => {
         expect(focusedId()).toBe('leafy');
         expect(host.selectedId()).toBeNull();
       });
+    });
+  });
+
+  describe('Reactive forms', () => {
+    @Component({
+      imports: [TreeComponent, ReactiveFormsModule],
+      template: `
+        <ea-tree
+          [nodes]="nodes"
+          [formControl]="control" />
+      `,
+    })
+    class FormHostComponent {
+      nodes = SAMPLE_TREE;
+      control = new FormControl<string | null>('apple');
+    }
+
+    let formFixture: ComponentFixture<FormHostComponent>;
+    let formHost: FormHostComponent;
+
+    function getFormItem(id: string): HTMLElement | null {
+      const root: HTMLElement = formFixture.nativeElement;
+      return root.querySelector<HTMLElement>(`[data-treeitem-id="${id}"]`);
+    }
+
+    function clickFormRow(id: string): void {
+      const row = getFormItem(id)?.querySelector<HTMLElement>(
+        ':scope > .ea-tree-node__row',
+      );
+      if (!row) {
+        throw new Error(`No row for ${id}`);
+      }
+      row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      formFixture.detectChanges();
+    }
+
+    function selectedIds(): string[] {
+      const root: HTMLElement = formFixture.nativeElement;
+      return Array.from(
+        root.querySelectorAll<HTMLElement>('[role="treeitem"][aria-selected="true"]'),
+        item => item.dataset['treeitemId'] ?? '',
+      );
+    }
+
+    beforeEach(async () => {
+      formFixture = TestBed.createComponent(FormHostComponent);
+      formHost = formFixture.componentInstance;
+      formFixture.detectChanges();
+      await formFixture.whenStable();
+      formFixture.detectChanges();
+    });
+
+    afterEach(() => {
+      formFixture.destroy();
+    });
+
+    it('selects the node the form control holds and expands its branch', () => {
+      expect(selectedIds()).toEqual(['apple']);
+    });
+
+    it('selects nothing once the form control is reset to null', () => {
+      formHost.control.reset();
+      formFixture.detectChanges();
+
+      expect(selectedIds()).toEqual([]);
+    });
+
+    it('reports a picked node to the form control and marks it touched and dirty', () => {
+      clickFormRow('cherry');
+
+      expect(formHost.control.value).toBe('cherry');
+      expect(formHost.control.touched).toBe(true);
+      expect(formHost.control.dirty).toBe(true);
+    });
+
+    it('marks the form control touched but not dirty when the selected node is picked again', () => {
+      clickFormRow('apple');
+
+      expect(formHost.control.touched).toBe(true);
+      expect(formHost.control.dirty).toBe(false);
+    });
+
+    it('locks the tree while the form control is disabled', () => {
+      formHost.control.disable();
+      formFixture.detectChanges();
+
+      clickFormRow('cherry');
+
+      const root: HTMLElement = formFixture.nativeElement;
+      expect(formHost.control.value).toBe('apple');
+      expect(root.querySelector('[role="tree"]')?.getAttribute('aria-disabled')).toBe(
+        'true',
+      );
+      expect(getFormItem('cherry')?.getAttribute('aria-disabled')).toBe('true');
+    });
+
+    it('unlocks again once the form control is re-enabled', () => {
+      formHost.control.disable();
+      formFixture.detectChanges();
+
+      formHost.control.enable();
+      formFixture.detectChanges();
+      clickFormRow('cherry');
+
+      expect(formHost.control.value).toBe('cherry');
+    });
+
+    it('marks the form control touched when focus leaves the tree', () => {
+      getFormItem('apple')?.dispatchEvent(
+        new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }),
+      );
+
+      expect(formHost.control.touched).toBe(true);
+    });
+
+    it('keeps the form control untouched while focus moves within the tree', () => {
+      getFormItem('apple')?.dispatchEvent(
+        new FocusEvent('focusout', {
+          bubbles: true,
+          relatedTarget: getFormItem('cherry'),
+        }),
+      );
+
+      expect(formHost.control.touched).toBe(false);
     });
   });
 });

@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.95.0',
+    date: '2026-12-02',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Let the tree work with Angular forms: bind a form control to it, and picking a node updates its value and marks it touched and dirty, a value set on the control selects that node and expands its branch, and disabling the control locks the tree.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.94.0',
     date: '2026-12-01',
     sections: [
