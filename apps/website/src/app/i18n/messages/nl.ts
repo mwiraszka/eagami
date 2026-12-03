@@ -2741,6 +2741,12 @@ export const nl: WebMessages = {
             opened: 'Wordt geactiveerd zodra de lade is getoond.',
           },
           'data-table': {
+            selectable:
+              'Voegt vooraan een kolom met selectievakjes toe om rijen te selecteren, met bovenaan een vakje dat alle getoonde rijen selecteert of deselecteert. Vereist trackBy, waarvan de waarden de selectie identificeren.',
+            selection:
+              'De trackBy-waarden van de geselecteerde rijen, tweerichtings te binden via [(selection)]. Rijen die uit data verdwijnen, zoals die op een andere pagina, blijven geselecteerd.',
+            rowLabel:
+              'Benoemt een rij in het label van haar selectievakje; standaard de eerste kolom van de rij.',
             loading:
               'Toont placeholderrijen in plaats van de gegevens terwijl die laden, en markeert de tabel als bezig voor hulptechnologie.',
             loadingRowCount:

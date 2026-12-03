@@ -72,6 +72,8 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Δεν υπάρχουν διαθέσιμα δεδομένα',
+    selectAllRows: 'Επιλογή όλων των ορατών γραμμών',
+    selectRow: label => `Επιλογή ${label}`,
   },
   numberFormat: {
     decimal: ',',

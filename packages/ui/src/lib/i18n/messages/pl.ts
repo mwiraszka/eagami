@@ -72,6 +72,8 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Brak dostępnych danych',
+    selectAllRows: 'Zaznacz wszystkie widoczne wiersze',
+    selectRow: label => `Zaznacz ${label}`,
   },
   numberFormat: {
     decimal: ',',

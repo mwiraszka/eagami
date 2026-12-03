@@ -153,6 +153,8 @@ export interface EagamiMessages {
   };
   dataTable: {
     noData: string;
+    selectAllRows: string;
+    selectRow: (label: string) => string;
   };
   /** Locale numeric formatting rules, used to group numbers even when the
    *  runtime's `Intl` lacks this locale's data (some browsers ship a reduced

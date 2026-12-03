@@ -8,7 +8,7 @@
     [slug]="slug"
     [knobs]="knobs"
     [state]="state()"
-    [extraAttributes]="extraAttributes"
+    [extraAttributes]="extraAttributes()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-data-table
@@ -28,6 +28,9 @@
       [stickyHeader]="state().stickyHeader"
       [navigable]="state().navigable"
       [clickable]="state().clickable"
+      [trackBy]="trackBy"
+      [selectable]="state().selectable"
+      [(selection)]="selection"
       [loading]="state().loading"
       [loadingRowCount]="state().loadingRowCount"
       (rowContextMenu)="openRowMenu(rowMenu, $event)" />

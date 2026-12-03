@@ -1735,6 +1735,27 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'rowLabel',
+        type: '((row: T) => string) | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'selectable',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'selection',
+        type: 'readonly T[keyof T][]',
+        default: '[]',
+        required: false,
+        twoWay: true,
+      },
+      {
         name: 'size',
         type: 'DataTableSize',
         default: "'md'",

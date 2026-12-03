@@ -2714,6 +2714,12 @@ export const ptBR: WebMessages = {
             opened: 'Dispara assim que a gaveta é exibida.',
           },
           'data-table': {
+            selectable:
+              'Adiciona no início uma coluna de caixas de seleção para selecionar linhas, encabeçada por uma caixa que seleciona ou desmarca todas as linhas exibidas. Requer trackBy, cujos valores identificam a seleção.',
+            selection:
+              'Os valores de trackBy das linhas selecionadas, vinculável nos dois sentidos via [(selection)]. Linhas que saem de data, como as de outra página, continuam selecionadas.',
+            rowLabel:
+              'Nomeia uma linha no rótulo da sua caixa de seleção; por padrão, a primeira coluna da linha.',
             loading:
               'Mostra linhas de espaço reservado no lugar dos dados enquanto carregam e marca a tabela como ocupada para tecnologias assistivas.',
             loadingRowCount:

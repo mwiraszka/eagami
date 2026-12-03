@@ -51,6 +51,7 @@ const meta: Meta<DataTableComponent<User>> = {
     ...DATA_TABLE_KNOBS.args,
     columns,
     data: sampleData,
+    trackBy: 'id',
     noDataText: 'No data available',
   },
 };
@@ -136,6 +137,19 @@ export const FixedLayout: Story = {
         format: v => (v as number).toLocaleString('en-US'),
       },
     ],
+  },
+};
+
+/**
+ * `selectable` leads each row with a checkbox, and the selection holds the rows'
+ * `trackBy` values. The header checkbox selects or clears every row shown, reading
+ * as partly checked while only some are, and Shift+Space selects a focused row.
+ */
+export const RowSelection: Story = {
+  args: {
+    selectable: true,
+    selection: [2, 5],
+    rowLabel: (user: User) => `${user.firstName} ${user.lastName}`,
   },
 };
 

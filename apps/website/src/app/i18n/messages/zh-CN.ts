@@ -2405,6 +2405,11 @@ export const zhCN: WebMessages = {
             opened: '当抽屉显示后触发一次。',
           },
           'data-table': {
+            selectable:
+              '在最前面添加一列复选框用于选择行，表头的复选框可选中或取消选中所有显示的行。需要 trackBy，其值作为选择的键。',
+            selection:
+              '所选行的 trackBy 值，可通过 [(selection)] 双向绑定。离开 data 的行（例如其他页上的行）保持选中。',
+            rowLabel: '在行的选择复选框标签中为该行命名，默认使用该行的第一列。',
             loading: '数据加载期间以占位行代替数据显示，并向辅助技术将表格标记为忙碌。',
             loadingRowCount: '加载期间显示的占位行数量。',
             rowContextMenu:

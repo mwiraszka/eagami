@@ -2762,6 +2762,12 @@ export const de: WebMessages = {
             opened: 'Wird ausgelöst, sobald der Drawer angezeigt wurde.',
           },
           'data-table': {
+            selectable:
+              'Fügt vorne eine Checkbox-Spalte zum Auswählen von Zeilen hinzu, deren Kopf-Checkbox alle angezeigten Zeilen auswählt oder abwählt. Benötigt trackBy, dessen Werte die Auswahl schlüsseln.',
+            selection:
+              'Die trackBy-Werte der ausgewählten Zeilen, bidirektional bindbar über [(selection)]. Zeilen, die data verlassen, etwa auf einer anderen Seite, bleiben ausgewählt.',
+            rowLabel:
+              'Benennt eine Zeile im Label ihrer Auswahl-Checkbox; standardmäßig die erste Spalte der Zeile.',
             loading:
               'Zeigt Platzhalterzeilen anstelle der Daten, während sie laden, und markiert die Tabelle für Hilfstechnologien als beschäftigt.',
             loadingRowCount:

@@ -14,6 +14,20 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.96.0',
+    date: '2026-12-03',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a `selectable` input to the data table that puts a checkbox on each row and a select-all checkbox in the header.',
+          "Add a `selection` model to the data table that holds the selected rows' `trackBy` values across sorts and pages.",
+          "Add a `rowLabel` input to the data table that names each row's checkbox.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.95.0',
     date: '2026-12-02',
     sections: [

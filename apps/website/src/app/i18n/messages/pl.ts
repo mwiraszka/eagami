@@ -2699,6 +2699,12 @@ export const pl: WebMessages = {
             opened: 'Emitowane po wyświetleniu szuflady.',
           },
           'data-table': {
+            selectable:
+              'Dodaje na początku kolumnę pól wyboru do zaznaczania wierszy, z polem w nagłówku, które zaznacza lub odznacza wszystkie wyświetlane wiersze. Wymaga trackBy, którego wartości identyfikują zaznaczenie.',
+            selection:
+              'Wartości trackBy zaznaczonych wierszy, z wiązaniem dwukierunkowym przez [(selection)]. Wiersze, które opuszczają data, na przykład z innej strony, pozostają zaznaczone.',
+            rowLabel:
+              'Nazywa wiersz w etykiecie jego pola zaznaczenia; domyślnie pierwsza kolumna wiersza.',
             loading:
               'Pokazuje wiersze zastępcze zamiast danych podczas ich ładowania i oznacza tabelę jako zajętą dla technologii wspomagających.',
             loadingRowCount:

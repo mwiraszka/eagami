@@ -2694,6 +2694,12 @@ export const is: WebMessages = {
             opened: 'Kviknar þegar skúffan hefur verið sýnd.',
           },
           'data-table': {
+            selectable:
+              'Bætir við gátreitadálki fremst til að velja línur, með gátreit í hausnum sem velur eða afvelur allar línur sem birtast. Krefst trackBy, en gildi þess auðkenna valið.',
+            selection:
+              'trackBy-gildi valinna lína, tvíátta bindanlegt með [(selection)]. Línur sem fara úr data, til dæmis á annarri síðu, haldast valdar.',
+            rowLabel:
+              'Nefnir línu í merki valgátreits hennar; sjálfgefið er fyrsti dálkur línunnar.',
             loading:
               'Sýnir staðgengilsraðir í stað gagnanna á meðan þau hlaðast og merkir töfluna upptekna fyrir hjálpartækni.',
             loadingRowCount:

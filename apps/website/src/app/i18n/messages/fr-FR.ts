@@ -2759,6 +2759,12 @@ export const frFR: WebMessages = {
             opened: 'Émis une fois le tiroir affiché.',
           },
           'data-table': {
+            selectable:
+              'Ajoute en tête une colonne de cases à cocher pour sélectionner des lignes, coiffée d’une case qui sélectionne ou désélectionne toutes les lignes affichées. Nécessite trackBy, dont les valeurs identifient la sélection.',
+            selection:
+              'Les valeurs trackBy des lignes sélectionnées, liable en deux sens via [(selection)]. Les lignes qui quittent data, comme celles d’une autre page, restent sélectionnées.',
+            rowLabel:
+              'Nomme une ligne dans le libellé de sa case de sélection ; par défaut, la première colonne de la ligne.',
             loading:
               'Affiche des lignes d’espace réservé à la place des données pendant leur chargement et signale le tableau comme occupé aux technologies d’assistance.',
             loadingRowCount:

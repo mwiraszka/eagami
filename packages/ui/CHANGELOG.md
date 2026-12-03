@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.96.0] - 2026-12-03
+
+### Added
+
+- Add a `selectable` input to the data table that puts a checkbox on each row and a select-all checkbox in the header.
+- Add a `selection` model to the data table that holds the selected rows' `trackBy` values across sorts and pages.
+- Add a `rowLabel` input to the data table that names each row's checkbox.
+
 ## [5.95.0] - 2026-12-02
 
 ### Added
@@ -2267,6 +2275,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.96.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.95.0...ui-v5.96.0
 [5.95.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.94.0...ui-v5.95.0
 [5.94.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.1...ui-v5.94.0
 [5.93.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.0...ui-v5.93.1

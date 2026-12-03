@@ -44,6 +44,7 @@ interface DataTableKnobState {
   stickyHeader: boolean;
   navigable: boolean;
   clickable: boolean;
+  selectable: boolean;
   loading: boolean;
   loadingRowCount: number;
 }
@@ -82,7 +83,14 @@ export class DataTableDemoPageComponent {
   );
 
   /** The required `columns`/`data` are sample bindings the snippet should reflect. */
-  protected readonly extraAttributes = ['[columns]="columns"', '[data]="data"'];
+  protected readonly extraAttributes = computed(() => [
+    '[columns]="columns"',
+    '[data]="data"',
+    ...(this.state().selectable ? ['trackBy="id"', '[(selection)]="selection"'] : []),
+  ]);
+
+  protected readonly trackBy: keyof DemoRow = 'id';
+  protected readonly selection = signal<readonly DemoRow[keyof DemoRow][]>([]);
 
   protected readonly tableColumns = computed<DataTableColumn<DemoRow>[]>(() => {
     const cols = this.messages().ui.component.demos.dataTable;
@@ -147,6 +155,7 @@ export class DataTableDemoPageComponent {
   }
 
   protected reset(): void {
+    this.selection.set([]);
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['data-table']) as DataTableKnobState,
     );
