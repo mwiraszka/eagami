@@ -1,0 +1,209 @@
+<div
+  class="ea-candlestick-chart"
+  [class]="hostClasses()"
+  [style.--ea-chart-duration]="animationDuration() + 'ms'"
+  [style.--ea-candlestick-chart-rising-color]="risingColor() || null"
+  [style.--ea-candlestick-chart-falling-color]="fallingColor() || null">
+  @if (hasData()) {
+    <div
+      class="ea-candlestick-chart__plot"
+      role="group"
+      tabindex="0"
+      [attr.aria-roledescription]="i18n.messages().chart.roleDescription"
+      [attr.aria-label]="label()"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)">
+      @for (pass of renderPass(); track pass) {
+        <svg
+          class="ea-candlestick-chart__svg"
+          aria-hidden="true"
+          [attr.width]="layout().width"
+          [attr.height]="layout().height"
+          [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
+          (pointermove)="onPointerMove($event)"
+          (pointerdown)="onPointerMove($event)"
+          (pointerleave)="onPointerLeave()"
+          (click)="onClick()">
+          <rect
+            class="ea-candlestick-chart__hit"
+            [attr.x]="layout().left"
+            [attr.y]="layout().top"
+            [attr.width]="layout().plotWidth"
+            [attr.height]="layout().plotHeight" />
+          @for (tick of layout().ticks; track tick.value) {
+            @if (showGrid()) {
+              <line
+                class="ea-candlestick-chart__grid"
+                [attr.x1]="layout().left"
+                [attr.x2]="layout().left + layout().plotWidth"
+                [attr.y1]="tick.pos"
+                [attr.y2]="tick.pos" />
+            }
+            <text
+              class="ea-candlestick-chart__axis"
+              text-anchor="end"
+              dominant-baseline="middle"
+              [attr.x]="layout().left - layout().axisPx / 2"
+              [attr.y]="tick.pos">
+              {{ tick.text }}
+            </text>
+          }
+          @for (period of layout().periods; track period.index) {
+            <line
+              class="ea-candlestick-chart__x-tick"
+              [attr.x1]="period.pos"
+              [attr.x2]="period.pos"
+              [attr.y1]="layout().axisY"
+              [attr.y2]="layout().tickEndY" />
+            <text
+              class="ea-candlestick-chart__axis"
+              [attr.text-anchor]="layout().labelAngle ? 'end' : 'middle'"
+              [attr.dominant-baseline]="layout().labelAngle ? 'central' : null"
+              [attr.transform]="
+                layout().labelAngle
+                  ? 'rotate(' +
+                    -layout().labelAngle +
+                    ' ' +
+                    period.pos +
+                    ' ' +
+                    layout().labelY +
+                    ')'
+                  : null
+              "
+              [attr.x]="period.pos"
+              [attr.y]="layout().labelY">
+              {{ period.text }}
+            </text>
+          }
+          @if (crosshair(); as x) {
+            <line
+              class="ea-candlestick-chart__crosshair"
+              [attr.x1]="x"
+              [attr.x2]="x"
+              [attr.y1]="layout().top"
+              [attr.y2]="layout().axisY" />
+          }
+          <line
+            class="ea-candlestick-chart__baseline"
+            [attr.x1]="layout().left"
+            [attr.x2]="layout().left + layout().plotWidth"
+            [attr.y1]="layout().axisY"
+            [attr.y2]="layout().axisY" />
+          @for (candle of layout().candles; track candle.index) {
+            <g
+              class="ea-candlestick-chart__candle"
+              [class.ea-candlestick-chart__candle--rising]="candle.rising"
+              [class.ea-candlestick-chart__candle--falling]="!candle.rising"
+              [class.ea-candlestick-chart__candle--hollow]="candle.hollow"
+              [style.--ea-chart-delay]="candle.delay + 'ms'"
+              [style.--ea-candlestick-chart-origin]="candle.origin + 'px'">
+              <path
+                class="ea-candlestick-chart__wick"
+                [attr.d]="candle.wick" />
+              <rect
+                class="ea-candlestick-chart__body"
+                [attr.x]="candle.body.x"
+                [attr.y]="candle.body.y"
+                [attr.width]="candle.body.width"
+                [attr.height]="candle.body.height" />
+            </g>
+          }
+          @for (line of layout().referenceLines; track line.key) {
+            <g
+              class="ea-candlestick-chart__reference"
+              [style.--ea-chart-reference-color]="line.color">
+              <line
+                class="ea-candlestick-chart__reference-line"
+                [attr.x1]="layout().left"
+                [attr.x2]="layout().left + layout().plotWidth"
+                [attr.y1]="line.pos"
+                [attr.y2]="line.pos" />
+              @if (line.label) {
+                <text
+                  class="ea-candlestick-chart__reference-label"
+                  text-anchor="end"
+                  [attr.x]="line.labelX"
+                  [attr.y]="line.labelY">
+                  {{ line.label }}
+                </text>
+              }
+            </g>
+          }
+          @for (tip of tooltips(); track tip.key) {
+            <rect
+              class="ea-candlestick-chart__anchor"
+              width="2"
+              height="2"
+              [attr.x]="tip.x - 1"
+              [attr.y]="tip.y - 1"
+              [eaTooltip]="tooltipContent"
+              [tooltipOpen]="true"
+              [maxWidth]="undefined" />
+          }
+        </svg>
+      }
+      <ng-template #tooltipContent>
+        @if (tooltip(); as tip) {
+          <div class="ea-candlestick-chart__tooltip">
+            <span class="ea-candlestick-chart__tooltip-title">{{ tip.title }}</span>
+            @for (row of tip.rows; track $index) {
+              <span class="ea-candlestick-chart__tooltip-row">
+                <span class="ea-candlestick-chart__tooltip-name">{{ row.name }}</span>
+                <span class="ea-candlestick-chart__tooltip-value">{{ row.value }}</span>
+              </span>
+            }
+          </div>
+        }
+      </ng-template>
+      <!-- Hidden through a block, since a table ignores the 1px size and keeps its full height -->
+      <div class="ea-candlestick-chart__table">
+        <table>
+          <caption>
+            {{ label() }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.messages().chart.period }}</th>
+              <th scope="col">{{ i18n.messages().chart.open }}</th>
+              <th scope="col">{{ i18n.messages().chart.high }}</th>
+              <th scope="col">{{ i18n.messages().chart.low }}</th>
+              <th scope="col">{{ i18n.messages().chart.close }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (candle of prices(); track $index; let i = $index) {
+              <tr>
+                <th scope="row">{{ data()[i].label }}</th>
+                <td>{{ tableValue(candle?.open) }}</td>
+                <td>{{ tableValue(candle?.high) }}</td>
+                <td>{{ tableValue(candle?.low) }}</td>
+                <td>{{ tableValue(candle?.close) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (references().length) {
+          <ul>
+            @for (line of references(); track $index) {
+              <li>{{ referenceText(line) }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+    <div
+      class="ea-candlestick-chart__live"
+      aria-live="polite">
+      {{ announcement() }}
+    </div>
+  } @else {
+    <div
+      class="ea-candlestick-chart__empty"
+      role="img"
+      [attr.aria-label]="label()"
+      [style.height.px]="height()">
+      {{ i18n.messages().chart.noData }}
+    </div>
+  }
+</div>

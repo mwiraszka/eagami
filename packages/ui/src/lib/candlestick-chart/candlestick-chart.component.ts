@@ -1,0 +1,503 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+
+import {
+  CHART_LABEL_ANGLES,
+  type ChartLabelOrientation,
+  type ChartReferenceLine,
+  type ChartSize,
+  clamp,
+  estimateTextWidth,
+  injectChartFormatter,
+  injectChartViewport,
+  labelBand,
+  labelLine,
+  labelRoom,
+  niceScale,
+  plottableReferenceLines,
+  tickLength,
+} from '../chart/chart';
+import { EagamiI18nService } from '../i18n/i18n.service';
+import { TooltipDirective } from '../tooltip/tooltip.directive';
+
+/** One period of an `<ea-candlestick-chart>`: its label and its four prices. */
+export interface CandlestickChartCandle {
+  /** Name of the period, such as a date, shown on the axis, tooltip, and data table. */
+  label: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+}
+
+/** Payload describing a single candle of a candlestick chart. */
+export interface CandlestickChartCandleEvent {
+  index: number;
+  label: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+}
+
+/**
+ * Entrance animation, replayed whenever the data changes. `grow` draws every
+ * candle out of its opening price together, `cascade` does so one candle after
+ * another, and `fade` fades the candles in.
+ */
+export type CandlestickChartAnimation = 'grow' | 'cascade' | 'fade' | 'none';
+
+interface Prices {
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+}
+
+interface PlotCandle {
+  index: number;
+  rising: boolean;
+  hollow: boolean;
+  wick: string;
+  body: { x: number; y: number; width: number; height: number };
+  /** Height of the opening price, which the entrance grows the candle out of. */
+  origin: number;
+  delay: number;
+}
+
+const MAX_BODY_RATIO = 0.7;
+const MIN_OUTLINED_PX = 3;
+
+/**
+ * Shows how a price moved over a run of periods, one candle per period: a wick
+ * from its low to its high, and a body from its open to its close. Rising
+ * candles take the positive tone and falling ones the negative, and rising ones
+ * are drawn hollow by default so the direction never rests on color alone.
+ * Hovering or arrowing through the chart reveals each period's prices in a
+ * tooltip, and a visually hidden table carries the full data for screen readers.
+ */
+@Component({
+  selector: 'ea-candlestick-chart',
+  imports: [TooltipDirective],
+  templateUrl: './candlestick-chart.component.html',
+  styleUrl: './candlestick-chart.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+export class CandlestickChartComponent {
+  protected readonly i18n = inject(EagamiI18nService);
+
+  /**
+   * The candles to draw, oldest first. A candle missing a finite price leaves a
+   * gap, and a high or low that the open or close passes is widened to take it in.
+   */
+  readonly data = input<CandlestickChartCandle[]>([]);
+  /**
+   * Draws rising candles as outlines and falling ones solid, so the direction
+   * reads without color. A candle that closes at its open counts as rising.
+   */
+  readonly hollow = input<boolean>(true);
+  /** Any CSS color for rising candles; defaults to the success color. */
+  readonly risingColor = input<string | undefined>(undefined);
+  /** Any CSS color for falling candles; defaults to the error color. */
+  readonly fallingColor = input<string | undefined>(undefined);
+  /** Draws gridlines at each price-axis tick. */
+  readonly showGrid = input<boolean>(true);
+  /** How the period labels are set; `auto` turns them as they run out of room. */
+  readonly xLabelOrientation = input<ChartLabelOrientation>('horizontal');
+  /**
+   * Dashed rules across the plot at set prices, such as a purchase price or a
+   * moving average. The price axis widens to take them in.
+   */
+  readonly referenceLines = input<readonly ChartReferenceLine[]>([]);
+  /** Height of the plot in pixels; the width fills the container. */
+  readonly height = input<number>(240);
+  /** Visual size; scales the axis and tooltip text and the candle width cap. */
+  readonly size = input<ChartSize>('md');
+  /** Entrance animation, replayed whenever the data changes. */
+  readonly animation = input<CandlestickChartAnimation>('grow');
+  /** Length of the entrance animation in milliseconds. */
+  readonly animationDuration = input<number>(600);
+  /** Formats prices on the axis, tooltip, and data table; locale-grouped by default. */
+  readonly formatValue = input<((value: number) => string) | null>(null);
+  /** Accessible name for the chart; defaults to a localized "Candlestick chart". */
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+
+  /** Fires when a candle is clicked, or chosen with Enter or Space. */
+  readonly candleClick = output<CandlestickChartCandleEvent>();
+  /** Fires when the highlighted candle changes by pointer or keyboard, with `null` once cleared. */
+  readonly activeCandleChange = output<CandlestickChartCandleEvent | null>();
+
+  private readonly viewport = injectChartViewport(this.size);
+  private readonly format = injectChartFormatter(this.formatValue);
+  protected readonly active = signal<number | null>(null);
+
+  protected readonly label = computed(
+    () => this.ariaLabel() || this.i18n.messages().chart.candlestickChart,
+  );
+
+  // Each candle's prices, with its high and low widened past any open or close
+  // beyond them, or `null` where a price is missing
+  protected readonly prices = computed<(Prices | null)[]>(() =>
+    this.data().map(({ open, high, low, close }) =>
+      [open, high, low, close].every(value => value != null && isFinite(value))
+        ? {
+            open,
+            close,
+            high: Math.max(high, open, close),
+            low: Math.min(low, open, close),
+          }
+        : null,
+    ),
+  );
+
+  protected readonly hasData = computed(() => this.prices().some(p => p !== null));
+
+  protected readonly references = computed(() =>
+    plottableReferenceLines(this.referenceLines()),
+  );
+
+  // A fresh object whenever the data or animation changes re-creates the plot,
+  // which is what replays its entrance animation
+  protected readonly renderPass = computed(() => {
+    this.data();
+    this.hollow();
+    this.animation();
+    this.animationDuration();
+    return [{}];
+  });
+
+  protected readonly hostClasses = computed(() => ({
+    [`ea-candlestick-chart--${this.size()}`]: true,
+    [`ea-candlestick-chart--animate-${this.animation()}`]: true,
+  }));
+
+  protected readonly layout = computed(() => {
+    const prices = this.prices();
+    const count = Math.max(1, prices.length);
+    const width = this.viewport.width();
+    const height = this.height();
+    const fontPx = this.viewport.fontSize();
+    const axisPx = fontPx * 0.75;
+    const format = this.format();
+    const hollow = this.hollow();
+
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const candle of prices) {
+      if (candle) {
+        lo = Math.min(lo, candle.low);
+        hi = Math.max(hi, candle.high);
+      }
+    }
+    const references = this.references();
+    for (const { value } of references) {
+      lo = Math.min(lo, value);
+      hi = Math.max(hi, value);
+    }
+
+    const labelTexts = Array.from(
+      { length: count },
+      (_, i) => this.data()[i]?.label ?? '',
+    );
+    const widestTick = Math.max(
+      0,
+      ...niceScale(lo, hi)
+        .ticks.map(format)
+        .map(t => estimateTextWidth(t, axisPx)),
+    );
+    const left = widestTick + axisPx;
+    const right = axisPx / 2;
+    const top = axisPx;
+    const plotWidth = Math.max(1, width - left - right);
+    const band = plotWidth / count;
+    const orientation = this.xLabelOrientation();
+    // Auto turns the labels only once level ones would no longer fit their bands
+    const angle =
+      orientation === 'auto'
+        ? ([0, 45, 90].find(a =>
+            labelTexts.every(t => labelRoom(t, a, axisPx) <= band),
+          ) ?? 90)
+        : CHART_LABEL_ANGLES[orientation];
+    const bottom = labelBand(
+      Math.max(0, ...labelTexts.map(t => estimateTextWidth(t, axisPx))),
+      angle,
+      axisPx,
+      height,
+    );
+    const plotHeight = Math.max(1, height - top - bottom);
+
+    const scale = niceScale(lo, hi, Math.max(2, Math.floor(plotHeight / (axisPx * 3))));
+    const step = scale.ticks[1] - scale.ticks[0];
+    const ticks = [...scale.ticks];
+    let { min, max } = scale;
+    // A price on or just inside a bound extends the axis one step past it, so the
+    // highest high and lowest low never touch the plot's edges
+    const px = (value: number) => (value / (max - min || 1)) * plotHeight;
+    if (isFinite(lo) && px(lo - min) < axisPx) {
+      min = Number((min - step).toPrecision(12));
+      ticks.unshift(min);
+    }
+    if (isFinite(hi) && px(max - hi) < axisPx) {
+      max = Number((max + step).toPrecision(12));
+      ticks.push(max);
+    }
+    const valuePos = (value: number) =>
+      top + (1 - (clamp(value, min, max) - min) / (max - min || 1)) * plotHeight;
+
+    const bodyWidth = Math.max(1, Math.min(band * MAX_BODY_RATIO, fontPx * 1.25));
+    const duration = this.animationDuration();
+    const cascadeStep = count > 1 ? (duration * 0.5) / (count - 1) : 0;
+    const candles: PlotCandle[] = [];
+    prices.forEach((candle, index) => {
+      if (!candle) {
+        return;
+      }
+      const center = left + (index + 0.5) * band;
+      const rising = candle.close >= candle.open;
+      const openY = valuePos(candle.open);
+      const closeY = valuePos(candle.close);
+      // A candle that closes at its open still shows a hairline body
+      const bodyTop = Math.min(openY, closeY);
+      const bodyHeight = Math.max(1, Math.abs(openY - closeY));
+      const highY = valuePos(candle.high);
+      const lowY = valuePos(candle.low);
+      // A body too thin or too short to leave room inside its outline is drawn solid,
+      // since an outline would leave nothing of it to see
+      const outlined =
+        hollow && rising && bodyWidth >= MIN_OUTLINED_PX && bodyHeight >= MIN_OUTLINED_PX;
+      // An outlined body is inset by half its stroke, which then lines up with a
+      // solid body's edges, and the wick stops at it rather than crossing it
+      const inset = outlined ? 0.5 : 0;
+      candles.push({
+        index,
+        rising,
+        hollow: outlined,
+        wick: outlined
+          ? `M${center},${highY}V${bodyTop}M${center},${bodyTop + bodyHeight}V${lowY}`
+          : `M${center},${highY}V${lowY}`,
+        body: {
+          x: center - bodyWidth / 2 + inset,
+          y: bodyTop + inset,
+          width: Math.max(0, bodyWidth - 2 * inset),
+          height: Math.max(0, bodyHeight - 2 * inset),
+        },
+        origin: openY,
+        delay: index * cascadeStep,
+      });
+    });
+
+    const referenceLines = references
+      .map((line, key) => ({ ...line, key, pos: valuePos(line.value) }))
+      .filter(line => line.value >= min && line.value <= max)
+      .map(line => {
+        // Above the line, unless that would run it off the top of the plot
+        const above = line.pos - axisPx * 1.4 >= top;
+        return {
+          ...line,
+          labelX: left + plotWidth,
+          labelY: above ? line.pos - axisPx * 0.4 - 2 : line.pos + axisPx * 1.2,
+        };
+      });
+
+    const widestRoom = Math.max(0, ...labelTexts.map(t => labelRoom(t, angle, axisPx)));
+    const labelStep = Math.max(1, Math.ceil(widestRoom / band));
+    const periods = labelTexts
+      .map((text, index) => ({ text, index, pos: left + (index + 0.5) * band }))
+      .filter(period => period.index % labelStep === 0);
+
+    const axisY = top + plotHeight;
+    return {
+      width,
+      height,
+      top,
+      left,
+      plotWidth,
+      plotHeight,
+      band,
+      axisPx,
+      axisY,
+      ticks: ticks
+        .filter(value => value >= min && value <= max)
+        .map(value => ({ value, text: format(value), pos: valuePos(value) })),
+      periods,
+      candles,
+      referenceLines,
+      valuePos,
+      tickEndY: axisY + tickLength(axisPx),
+      labelAngle: angle,
+      labelY: labelLine(axisY, angle, axisPx),
+    };
+  });
+
+  protected readonly crosshair = computed(() => {
+    const index = this.active();
+    if (index === null) {
+      return null;
+    }
+    const layout = this.layout();
+    return layout.left + (index + 0.5) * layout.band;
+  });
+
+  protected readonly tooltip = computed(() => {
+    const index = this.active();
+    const candle = index === null ? null : this.prices()[index];
+    if (index === null || !candle) {
+      return null;
+    }
+    const layout = this.layout();
+    const messages = this.i18n.messages().chart;
+    const format = this.format();
+    return {
+      x: layout.left + (index + 0.5) * layout.band,
+      y: layout.valuePos(candle.high),
+      title: this.data()[index]?.label ?? '',
+      rows: [
+        { name: messages.open, value: format(candle.open) },
+        { name: messages.high, value: format(candle.high) },
+        { name: messages.low, value: format(candle.low) },
+        { name: messages.close, value: format(candle.close) },
+      ],
+      key: index,
+    };
+  });
+
+  // One anchor per highlighted candle, so each new candle opens a fresh bubble beside it
+  protected readonly tooltips = computed(() => {
+    const tip = this.tooltip();
+    return tip ? [tip] : [];
+  });
+
+  protected readonly announcement = computed(() => {
+    const event = this.eventFor(this.active());
+    if (!event) {
+      return '';
+    }
+    const format = this.format();
+    return this.i18n
+      .messages()
+      .chart.candle(
+        event.label,
+        format(event.open),
+        format(event.high),
+        format(event.low),
+        format(event.close),
+      );
+  });
+
+  protected referenceText(line: ChartReferenceLine): string {
+    return this.i18n
+      .messages()
+      .chart.referenceLine(line.label ?? '', this.tableValue(line.value));
+  }
+
+  protected tableValue(value: number | null | undefined): string {
+    return value == null || !isFinite(value) ? '–' : this.format()(value);
+  }
+
+  protected onPointerMove(event: PointerEvent): void {
+    const target = event.currentTarget as SVGSVGElement;
+    const rect = target.getBoundingClientRect();
+    const layout = this.layout();
+    const index = Math.floor((event.clientX - rect.left - layout.left) / layout.band);
+    this.setActive(
+      index >= 0 && index < this.prices().length && this.prices()[index] ? index : null,
+    );
+  }
+
+  protected onPointerLeave(): void {
+    this.setActive(null);
+  }
+
+  protected onClick(): void {
+    const event = this.eventFor(this.active());
+    if (event) {
+      this.candleClick.emit(event);
+    }
+  }
+
+  protected onFocus(): void {
+    if (this.active() === null) {
+      this.setActive(this.firstFrom(0, 1));
+    }
+  }
+
+  protected onBlur(): void {
+    this.setActive(null);
+  }
+
+  protected onKeydown(event: KeyboardEvent): void {
+    const active = this.active();
+    // The first arrow press lands on the first candle rather than stepping past it
+    if (active === null && event.key.startsWith('Arrow')) {
+      event.preventDefault();
+      this.setActive(this.firstFrom(0, 1));
+      return;
+    }
+    if (active === null && event.key !== 'Home' && event.key !== 'End') {
+      return;
+    }
+    const last = this.prices().length - 1;
+    let next: number | null = active;
+    switch (event.key) {
+      case 'ArrowRight':
+        next = this.firstFrom((active ?? -1) + 1, 1) ?? active;
+        break;
+      case 'ArrowLeft':
+        next = this.firstFrom((active ?? last + 1) - 1, -1) ?? active;
+        break;
+      case 'Home':
+        next = this.firstFrom(0, 1);
+        break;
+      case 'End':
+        next = this.firstFrom(last, -1);
+        break;
+      case 'Enter':
+      case ' ':
+        this.onClick();
+        break;
+      case 'Escape':
+        next = null;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    this.setActive(next);
+  }
+
+  // First candle from `index` in `step` direction with all four prices
+  private firstFrom(index: number, step: 1 | -1): number | null {
+    const prices = this.prices();
+    for (let i = index; i >= 0 && i < prices.length; i += step) {
+      if (prices[i]) {
+        return i;
+      }
+    }
+    return null;
+  }
+
+  private eventFor(index: number | null): CandlestickChartCandleEvent | null {
+    const candle = index === null ? null : this.prices()[index];
+    if (index === null || !candle) {
+      return null;
+    }
+    return { index, label: this.data()[index]?.label ?? '', ...candle };
+  }
+
+  private setActive(next: number | null): void {
+    if (this.active() === next) {
+      return;
+    }
+    this.active.set(next);
+    this.activeCandleChange.emit(this.eventFor(next));
+  }
+}

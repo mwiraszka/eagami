@@ -111,16 +111,32 @@ export interface EagamiMessages {
     lineChart: string;
     barChart: string;
     pieChart: string;
+    candlestickChart: string;
     /** Header of the data table's label column. */
     category: string;
     value: string;
     /** Header of a pie chart's percentage column. */
     share: string;
     noData: string;
+    /** Header of a candlestick chart's period column. */
+    period: string;
+    /** A candle's opening, highest, lowest, and closing prices. */
+    open: string;
+    high: string;
+    low: string;
+    close: string;
     /** Announces the highlighted point of a line or bar chart. */
     point: (series: string, label: string, value: string) => string;
     /** Announces the highlighted slice of a pie chart. */
     slice: (label: string, value: string, percent: string) => string;
+    /** Announces the highlighted candle of a candlestick chart. */
+    candle: (
+      label: string,
+      open: string,
+      high: string,
+      low: string,
+      close: string,
+    ) => string;
     /** Caption beneath the total in a donut's hole. */
     total: string;
     /** Default accessible name of a sparkline. */

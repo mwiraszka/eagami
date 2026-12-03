@@ -14,6 +14,7 @@ export * from './lib/bar-chart/bar-chart.component';
 export * from './lib/breadcrumbs/breadcrumbs.component';
 export * from './lib/button/button.component';
 export * from './lib/button/button-link.component';
+export * from './lib/candlestick-chart/candlestick-chart.component';
 export * from './lib/card/card.component';
 export type {
   ChartCurve,
