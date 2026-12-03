@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.98.0] - 2026-12-03
+
+### Added
+
+- Add a `readonly` input to the file uploader that keeps the picker focusable and the file list readable while blocking adding and removing files.
+- Announce a read-only file uploader to screen readers with a localized note on its picker.
+
 ## [5.97.0] - 2026-12-03
 
 ### Added
@@ -2282,6 +2289,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.98.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.97.0...ui-v5.98.0
 [5.97.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.96.0...ui-v5.97.0
 [5.96.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.95.0...ui-v5.96.0
 [5.95.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.94.0...ui-v5.95.0

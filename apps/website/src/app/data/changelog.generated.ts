@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.98.0',
+    date: '2026-12-03',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a `readonly` input to the file uploader that keeps the picker focusable and the file list readable while blocking adding and removing files.',
+          'Announce a read-only file uploader to screen readers with a localized note on its picker.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.97.0',
     date: '2026-12-03',
     sections: [
