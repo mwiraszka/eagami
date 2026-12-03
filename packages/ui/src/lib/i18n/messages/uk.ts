@@ -134,6 +134,7 @@ const messages: EagamiMessages = {
     browse: 'Огляд файлів',
     removeFile: name => `Видалити ${name}`,
     fileListLabel: 'Вибрані файли',
+    readonly: 'Лише для читання',
     constraintsAccept: accept => `Дозволено: ${accept}`,
     constraintsMaxSize: size => `Не більше ${size} на файл`,
     constraintsMaxFiles: count => `До ${count} файлів`,

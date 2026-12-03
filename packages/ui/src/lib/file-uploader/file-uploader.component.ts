@@ -129,6 +129,11 @@ export class FileUploaderComponent
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly disabled = input<boolean>(false);
   /**
+   * Keeps the picker focusable and the file list readable while blocking picking,
+   * dropping and removing files. Screen readers hear a "Read-only" note on the picker.
+   */
+  readonly readonly = input<boolean>(false);
+  /**
    * Whether a selection adds to the current files or replaces them. Defaults
    * to `true`: picking a second file appends it rather than swapping it in, so
    * a single-file field has to set this to `false` explicitly.
@@ -177,6 +182,7 @@ export class FileUploaderComponent
   private onTouched: () => void = () => {};
 
   protected readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
+  protected readonly isReadonly = computed(() => this.readonly() && !this.isDisabled());
   private readonly errorState = injectControlErrorState({
     errorMsg: this.errorMsg,
     errorMessages: this.errorMessages,
@@ -192,6 +198,7 @@ export class FileUploaderComponent
     'ea-file-uploader-field--button': this.variant() === 'button',
     'ea-file-uploader-field--error': this.hasError(),
     'ea-file-uploader-field--disabled': this.isDisabled(),
+    'ea-file-uploader-field--readonly': this.isReadonly(),
     'ea-file-uploader-field--drag-over': this.isDragOver(),
     'ea-file-uploader-field--focused': this.isFocused(),
   }));
@@ -199,6 +206,7 @@ export class FileUploaderComponent
   protected readonly errorId = computed(() => `${this.id()}-error`);
   protected readonly hintId = computed(() => `${this.id()}-hint`);
   protected readonly constraintsId = computed(() => `${this.id()}-constraints`);
+  protected readonly readonlyId = computed(() => `${this.id()}-readonly`);
 
   protected readonly describedBy = computed(() => {
     const ids: string[] = [];
@@ -210,6 +218,9 @@ export class FileUploaderComponent
     }
     if (this.constraintsText()) {
       ids.push(this.constraintsId());
+    }
+    if (this.isReadonly()) {
+      ids.push(this.readonlyId());
     }
     return ids.length ? ids.join(' ') : null;
   });
@@ -291,7 +302,7 @@ export class FileUploaderComponent
   }
 
   protected openFilePicker(): void {
-    if (this.isDisabled()) {
+    if (this.isDisabled() || this.readonly()) {
       return;
     }
     this.fileInputEl()?.nativeElement.click();
@@ -331,20 +342,27 @@ export class FileUploaderComponent
   // balanced: consuming dragenter without it would strand the wrapper's own
   // drag state, since it never sees the matching dragleave or drop
   protected onDragEnter(event: DragEvent): void {
-    if (this.isDisabled()) {
-      return;
-    }
-    event.preventDefault();
-    event.stopPropagation();
-    this.setDragOver(true);
+    this.takeDrag(event);
   }
 
   protected onDragOver(event: DragEvent): void {
+    this.takeDrag(event);
+  }
+
+  private takeDrag(event: DragEvent): void {
     if (this.isDisabled()) {
       return;
     }
     event.preventDefault();
     event.stopPropagation();
+    if (this.readonly()) {
+      // Taking the drag keeps the browser from opening the file in the tab,
+      // while the "none" effect refuses the drop and shows the no-drop cursor
+      if (event.dataTransfer) {
+        event.dataTransfer.dropEffect = 'none';
+      }
+      return;
+    }
     this.setDragOver(true);
   }
 
@@ -358,7 +376,7 @@ export class FileUploaderComponent
     event.preventDefault();
     event.stopPropagation();
     this.setDragOver(false);
-    if (this.isDisabled()) {
+    if (this.isDisabled() || this.readonly()) {
       return;
     }
     const files = event.dataTransfer?.files ? Array.from(event.dataTransfer.files) : [];
@@ -376,7 +394,7 @@ export class FileUploaderComponent
   }
 
   protected removeFile(file: File): void {
-    if (this.isDisabled()) {
+    if (this.isDisabled() || this.readonly()) {
       return;
     }
     const next = this.value().filter(f => f !== file);

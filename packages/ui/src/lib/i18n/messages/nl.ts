@@ -134,6 +134,7 @@ const messages: EagamiMessages = {
     browse: 'Bestanden doorbladeren',
     removeFile: name => `${name} verwijderen`,
     fileListLabel: 'Geselecteerde bestanden',
+    readonly: 'Alleen-lezen',
     constraintsAccept: accept => `Geaccepteerd: ${accept}`,
     constraintsMaxSize: size => `Max. ${size} per bestand`,
     constraintsMaxFiles: count => `Tot ${count} bestanden`,

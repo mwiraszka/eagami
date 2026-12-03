@@ -70,3 +70,21 @@ export const ButtonVariant: Story = {
     `,
   }),
 };
+
+export const ReadOnly: Story = {
+  render: () => ({
+    props: {
+      files: [
+        new File(['%PDF'], 'signed-contract.pdf', { type: 'application/pdf' }),
+        new File(['img'], 'id-scan.png', { type: 'image/png' }),
+      ],
+    },
+    template: `
+      <ea-file-uploader
+        class="story-medium"
+        label="Submitted documents"
+        [readonly]="true"
+        [value]="files" />
+    `,
+  }),
+};

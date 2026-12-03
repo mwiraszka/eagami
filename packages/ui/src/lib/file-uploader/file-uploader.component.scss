@@ -78,7 +78,7 @@
 
     // The surface holds steady on hover, as on the avatar editor's dropzone; a
     // half-step of text contrast carries the feedback
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, .ea-file-uploader-field__dropzone--readonly) {
       background-color: var(
         --ea-file-uploader-dropzone-background-color-hover,
         var(--ea-file-uploader-dropzone-background-color, var(--color-bg-subtle))
@@ -97,6 +97,10 @@
     &:disabled {
       cursor: default;
       opacity: 0.6;
+    }
+
+    &--readonly {
+      @include ea.readonly-control;
     }
   }
 
@@ -142,6 +146,12 @@
   // keep the error colour too
   &--error &__button {
     --ea-button-border-color: var(--color-error-default);
+  }
+
+  // ea-button has no read-only state, so the button stops taking the pointer
+  // instead: no hover, press or hand cursor, while keyboard focus still lands
+  &--readonly &__button {
+    pointer-events: none;
   }
 
   &__list {

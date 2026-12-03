@@ -134,6 +134,7 @@ const messages: EagamiMessages = {
     browse: 'Velja skrár',
     removeFile: name => `Fjarlægja ${name}`,
     fileListLabel: 'Valdar skrár',
+    readonly: 'Skrifvarið',
     constraintsAccept: accept => `Samþykkt: ${accept}`,
     constraintsMaxSize: size => `Hámark ${size} á hverja skrá`,
     constraintsMaxFiles: count => `Allt að ${count} skrár`,

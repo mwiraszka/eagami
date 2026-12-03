@@ -19,10 +19,18 @@
     [id]="id()"
     [multiple]="multiple()"
     [attr.accept]="accept() ?? null"
-    [disabled]="isDisabled()"
+    [disabled]="isDisabled() || readonly()"
     tabindex="-1"
     aria-hidden="true"
     (change)="onFileSelected($event)" />
+
+  @if (isReadonly()) {
+    <span
+      hidden
+      [id]="readonlyId()">
+      {{ i18n.messages().fileUploader.readonly }}
+    </span>
+  }
 
   @if (variant() === 'button') {
     <ea-button
@@ -52,6 +60,7 @@
       #dropzoneEl
       type="button"
       class="ea-file-uploader-field__dropzone"
+      [class.ea-file-uploader-field__dropzone--readonly]="isReadonly()"
       [attr.aria-describedby]="describedBy()"
       [attr.aria-label]="dropzoneLabel()"
       [attr.aria-required]="required() || null"
@@ -139,14 +148,16 @@
               </div>
             }
           </div>
-          <button
-            type="button"
-            class="ea-file-uploader-field__remove"
-            [attr.aria-label]="i18n.messages().fileUploader.removeFile(file.name)"
-            [disabled]="isDisabled()"
-            (click)="removeFile(file)">
-            <ea-icon-x />
-          </button>
+          @if (!isReadonly()) {
+            <button
+              type="button"
+              class="ea-file-uploader-field__remove"
+              [attr.aria-label]="i18n.messages().fileUploader.removeFile(file.name)"
+              [disabled]="isDisabled()"
+              (click)="removeFile(file)">
+              <ea-icon-x />
+            </button>
+          }
         </li>
       }
     </ul>
