@@ -1110,6 +1110,17 @@ export const zhCN: WebMessages = {
           target: '目标',
           value: '数值',
         },
+        candlestickChart: {
+          candles: 'K 线',
+          period: '周期',
+          open: '开盘',
+          high: '最高',
+          low: '最低',
+          close: '收盘',
+          referenceLines: '参考线',
+          buyPrice: '买入价',
+          price: '价格',
+        },
         lineChart: {
           visitors: '访客',
           signUps: '注册',
@@ -1174,6 +1185,15 @@ export const zhCN: WebMessages = {
             showGrid: '显示网格',
             showLegend: '显示图例',
             showAxisBreak: '显示坐标轴断裂',
+            xLabelOrientation: 'x 轴标签方向',
+          },
+          'candlestick-chart': {
+            size: '尺寸',
+            animation: '动画',
+            animationDuration: '动画时长',
+            height: '高度',
+            hollow: '空心上涨 K 线',
+            showGrid: '显示网格',
             xLabelOrientation: 'x 轴标签方向',
           },
           'line-chart': {
@@ -1511,6 +1531,27 @@ export const zhCN: WebMessages = {
               '纵向图表下方类别标签的摆放方式：水平、倾斜 45 度、倾斜 90 度，或自动：拥挤时先转 45 度再转 90 度。',
             referenceLines:
               '在指定数值处横贯绘图区的虚线，如目标或平均值，每条可带可选的标签和颜色；数值轴会扩展以容纳它们。',
+          },
+          'candlestick-chart': {
+            data: '要绘制的 K 线，按时间从早到晚，每根都带有标签以及开盘价、最高价、最低价和收盘价；缺少任一价格的 K 线会留出空位。',
+            hollow:
+              '将上涨的 K 线绘制为空心、下跌的绘制为实心，使涨跌方向不依赖颜色也能辨认。',
+            risingColor: '上涨 K 线的任意 CSS 颜色；默认为成功色。',
+            fallingColor: '下跌 K 线的任意 CSS 颜色；默认为错误色。',
+            showGrid: '在数值轴的每个刻度处绘制网格线。',
+            xLabelOrientation:
+              '周期标签的排列方式：水平、45 度、90 度，或自动，在拥挤时先旋转 45 度再旋转 90 度。',
+            referenceLines:
+              '在设定价格处横贯图表的虚线，例如买入价或移动平均线，每条都可带标签和颜色；价格轴会扩展以容纳它们。',
+            height: '绘图区域的高度（像素）；宽度填满容器。',
+            size: '坐标轴和工具提示文本的视觉尺寸。',
+            animation:
+              '入场动画，每当数据变化时重新播放：每根 K 线从开盘价生长、逐根依次级联、淡入或无。',
+            animationDuration: '入场动画的时长（毫秒）。',
+            formatValue:
+              '格式化坐标轴、工具提示和数据表中的数值；默认按当前语言环境分组。',
+            candleClick: '当点击 K 线，或通过 Enter 或空格键选择 K 线时触发。',
+            activeCandleChange: '当通过指针或键盘更改高亮的 K 线时触发，清除后为 null。',
           },
           'line-chart': {
             labels:

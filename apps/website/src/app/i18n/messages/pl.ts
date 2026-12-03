@@ -1180,6 +1180,17 @@ export const pl: WebMessages = {
           target: 'Cel',
           value: 'Wartość',
         },
+        candlestickChart: {
+          candles: 'Świece',
+          period: 'Okres',
+          open: 'Otwarcie',
+          high: 'Maksimum',
+          low: 'Minimum',
+          close: 'Zamknięcie',
+          referenceLines: 'Linie odniesienia',
+          buyPrice: 'Cena zakupu',
+          price: 'Cena',
+        },
         lineChart: {
           visitors: 'Odwiedzający',
           signUps: 'Rejestracje',
@@ -1246,6 +1257,15 @@ export const pl: WebMessages = {
             showGrid: 'Pokaż siatkę',
             showLegend: 'Pokaż legendę',
             showAxisBreak: 'Pokaż przerwanie osi',
+            xLabelOrientation: 'Orientacja etykiet osi x',
+          },
+          'candlestick-chart': {
+            size: 'Rozmiar',
+            animation: 'Animacja',
+            animationDuration: 'Czas trwania animacji',
+            height: 'Wysokość',
+            hollow: 'Puste świece wzrostowe',
+            showGrid: 'Pokaż siatkę',
             xLabelOrientation: 'Orientacja etykiet osi x',
           },
           'line-chart': {
@@ -1588,6 +1608,31 @@ export const pl: WebMessages = {
               'Sposób ułożenia etykiet kategorii pod pionowym wykresem: poziomo, pod kątem 45 stopni, pod kątem 90 stopni lub automatycznie, z obrotem o 45, potem o 90 stopni przy ścisku.',
             referenceLines:
               'Przerywane linie biegnące w poprzek obszaru wykresu przy ustalonych wartościach, np. celu lub średniej, każda z opcjonalną etykietą i kolorem; oś wartości poszerza się, aby je objąć.',
+          },
+          'candlestick-chart': {
+            data: 'Świece do narysowania, od najstarszej, każda z etykietą i cenami otwarcia, maksimum, minimum i zamknięcia; świeca bez którejś z cen zostawia lukę.',
+            hollow:
+              'Rysuje świece wzrostowe jako kontury, a spadkowe jako wypełnione, by kierunek był czytelny bez koloru.',
+            risingColor:
+              'Dowolny kolor CSS dla świec wzrostowych; domyślnie kolor sukcesu.',
+            fallingColor:
+              'Dowolny kolor CSS dla świec spadkowych; domyślnie kolor błędu.',
+            showGrid: 'Rysuje linie siatki przy każdej podziałce osi wartości.',
+            xLabelOrientation:
+              'Ułożenie etykiet okresów: poziomo, pod kątem 45 stopni, 90 stopni lub automatycznie, co obraca je o 45, a potem 90 stopni, gdy robi się ciasno.',
+            referenceLines:
+              'Przerywane linie w poprzek wykresu przy ustalonych cenach, takich jak cena zakupu czy średnia krocząca, każda z opcjonalną etykietą i kolorem; oś cen poszerza się, by je objąć.',
+            height: 'Wysokość obszaru wykresu w pikselach; szerokość wypełnia kontener.',
+            size: 'Wizualny rozmiar tekstu osi i podpowiedzi.',
+            animation:
+              'Animacja wejścia, odtwarzana ponownie przy każdej zmianie danych: wzrost każdej świecy od ceny otwarcia, kaskada świeca po świecy, pojawienie się lub brak.',
+            animationDuration: 'Czas trwania animacji wejścia w milisekundach.',
+            formatValue:
+              'Formatuje wartości na osi, w podpowiedzi i w tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            candleClick:
+              'Emitowane, gdy świeca zostanie kliknięta lub wybrana klawiszem Enter lub spacją.',
+            activeCandleChange:
+              'Emitowane, gdy wyróżniona świeca zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
           },
           'line-chart': {
             labels:

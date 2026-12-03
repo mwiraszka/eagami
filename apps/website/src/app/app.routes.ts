@@ -152,6 +152,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/candlestick-chart',
+        loadComponent: () =>
+          import('./pages/ui/components/candlestick-chart/candlestick-chart-demo-page.component').then(
+            c => c.CandlestickChartDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/card',
         loadComponent: () =>
           import('./pages/ui/components/card/card-demo-page.component').then(

@@ -1173,6 +1173,17 @@ export const nl: WebMessages = {
           target: 'Doel',
           value: 'Waarde',
         },
+        candlestickChart: {
+          candles: 'Kaarsen',
+          period: 'Periode',
+          open: 'Open',
+          high: 'Hoog',
+          low: 'Laag',
+          close: 'Slot',
+          referenceLines: 'Referentielijnen',
+          buyPrice: 'Aankoopprijs',
+          price: 'Koers',
+        },
         lineChart: {
           visitors: 'Bezoekers',
           signUps: 'Aanmeldingen',
@@ -1239,6 +1250,15 @@ export const nl: WebMessages = {
             showGrid: 'Raster tonen',
             showLegend: 'Legenda tonen',
             showAxisBreak: 'Asonderbreking tonen',
+            xLabelOrientation: 'Richting van x-aslabels',
+          },
+          'candlestick-chart': {
+            size: 'Grootte',
+            animation: 'Animatie',
+            animationDuration: 'Animatieduur',
+            height: 'Hoogte',
+            hollow: 'Holle stijgende kaarsen',
+            showGrid: 'Raster tonen',
             xLabelOrientation: 'Richting van x-aslabels',
           },
           'line-chart': {
@@ -1581,6 +1601,30 @@ export const nl: WebMessages = {
               'Hoe de categorielabels onder een verticale grafiek staan: horizontaal, onder 45 graden, onder 90 graden of automatisch, dat ze 45 en daarna 90 graden draait als het krap wordt.',
             referenceLines:
               'Gestippelde lijnen dwars over het tekengebied bij vaste waarden, zoals een doel of een gemiddelde, elk met een optioneel label en een optionele kleur; de waardeas wordt breder om ze op te nemen.',
+          },
+          'candlestick-chart': {
+            data: 'De te tekenen kaarsen, oudste eerst, elk met een label en de open-, hoog-, laag- en slotkoers; een kaars waarvan een koers ontbreekt laat een gat.',
+            hollow:
+              'Tekent stijgende kaarsen als omtrek en dalende gevuld, zodat de richting ook zonder kleur te lezen is.',
+            risingColor:
+              'Elke CSS-kleur voor stijgende kaarsen; standaard de succeskleur.',
+            fallingColor: 'Elke CSS-kleur voor dalende kaarsen; standaard de foutkleur.',
+            showGrid: 'Tekent rasterlijnen bij elke maatstreep van de waarde-as.',
+            xLabelOrientation:
+              'Hoe de periodelabels staan: horizontaal, op 45 graden, op 90 graden of automatisch, wat ze 45 en daarna 90 graden draait als ze krap komen te staan.',
+            referenceLines:
+              'Gestippelde lijnen over het diagram bij vaste koersen, zoals een aankoopprijs of een voortschrijdend gemiddelde, elk met een optioneel label en een optionele kleur; de koersas wordt breder om ze op te nemen.',
+            height: 'Hoogte van het tekengebied in pixels; de breedte vult de container.',
+            size: 'Visuele grootte van de tekst van de as en de tooltip.',
+            animation:
+              'Intro-animatie, opnieuw afgespeeld telkens wanneer de gegevens veranderen: elke kaars groeit vanuit de openingskoers, trapsgewijs kaars na kaars, infaden of geen.',
+            animationDuration: 'Duur van de intro-animatie in milliseconden.',
+            formatValue:
+              'Formatteert waarden op de as, in de tooltip en in de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            candleClick:
+              'Wordt geactiveerd wanneer op een kaars wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
+            activeCandleChange:
+              'Wordt geactiveerd wanneer de gemarkeerde kaars verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
           },
           'line-chart': {
             labels:

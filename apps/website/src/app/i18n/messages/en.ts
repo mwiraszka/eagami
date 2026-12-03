@@ -1144,6 +1144,17 @@ export const en: WebMessages = {
           target: 'Target',
           value: 'Value',
         },
+        candlestickChart: {
+          candles: 'Candles',
+          period: 'Period',
+          open: 'Open',
+          high: 'High',
+          low: 'Low',
+          close: 'Close',
+          referenceLines: 'Reference lines',
+          buyPrice: 'Buy price',
+          price: 'Price',
+        },
         lineChart: {
           visitors: 'Visitors',
           signUps: 'Sign-ups',
@@ -1210,6 +1221,15 @@ export const en: WebMessages = {
             showGrid: 'Show grid',
             showLegend: 'Show legend',
             showAxisBreak: 'Show axis break',
+            xLabelOrientation: 'X-axis label orientation',
+          },
+          'candlestick-chart': {
+            size: 'Size',
+            animation: 'Animation',
+            animationDuration: 'Animation duration',
+            height: 'Height',
+            hollow: 'Hollow rising candles',
+            showGrid: 'Show grid',
             xLabelOrientation: 'X-axis label orientation',
           },
           'line-chart': {
@@ -1551,6 +1571,30 @@ export const en: WebMessages = {
               'How the category labels under a vertical chart are set: level, at 45 degrees, at 90 degrees, or auto, which turns them 45 then 90 degrees as they crowd.',
             referenceLines:
               'Dashed rules across the plot at set values, such as a target or an average, each with an optional label and color; the value axis widens to take them in.',
+          },
+          'candlestick-chart': {
+            data: 'The candles to draw, oldest first, each with a label and its open, high, low and close prices; a candle missing a price leaves a gap.',
+            hollow:
+              'Draws rising candles as outlines and falling ones solid, so the direction reads without color.',
+            risingColor:
+              'Any CSS color for rising candles; the success color by default.',
+            fallingColor:
+              'Any CSS color for falling candles; the error color by default.',
+            showGrid: 'Draws gridlines at each value-axis tick.',
+            xLabelOrientation:
+              'How the period labels are set: level, at 45 degrees, at 90 degrees, or auto, which turns them 45 then 90 degrees as they crowd.',
+            referenceLines:
+              'Dashed rules across the plot at set prices, such as a purchase price or a moving average, each with an optional label and color; the price axis widens to take them in.',
+            height: 'Height of the plot in pixels; the width fills the container.',
+            size: 'Visual size of the axis and tooltip text.',
+            animation:
+              'Entrance animation, replayed whenever the data changes: grow each candle out of its opening price, cascade one candle after another, fade in, or none.',
+            animationDuration: 'Length of the entrance animation in milliseconds.',
+            formatValue:
+              'Formats values on the axis, tooltip, and data table; grouped for the active locale by default.',
+            candleClick: 'Fires when a candle is clicked, or chosen with Enter or Space.',
+            activeCandleChange:
+              'Fires when the highlighted candle changes by pointer or keyboard, with null once cleared.',
           },
           'line-chart': {
             labels:

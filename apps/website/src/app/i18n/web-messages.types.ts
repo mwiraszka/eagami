@@ -978,6 +978,17 @@ export interface WebMessages {
           referenceLines: string;
           average: string;
         };
+        candlestickChart: {
+          candles: string;
+          period: string;
+          open: string;
+          high: string;
+          low: string;
+          close: string;
+          referenceLines: string;
+          buyPrice: string;
+          price: string;
+        };
         pieChart: {
           desktop: string;
           mobile: string;

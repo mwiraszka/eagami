@@ -1185,6 +1185,17 @@ export const de: WebMessages = {
           target: 'Ziel',
           value: 'Wert',
         },
+        candlestickChart: {
+          candles: 'Kerzen',
+          period: 'Zeitraum',
+          open: 'Eröffnung',
+          high: 'Hoch',
+          low: 'Tief',
+          close: 'Schluss',
+          referenceLines: 'Referenzlinien',
+          buyPrice: 'Kaufkurs',
+          price: 'Kurs',
+        },
         lineChart: {
           visitors: 'Besucher',
           signUps: 'Registrierungen',
@@ -1251,6 +1262,15 @@ export const de: WebMessages = {
             showGrid: 'Raster anzeigen',
             showLegend: 'Legende anzeigen',
             showAxisBreak: 'Achsenbruch anzeigen',
+            xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
+          },
+          'candlestick-chart': {
+            size: 'Größe',
+            animation: 'Animation',
+            animationDuration: 'Animationsdauer',
+            height: 'Höhe',
+            hollow: 'Hohle steigende Kerzen',
+            showGrid: 'Raster anzeigen',
             xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
           },
           'line-chart': {
@@ -1595,6 +1615,32 @@ export const de: WebMessages = {
               'Wie die Kategoriebeschriftungen unter einem vertikalen Diagramm stehen: waagerecht, um 45 Grad, um 90 Grad oder automatisch, also um 45, dann 90 Grad gedreht, wenn es eng wird.',
             referenceLines:
               'Gestrichelte Linien quer über die Zeichenfläche bei festgelegten Werten, etwa einem Ziel oder einem Durchschnitt, jeweils mit optionaler Beschriftung und Farbe; die Werteachse erweitert sich, um sie einzuschließen.',
+          },
+          'candlestick-chart': {
+            data: 'Die zu zeichnenden Kerzen, älteste zuerst, jede mit einer Beschriftung sowie Eröffnungs-, Hoch-, Tief- und Schlusskurs; eine Kerze, der ein Kurs fehlt, hinterlässt eine Lücke.',
+            hollow:
+              'Zeichnet steigende Kerzen als Umriss und fallende gefüllt, sodass sich die Richtung auch ohne Farbe ablesen lässt.',
+            risingColor:
+              'Beliebige CSS-Farbe für steigende Kerzen; standardmäßig die Erfolgsfarbe.',
+            fallingColor:
+              'Beliebige CSS-Farbe für fallende Kerzen; standardmäßig die Fehlerfarbe.',
+            showGrid: 'Zeichnet Rasterlinien an jedem Teilstrich der Werteachse.',
+            xLabelOrientation:
+              'Wie die Zeitraumbeschriftungen stehen: waagerecht, um 45 Grad, um 90 Grad oder automatisch, also um 45, dann 90 Grad gedreht, wenn es eng wird.',
+            referenceLines:
+              'Gestrichelte Linien quer über das Diagramm bei festgelegten Kursen, etwa einem Kaufkurs oder einem gleitenden Durchschnitt, jeweils mit optionaler Beschriftung und Farbe; die Kursachse erweitert sich, um sie einzuschließen.',
+            height:
+              'Höhe des Diagrammbereichs in Pixeln; die Breite füllt den Container aus.',
+            size: 'Visuelle Größe des Achsen- und Tooltip-Texts.',
+            animation:
+              'Einblendanimation, die bei jeder Datenänderung erneut abgespielt wird: jede Kerze aus ihrem Eröffnungskurs wachsen, kaskadierend eine Kerze nach der anderen, einblenden oder keine.',
+            animationDuration: 'Dauer der Einblendanimation in Millisekunden.',
+            formatValue:
+              'Formatiert Werte auf der Achse, im Tooltip und in der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            candleClick:
+              'Wird ausgelöst, wenn eine Kerze angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
+            activeCandleChange:
+              'Wird ausgelöst, wenn sich die hervorgehobene Kerze per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           'line-chart': {
             labels:
