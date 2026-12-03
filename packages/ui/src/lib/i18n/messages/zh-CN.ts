@@ -87,6 +87,12 @@ const messages: EagamiMessages = {
     nextMonth: '下个月',
     nextYear: '下一年',
     today: '今天',
+    rangePlaceholder: '选择日期范围…',
+    rangeDialogLabel: '选择日期范围',
+    clearRange: '清除日期范围',
+    rangeStartDay: day => `${day}，开始日期`,
+    rangeEndDay: day => `${day}，结束日期`,
+    chooseEndDate: '请选择结束日期',
     weekdaysShort: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
     months: [
       '一月',

@@ -89,6 +89,12 @@ const messages: EagamiMessages = {
     nextMonth: 'Næsti mánuður',
     nextYear: 'Næsta ár',
     today: 'Í dag',
+    rangePlaceholder: 'Veldu tímabil…',
+    rangeDialogLabel: 'Velja tímabil',
+    clearRange: 'Hreinsa tímabil',
+    rangeStartDay: day => `${day}, upphafsdagur`,
+    rangeEndDay: day => `${day}, lokadagur`,
+    chooseEndDate: 'Veldu lokadag',
     weekdaysShort: ['sun.', 'mán.', 'þri.', 'mið.', 'fim.', 'fös.', 'lau.'],
     months: [
       'janúar',

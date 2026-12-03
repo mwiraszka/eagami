@@ -48,6 +48,12 @@ type Story = StoryObj<DatePickerComponent>;
 
 export const Playground: Story = {};
 
+export const DateRange: Story = {
+  render: () => ({
+    template: `<ea-date-picker label="Stay" mode="range" class="story-narrow"></ea-date-picker>`,
+  }),
+};
+
 export const WeekendsDisabled: Story = {
   render: () => ({
     template: `<ea-date-picker label="Delivery date" [disabledWeekdays]="[0, 6]" class="story-narrow"></ea-date-picker>`,

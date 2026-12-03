@@ -89,6 +89,12 @@ const messages: EagamiMessages = {
     nextMonth: 'Επόμενος μήνας',
     nextYear: 'Επόμενο έτος',
     today: 'Σήμερα',
+    rangePlaceholder: 'Επιλέξτε εύρος ημερομηνιών…',
+    rangeDialogLabel: 'Επιλογή εύρους ημερομηνιών',
+    clearRange: 'Εκκαθάριση εύρους ημερομηνιών',
+    rangeStartDay: day => `${day}, ημερομηνία έναρξης`,
+    rangeEndDay: day => `${day}, ημερομηνία λήξης`,
+    chooseEndDate: 'Επιλέξτε ημερομηνία λήξης',
     weekdaysShort: ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ'],
     months: [
       'Ιανουαρίου',

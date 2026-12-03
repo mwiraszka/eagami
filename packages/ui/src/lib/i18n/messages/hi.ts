@@ -88,6 +88,12 @@ const messages: EagamiMessages = {
     nextMonth: 'अगला महीना',
     nextYear: 'अगला वर्ष',
     today: 'आज',
+    rangePlaceholder: 'तारीख सीमा चुनें…',
+    rangeDialogLabel: 'तारीख सीमा चुनें',
+    clearRange: 'तारीख सीमा साफ़ करें',
+    rangeStartDay: day => `${day}, आरंभ तिथि`,
+    rangeEndDay: day => `${day}, अंतिम तिथि`,
+    chooseEndDate: 'अंतिम तिथि चुनें',
     weekdaysShort: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
     months: [
       'जनवरी',

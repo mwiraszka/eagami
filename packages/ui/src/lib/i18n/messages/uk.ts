@@ -89,6 +89,12 @@ const messages: EagamiMessages = {
     nextMonth: 'Наступний місяць',
     nextYear: 'Наступний рік',
     today: 'Сьогодні',
+    rangePlaceholder: 'Виберіть період…',
+    rangeDialogLabel: 'Виберіть період',
+    clearRange: 'Очистити період',
+    rangeStartDay: day => `${day}, дата початку`,
+    rangeEndDay: day => `${day}, дата завершення`,
+    chooseEndDate: 'Виберіть дату завершення',
     weekdaysShort: ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'],
     months: [
       'січень',

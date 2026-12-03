@@ -88,6 +88,12 @@ const messages: EagamiMessages = {
     nextMonth: 'الشهر التالي',
     nextYear: 'السنة التالية',
     today: 'اليوم',
+    rangePlaceholder: 'اختر نطاق التاريخ…',
+    rangeDialogLabel: 'اختيار نطاق التاريخ',
+    clearRange: 'مسح نطاق التاريخ',
+    rangeStartDay: day => `${day}، تاريخ البداية`,
+    rangeEndDay: day => `${day}، تاريخ النهاية`,
+    chooseEndDate: 'اختر تاريخ النهاية',
     weekdaysShort: [
       'الأحد',
       'الاثنين',
