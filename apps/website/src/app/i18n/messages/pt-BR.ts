@@ -2596,6 +2596,8 @@ export const ptBR: WebMessages = {
             buttonLabel:
               'Texto da variante de botão, com "Procurar arquivos" localizado como padrão; uma string vazia com um ícone deixa um botão só com ícone.',
             disabled: 'Desativa o enviador.',
+            readonly:
+              'Mantém o seletor focável e a lista de arquivos legível enquanto bloqueia adicionar e remover arquivos, ao contrário de disabled.',
             errorMsg:
               'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
             hint: 'Texto auxiliar exibido abaixo do campo, oculto enquanto um erro é exibido.',

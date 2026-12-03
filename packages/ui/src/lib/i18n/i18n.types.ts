@@ -216,6 +216,8 @@ export interface EagamiMessages {
     browse: string;
     removeFile: (name: string) => string;
     fileListLabel: string;
+    /** Note screen readers hear on the picker when the uploader is read-only. */
+    readonly: string;
     constraintsAccept: (accept: string) => string;
     constraintsMaxSize: (size: string) => string;
     constraintsMaxFiles: (count: number) => string;

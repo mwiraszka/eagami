@@ -133,6 +133,7 @@ const messages: EagamiMessages = {
     browse: 'עיון בקבצים',
     removeFile: name => `הסרת ${name}`,
     fileListLabel: 'קבצים שנבחרו',
+    readonly: 'קריאה בלבד',
     constraintsAccept: accept => `מותר: ${accept}`,
     constraintsMaxSize: size => `מקסימום ${size} לכל קובץ`,
     constraintsMaxFiles: count => `עד ${count} קבצים`,

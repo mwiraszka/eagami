@@ -132,6 +132,7 @@ const messages: EagamiMessages = {
     browse: '浏览文件',
     removeFile: name => `移除 ${name}`,
     fileListLabel: '已选文件',
+    readonly: '只读',
     constraintsAccept: accept => `支持格式：${accept}`,
     constraintsMaxSize: size => `每个文件最大 ${size}`,
     constraintsMaxFiles: count => `最多 ${count} 个文件`,

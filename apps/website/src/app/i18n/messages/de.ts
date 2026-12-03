@@ -2640,6 +2640,8 @@ export const de: WebMessages = {
             buttonLabel:
               'Text der Button-Variante, standardmäßig das lokalisierte "Dateien durchsuchen"; ein leerer String mit Icon ergibt einen reinen Icon-Button.',
             disabled: 'Deaktiviert den Uploader.',
+            readonly:
+              'Hält die Auswahl fokussierbar und die Dateiliste lesbar, blockiert aber das Hinzufügen und Entfernen von Dateien, anders als disabled.',
             errorMsg:
               'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
             hint: 'Hilfetext unter dem Feld, ausgeblendet, solange ein Fehler angezeigt wird.',

@@ -2578,6 +2578,8 @@ export const is: WebMessages = {
             buttonLabel:
               'Texti hnappaafbrigðisins, sjálfgefið staðfært "Velja skrár"; tómur strengur með táknmynd skilur eftir hnapp með táknmynd eingöngu.',
             disabled: 'Gerir upphlaðarann óvirkan.',
+            readonly:
+              'Heldur veljaranum fókusanlegum og skráalistanum læsilegum en hindrar að skrám sé bætt við eða þær fjarlægðar, ólíkt disabled.',
             errorMsg:
               'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
             hint: 'Hjálpartexti sýndur fyrir neðan reitinn, falinn á meðan villa er sýnd.',

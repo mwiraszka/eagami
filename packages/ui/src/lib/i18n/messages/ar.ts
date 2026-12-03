@@ -141,6 +141,7 @@ const messages: EagamiMessages = {
     browse: 'تصفح الملفات',
     removeFile: name => `إزالة ${name}`,
     fileListLabel: 'الملفات المحددة',
+    readonly: 'للقراءة فقط',
     constraintsAccept: accept => `المقبول: ${accept}`,
     constraintsMaxSize: size => `الحد الأقصى ${size} لكل ملف`,
     constraintsMaxFiles: count => `حتى ${count} ملفات`,

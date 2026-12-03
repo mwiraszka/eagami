@@ -2584,6 +2584,8 @@ export const pl: WebMessages = {
             buttonLabel:
               'Tekst wariantu przycisku, domyślnie zlokalizowane "Przeglądaj pliki"; pusty ciąg z ikoną daje przycisk z samą ikoną.',
             disabled: 'Wyłącza uploader.',
+            readonly:
+              'Pozostawia przycisk wyboru fokusowalny, a listę plików czytelną, blokując dodawanie i usuwanie plików, w przeciwieństwie do disabled.',
             errorMsg:
               'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
             hint: 'Tekst pomocniczy pod polem, ukryty gdy występuje błąd.',

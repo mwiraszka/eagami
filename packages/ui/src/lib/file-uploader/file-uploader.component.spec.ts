@@ -659,4 +659,112 @@ describe('FileUploaderComponent', () => {
       expect(onTouched).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe('Readonly', () => {
+    function readonlyNote(): HTMLElement | null {
+      return fixture.nativeElement.querySelector(`#${component.id()}-readonly`);
+    }
+
+    function describedIds(el: Element): string[] {
+      return el.getAttribute('aria-describedby')?.split(' ') ?? [];
+    }
+
+    // happy-dom has no DragEvent constructor; hand-roll one with a writable dropEffect
+    function dragEvent(type: string, ...files: File[]): Event {
+      const evt = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(evt, 'dataTransfer', {
+        value: { files: fileList(...files), dropEffect: 'copy' },
+      });
+      return evt;
+    }
+
+    beforeEach(() => {
+      fixture.componentRef.setInput('readonly', true);
+      fixture.detectChanges();
+    });
+
+    it('keeps the dropzone enabled and focusable', () => {
+      expect(getDropzone().disabled).toBe(false);
+      expect(
+        getDropzone().classList.contains('ea-file-uploader-field__dropzone--readonly'),
+      ).toBe(true);
+    });
+
+    it('describes the dropzone with a hidden, localized read-only note', () => {
+      expect(readonlyNote()?.hidden).toBe(true);
+      expect(readonlyNote()?.textContent?.trim()).toBe('Read-only');
+      expect(describedIds(getDropzone())).toContain(`${component.id()}-readonly`);
+    });
+
+    it('does not open the picker on click, Enter or Space', () => {
+      const click = vi.spyOn(getFileInput(), 'click');
+
+      getDropzone().click();
+      getDropzone().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      getDropzone().dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+
+      expect(click).not.toHaveBeenCalled();
+    });
+
+    it('disables the hidden file input so its label cannot open the picker', () => {
+      expect(getFileInput().disabled).toBe(true);
+    });
+
+    it('refuses a drag without flagging drag-over', () => {
+      const states: boolean[] = [];
+      component.dragOverChanged.subscribe(state => states.push(state));
+      const evt = dragEvent('dragover', makeFile('a.txt', 10));
+
+      getDropzone().dispatchEvent(evt);
+      fixture.detectChanges();
+
+      expect(evt.defaultPrevented).toBe(true);
+      expect((evt as DragEvent).dataTransfer?.dropEffect).toBe('none');
+      expect(states).toEqual([]);
+    });
+
+    it('ignores drops', () => {
+      getDropzone().dispatchEvent(dragEvent('drop', makeFile('a.txt', 10)));
+
+      expect(component.value()).toEqual([]);
+    });
+
+    it('lists the files without remove buttons', () => {
+      component.writeValue([makeFile('a.txt', 10), makeFile('b.txt', 20)]);
+      fixture.detectChanges();
+
+      expect(getRows().length).toBe(2);
+      expect(
+        fixture.nativeElement.querySelector('.ea-file-uploader-field__remove'),
+      ).toBeNull();
+    });
+
+    it('drops the note and shows disabled remove buttons when also disabled', () => {
+      fixture.componentRef.setInput('disabled', true);
+      component.writeValue([makeFile('a.txt', 10)]);
+      fixture.detectChanges();
+
+      expect(readonlyNote()).toBeNull();
+      expect(describedIds(getDropzone())).not.toContain(`${component.id()}-readonly`);
+      const remove = fixture.nativeElement.querySelector(
+        '.ea-file-uploader-field__remove',
+      ) as HTMLButtonElement;
+      expect(remove.disabled).toBe(true);
+    });
+
+    it('keeps the button variant enabled but inert, with the note', () => {
+      fixture.componentRef.setInput('variant', 'button');
+      fixture.detectChanges();
+      const button = fixture.nativeElement.querySelector(
+        '.ea-file-uploader-field__button button',
+      ) as HTMLButtonElement;
+      const click = vi.spyOn(getFileInput(), 'click');
+
+      button.click();
+
+      expect(button.disabled).toBe(false);
+      expect(click).not.toHaveBeenCalled();
+      expect(describedIds(button)).toContain(`${component.id()}-readonly`);
+    });
+  });
 });
