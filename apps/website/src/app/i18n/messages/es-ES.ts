@@ -2496,12 +2496,18 @@ export const esES: WebMessages = {
             optional:
               'Añade una nota atenuada «(opcional)» tras la etiqueta, salvo que también se establezca required.',
             size: 'Tamaño visual del campo del selector de fecha.',
+            mode: 'Elige una sola fecha o, en el modo range, una fecha de inicio y otra de fin, donde solo los dos extremos deben ser días disponibles.',
+            range:
+              'Fechas de inicio y fin seleccionadas en el modo range, vinculables en dos sentidos mediante [(range)].',
             value:
               'Fecha seleccionada actual, vinculable en dos sentidos mediante [(value)].',
             weekStartsOn:
               'Primer día de la semana en la cuadrícula del calendario (0 para domingo, 1 para lunes).',
             changed: 'Se emite cuando cambia la fecha seleccionada, incluso al borrarla.',
-            clear: 'Borra la fecha seleccionada y emite changed con null.',
+            rangeChanged:
+              'Se emite en el modo range cuando cambia el intervalo seleccionado, incluso al borrarlo.',
+            clear:
+              'Borra la fecha o el intervalo seleccionado y emite changed o rangeChanged con null.',
             close: 'Cierra el popover del calendario.',
             focus: 'Lleva el foco del teclado al campo de fecha.',
             onPopoverCloseRequested:

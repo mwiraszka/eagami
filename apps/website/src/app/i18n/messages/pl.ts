@@ -2444,11 +2444,17 @@ export const pl: WebMessages = {
             optional:
               'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
             size: 'Wizualny rozmiar pola selektora daty.',
+            mode: 'Wybiera jedną datę albo, w trybie range, datę początkową i końcową, przy czym tylko oba końce muszą być dostępnymi dniami.',
+            range:
+              'Wybrane daty początkowa i końcowa w trybie range, dwukierunkowo wiązalne przez [(range)].',
             value: 'Bieżąca wybrana data, dwukierunkowo wiązalna przez [(value)].',
             weekStartsOn:
               'Pierwszy dzień tygodnia w siatce kalendarza (0 dla niedzieli, 1 dla poniedziałku).',
             changed: 'Emitowane, gdy wybrana data zmienia się, w tym po wyczyszczeniu.',
-            clear: 'Czyści wybraną datę i emituje changed z wartością null.',
+            rangeChanged:
+              'Emitowane w trybie range, gdy wybrany zakres zmienia się, w tym po wyczyszczeniu.',
+            clear:
+              'Czyści wybraną datę lub zakres i emituje changed albo rangeChanged z wartością null.',
             close: 'Zamyka popover kalendarza.',
             focus: 'Przenosi fokus klawiatury na pole daty.',
             onPopoverCloseRequested:

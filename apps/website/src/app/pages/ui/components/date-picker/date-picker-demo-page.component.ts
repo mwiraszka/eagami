@@ -1,6 +1,8 @@
 import {
   DatePickerComponent,
+  type DatePickerControlValue,
   type DatePickerFormat,
+  type DatePickerMode,
   type DatePickerSize,
   type DatePickerWeekStart,
 } from '@eagami/ui';
@@ -16,6 +18,7 @@ import {
   computed,
   effect,
   signal,
+  untracked,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -41,6 +44,7 @@ interface DatePickerKnobState {
   label: string;
   labelIcon: string;
   placeholder: string;
+  mode: DatePickerMode;
   size: DatePickerSize;
   format: DatePickerFormat;
   disabled: boolean;
@@ -115,11 +119,19 @@ export class DatePickerDemoPageComponent {
     return attributes;
   });
 
-  protected readonly control = new FormControl(null, {
+  protected readonly control = new FormControl<DatePickerControlValue>(null, {
     validators: () => (this.state().triggerError ? { required: true } : null),
   });
 
+  private readonly mode = computed(() => this.state().mode);
+
   constructor() {
+    // A date and a range are different shapes, so neither carries over a mode switch
+    effect(() => {
+      this.mode();
+      untracked(() => this.control.setValue(null));
+    });
+
     // The demo-only `triggerError` knob forces a validation error for as long
     // as it stays on, so the localized message persists no matter what value is
     // entered or which other controls change.

@@ -2491,12 +2491,18 @@ export const de: WebMessages = {
             optional:
               'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
             size: 'Visuelle Größe des Datumsauswahl-Feldes.',
+            mode: 'Wählt ein einzelnes Datum oder im Modus range ein Start- und Enddatum, wobei nur die beiden Enden verfügbare Tage sein müssen.',
+            range:
+              'Ausgewähltes Start- und Enddatum im Modus range, bidirektional bindbar über [(range)].',
             value: 'Aktuell ausgewähltes Datum, bidirektional bindbar über [(value)].',
             weekStartsOn:
               'Erster Tag der Woche im Kalenderraster (0 für Sonntag, 1 für Montag).',
             changed:
               'Wird ausgelöst, wenn sich das ausgewählte Datum ändert, auch beim Löschen.',
-            clear: 'Löscht das ausgewählte Datum und gibt changed mit null aus.',
+            rangeChanged:
+              'Wird im Modus range ausgelöst, wenn sich der ausgewählte Zeitraum ändert, auch beim Löschen.',
+            clear:
+              'Löscht das ausgewählte Datum oder den Zeitraum und gibt changed oder rangeChanged mit null aus.',
             close: 'Schließt das Kalender-Popover.',
             focus: 'Verschiebt den Tastaturfokus auf das Datumsfeld.',
             onPopoverCloseRequested:

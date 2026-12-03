@@ -2451,12 +2451,18 @@ export const ptBR: WebMessages = {
             optional:
               'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
             size: 'Tamanho visual do campo do seletor de data.',
+            mode: 'Escolhe uma única data ou, no modo range, uma data inicial e uma final, em que só as duas pontas precisam ser dias disponíveis.',
+            range:
+              'Datas inicial e final selecionadas no modo range, vinculáveis de forma bidirecional via [(range)].',
             value:
               'Data selecionada atual, vinculável de forma bidirecional via [(value)].',
             weekStartsOn:
               'Primeiro dia da semana na grade do calendário (0 para domingo, 1 para segunda-feira).',
             changed: 'Dispara quando a data selecionada muda, inclusive quando limpa.',
-            clear: 'Limpa a data selecionada e emite changed com null.',
+            rangeChanged:
+              'Dispara no modo range quando o período selecionado muda, inclusive quando limpo.',
+            clear:
+              'Limpa a data ou o período selecionado e emite changed ou rangeChanged com null.',
             close: 'Fecha o popover do calendário.',
             focus: 'Move o foco do teclado para o campo de data.',
             onPopoverCloseRequested:
