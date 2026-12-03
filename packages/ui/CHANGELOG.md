@@ -5,15 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.96.0] - 2026-12-02
+## [5.96.0] - 2026-12-03
 
 ### Added
 
-- Add row selection to the data table: `selectable` leads each row with a checkbox, the header checkbox selects or clears every row shown and reads as partly checked while only some are, `[(selection)]` holds the selected rows' `trackBy` values across sorts and pages, Shift+Space selects a focused row, and `rowLabel` names each row's checkbox.
-
-### Changed
-
-- Give the context menu trigger directive its own Storybook stories and accessibility tests, with no change to the published API.
+- Add a `selectable` input to the data table that puts a checkbox on each row and a select-all checkbox in the header.
+- Add a `selection` model to the data table that holds the selected rows' `trackBy` values across sorts and pages.
+- Add a `rowLabel` input to the data table that names each row's checkbox.
 
 ## [5.95.0] - 2026-12-02
 

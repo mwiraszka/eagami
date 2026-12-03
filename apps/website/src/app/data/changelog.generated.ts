@@ -15,18 +15,14 @@ export interface ChangelogRelease {
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
     version: '5.96.0',
-    date: '2026-12-02',
+    date: '2026-12-03',
     sections: [
       {
         heading: 'Added',
         entries: [
-          "Add row selection to the data table: `selectable` leads each row with a checkbox, the header checkbox selects or clears every row shown and reads as partly checked while only some are, `[(selection)]` holds the selected rows' `trackBy` values across sorts and pages, Shift+Space selects a focused row, and `rowLabel` names each row's checkbox.",
-        ],
-      },
-      {
-        heading: 'Changed',
-        entries: [
-          'Give the context menu trigger directive its own Storybook stories and accessibility tests, with no change to the published API.',
+          'Add a `selectable` input to the data table that puts a checkbox on each row and a select-all checkbox in the header.',
+          "Add a `selection` model to the data table that holds the selected rows' `trackBy` values across sorts and pages.",
+          "Add a `rowLabel` input to the data table that names each row's checkbox.",
         ],
       },
     ],

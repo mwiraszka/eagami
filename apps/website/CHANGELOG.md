@@ -5,11 +5,13 @@ All notable changes to eagami.com are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.38.13] - 2026-12-02
+## [3.38.13] - 2026-12-03
 
 ### Changed
 
-- Pick up @eagami/ui v5.96.0, and add a row selection control to the data table demo.
+- Pick up @eagami/ui v5.96.0.
+- Add a row selection control to the data table demo.
+- Document every new input in the API reference in every locale.
 
 ## [3.38.12] - 2026-12-02
 
