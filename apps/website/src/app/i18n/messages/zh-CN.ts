@@ -2309,6 +2309,8 @@ export const zhCN: WebMessages = {
             buttonLabel:
               '按钮变体的文本，默认为本地化的“浏览文件”；空字符串加图标会得到仅图标按钮。',
             disabled: '禁用该上传器。',
+            readonly:
+              '保持选择器可聚焦、文件列表可读，同时阻止添加和移除文件，这与 disabled 不同。',
             errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
             hint: '显示在字段下方的辅助文本，在显示错误时隐藏。',
             id: '应用于拖放区和 label for 的 id，省略时自动生成。',

@@ -2639,6 +2639,8 @@ export const frFR: WebMessages = {
             buttonLabel:
               'Texte de la variante bouton, par défaut "Parcourir les fichiers" localisé ; une chaîne vide avec une icône donne un bouton à icône seule.',
             disabled: 'Désactive le téléverseur.',
+            readonly:
+              'Garde le sélecteur focalisable et la liste des fichiers lisible tout en bloquant l’ajout et le retrait de fichiers, contrairement à disabled.',
             errorMsg:
               'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
             hint: 'Texte d’aide affiché sous le champ, masqué en cas d’erreur.',

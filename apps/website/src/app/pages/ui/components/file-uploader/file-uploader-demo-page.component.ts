@@ -51,6 +51,7 @@ interface FileUploaderKnobState {
   showFileList: boolean;
   showConstraints: boolean;
   disabled: boolean;
+  readonly: boolean;
   required: boolean;
   optional: boolean;
   triggerError: boolean;

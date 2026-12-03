@@ -2507,6 +2507,8 @@ export const en: WebMessages = {
             buttonLabel:
               'Text of the button variant, defaulting to the localized "Browse files"; an empty string with an icon leaves an icon-only button.',
             disabled: 'Disables the uploader.',
+            readonly:
+              'Keeps the picker focusable and the file list readable while blocking adding and removing files, unlike disabled.',
             errorMsg:
               'Error message shown below the field, replacing the hint and flagging the field invalid.',
             hint: 'Helper text shown below the field, hidden while an error is showing.',

@@ -2620,6 +2620,8 @@ export const nl: WebMessages = {
             buttonLabel:
               'Tekst van de knopvariant, standaard het gelokaliseerde "Bestanden doorbladeren"; een lege string met een icoon geeft een knop met alleen een icoon.',
             disabled: 'Schakelt de uploader uit.',
+            readonly:
+              'Houdt de kiezer focusbaar en de bestandslijst leesbaar, maar blokkeert het toevoegen en verwijderen van bestanden, anders dan disabled.',
             errorMsg:
               'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
             hint: 'Hulptekst onder het veld, verborgen terwijl een fout wordt getoond.',

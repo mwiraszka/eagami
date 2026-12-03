@@ -2643,6 +2643,8 @@ export const esES: WebMessages = {
             buttonLabel:
               'Texto de la variante de botón, por defecto "Examinar archivos" localizado; una cadena vacía con un icono deja un botón solo con icono.',
             disabled: 'Deshabilita el cargador.',
+            readonly:
+              'Mantiene el selector enfocable y la lista de archivos legible mientras bloquea añadir y quitar archivos, a diferencia de disabled.',
             errorMsg:
               'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',
             hint: 'Texto de ayuda mostrado bajo el campo, oculto cuando hay un error.',
