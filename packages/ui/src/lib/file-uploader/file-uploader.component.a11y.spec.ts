@@ -17,6 +17,7 @@ import {
       [hint]="hint"
       [errorMsg]="errorMsg"
       [disabled]="disabled"
+      [readonly]="readonly"
       [variant]="variant"
       [buttonLabel]="buttonLabel"
       [buttonIcon]="buttonIcon"
@@ -30,6 +31,7 @@ class HostComponent {
   hint: string | undefined = undefined;
   errorMsg: string | undefined = undefined;
   disabled = false;
+  readonly = false;
   variant: FileUploaderVariant = 'dropzone';
   buttonLabel: string | undefined = undefined;
   buttonIcon: Type<unknown> | undefined = undefined;
@@ -81,6 +83,17 @@ describe('FileUploaderComponent a11y', () => {
     expect(results).toHaveNoViolations();
   });
 
+  it('has no detectable violations when read-only with files listed', async () => {
+    const el = await render(host => {
+      host.readonly = true;
+      host.value = [new File(['%PDF'], 'contract.pdf', { type: 'application/pdf' })];
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
   describe('button variant', () => {
     it('has no detectable violations with a label, hint and constraints', async () => {
       const el = await render(host => {
@@ -123,6 +136,17 @@ describe('FileUploaderComponent a11y', () => {
       const el = await render(host => {
         host.variant = 'button';
         host.disabled = true;
+      });
+
+      const results = await axe(el);
+
+      expect(results).toHaveNoViolations();
+    });
+
+    it('has no detectable violations when read-only', async () => {
+      const el = await render(host => {
+        host.variant = 'button';
+        host.readonly = true;
       });
 
       const results = await axe(el);
