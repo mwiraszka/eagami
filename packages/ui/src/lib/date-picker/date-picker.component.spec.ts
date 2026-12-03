@@ -1070,9 +1070,10 @@ describe('DatePickerComponent', () => {
     it('calls onChange on selection', () => {
       const onChange = vi.fn<(value: DatePickerControlValue) => void>();
       component.registerOnChange(onChange);
+      getCalendarButton().click();
+      fixture.detectChanges();
       component.viewYear.set(2026);
       component.viewMonth.set(3);
-      getCalendarButton().click();
       fixture.detectChanges();
 
       findDayCell(15).click();
