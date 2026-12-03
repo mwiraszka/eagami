@@ -2371,11 +2371,17 @@ export const en: WebMessages = {
             optional:
               'Adds a muted "(optional)" note after the label, unless required is also set.',
             size: 'Visual size of the date picker field.',
+            mode: 'Picks a single date, or a start and end date in range mode, where only the two ends need to be available days.',
+            range:
+              'Selected start and end dates in range mode, two-way bindable via [(range)].',
             value: 'Current selected date, two-way bindable via [(value)].',
             weekStartsOn:
               'First day of the week in the calendar grid (0 for Sunday, 1 for Monday).',
             changed: 'Fires when the selected date changes, including when cleared.',
-            clear: 'Clears the selected date and emits changed with null.',
+            rangeChanged:
+              'Fires in range mode when the selected range changes, including when cleared.',
+            clear:
+              'Clears the selected date or range and emits changed or rangeChanged with null.',
             close: 'Closes the calendar popover.',
             focus: 'Moves keyboard focus to the date field.',
             onPopoverCloseRequested:

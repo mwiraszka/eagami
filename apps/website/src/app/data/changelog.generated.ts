@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.97.0',
+    date: '2026-12-03',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a `mode` input to the date picker whose `range` setting picks a start and end date in one calendar.',
+          'Add a `range` model and a `rangeChanged` output to the date picker for the selected range.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.96.0',
     date: '2026-12-03',
     sections: [

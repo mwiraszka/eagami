@@ -2469,13 +2469,19 @@ export const nl: WebMessages = {
             optional:
               'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
             size: 'Visuele grootte van het datumkiezerveld.',
+            mode: 'Kiest één datum, of in range-modus een begin- en einddatum, waarbij alleen de twee uiteinden beschikbare dagen hoeven te zijn.',
+            range:
+              'Geselecteerde begin- en einddatum in range-modus, in twee richtingen te binden via [(range)].',
             value:
               'Huidige geselecteerde datum, in twee richtingen te binden via [(value)].',
             weekStartsOn:
               'Eerste dag van de week in het kalenderraster (0 voor zondag, 1 voor maandag).',
             changed:
               'Wordt geactiveerd wanneer de geselecteerde datum verandert, ook bij wissen.',
-            clear: 'Wist de geselecteerde datum en zendt changed uit met null.',
+            rangeChanged:
+              'Wordt in range-modus geactiveerd wanneer de geselecteerde periode verandert, ook bij wissen.',
+            clear:
+              'Wist de geselecteerde datum of periode en zendt changed of rangeChanged uit met null.',
             close: 'Sluit de kalenderpopover.',
             focus: 'Verplaatst de toetsenbordfocus naar het datumveld.',
             onPopoverCloseRequested:

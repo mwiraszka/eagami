@@ -44,6 +44,13 @@ export interface DatePickerDateRange {
   start: Date;
   end: Date;
 }
+/** Whether a pick selects one date or a start and end date. */
+export type DatePickerMode = 'single' | 'range';
+/** Value reported to Angular forms: a `Date` in `single` mode, a `DatePickerDateRange` in `range` mode. */
+export type DatePickerControlValue = Date | DatePickerDateRange | null;
+
+// A hyphen needs spaces around it, since ISO and some numeric dates contain one
+const RANGE_SEPARATOR = /\s*–\s*|\s+-\s+/;
 
 interface CalendarDay {
   date: Date;
@@ -51,6 +58,10 @@ interface CalendarDay {
   isCurrentMonth: boolean;
   isToday: boolean;
   isSelected: boolean;
+  isRangeStart: boolean;
+  isRangeEnd: boolean;
+  /** Strictly between the ends of the highlighted range. */
+  isInRange: boolean;
   isDisabled: boolean;
   isFocused: boolean;
 }
@@ -61,8 +72,9 @@ interface CalendarDay {
  * or with a month name) and is rewritten in the configured `format` on commit.
  * Supports `min`/`max` bounds, disabled weekdays and dates, configurable week
  * start, locale-aware formatting via `Intl.DateTimeFormat`, and full keyboard
- * navigation (arrows, PageUp/PageDown, Home/End, Enter, Escape). Integrates
- * with Angular forms via `ControlValueAccessor`.
+ * navigation (arrows, PageUp/PageDown, Home/End, Enter, Escape). In `range`
+ * mode two picks set a start and end date, and the range is typed as two dates
+ * joined by an en dash. Integrates with Angular forms via `ControlValueAccessor`.
  */
 @Component({
   selector: 'ea-date-picker',
@@ -126,11 +138,17 @@ export class DatePickerComponent
   readonly weekStartsOn = input<DatePickerWeekStart>(1);
   readonly locale = input<string | undefined>(undefined);
   readonly id = input<string>(uniqueId('ea-date-picker'));
+  /** Picks one date, or a start and end date in `range` mode, where only the two ends need to be available days. */
+  readonly mode = input<DatePickerMode>('single');
 
   readonly value = model<Date | null>(null);
+  /** Selected start and end dates in `range` mode, two-way bindable via `[(range)]`. */
+  readonly range = model<DatePickerDateRange | null>(null);
 
   /** Fires when the selected date changes, including when cleared. */
   readonly changed = output<Date | null>();
+  /** Fires in `range` mode when the selected range changes, including when cleared. */
+  readonly rangeChanged = output<DatePickerDateRange | null>();
 
   readonly isOpen = signal(false);
   readonly viewYear = signal(new Date().getFullYear());
@@ -140,8 +158,10 @@ export class DatePickerComponent
   private readonly isFocused = signal(false);
   /** Entry in progress, held verbatim until it is committed or abandoned. */
   private readonly draft = signal<string | null>(null);
+  protected readonly rangeAnchor = signal<Date | null>(null);
+  private readonly hoveredDate = signal<Date | null>(null);
 
-  private onChange: (value: Date | null) => void = () => {};
+  private onChange: (value: DatePickerControlValue) => void = () => {};
   private onTouched: () => void = () => {};
 
   readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
@@ -183,13 +203,31 @@ export class DatePickerComponent
   /** Placeholder text, empty unless a `placeholder` is given. */
   readonly resolvedPlaceholder = computed(() => this.placeholder() ?? '');
 
+  protected readonly isRange = computed(() => this.mode() === 'range');
+
+  protected readonly hasValue = computed(() =>
+    this.isRange() ? !!this.range() : !!this.value(),
+  );
+
   /** Accessible name when neither `label` nor `aria-labelledby` is given. */
-  protected readonly fallbackLabel = computed(
-    () =>
+  protected readonly fallbackLabel = computed(() => {
+    const messages = this.i18n.messages().datePicker;
+    return (
       this.ariaLabel() ??
       this.placeholder() ??
-      this.i18n.messages().datePicker.placeholder,
-  );
+      (this.isRange() ? messages.rangePlaceholder : messages.placeholder)
+    );
+  });
+
+  protected readonly dialogLabel = computed(() => {
+    const messages = this.i18n.messages().datePicker;
+    return this.isRange() ? messages.rangeDialogLabel : messages.dialogLabel;
+  });
+
+  protected readonly clearLabel = computed(() => {
+    const messages = this.i18n.messages().datePicker;
+    return this.isRange() ? messages.clearRange : messages.clear;
+  });
 
   readonly dialogId = computed(() => `${this.id()}-dialog`);
 
@@ -208,17 +246,14 @@ export class DatePickerComponent
   }));
 
   readonly displayValue = computed(() => {
+    if (this.isRange()) {
+      const range = this.range();
+      return range
+        ? `${this.formatDate(range.start)} – ${this.formatDate(range.end)}`
+        : '';
+    }
     const val = this.value();
-    if (!val) {
-      return '';
-    }
-    if (this.bundleCalendarApplies() && !this.intlLocalizesEffectiveLocale()) {
-      const months = this.i18n.messages().datePicker.months;
-      return `${val.getDate()} ${months[val.getMonth()]} ${val.getFullYear()}`;
-    }
-    return new Intl.DateTimeFormat(this.effectiveLocale(), this.formatOptions()).format(
-      val,
-    );
+    return val ? this.formatDate(val) : '';
   });
 
   /** Field text: the entry in progress while typing, else the formatted value. */
@@ -259,6 +294,18 @@ export class DatePickerComponent
     });
   });
 
+  /** Committed range, or the one being picked: from the anchor to the hovered or focused day. */
+  private readonly highlightedRange = computed<DatePickerDateRange | null>(() => {
+    if (!this.isRange()) {
+      return null;
+    }
+    const anchor = this.rangeAnchor();
+    if (!anchor) {
+      return this.range();
+    }
+    return this.orderRange(anchor, this.hoveredDate() ?? this.focusedDate() ?? anchor);
+  });
+
   readonly weeks = computed<CalendarDay[][]>(() => {
     const year = this.viewYear();
     const month = this.viewMonth();
@@ -271,7 +318,9 @@ export class DatePickerComponent
 
     const gridStart = new Date(year, month, 1 - leading);
     const today = this.startOfDay(new Date());
+    const isRange = this.isRange();
     const selected = this.value();
+    const highlight = this.highlightedRange();
     const focused = this.focusedDate();
 
     const rows: CalendarDay[][] = [];
@@ -280,12 +329,20 @@ export class DatePickerComponent
       for (let col = 0; col < 7; col++) {
         const cellDate = new Date(gridStart);
         cellDate.setDate(gridStart.getDate() + row * 7 + col);
+        const isRangeStart = !!highlight && this.isSameDay(cellDate, highlight.start);
+        const isRangeEnd = !!highlight && this.isSameDay(cellDate, highlight.end);
         cells.push({
           date: cellDate,
           day: cellDate.getDate(),
           isCurrentMonth: cellDate.getMonth() === month,
           isToday: this.isSameDay(cellDate, today),
-          isSelected: selected ? this.isSameDay(cellDate, selected) : false,
+          isSelected: isRange
+            ? isRangeStart || isRangeEnd
+            : !!selected && this.isSameDay(cellDate, selected),
+          isRangeStart,
+          isRangeEnd,
+          isInRange:
+            !!highlight && cellDate > highlight.start && cellDate < highlight.end,
           isDisabled: this.isUnavailable(cellDate),
           isFocused: focused ? this.isSameDay(cellDate, focused) : false,
         });
@@ -295,9 +352,18 @@ export class DatePickerComponent
     return rows;
   });
 
-  writeValue(val: DatePickerValue): void {
-    const date = this.toDate(val);
+  writeValue(val: DatePickerValue | DatePickerDateRange): void {
     this.draft.set(null);
+    if (this.isRange()) {
+      const range = this.isDateRange(val) ? this.toRange(val) : null;
+      this.range.set(range);
+      if (range) {
+        this.viewYear.set(range.start.getFullYear());
+        this.viewMonth.set(range.start.getMonth());
+      }
+      return;
+    }
+    const date = this.isDateRange(val) ? null : this.toDate(val);
     this.value.set(date);
     if (date) {
       this.viewYear.set(date.getFullYear());
@@ -305,7 +371,7 @@ export class DatePickerComponent
     }
   }
 
-  registerOnChange(fn: (value: Date | null) => void): void {
+  registerOnChange(fn: (value: DatePickerControlValue) => void): void {
     this.onChange = fn;
   }
 
@@ -334,7 +400,7 @@ export class DatePickerComponent
     if (this.isDisabled() || this.readonly()) {
       return;
     }
-    const current = this.value() ?? new Date();
+    const current = (this.isRange() ? this.range()?.start : this.value()) ?? new Date();
     this.viewYear.set(current.getFullYear());
     this.viewMonth.set(current.getMonth());
     this.focusedDate.set(this.startOfDay(current));
@@ -346,6 +412,8 @@ export class DatePickerComponent
   close(): void {
     this.isOpen.set(false);
     this.focusedDate.set(null);
+    this.rangeAnchor.set(null);
+    this.hoveredDate.set(null);
   }
 
   private focusFocusedDayCell(): void {
@@ -375,18 +443,55 @@ export class DatePickerComponent
       this.focusedDate.set(this.startOfDay(day.date));
       return;
     }
-    this.applyValue(this.startOfDay(day.date));
-    this.close();
-    this.focus();
+    this.pick(this.startOfDay(day.date));
   }
 
-  /** Clears the selected date and emits `changed` with `null`. */
+  // Previews the range ending at the day under the pointer
+  protected onDayHover(day: CalendarDay): void {
+    if (this.rangeAnchor()) {
+      this.hoveredDate.set(day.date);
+    }
+  }
+
+  protected rangeDayLabel(day: CalendarDay): string | null {
+    const messages = this.i18n.messages().datePicker;
+    if (day.isRangeStart) {
+      return messages.rangeStartDay(day.day);
+    }
+    return day.isRangeEnd ? messages.rangeEndDay(day.day) : null;
+  }
+
+  protected onGridLeave(): void {
+    this.hoveredDate.set(null);
+  }
+
+  /** Clears the selected date, or range in `range` mode, and emits `changed` or `rangeChanged` with `null`. */
   clear(event: Event): void {
     event.stopPropagation();
     if (this.isDisabled() || this.readonly()) {
       return;
     }
-    this.applyValue(null);
+    if (this.isRange()) {
+      this.applyRange(null);
+    } else {
+      this.applyValue(null);
+    }
+  }
+
+  private pick(date: Date): void {
+    if (this.isRange()) {
+      const anchor = this.rangeAnchor();
+      if (!anchor) {
+        this.rangeAnchor.set(date);
+        this.focusedDate.set(date);
+        return;
+      }
+      this.applyRange(this.orderRange(anchor, date));
+    } else {
+      this.applyValue(date);
+    }
+    this.close();
+    this.focus();
   }
 
   goToPrevMonth(): void {
@@ -490,6 +595,10 @@ export class DatePickerComponent
     this.draft.set(null);
 
     const entry = draft.trim();
+    if (this.isRange()) {
+      this.commitRangeEntry(entry);
+      return;
+    }
     if (!entry) {
       if (this.value()) {
         this.applyValue(null);
@@ -497,10 +606,7 @@ export class DatePickerComponent
       return;
     }
 
-    const parsed = parseDateInput(entry, {
-      locale: this.effectiveLocale(),
-      monthNames: this.i18n.messages().datePicker.months,
-    });
+    const parsed = this.parseEntry(entry);
     if (!parsed || this.isUnavailable(parsed)) {
       return;
     }
@@ -508,6 +614,51 @@ export class DatePickerComponent
     if (!current || !this.isSameDay(parsed, current)) {
       this.applyValue(this.startOfDay(parsed));
     }
+  }
+
+  private commitRangeEntry(entry: string): void {
+    if (!entry) {
+      if (this.range()) {
+        this.applyRange(null);
+      }
+      return;
+    }
+    const parts = entry.split(RANGE_SEPARATOR);
+    if (parts.length !== 2) {
+      return;
+    }
+    const [first, second] = parts.map(part => this.parseEntry(part.trim()));
+    if (!first || !second || this.isUnavailable(first) || this.isUnavailable(second)) {
+      return;
+    }
+    const next = this.orderRange(this.startOfDay(first), this.startOfDay(second));
+    const current = this.range();
+    if (
+      !current ||
+      !this.isSameDay(next.start, current.start) ||
+      !this.isSameDay(next.end, current.end)
+    ) {
+      this.applyRange(next);
+    }
+  }
+
+  private parseEntry(entry: string): Date | null {
+    return parseDateInput(entry, {
+      locale: this.effectiveLocale(),
+      monthNames: this.i18n.messages().datePicker.months,
+    });
+  }
+
+  private applyRange(range: DatePickerDateRange | null): void {
+    this.draft.set(null);
+    this.range.set(range);
+    if (range) {
+      this.viewYear.set(range.start.getFullYear());
+      this.viewMonth.set(range.start.getMonth());
+    }
+    this.onChange(range);
+    this.onTouched();
+    this.rangeChanged.emit(range);
   }
 
   private applyValue(date: Date | null): void {
@@ -587,15 +738,7 @@ export class DatePickerComponent
         if (!current || this.isUnavailable(current)) {
           return;
         }
-        this.selectDay({
-          date: current,
-          day: current.getDate(),
-          isCurrentMonth: current.getMonth() === this.viewMonth(),
-          isToday: false,
-          isSelected: false,
-          isDisabled: false,
-          isFocused: false,
-        });
+        this.pick(this.startOfDay(current));
         return;
       }
       case 'Escape':
@@ -609,6 +752,7 @@ export class DatePickerComponent
 
     if (next) {
       event.preventDefault();
+      this.hoveredDate.set(null);
       this.focusedDate.set(next);
       this.viewYear.set(next.getFullYear());
       this.viewMonth.set(next.getMonth());
@@ -623,6 +767,16 @@ export class DatePickerComponent
   }
 
   // Internal helpers
+  private formatDate(date: Date): string {
+    if (this.bundleCalendarApplies() && !this.intlLocalizesEffectiveLocale()) {
+      const months = this.i18n.messages().datePicker.months;
+      return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+    }
+    return new Intl.DateTimeFormat(this.effectiveLocale(), this.formatOptions()).format(
+      date,
+    );
+  }
+
   private formatOptions(): Intl.DateTimeFormatOptions {
     switch (this.format()) {
       case 'short':
@@ -644,6 +798,22 @@ export class DatePickerComponent
     }
     const parsed = new Date(val);
     return isNaN(parsed.getTime()) ? null : this.startOfDay(parsed);
+  }
+
+  private isDateRange(
+    val: DatePickerValue | DatePickerDateRange,
+  ): val is DatePickerDateRange {
+    return val !== null && typeof val === 'object' && !(val instanceof Date);
+  }
+
+  private toRange(range: DatePickerDateRange): DatePickerDateRange | null {
+    const start = this.toDate(range.start);
+    const end = this.toDate(range.end);
+    return start && end ? this.orderRange(start, end) : null;
+  }
+
+  private orderRange(a: Date, b: Date): DatePickerDateRange {
+    return a <= b ? { start: a, end: b } : { start: b, end: a };
   }
 
   private startOfDay(date: Date): Date {

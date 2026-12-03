@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.97.0] - 2026-12-03
+
+### Added
+
+- Add a `mode` input to the date picker whose `range` setting picks a start and end date in one calendar.
+- Add a `range` model and a `rangeChanged` output to the date picker for the selected range.
+
 ## [5.96.0] - 2026-12-03
 
 ### Added
@@ -2275,6 +2282,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.97.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.96.0...ui-v5.97.0
 [5.96.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.95.0...ui-v5.96.0
 [5.95.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.94.0...ui-v5.95.0
 [5.94.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.93.1...ui-v5.94.0

@@ -89,6 +89,12 @@ const messages: EagamiMessages = {
     nextMonth: 'Nächster Monat',
     nextYear: 'Nächstes Jahr',
     today: 'Heute',
+    rangePlaceholder: 'Zeitraum auswählen…',
+    rangeDialogLabel: 'Zeitraum wählen',
+    clearRange: 'Zeitraum löschen',
+    rangeStartDay: day => `${day}, Startdatum`,
+    rangeEndDay: day => `${day}, Enddatum`,
+    chooseEndDate: 'Enddatum wählen',
     weekdaysShort: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
     months: [
       'Januar',

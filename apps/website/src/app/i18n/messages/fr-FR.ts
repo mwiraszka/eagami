@@ -2492,12 +2492,18 @@ export const frFR: WebMessages = {
             optional:
               'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
             size: 'Taille visuelle du champ du sélecteur de date.',
+            mode: 'Choisit une seule date, ou une date de début et une date de fin en mode range, où seules les deux extrémités doivent être des jours disponibles.',
+            range:
+              'Dates de début et de fin sélectionnées en mode range, liables en deux sens via [(range)].',
             value: 'Date sélectionnée actuelle, liable en deux sens via [(value)].',
             weekStartsOn:
               'Premier jour de la semaine dans la grille du calendrier (0 pour dimanche, 1 pour lundi).',
             changed:
               'Émis lorsque la date sélectionnée change, y compris lors d’un effacement.',
-            clear: 'Efface la date sélectionnée et émet changed avec null.',
+            rangeChanged:
+              'Émis en mode range lorsque la période sélectionnée change, y compris lors d’un effacement.',
+            clear:
+              'Efface la date ou la période sélectionnée et émet changed ou rangeChanged avec null.',
             close: 'Ferme la popover du calendrier.',
             focus: 'Place le focus clavier sur le champ de date.',
             onPopoverCloseRequested:

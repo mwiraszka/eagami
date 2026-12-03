@@ -177,6 +177,12 @@ export interface EagamiMessages {
     nextMonth: string;
     nextYear: string;
     today: string;
+    rangePlaceholder: string;
+    rangeDialogLabel: string;
+    clearRange: string;
+    rangeStartDay: (day: number) => string;
+    rangeEndDay: (day: number) => string;
+    chooseEndDate: string;
     /** Abbreviated weekday names, Sunday first (index 0), for the calendar
      *  header. Bundled so the calendar localizes even when the runtime's
      *  `Intl` lacks this locale's date data. */

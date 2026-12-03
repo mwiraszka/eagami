@@ -2437,12 +2437,18 @@ export const is: WebMessages = {
             optional:
               'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
             size: 'Sjónræn stærð dagsetningarveljureitsins.',
+            mode: 'Velur eina dagsetningu, eða upphafs- og lokadagsetningu í range-ham, þar sem aðeins endarnir tveir þurfa að vera lausir dagar.',
+            range:
+              'Valdar upphafs- og lokadagsetningar í range-ham, tvíátta bindanlegar með [(range)].',
             value: 'Núverandi valda dagsetning, tvíátta bindanleg með [(value)].',
             weekStartsOn:
               'Fyrsti dagur vikunnar í dagatalsrúðunetinu (0 fyrir sunnudag, 1 fyrir mánudag).',
             changed:
               'Kviknar þegar valda dagsetningin breytist, þar á meðal þegar hreinsuð.',
-            clear: 'Hreinsar völdu dagsetninguna og sendir changed með null.',
+            rangeChanged:
+              'Kviknar í range-ham þegar valda tímabilið breytist, þar á meðal þegar það er hreinsað.',
+            clear:
+              'Hreinsar völdu dagsetninguna eða tímabilið og sendir changed eða rangeChanged með null.',
             close: 'Lokar dagatalssprettiglugganum.',
             focus: 'Færir lyklaborðsfókus á dagsetningarreitinn.',
             onPopoverCloseRequested:

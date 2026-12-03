@@ -1,7 +1,11 @@
 import { Component } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DatePickerComponent } from './date-picker.component';
+import {
+  DatePickerComponent,
+  type DatePickerControlValue,
+  type DatePickerDateRange,
+} from './date-picker.component';
 
 describe('DatePickerComponent', () => {
   let fixture: ComponentFixture<DatePickerComponent>;
@@ -291,7 +295,7 @@ describe('DatePickerComponent', () => {
     });
 
     it('notifies the bound control and emits null when cleared', () => {
-      const onChange = vi.fn<(value: Date | null) => void>();
+      const onChange = vi.fn<(value: DatePickerControlValue) => void>();
       const changed = vi.fn<(value: Date | null) => void>();
       component.registerOnChange(onChange);
       component.changed.subscribe(changed);
@@ -599,7 +603,7 @@ describe('DatePickerComponent', () => {
     });
 
     it('notifies the bound control and emits changed', () => {
-      const onChange = vi.fn<(value: Date | null) => void>();
+      const onChange = vi.fn<(value: DatePickerControlValue) => void>();
       const changed = vi.fn<(value: Date | null) => void>();
       component.registerOnChange(onChange);
       component.changed.subscribe(changed);
@@ -770,6 +774,257 @@ describe('DatePickerComponent', () => {
     });
   });
 
+  describe('Range mode', () => {
+    beforeEach(() => {
+      fixture.componentRef.setInput('mode', 'range');
+      fixture.detectChanges();
+    });
+
+    function openOnApril2026(): void {
+      getCalendarButton().click();
+      fixture.detectChanges();
+      component.viewYear.set(2026);
+      component.viewMonth.set(3);
+      fixture.detectChanges();
+    }
+
+    function pickDays(...days: number[]): void {
+      for (const day of days) {
+        findDayCell(day).click();
+        fixture.detectChanges();
+      }
+    }
+
+    function pressInCalendar(key: string): void {
+      getPopover()!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+    }
+
+    const april10to14: DatePickerDateRange = {
+      start: new Date(2026, 3, 10),
+      end: new Date(2026, 3, 14),
+    };
+
+    it('names the calendar for picking a range', () => {
+      expect(getCalendarButton().getAttribute('aria-label')).toBe('Choose date range');
+    });
+
+    it('keeps the calendar open after the first pick', () => {
+      openOnApril2026();
+
+      pickDays(10);
+
+      expect(getPopover()).toBeTruthy();
+      expect(component.range()).toBeNull();
+    });
+
+    it('selects the range on the second pick and closes', () => {
+      openOnApril2026();
+
+      pickDays(10, 14);
+
+      expect(component.range()).toEqual(april10to14);
+      expect(getPopover()).toBeNull();
+    });
+
+    it('orders a range picked end first', () => {
+      openOnApril2026();
+
+      pickDays(14, 10);
+
+      expect(component.range()).toEqual(april10to14);
+    });
+
+    it('selects a one-day range when the same day is picked twice', () => {
+      openOnApril2026();
+
+      pickDays(10, 10);
+
+      expect(component.range()).toEqual({
+        start: new Date(2026, 3, 10),
+        end: new Date(2026, 3, 10),
+      });
+    });
+
+    it('emits rangeChanged and leaves value and changed untouched', () => {
+      const rangeChanged = vi.fn<(range: DatePickerDateRange | null) => void>();
+      const changed = vi.fn<(value: Date | null) => void>();
+      component.rangeChanged.subscribe(rangeChanged);
+      component.changed.subscribe(changed);
+      openOnApril2026();
+
+      pickDays(10, 14);
+
+      expect(rangeChanged).toHaveBeenCalledExactlyOnceWith(april10to14);
+      expect(changed).not.toHaveBeenCalled();
+      expect(component.value()).toBeNull();
+    });
+
+    it('reports the range to the bound control', () => {
+      const onChange = vi.fn<(value: DatePickerControlValue) => void>();
+      component.registerOnChange(onChange);
+      openOnApril2026();
+
+      pickDays(10, 14);
+
+      expect(onChange).toHaveBeenCalledExactlyOnceWith(april10to14);
+    });
+
+    it('ignores an unavailable end and stays open', () => {
+      fixture.componentRef.setInput('maxDate', new Date(2026, 3, 12));
+      openOnApril2026();
+
+      pickDays(10, 20);
+
+      expect(component.range()).toBeNull();
+      expect(getPopover()).toBeTruthy();
+    });
+
+    it('allows disabled days between the two ends', () => {
+      fixture.componentRef.setInput('disabledDates', [new Date(2026, 3, 12)]);
+      openOnApril2026();
+
+      pickDays(10, 14);
+
+      expect(component.range()).toEqual(april10to14);
+    });
+
+    it('marks the ends as selected and the days between as in range', () => {
+      component.writeValue(april10to14);
+      openOnApril2026();
+
+      expect(findDayCell(10).classList).toContain('ea-date-picker__day--selected');
+      expect(findDayCell(14).classList).toContain('ea-date-picker__day--selected');
+      expect(findDayCell(12).classList).toContain('ea-date-picker__day--in-range');
+      expect(findDayCell(12).parentElement!.getAttribute('aria-selected')).toBe('true');
+      expect(findDayCell(15).parentElement!.getAttribute('aria-selected')).toBe('false');
+    });
+
+    it('labels the start and end days of the range', () => {
+      component.writeValue(april10to14);
+      openOnApril2026();
+
+      expect(findDayCell(10).getAttribute('aria-label')).toBe('10, start date');
+      expect(findDayCell(14).getAttribute('aria-label')).toBe('14, end date');
+      expect(findDayCell(12).getAttribute('aria-label')).toBeNull();
+    });
+
+    it('previews the range up to the hovered day', () => {
+      openOnApril2026();
+      pickDays(10);
+
+      findDayCell(13).dispatchEvent(new MouseEvent('mouseenter'));
+      fixture.detectChanges();
+
+      expect(findDayCell(12).classList).toContain('ea-date-picker__day--in-range');
+      expect(findDayCell(13).classList).toContain('ea-date-picker__day--selected');
+    });
+
+    it('announces that an end date is needed after the first pick', () => {
+      openOnApril2026();
+
+      pickDays(10);
+
+      const status = getPopover()!.querySelector('[role="status"]')!;
+      expect(status.textContent!.trim()).toBe('Choose an end date');
+    });
+
+    it('drops a picked start when the calendar closes', () => {
+      openOnApril2026();
+      pickDays(10);
+
+      pressInCalendar('Escape');
+      openOnApril2026();
+
+      expect(findDayCell(10).classList).not.toContain('ea-date-picker__day--selected');
+      expect(getPopover()!.querySelector('[role="status"]')!.textContent!.trim()).toBe(
+        '',
+      );
+    });
+
+    it('selects a range from the keyboard', () => {
+      openOnApril2026();
+      component.focusedDate.set(new Date(2026, 3, 10));
+      fixture.detectChanges();
+
+      pressInCalendar('Enter');
+      pressInCalendar('ArrowDown');
+      pressInCalendar('Enter');
+
+      expect(component.range()).toEqual({
+        start: new Date(2026, 3, 10),
+        end: new Date(2026, 3, 17),
+      });
+    });
+
+    function formatted(range: DatePickerDateRange): string {
+      const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
+      return `${format.format(range.start)} – ${format.format(range.end)}`;
+    }
+
+    it('shows the range as two dates joined by an en dash', () => {
+      fixture.componentRef.setInput('locale', 'en-US');
+      component.writeValue(april10to14);
+      fixture.detectChanges();
+
+      expect(getInput().value).toBe(formatted(april10to14));
+    });
+
+    it('reads a typed range joined by an en dash', () => {
+      type('2026-04-10 – 2026-04-14');
+
+      commit();
+
+      expect(component.range()).toEqual(april10to14);
+    });
+
+    it('reads a typed range joined by a spaced hyphen', () => {
+      type('2026-04-14 - 2026-04-10');
+
+      commit();
+
+      expect(component.range()).toEqual(april10to14);
+    });
+
+    it('keeps the current range when a typed end is unavailable', () => {
+      fixture.componentRef.setInput('locale', 'en-US');
+      fixture.componentRef.setInput('maxDate', new Date(2026, 3, 20));
+      component.writeValue(april10to14);
+      fixture.detectChanges();
+      type('2026-04-10 – 2026-04-25');
+
+      commit();
+
+      expect(component.range()).toEqual(april10to14);
+      expect(getInput().value).toBe(formatted(april10to14));
+    });
+
+    it('clears the range with the clear button', () => {
+      const rangeChanged = vi.fn<(range: DatePickerDateRange | null) => void>();
+      component.rangeChanged.subscribe(rangeChanged);
+      component.writeValue(april10to14);
+      fixture.detectChanges();
+      const clearBtn = fixture.nativeElement.querySelector(
+        '.ea-date-picker__clear',
+      ) as HTMLButtonElement;
+
+      clearBtn.click();
+      fixture.detectChanges();
+
+      expect(clearBtn.getAttribute('aria-label')).toBe('Clear date range');
+      expect(component.range()).toBeNull();
+      expect(rangeChanged).toHaveBeenCalledExactlyOnceWith(null);
+    });
+
+    it('ignores a single date written by the form', () => {
+      component.writeValue(new Date(2026, 3, 10));
+      fixture.detectChanges();
+
+      expect(component.range()).toBeNull();
+      expect(getInput().value).toBe('');
+    });
+  });
+
   describe('CVA', () => {
     it('writes a Date via writeValue', () => {
       component.writeValue(new Date(2026, 5, 20));
@@ -813,17 +1068,18 @@ describe('DatePickerComponent', () => {
     });
 
     it('calls onChange on selection', () => {
-      const onChange = vi.fn<(value: Date | null) => void>();
+      const onChange = vi.fn<(value: DatePickerControlValue) => void>();
       component.registerOnChange(onChange);
+      getCalendarButton().click();
+      fixture.detectChanges();
       component.viewYear.set(2026);
       component.viewMonth.set(3);
-      getCalendarButton().click();
       fixture.detectChanges();
 
       findDayCell(15).click();
 
       expect(onChange).toHaveBeenCalledTimes(1);
-      expect(onChange.mock.calls[0][0]!.getDate()).toBe(15);
+      expect(onChange).toHaveBeenCalledWith(new Date(2026, 3, 15));
     });
 
     it('disables via setDisabledState', () => {

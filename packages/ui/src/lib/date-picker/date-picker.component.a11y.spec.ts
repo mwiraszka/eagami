@@ -4,7 +4,11 @@ import { Component } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { revealPopoverSurfaces } from '../../test-setup';
-import { DatePickerComponent } from './date-picker.component';
+import {
+  DatePickerComponent,
+  type DatePickerDateRange,
+  type DatePickerMode,
+} from './date-picker.component';
 
 @Component({
   imports: [DatePickerComponent],
@@ -14,10 +18,14 @@ import { DatePickerComponent } from './date-picker.component';
       [aria-label]="ariaLabel"
       [hint]="hint"
       [errorMsg]="errorMsg"
-      [disabled]="disabled" />
+      [disabled]="disabled"
+      [mode]="mode"
+      [(range)]="range" />
   `,
 })
 class HostComponent {
+  mode: DatePickerMode = 'single';
+  range: DatePickerDateRange | null = null;
   label: string | undefined = 'Start date';
   ariaLabel: string | undefined = undefined;
   hint: string | undefined = undefined;
@@ -118,6 +126,17 @@ describe('DatePickerComponent a11y', () => {
 
   it('has no detectable violations with the calendar open', async () => {
     const el = await render();
+
+    const results = await axe(openCalendar(el));
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with a range open in the calendar', async () => {
+    const el = await render(host => {
+      host.mode = 'range';
+      host.range = { start: new Date(2026, 3, 10), end: new Date(2026, 3, 14) };
+    });
 
     const results = await axe(openCalendar(el));
 

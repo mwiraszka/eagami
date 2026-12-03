@@ -259,6 +259,14 @@
       color: var(--color-brand-secondary-text);
     }
 
+    &--in-range {
+      background-color: var(--color-brand-subtle);
+
+      @media (forced-colors: active) {
+        border: var(--border-width-thin) solid Highlight;
+      }
+    }
+
     &--focused:not(.ea-date-picker__day--selected) {
       background-color: var(--color-state-active);
     }
@@ -287,6 +295,10 @@
         background-color: transparent;
       }
     }
+  }
+
+  &__status {
+    @include ea.visually-hidden;
   }
 
   &__footer {

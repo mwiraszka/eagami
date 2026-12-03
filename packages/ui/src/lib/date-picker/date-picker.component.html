@@ -19,7 +19,7 @@
         type="button"
         class="ea-date-picker__calendar-button"
         [disabled]="isDisabled() || readonly()"
-        [attr.aria-label]="i18n.messages().datePicker.dialogLabel"
+        [attr.aria-label]="dialogLabel()"
         [attr.aria-haspopup]="'dialog'"
         [attr.aria-expanded]="isOpen()"
         [attr.aria-controls]="isOpen() ? dialogId() : null"
@@ -48,11 +48,11 @@
         (keydown)="handleInputKeydown($event)"
         (focus)="onInputFocus()"
         (blur)="onInputBlur()" />
-      @if (value() && !isDisabled() && !readonly()) {
+      @if (hasValue() && !isDisabled() && !readonly()) {
         <button
           type="button"
           class="ea-date-picker__clear"
-          [attr.aria-label]="i18n.messages().datePicker.clear"
+          [attr.aria-label]="clearLabel()"
           (click)="clear($event)">
           <ea-icon-x
             class="ea-date-picker__clear-icon"
@@ -67,7 +67,7 @@
       placement="bottom-start"
       role="dialog"
       [surfaceId]="dialogId()"
-      [aria-label]="i18n.messages().datePicker.dialogLabel"
+      [aria-label]="dialogLabel()"
       [trapFocus]="true"
       [closeOnEscape]="false"
       scrollBehavior="close"
@@ -128,7 +128,8 @@
 
         <div
           class="ea-date-picker__grid"
-          role="grid">
+          role="grid"
+          (mouseleave)="onGridLeave()">
           <div
             class="ea-date-picker__weekday-row"
             role="row">
@@ -148,19 +149,22 @@
                 <div
                   class="ea-date-picker__cell"
                   role="gridcell"
-                  [attr.aria-selected]="day.isSelected">
+                  [attr.aria-selected]="day.isSelected || day.isInRange">
                   <button
                     type="button"
                     class="ea-date-picker__day"
                     [class.ea-date-picker__day--outside]="!day.isCurrentMonth"
                     [class.ea-date-picker__day--today]="day.isToday"
                     [class.ea-date-picker__day--selected]="day.isSelected"
+                    [class.ea-date-picker__day--in-range]="day.isInRange"
                     [class.ea-date-picker__day--focused]="day.isFocused"
                     [class.ea-date-picker__day--disabled]="day.isDisabled"
+                    [attr.aria-label]="rangeDayLabel(day)"
                     [attr.aria-disabled]="day.isDisabled || null"
                     [attr.aria-current]="day.isToday ? 'date' : null"
                     [attr.tabindex]="day.isFocused ? 0 : -1"
-                    (click)="selectDay(day)">
+                    (click)="selectDay(day)"
+                    (mouseenter)="onDayHover(day)">
                     {{ day.day }}
                   </button>
                 </div>
@@ -168,6 +172,14 @@
             </div>
           }
         </div>
+
+        @if (isRange()) {
+          <span
+            class="ea-date-picker__status"
+            role="status">
+            {{ rangeAnchor() ? i18n.messages().datePicker.chooseEndDate : '' }}
+          </span>
+        }
 
         <div class="ea-date-picker__footer">
           <button

@@ -1939,6 +1939,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'mode',
+        type: 'DatePickerMode',
+        default: "'single'",
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'optional',
         type: 'boolean',
         default: 'false',
@@ -1951,6 +1958,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         default: 'undefined',
         required: false,
         twoWay: false,
+      },
+      {
+        name: 'range',
+        type: 'DatePickerDateRange | null',
+        default: 'null',
+        required: false,
+        twoWay: true,
       },
       {
         name: 'readonly',
@@ -1999,6 +2013,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       {
         name: 'changed',
         type: 'Date | null',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'rangeChanged',
+        type: 'DatePickerDateRange | null',
         default: '',
         required: false,
         twoWay: false,

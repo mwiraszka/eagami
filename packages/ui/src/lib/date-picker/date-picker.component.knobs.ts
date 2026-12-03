@@ -10,6 +10,10 @@ import type { ComponentKnobs } from '../../playground-knobs.types';
  */
 export const DATE_PICKER_KNOBS: ComponentKnobs = {
   argTypes: {
+    mode: {
+      control: 'select',
+      options: ['single', 'range'],
+    },
     size: {
       control: 'select',
       options: ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'],
@@ -36,11 +40,13 @@ export const DATE_PICKER_KNOBS: ComponentKnobs = {
     disableSundays: { control: 'boolean', demoOnly: true },
     disabledDates: { control: 'text', demoOnly: true },
     changed: { action: 'changed' },
+    rangeChanged: { action: 'rangeChanged' },
     triggerError: { control: 'boolean', demoOnly: true },
   },
   args: {
     label: 'Appointment date',
     placeholder: 'mm/dd/yy',
+    mode: 'single',
     size: 'md',
     format: 'medium',
     disabled: false,

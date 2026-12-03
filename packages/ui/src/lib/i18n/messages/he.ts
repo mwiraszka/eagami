@@ -88,6 +88,12 @@ const messages: EagamiMessages = {
     nextMonth: 'חודש הבא',
     nextYear: 'שנה הבאה',
     today: 'היום',
+    rangePlaceholder: 'בחר טווח תאריכים…',
+    rangeDialogLabel: 'בחירת טווח תאריכים',
+    clearRange: 'ניקוי טווח תאריכים',
+    rangeStartDay: day => `${day}, תאריך התחלה`,
+    rangeEndDay: day => `${day}, תאריך סיום`,
+    chooseEndDate: 'בחר תאריך סיום',
     weekdaysShort: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'],
     months: [
       'ינואר',
