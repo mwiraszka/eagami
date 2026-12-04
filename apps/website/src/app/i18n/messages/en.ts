@@ -1155,6 +1155,16 @@ export const en: WebMessages = {
           buyPrice: 'Buy price',
           price: 'Price',
         },
+        waterfallChart: {
+          steps: 'Steps',
+          step: 'Step',
+          value: 'Value',
+          total: 'Total',
+          referenceLines: 'Reference lines',
+          target: 'Target',
+          opening: 'Opening',
+          closing: 'Closing',
+        },
         lineChart: {
           visitors: 'Visitors',
           signUps: 'Sign-ups',
@@ -1229,6 +1239,16 @@ export const en: WebMessages = {
             animationDuration: 'Animation duration',
             height: 'Height',
             hollow: 'Hollow rising candles',
+            showGrid: 'Show grid',
+            xLabelOrientation: 'X-axis label orientation',
+          },
+          'waterfall-chart': {
+            size: 'Size',
+            animation: 'Animation',
+            animationDuration: 'Animation duration',
+            height: 'Height',
+            showValues: 'Show values',
+            showConnectors: 'Show connectors',
             showGrid: 'Show grid',
             xLabelOrientation: 'X-axis label orientation',
           },
@@ -1595,6 +1615,32 @@ export const en: WebMessages = {
             candleClick: 'Fires when a candle is clicked, or chosen with Enter or Space.',
             activeCandleChange:
               'Fires when the highlighted candle changes by pointer or keyboard, with null once cleared.',
+          },
+          'waterfall-chart': {
+            data: 'The steps to draw, in order, each with a label and the rise or fall it makes in the running total; a total step stands on the baseline with the running total so far, or resets it to its own value, such as an opening balance. A change missing a value leaves a gap.',
+            risingColor: 'Any CSS color for rises; the success color by default.',
+            fallingColor: 'Any CSS color for falls; the error color by default.',
+            totalColor:
+              'Any CSS color for totals; the first chart palette color by default.',
+            showGrid: 'Draws gridlines at each value-axis tick.',
+            showValues:
+              'Prints each change, signed, and each total beyond the end of its bar.',
+            showConnectors:
+              'Joins each bar to the next at the running total between them.',
+            xLabelOrientation:
+              'How the step labels are set: level, at 45 degrees, at 90 degrees, or auto, which turns them 45 then 90 degrees as they crowd.',
+            referenceLines:
+              'Dashed rules across the plot at set values, such as a target or an average, each with an optional label and color; the value axis widens to take them in.',
+            height: 'Height of the plot in pixels; the width fills the container.',
+            size: 'Visual size of the axis and tooltip text.',
+            animation:
+              'Entrance animation, replayed whenever the data changes: grow each bar out of the level it starts from, cascade one step after another, fade in, or none.',
+            animationDuration: 'Length of the entrance animation in milliseconds.',
+            formatValue:
+              'Formats values on the axis, tooltip, and data table; grouped for the active locale by default.',
+            stepClick: 'Fires when a bar is clicked, or chosen with Enter or Space.',
+            activeStepChange:
+              'Fires when the highlighted bar changes by pointer or keyboard, with null once cleared.',
           },
           'line-chart': {
             labels:

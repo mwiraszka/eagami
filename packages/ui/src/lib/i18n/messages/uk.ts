@@ -36,6 +36,7 @@ const messages: EagamiMessages = {
     barChart: 'Стовпчикова діаграма',
     pieChart: 'Кругова діаграма',
     candlestickChart: 'Свічковий графік',
+    waterfallChart: 'Каскадна діаграма',
     category: 'Категорія',
     value: 'Значення',
     share: 'Частка',
@@ -45,10 +46,15 @@ const messages: EagamiMessages = {
     high: 'Максимум',
     low: 'Мінімум',
     close: 'Закриття',
+    change: 'Зміна',
+    runningTotal: 'Наростаючий підсумок',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: відкриття ${open}, максимум ${high}, мінімум ${low}, закриття ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}: зміна ${change}, наростаючий підсумок ${runningTotal}`,
+    stepTotal: (label, total) => `${label}: разом ${total}`,
     total: 'Разом',
     trend: 'Динаміка',
     trendSummary: (first, last, low, high) =>

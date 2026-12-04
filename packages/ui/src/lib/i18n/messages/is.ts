@@ -36,6 +36,7 @@ const messages: EagamiMessages = {
     barChart: 'Súlurit',
     pieChart: 'Kökurit',
     candlestickChart: 'Kertarit',
+    waterfallChart: 'Fossarit',
     category: 'Flokkur',
     value: 'Gildi',
     share: 'Hlutfall',
@@ -45,10 +46,15 @@ const messages: EagamiMessages = {
     high: 'Hæst',
     low: 'Lægst',
     close: 'Lokun',
+    change: 'Breyting',
+    runningTotal: 'Uppsöfnuð samtala',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: opnun ${open}, hæst ${high}, lægst ${low}, lokun ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}: breyting ${change}, uppsöfnuð samtala ${runningTotal}`,
+    stepTotal: (label, total) => `${label}: samtals ${total}`,
     total: 'Samtals',
     trend: 'Þróun',
     trendSummary: (first, last, low, high) =>

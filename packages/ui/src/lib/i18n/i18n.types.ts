@@ -112,6 +112,7 @@ export interface EagamiMessages {
     barChart: string;
     pieChart: string;
     candlestickChart: string;
+    waterfallChart: string;
     /** Header of the data table's label column. */
     category: string;
     value: string;
@@ -125,6 +126,9 @@ export interface EagamiMessages {
     high: string;
     low: string;
     close: string;
+    /** Headers of a waterfall chart's change and running total columns. */
+    change: string;
+    runningTotal: string;
     /** Announces the highlighted point of a line or bar chart. */
     point: (series: string, label: string, value: string) => string;
     /** Announces the highlighted slice of a pie chart. */
@@ -137,6 +141,10 @@ export interface EagamiMessages {
       low: string,
       close: string,
     ) => string;
+    /** Announces the highlighted change of a waterfall chart. */
+    step: (label: string, change: string, runningTotal: string) => string;
+    /** Announces the highlighted total of a waterfall chart. */
+    stepTotal: (label: string, total: string) => string;
     /** Caption beneath the total in a donut's hole. */
     total: string;
     /** Default accessible name of a sparkline. */

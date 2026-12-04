@@ -36,6 +36,7 @@ const messages: EagamiMessages = {
     barChart: 'Ραβδόγραμμα',
     pieChart: 'Κυκλικό διάγραμμα',
     candlestickChart: 'Διάγραμμα κεριών',
+    waterfallChart: 'Διάγραμμα καταρράκτη',
     category: 'Κατηγορία',
     value: 'Τιμή',
     share: 'Μερίδιο',
@@ -45,10 +46,15 @@ const messages: EagamiMessages = {
     high: 'Υψηλό',
     low: 'Χαμηλό',
     close: 'Κλείσιμο',
+    change: 'Μεταβολή',
+    runningTotal: 'Τρέχον σύνολο',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: άνοιγμα ${open}, υψηλό ${high}, χαμηλό ${low}, κλείσιμο ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}: μεταβολή ${change}, τρέχον σύνολο ${runningTotal}`,
+    stepTotal: (label, total) => `${label}: σύνολο ${total}`,
     total: 'Σύνολο',
     trend: 'Τάση',
     trendSummary: (first, last, low, high) =>

@@ -1,0 +1,213 @@
+<div
+  class="ea-waterfall-chart"
+  [class]="hostClasses()"
+  [style.--ea-chart-duration]="animationDuration() + 'ms'"
+  [style.--ea-waterfall-chart-rising-color]="risingColor() || null"
+  [style.--ea-waterfall-chart-falling-color]="fallingColor() || null"
+  [style.--ea-waterfall-chart-total-color]="totalColor() || null">
+  @if (hasData()) {
+    <div
+      class="ea-waterfall-chart__plot"
+      role="group"
+      tabindex="0"
+      [attr.aria-roledescription]="i18n.messages().chart.roleDescription"
+      [attr.aria-label]="label()"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)">
+      @for (pass of renderPass(); track pass) {
+        <svg
+          class="ea-waterfall-chart__svg"
+          aria-hidden="true"
+          [attr.width]="layout().width"
+          [attr.height]="layout().height"
+          [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
+          (pointermove)="onPointerMove($event)"
+          (pointerdown)="onPointerMove($event)"
+          (pointerleave)="onPointerLeave()"
+          (click)="onClick()">
+          <rect
+            class="ea-waterfall-chart__hit"
+            [attr.x]="layout().left"
+            [attr.y]="layout().top"
+            [attr.width]="layout().plotWidth"
+            [attr.height]="layout().plotHeight" />
+          @for (tick of layout().ticks; track tick.value) {
+            @if (showGrid()) {
+              <line
+                class="ea-waterfall-chart__grid"
+                [attr.x1]="layout().left"
+                [attr.x2]="layout().left + layout().plotWidth"
+                [attr.y1]="tick.pos"
+                [attr.y2]="tick.pos" />
+            }
+            <text
+              class="ea-waterfall-chart__axis"
+              text-anchor="end"
+              dominant-baseline="middle"
+              [attr.x]="layout().left - layout().axisPx / 2"
+              [attr.y]="tick.pos">
+              {{ tick.text }}
+            </text>
+          }
+          @for (category of layout().categories; track category.index) {
+            <line
+              class="ea-waterfall-chart__x-tick"
+              [attr.x1]="category.pos"
+              [attr.x2]="category.pos"
+              [attr.y1]="layout().axisY"
+              [attr.y2]="layout().tickEndY" />
+            <text
+              class="ea-waterfall-chart__axis"
+              [attr.text-anchor]="layout().labelAngle ? 'end' : 'middle'"
+              [attr.dominant-baseline]="layout().labelAngle ? 'central' : null"
+              [attr.transform]="
+                layout().labelAngle
+                  ? 'rotate(' +
+                    -layout().labelAngle +
+                    ' ' +
+                    category.pos +
+                    ' ' +
+                    layout().labelY +
+                    ')'
+                  : null
+              "
+              [attr.x]="category.pos"
+              [attr.y]="layout().labelY">
+              {{ category.text }}
+            </text>
+          }
+          @if (showConnectors()) {
+            @for (connector of layout().connectors; track connector.index) {
+              <line
+                class="ea-waterfall-chart__connector"
+                [attr.x1]="connector.x1"
+                [attr.x2]="connector.x2"
+                [attr.y1]="connector.y"
+                [attr.y2]="connector.y" />
+            }
+          }
+          @for (bar of layout().bars; track bar.index) {
+            <rect
+              class="ea-waterfall-chart__bar"
+              [class.ea-waterfall-chart__bar--rise]="bar.tone === 'rise'"
+              [class.ea-waterfall-chart__bar--fall]="bar.tone === 'fall'"
+              [class.ea-waterfall-chart__bar--total]="bar.tone === 'total'"
+              [class.ea-waterfall-chart__bar--dimmed]="isDimmed(bar)"
+              [style.--ea-chart-delay]="bar.delay + 'ms'"
+              [style.--ea-waterfall-chart-origin]="bar.origin + 'px'"
+              [attr.x]="bar.x"
+              [attr.y]="bar.y"
+              [attr.width]="bar.width"
+              [attr.height]="bar.height" />
+          }
+          <line
+            class="ea-waterfall-chart__baseline"
+            [attr.x1]="layout().left"
+            [attr.x2]="layout().left + layout().plotWidth"
+            [attr.y1]="layout().baseline"
+            [attr.y2]="layout().baseline" />
+          @for (line of layout().referenceLines; track line.key) {
+            <g
+              class="ea-waterfall-chart__reference"
+              [style.--ea-chart-reference-color]="line.color">
+              <line
+                class="ea-waterfall-chart__reference-line"
+                [attr.x1]="layout().left"
+                [attr.x2]="layout().left + layout().plotWidth"
+                [attr.y1]="line.pos"
+                [attr.y2]="line.pos" />
+              @if (line.label) {
+                <text
+                  class="ea-waterfall-chart__reference-label"
+                  text-anchor="end"
+                  [attr.x]="line.labelX"
+                  [attr.y]="line.labelY">
+                  {{ line.label }}
+                </text>
+              }
+            </g>
+          }
+          @for (valueLabel of layout().valueLabels; track valueLabel.index) {
+            <text
+              class="ea-waterfall-chart__value"
+              text-anchor="middle"
+              [attr.x]="valueLabel.x"
+              [attr.y]="valueLabel.y">
+              {{ valueLabel.text }}
+            </text>
+          }
+          @for (tip of tooltips(); track tip.key) {
+            <rect
+              class="ea-waterfall-chart__anchor"
+              width="2"
+              height="2"
+              [attr.x]="tip.x - 1"
+              [attr.y]="tip.y - 1"
+              [eaTooltip]="tooltipContent"
+              [tooltipOpen]="true"
+              [maxWidth]="undefined" />
+          }
+        </svg>
+      }
+      <ng-template #tooltipContent>
+        @if (tooltip(); as tip) {
+          <div class="ea-waterfall-chart__tooltip">
+            <span class="ea-waterfall-chart__tooltip-title">{{ tip.title }}</span>
+            @for (row of tip.rows; track $index) {
+              <span class="ea-waterfall-chart__tooltip-row">
+                <span class="ea-waterfall-chart__tooltip-name">{{ row.name }}</span>
+                <span class="ea-waterfall-chart__tooltip-value">{{ row.value }}</span>
+              </span>
+            }
+          </div>
+        }
+      </ng-template>
+      <!-- Hidden through a block, since a table ignores the 1px size and keeps its full height -->
+      <div class="ea-waterfall-chart__table">
+        <table>
+          <caption>
+            {{ label() }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.messages().chart.category }}</th>
+              <th scope="col">{{ i18n.messages().chart.change }}</th>
+              <th scope="col">{{ i18n.messages().chart.runningTotal }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (step of data(); track $index; let i = $index) {
+              <tr>
+                <th scope="row">{{ step.label }}</th>
+                @for (cell of tableCells(i); track $index) {
+                  <td>{{ cell }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (references().length) {
+          <ul>
+            @for (line of references(); track $index) {
+              <li>{{ referenceText(line) }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+    <div
+      class="ea-waterfall-chart__live"
+      aria-live="polite">
+      {{ announcement() }}
+    </div>
+  } @else {
+    <div
+      class="ea-waterfall-chart__empty"
+      role="img"
+      [attr.aria-label]="label()"
+      [style.height.px]="height()">
+      {{ i18n.messages().chart.noData }}
+    </div>
+  }
+</div>

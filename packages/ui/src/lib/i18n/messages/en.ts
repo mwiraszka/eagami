@@ -35,6 +35,7 @@ const messages: EagamiMessages = {
     barChart: 'Bar chart',
     pieChart: 'Pie chart',
     candlestickChart: 'Candlestick chart',
+    waterfallChart: 'Waterfall chart',
     category: 'Category',
     value: 'Value',
     share: 'Share',
@@ -44,10 +45,15 @@ const messages: EagamiMessages = {
     high: 'High',
     low: 'Low',
     close: 'Close',
+    change: 'Change',
+    runningTotal: 'Running total',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: open ${open}, high ${high}, low ${low}, close ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}: change ${change}, running total ${runningTotal}`,
+    stepTotal: (label, total) => `${label}: total ${total}`,
     total: 'Total',
     trend: 'Trend',
     trendSummary: (first, last, low, high) =>

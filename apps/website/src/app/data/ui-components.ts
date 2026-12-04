@@ -69,4 +69,9 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'transfer-list', name: 'Transfer List', selector: 'ea-transfer-list' },
   { slug: 'tree', name: 'Tree', selector: 'ea-tree' },
   { slug: 'virtual-list', name: 'Virtual List', selector: 'ea-virtual-list' },
+  {
+    slug: 'waterfall-chart',
+    name: 'Waterfall Chart',
+    selector: 'ea-waterfall-chart',
+  },
 ];

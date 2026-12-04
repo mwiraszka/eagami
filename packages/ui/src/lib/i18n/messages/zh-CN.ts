@@ -34,6 +34,7 @@ const messages: EagamiMessages = {
     barChart: '柱状图',
     pieChart: '饼图',
     candlestickChart: 'K 线图',
+    waterfallChart: '瀑布图',
     category: '类别',
     value: '数值',
     share: '占比',
@@ -43,10 +44,15 @@ const messages: EagamiMessages = {
     high: '最高',
     low: '最低',
     close: '收盘',
+    change: '变化',
+    runningTotal: '累计',
     point: (series, label, value) => `${series}，${label}：${value}`,
     slice: (label, value, percent) => `${label}：${value}，${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}：开盘 ${open}，最高 ${high}，最低 ${low}，收盘 ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}：变化 ${change}，累计 ${runningTotal}`,
+    stepTotal: (label, total) => `${label}：总计 ${total}`,
     total: '总计',
     trend: '趋势',
     trendSummary: (first, last, low, high) =>

@@ -473,6 +473,13 @@ export const routes: Routes = [
             c => c.VirtualListDemoPageComponent,
           ),
       },
+      {
+        path: 'components/waterfall-chart',
+        loadComponent: () =>
+          import('./pages/ui/components/waterfall-chart/waterfall-chart-demo-page.component').then(
+            c => c.WaterfallChartDemoPageComponent,
+          ),
+      },
     ],
   },
   {

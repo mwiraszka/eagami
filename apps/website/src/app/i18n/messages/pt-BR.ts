@@ -1182,6 +1182,16 @@ export const ptBR: WebMessages = {
           buyPrice: 'Preço de compra',
           price: 'Preço',
         },
+        waterfallChart: {
+          steps: 'Etapas',
+          step: 'Etapa',
+          value: 'Valor',
+          total: 'Total',
+          referenceLines: 'Linhas de referência',
+          target: 'Meta',
+          opening: 'Abertura',
+          closing: 'Fechamento',
+        },
         lineChart: {
           visitors: 'Visitantes',
           signUps: 'Cadastros',
@@ -1256,6 +1266,16 @@ export const ptBR: WebMessages = {
             animationDuration: 'Duração da animação',
             height: 'Altura',
             hollow: 'Velas de alta vazadas',
+            showGrid: 'Mostrar grade',
+            xLabelOrientation: 'Orientação dos rótulos do eixo x',
+          },
+          'waterfall-chart': {
+            size: 'Tamanho',
+            animation: 'Animação',
+            animationDuration: 'Duração da animação',
+            height: 'Altura',
+            showValues: 'Mostrar valores',
+            showConnectors: 'Mostrar conectores',
             showGrid: 'Mostrar grade',
             xLabelOrientation: 'Orientação dos rótulos do eixo x',
           },
@@ -1627,6 +1647,34 @@ export const ptBR: WebMessages = {
               'Dispara quando uma vela é clicada, ou escolhida com Enter ou Espaço.',
             activeCandleChange:
               'Dispara quando a vela destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
+          },
+          'waterfall-chart': {
+            data: 'As etapas a desenhar, em ordem, cada uma com um rótulo e a alta ou queda que provoca no total acumulado; uma etapa de total se apoia na linha de base com o total acumulado até ali, ou o redefine para o próprio valor, como um saldo inicial. Uma variação sem valor deixa uma lacuna.',
+            risingColor: 'Qualquer cor CSS para as altas; a cor de sucesso por padrão.',
+            fallingColor: 'Qualquer cor CSS para as quedas; a cor de erro por padrão.',
+            totalColor:
+              'Qualquer cor CSS para os totais; a primeira cor da paleta de gráficos por padrão.',
+            showGrid: 'Desenha linhas de grade em cada marcação do eixo de valores.',
+            showValues:
+              'Mostra cada variação com sinal e cada total além da ponta da sua barra.',
+            showConnectors:
+              'Liga cada barra à seguinte na altura do total acumulado entre elas.',
+            xLabelOrientation:
+              'Como os rótulos de etapa são dispostos: horizontais, a 45 graus, a 90 graus ou automático, que os gira 45 e depois 90 graus conforme se apertam.',
+            referenceLines:
+              'Linhas tracejadas que atravessam a área do gráfico em valores definidos, como uma meta ou uma média, cada uma com rótulo e cor opcionais; o eixo de valores se amplia para incluí-las.',
+            height:
+              'Altura da área de plotagem em pixels; a largura preenche o contêiner.',
+            size: 'Tamanho visual do texto do eixo e do tooltip.',
+            animation:
+              'Animação de entrada, repetida sempre que os dados mudam: crescer cada barra a partir do nível em que começa, cascata de uma etapa após a outra, surgir gradualmente ou nenhuma.',
+            animationDuration: 'Duração da animação de entrada em milissegundos.',
+            formatValue:
+              'Formata os valores no eixo, no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            stepClick:
+              'Dispara quando uma barra é clicada, ou escolhida com Enter ou Espaço.',
+            activeStepChange:
+              'Dispara quando a barra destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           'line-chart': {
             labels:

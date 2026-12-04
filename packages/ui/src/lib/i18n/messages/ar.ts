@@ -35,6 +35,7 @@ const messages: EagamiMessages = {
     barChart: 'مخطط شريطي',
     pieChart: 'مخطط دائري',
     candlestickChart: 'مخطط الشموع',
+    waterfallChart: 'مخطط شلالي',
     category: 'الفئة',
     value: 'القيمة',
     share: 'النسبة',
@@ -44,10 +45,15 @@ const messages: EagamiMessages = {
     high: 'الأعلى',
     low: 'الأدنى',
     close: 'الإغلاق',
+    change: 'التغيّر',
+    runningTotal: 'الإجمالي التراكمي',
     point: (series, label, value) => `${series}، ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}، ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: الافتتاح ${open}، الأعلى ${high}، الأدنى ${low}، الإغلاق ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}: التغيّر ${change}، الإجمالي التراكمي ${runningTotal}`,
+    stepTotal: (label, total) => `${label}: الإجمالي ${total}`,
     total: 'الإجمالي',
     trend: 'الاتجاه',
     trendSummary: (first, last, low, high) =>

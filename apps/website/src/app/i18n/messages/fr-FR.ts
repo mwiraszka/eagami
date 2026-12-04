@@ -1220,6 +1220,16 @@ export const frFR: WebMessages = {
           buyPrice: 'Prix d’achat',
           price: 'Cours',
         },
+        waterfallChart: {
+          steps: 'Étapes',
+          step: 'Étape',
+          value: 'Valeur',
+          total: 'Total',
+          referenceLines: 'Lignes de référence',
+          target: 'Objectif',
+          opening: 'Ouverture',
+          closing: 'Clôture',
+        },
         lineChart: {
           visitors: 'Visiteurs',
           signUps: 'Inscriptions',
@@ -1294,6 +1304,16 @@ export const frFR: WebMessages = {
             animationDuration: 'Durée de l’animation',
             height: 'Hauteur',
             hollow: 'Chandeliers haussiers creux',
+            showGrid: 'Afficher la grille',
+            xLabelOrientation: "Orientation des libellés de l'axe x",
+          },
+          'waterfall-chart': {
+            size: 'Taille',
+            animation: 'Animation',
+            animationDuration: 'Durée de l’animation',
+            height: 'Hauteur',
+            showValues: 'Afficher les valeurs',
+            showConnectors: 'Afficher les connecteurs',
             showGrid: 'Afficher la grille',
             xLabelOrientation: "Orientation des libellés de l'axe x",
           },
@@ -1668,6 +1688,37 @@ export const frFR: WebMessages = {
               'Émis lorsqu’un chandelier est cliqué, ou choisi avec Entrée ou Espace.',
             activeCandleChange:
               'Émis lorsque le chandelier mis en évidence change via le pointeur ou le clavier, avec null une fois effacé.',
+          },
+          'waterfall-chart': {
+            data: 'Les étapes à dessiner, dans l’ordre, chacune avec un libellé et la hausse ou la baisse qu’elle apporte au total cumulé ; une étape de total repose sur la ligne de base avec le total cumulé jusque-là, ou le remet à sa propre valeur, comme un solde d’ouverture. Une variation sans valeur laisse un vide.',
+            risingColor:
+              'Toute couleur CSS pour les hausses ; la couleur de succès par défaut.',
+            fallingColor:
+              'Toute couleur CSS pour les baisses ; la couleur d’erreur par défaut.',
+            totalColor:
+              'Toute couleur CSS pour les totaux ; la première couleur de la palette des graphiques par défaut.',
+            showGrid:
+              'Trace des lignes de grille à chaque graduation de l’axe des valeurs.',
+            showValues:
+              'Affiche chaque variation avec son signe et chaque total au-delà de l’extrémité de sa barre.',
+            showConnectors:
+              'Relie chaque barre à la suivante au niveau du total cumulé entre elles.',
+            xLabelOrientation:
+              'Disposition des libellés d’étape : horizontaux, à 45 degrés, à 90 degrés ou automatique, qui les tourne de 45 puis 90 degrés quand ils se serrent.',
+            referenceLines:
+              'Lignes pointillées qui traversent la zone de tracé à des valeurs fixées, comme un objectif ou une moyenne, chacune avec un libellé et une couleur facultatifs ; l’axe des valeurs s’élargit pour les inclure.',
+            height:
+              'Hauteur de la zone de tracé en pixels ; la largeur remplit le conteneur.',
+            size: 'Taille visuelle du texte de l’axe et de l’infobulle.',
+            animation:
+              'Animation d’entrée, rejouée à chaque changement des données : croissance de chaque barre depuis le niveau où elle commence, cascade d’une étape après l’autre, fondu ou aucune.',
+            animationDuration: 'Durée de l’animation d’entrée en millisecondes.',
+            formatValue:
+              'Formate les valeurs sur l’axe, dans l’infobulle et dans le tableau de données ; groupées selon la locale active par défaut.',
+            stepClick:
+              'Émis lorsqu’une barre est cliquée, ou choisie avec Entrée ou Espace.',
+            activeStepChange:
+              'Émis lorsque la barre mise en évidence change via le pointeur ou le clavier, avec null une fois effacée.',
           },
           'line-chart': {
             labels:

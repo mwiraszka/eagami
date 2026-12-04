@@ -989,6 +989,16 @@ export interface WebMessages {
           buyPrice: string;
           price: string;
         };
+        waterfallChart: {
+          steps: string;
+          step: string;
+          value: string;
+          total: string;
+          referenceLines: string;
+          target: string;
+          opening: string;
+          closing: string;
+        };
         pieChart: {
           desktop: string;
           mobile: string;

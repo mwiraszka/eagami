@@ -1195,6 +1195,16 @@ export const is: WebMessages = {
           buyPrice: 'Kaupverð',
           price: 'Verð',
         },
+        waterfallChart: {
+          steps: 'Skref',
+          step: 'Skref',
+          value: 'Gildi',
+          total: 'Samtala',
+          referenceLines: 'Viðmiðunarlínur',
+          target: 'Markmið',
+          opening: 'Upphaf',
+          closing: 'Lok',
+        },
         lineChart: {
           visitors: 'Gestir',
           signUps: 'Nýskráningar',
@@ -1269,6 +1279,16 @@ export const is: WebMessages = {
             animationDuration: 'Lengd hreyfimyndar',
             height: 'Hæð',
             hollow: 'Hol hækkandi kerti',
+            showGrid: 'Sýna hnitanet',
+            xLabelOrientation: 'Stefna merkja á x-ás',
+          },
+          'waterfall-chart': {
+            size: 'Stærð',
+            animation: 'Hreyfimynd',
+            animationDuration: 'Lengd hreyfimyndar',
+            height: 'Hæð',
+            showValues: 'Sýna gildi',
+            showConnectors: 'Sýna tengilínur',
             showGrid: 'Sýna hnitanet',
             xLabelOrientation: 'Stefna merkja á x-ás',
           },
@@ -1637,6 +1657,34 @@ export const is: WebMessages = {
               'Kviknar þegar smellt er á kerti eða það valið með Enter eða bilslá.',
             activeCandleChange:
               'Kviknar þegar auðkennda kertið breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
+          },
+          'waterfall-chart': {
+            data: 'Skrefin sem á að teikna, í röð, hvert með merki og hækkunina eða lækkunina sem það veldur í uppsafnaðri samtölu; samtöluskref stendur á grunnlínunni með uppsafnaðri samtölu fram að því, eða endurstillir hana á eigið gildi, svo sem upphafsstöðu. Breyting sem vantar gildi skilur eftir bil.',
+            risingColor:
+              'Hvaða CSS-litur sem er fyrir hækkanir; sjálfgefið árangurslitur.',
+            fallingColor: 'Hvaða CSS-litur sem er fyrir lækkanir; sjálfgefið villulitur.',
+            totalColor:
+              'Hvaða CSS-litur sem er fyrir samtölur; sjálfgefið fyrsti litur litaspjalds grafa.',
+            showGrid: 'Teiknar hnitalínur við hvert kvarðastrik gildisássins.',
+            showValues:
+              'Prentar hverja breytingu með formerki og hverja samtölu handan við enda súlunnar.',
+            showConnectors:
+              'Tengir hverja súlu við þá næstu við uppsöfnuðu samtöluna á milli þeirra.',
+            xLabelOrientation:
+              'Hvernig skrefamerkin standa: lárétt, í 45 gráðum, í 90 gráðum eða sjálfvirkt, sem snýr þeim 45 og síðan 90 gráður þegar þau þrengjast.',
+            referenceLines:
+              'Strikalínur þvert yfir teiknisvæðið við ákveðin gildi, svo sem markmið eða meðaltal, hver með valfrjálsri merkingu og lit; gildisásinn víkkar til að ná yfir þær.',
+            height: 'Hæð teiknisvæðisins í pixlum; breiddin fyllir ílátið.',
+            size: 'Sjónræn stærð texta á ás og í ábendingu.',
+            animation:
+              'Innkomuhreyfing, endurspiluð í hvert sinn sem gögnin breytast: hver súla vex frá þeirri hæð sem hún byrjar í, birtast í röð eitt skref á eftir öðru, dofna inn eða engin.',
+            animationDuration: 'Lengd innkomuhreyfingarinnar í millisekúndum.',
+            formatValue:
+              'Sniðsetur gildi á ásnum, í ábendingunni og í gagnatöflunni; flokkuð samkvæmt virka staðfanginu sjálfgefið.',
+            stepClick:
+              'Kviknar þegar smellt er á súlu eða hún valin með Enter eða bilslá.',
+            activeStepChange:
+              'Kviknar þegar auðkennda súlan breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
           },
           'line-chart': {
             labels:
