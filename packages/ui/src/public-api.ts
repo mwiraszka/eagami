@@ -91,6 +91,7 @@ export * from './lib/transfer-list/transfer-list.types';
 export * from './lib/tree/tree.component';
 export * from './lib/tree/tree.types';
 export * from './lib/virtual-list/virtual-list.component';
+export * from './lib/waterfall-chart/waterfall-chart.component';
 export * from './lib/icons/icon-category';
 export * from './lib/icons/icon-display-name';
 export * from './lib/icons/icons-catalogue';

@@ -35,6 +35,7 @@ const messages: EagamiMessages = {
     barChart: 'बार चार्ट',
     pieChart: 'पाई चार्ट',
     candlestickChart: 'कैंडलस्टिक चार्ट',
+    waterfallChart: 'वॉटरफ़ॉल चार्ट',
     category: 'श्रेणी',
     value: 'मान',
     share: 'हिस्सा',
@@ -44,10 +45,15 @@ const messages: EagamiMessages = {
     high: 'हाई',
     low: 'लो',
     close: 'क्लोज़',
+    change: 'बदलाव',
+    runningTotal: 'चालू योग',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: ओपन ${open}, हाई ${high}, लो ${low}, क्लोज़ ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}: बदलाव ${change}, चालू योग ${runningTotal}`,
+    stepTotal: (label, total) => `${label}: कुल ${total}`,
     total: 'कुल',
     trend: 'रुझान',
     trendSummary: (first, last, low, high) =>

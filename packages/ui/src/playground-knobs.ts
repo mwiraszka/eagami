@@ -53,6 +53,7 @@ import { TOOLTIP_KNOBS } from './lib/tooltip/tooltip.directive.knobs';
 import { TRANSFER_LIST_KNOBS } from './lib/transfer-list/transfer-list.component.knobs';
 import { TREE_KNOBS } from './lib/tree/tree.component.knobs';
 import { VIRTUAL_LIST_KNOBS } from './lib/virtual-list/virtual-list.component.knobs';
+import { WATERFALL_CHART_KNOBS } from './lib/waterfall-chart/waterfall-chart.component.knobs';
 
 export type {
   ComponentKnobs,
@@ -123,6 +124,7 @@ export const PLAYGROUND_KNOBS = {
   'transfer-list': TRANSFER_LIST_KNOBS,
   tree: TREE_KNOBS,
   'virtual-list': VIRTUAL_LIST_KNOBS,
+  'waterfall-chart': WATERFALL_CHART_KNOBS,
 } as const;
 
 export type PlaygroundKnobSlug = keyof typeof PLAYGROUND_KNOBS;

@@ -36,6 +36,7 @@ const messages: EagamiMessages = {
     barChart: 'Graphique à barres',
     pieChart: 'Graphique circulaire',
     candlestickChart: 'Graphique en chandeliers',
+    waterfallChart: 'Graphique en cascade',
     category: 'Catégorie',
     value: 'Valeur',
     share: 'Part',
@@ -45,10 +46,15 @@ const messages: EagamiMessages = {
     high: 'Plus haut',
     low: 'Plus bas',
     close: 'Clôture',
+    change: 'Variation',
+    runningTotal: 'Total cumulé',
     point: (series, label, value) => `${series}, ${label} : ${value}`,
     slice: (label, value, percent) => `${label} : ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label} : ouverture ${open}, plus haut ${high}, plus bas ${low}, clôture ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label} : variation ${change}, total cumulé ${runningTotal}`,
+    stepTotal: (label, total) => `${label} : total ${total}`,
     total: 'Total',
     trend: 'Tendance',
     trendSummary: (first, last, low, high) =>

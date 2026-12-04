@@ -35,6 +35,7 @@ const messages: EagamiMessages = {
     barChart: 'תרשים עמודות',
     pieChart: 'תרשים עוגה',
     candlestickChart: 'תרשים נרות',
+    waterfallChart: 'תרשים מפל',
     category: 'קטגוריה',
     value: 'ערך',
     share: 'נתח',
@@ -44,10 +45,15 @@ const messages: EagamiMessages = {
     high: 'גבוה',
     low: 'נמוך',
     close: 'סגירה',
+    change: 'שינוי',
+    runningTotal: 'סכום מצטבר',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: פתיחה ${open}, גבוה ${high}, נמוך ${low}, סגירה ${close}`,
+    step: (label, change, runningTotal) =>
+      `${label}: שינוי ${change}, סכום מצטבר ${runningTotal}`,
+    stepTotal: (label, total) => `${label}: סה״כ ${total}`,
     total: 'סה״כ',
     trend: 'מגמה',
     trendSummary: (first, last, low, high) =>
