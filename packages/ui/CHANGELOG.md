@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.100.0] - 2026-12-04
+
+### Added
+
+- Add a waterfall chart that builds a running total from a run of rises and falls, with subtotals and totals standing on the baseline.
+
 ## [5.99.0] - 2026-12-04
 
 ### Added
@@ -2295,6 +2301,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.100.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.99.0...ui-v5.100.0
 [5.99.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.98.0...ui-v5.99.0
 [5.98.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.97.0...ui-v5.98.0
 [5.97.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.96.0...ui-v5.97.0
