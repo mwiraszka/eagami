@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.100.0',
+    date: '2026-12-04',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a waterfall chart that builds a running total from a run of rises and falls, with subtotals and totals standing on the baseline.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.99.0',
     date: '2026-12-04',
     sections: [
