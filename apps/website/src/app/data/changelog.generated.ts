@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.99.0',
+    date: '2026-12-04',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          "Add a candlestick chart that plots each period's open, high, low and close, with rising candles hollow and falling ones solid.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.98.0',
     date: '2026-12-03',
     sections: [

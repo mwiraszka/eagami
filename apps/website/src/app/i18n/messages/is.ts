@@ -1184,6 +1184,17 @@ export const is: WebMessages = {
           target: 'Markmið',
           value: 'Gildi',
         },
+        candlestickChart: {
+          candles: 'Kerti',
+          period: 'Tímabil',
+          open: 'Opnun',
+          high: 'Hæst',
+          low: 'Lægst',
+          close: 'Lokun',
+          referenceLines: 'Viðmiðunarlínur',
+          buyPrice: 'Kaupverð',
+          price: 'Verð',
+        },
         lineChart: {
           visitors: 'Gestir',
           signUps: 'Nýskráningar',
@@ -1250,6 +1261,15 @@ export const is: WebMessages = {
             showGrid: 'Sýna hnitanet',
             showLegend: 'Sýna skýringar',
             showAxisBreak: 'Sýna ásrof',
+            xLabelOrientation: 'Stefna merkja á x-ás',
+          },
+          'candlestick-chart': {
+            size: 'Stærð',
+            animation: 'Hreyfimynd',
+            animationDuration: 'Lengd hreyfimyndar',
+            height: 'Hæð',
+            hollow: 'Hol hækkandi kerti',
+            showGrid: 'Sýna hnitanet',
             xLabelOrientation: 'Stefna merkja á x-ás',
           },
           'line-chart': {
@@ -1592,6 +1612,31 @@ export const is: WebMessages = {
               'Hvernig flokkamerki undir lóðréttu riti liggja: lárétt, í 45 gráðum, í 90 gráðum eða sjálfvirkt, sem snýr þeim 45 og svo 90 gráður þegar þrengist.',
             referenceLines:
               'Strikalínur þvert yfir teiknisvæðið við ákveðin gildi, svo sem markmið eða meðaltal, hver með valfrjálsri merkingu og lit; gildisásinn víkkar til að ná yfir þær.',
+          },
+          'candlestick-chart': {
+            data: 'Kertin sem á að teikna, elsta fyrst, hvert með merki og opnunar-, hæsta, lægsta og lokaverð; kerti sem vantar verð skilur eftir bil.',
+            hollow:
+              'Teiknar hækkandi kerti sem útlínur og lækkandi kerti fyllt, svo stefnan sjáist án litar.',
+            risingColor:
+              'Hvaða CSS-litur sem er fyrir hækkandi kerti; sjálfgefið árangurslitur.',
+            fallingColor:
+              'Hvaða CSS-litur sem er fyrir lækkandi kerti; sjálfgefið villulitur.',
+            showGrid: 'Teiknar hnitalínur við hvert kvarðastrik gildisássins.',
+            xLabelOrientation:
+              'Hvernig tímabilsmerkin standa: lárétt, í 45 gráðum, í 90 gráðum eða sjálfvirkt, sem snýr þeim 45 og síðan 90 gráður þegar þau þrengjast.',
+            referenceLines:
+              'Brotalínur þvert yfir grafið við tiltekin verð, svo sem kaupverð eða hlaupandi meðaltal, hver með valfrjálsu merki og lit; verðásinn víkkar til að ná þeim.',
+            height: 'Hæð teiknisvæðisins í pixlum; breiddin fyllir ílátið.',
+            size: 'Sjónræn stærð texta á ás og í ábendingu.',
+            animation:
+              'Innkomuhreyfing, endurspiluð í hvert sinn sem gögnin breytast: hvert kerti vex frá opnunarverði sínu, birtast í röð eitt kerti á eftir öðru, dofna inn eða engin.',
+            animationDuration: 'Lengd innkomuhreyfingarinnar í millisekúndum.',
+            formatValue:
+              'Sniðsetur gildi á ásnum, í ábendingunni og í gagnatöflunni; flokkuð samkvæmt virka staðfanginu sjálfgefið.',
+            candleClick:
+              'Kviknar þegar smellt er á kerti eða það valið með Enter eða bilslá.',
+            activeCandleChange:
+              'Kviknar þegar auðkennda kertið breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
           },
           'line-chart': {
             labels:

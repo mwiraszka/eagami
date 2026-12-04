@@ -15,6 +15,11 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'bar-chart', name: 'Bar Chart', selector: 'ea-bar-chart' },
   { slug: 'breadcrumbs', name: 'Breadcrumbs', selector: 'ea-breadcrumbs' },
   { slug: 'button', name: 'Button', selector: 'ea-button' },
+  {
+    slug: 'candlestick-chart',
+    name: 'Candlestick Chart',
+    selector: 'ea-candlestick-chart',
+  },
   { slug: 'card', name: 'Card', selector: 'ea-card' },
   { slug: 'checkbox', name: 'Checkbox', selector: 'ea-checkbox' },
   { slug: 'code-input', name: 'Code Input', selector: 'ea-code-input' },

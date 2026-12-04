@@ -1,0 +1,101 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-candlestick-chart
+      class="playground-fill"
+      [data]="data()"
+      [size]="state().size"
+      [animation]="state().animation"
+      [animationDuration]="state().animationDuration"
+      [height]="state().height"
+      [hollow]="state().hollow"
+      [showGrid]="state().showGrid"
+      [xLabelOrientation]="state().xLabelOrientation"
+      [referenceLines]="referenceLines()" />
+
+    <div
+      customControls
+      class="demo-items-editor">
+      <h3 class="demo-items-editor__heading">
+        {{ messages().ui.component.demos.candlestickChart.candles }}
+      </h3>
+      @for (candle of candles(); track candle.id) {
+        <div class="demo-item-row">
+          <ea-input
+            class="demo-item-row__grow"
+            [placeholder]="messages().ui.component.common.label"
+            [value]="candle.label"
+            (valueChange)="updateLabel(candle.id, $event)" />
+          @for (price of prices; track price) {
+            <ea-input
+              [placeholder]="priceName(price)"
+              [aria-label]="priceName(price)"
+              [value]="'' + candle[price]"
+              (valueChange)="updatePrice(candle.id, price, $event)" />
+          }
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.deleteItem"
+            [aria-label]="messages().ui.component.common.deleteItem"
+            (clicked)="removeCandle(candle.id)">
+            <ea-icon-trash class="demo-item-row__delete-icon" />
+          </ea-button>
+        </div>
+      }
+      <ea-button
+        class="demo-items-editor__add"
+        variant="secondary"
+        size="sm"
+        [eaTooltip]="messages().ui.component.common.addItem"
+        [aria-label]="messages().ui.component.common.addItem"
+        (clicked)="addCandle()">
+        <ea-icon-plus />
+      </ea-button>
+
+      <h3 class="demo-items-editor__heading">
+        {{ messages().ui.component.demos.candlestickChart.referenceLines }}
+      </h3>
+      @for (line of referenceRows(); track line.id) {
+        <div class="demo-item-row">
+          <ea-input
+            [placeholder]="messages().ui.component.demos.candlestickChart.price"
+            [value]="'' + line.value"
+            (valueChange)="
+              updateReferenceLine(line.id, { value: toNumber($event, line.value) })
+            " />
+          <ea-input
+            class="demo-item-row__grow"
+            [placeholder]="messages().ui.component.common.label"
+            [value]="line.label"
+            (valueChange)="updateReferenceLine(line.id, { label: $event })" />
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.deleteItem"
+            [aria-label]="messages().ui.component.common.deleteItem"
+            (clicked)="removeReferenceLine(line.id)">
+            <ea-icon-trash class="demo-item-row__delete-icon" />
+          </ea-button>
+        </div>
+      }
+      <ea-button
+        class="demo-items-editor__add"
+        variant="secondary"
+        size="sm"
+        [eaTooltip]="messages().ui.component.common.addItem"
+        [aria-label]="messages().ui.component.common.addItem"
+        (clicked)="addReferenceLine()">
+        <ea-icon-plus />
+      </ea-button>
+    </div>
+  </web-component-playground>
+</web-ui-component-demo-layout>

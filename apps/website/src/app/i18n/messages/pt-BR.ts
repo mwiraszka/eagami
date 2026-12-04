@@ -1171,6 +1171,17 @@ export const ptBR: WebMessages = {
           target: 'Meta',
           value: 'Valor',
         },
+        candlestickChart: {
+          candles: 'Velas',
+          period: 'Período',
+          open: 'Abertura',
+          high: 'Máxima',
+          low: 'Mínima',
+          close: 'Fechamento',
+          referenceLines: 'Linhas de referência',
+          buyPrice: 'Preço de compra',
+          price: 'Preço',
+        },
         lineChart: {
           visitors: 'Visitantes',
           signUps: 'Cadastros',
@@ -1237,6 +1248,15 @@ export const ptBR: WebMessages = {
             showGrid: 'Mostrar grade',
             showLegend: 'Mostrar legenda',
             showAxisBreak: 'Mostrar quebra do eixo',
+            xLabelOrientation: 'Orientação dos rótulos do eixo x',
+          },
+          'candlestick-chart': {
+            size: 'Tamanho',
+            animation: 'Animação',
+            animationDuration: 'Duração da animação',
+            height: 'Altura',
+            hollow: 'Velas de alta vazadas',
+            showGrid: 'Mostrar grade',
             xLabelOrientation: 'Orientação dos rótulos do eixo x',
           },
           'line-chart': {
@@ -1581,6 +1601,32 @@ export const ptBR: WebMessages = {
               'Como os rótulos de categoria sob um gráfico vertical ficam: na horizontal, a 45 graus, a 90 graus ou no automático, que os gira 45 e depois 90 graus quando ficam apertados.',
             referenceLines:
               'Linhas tracejadas que atravessam a área do gráfico em valores definidos, como uma meta ou uma média, cada uma com rótulo e cor opcionais; o eixo de valores se amplia para incluí-las.',
+          },
+          'candlestick-chart': {
+            data: 'As velas a desenhar, da mais antiga à mais recente, cada uma com um rótulo e seus preços de abertura, máxima, mínima e fechamento; uma vela sem algum preço deixa uma lacuna.',
+            hollow:
+              'Desenha as velas de alta como contornos e as de baixa preenchidas, para que a direção seja lida sem depender da cor.',
+            risingColor:
+              'Qualquer cor CSS para as velas de alta; a cor de sucesso por padrão.',
+            fallingColor:
+              'Qualquer cor CSS para as velas de baixa; a cor de erro por padrão.',
+            showGrid: 'Desenha linhas de grade em cada marcação do eixo de valores.',
+            xLabelOrientation:
+              'Como os rótulos de período são dispostos: horizontais, a 45 graus, a 90 graus ou automático, que os gira 45 e depois 90 graus conforme se apertam.',
+            referenceLines:
+              'Linhas tracejadas atravessando o gráfico em preços definidos, como um preço de compra ou uma média móvel, cada uma com rótulo e cor opcionais; o eixo de preços se amplia para incluí-las.',
+            height:
+              'Altura da área de plotagem em pixels; a largura preenche o contêiner.',
+            size: 'Tamanho visual do texto do eixo e do tooltip.',
+            animation:
+              'Animação de entrada, repetida sempre que os dados mudam: crescer cada vela a partir do preço de abertura, cascata de uma vela após a outra, surgir gradualmente ou nenhuma.',
+            animationDuration: 'Duração da animação de entrada em milissegundos.',
+            formatValue:
+              'Formata os valores no eixo, no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            candleClick:
+              'Dispara quando uma vela é clicada, ou escolhida com Enter ou Espaço.',
+            activeCandleChange:
+              'Dispara quando a vela destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           'line-chart': {
             labels:

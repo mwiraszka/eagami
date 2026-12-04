@@ -1209,6 +1209,17 @@ export const frFR: WebMessages = {
           target: 'Objectif',
           value: 'Valeur',
         },
+        candlestickChart: {
+          candles: 'Chandeliers',
+          period: 'Période',
+          open: 'Ouverture',
+          high: 'Plus haut',
+          low: 'Plus bas',
+          close: 'Clôture',
+          referenceLines: 'Lignes de référence',
+          buyPrice: 'Prix d’achat',
+          price: 'Cours',
+        },
         lineChart: {
           visitors: 'Visiteurs',
           signUps: 'Inscriptions',
@@ -1275,6 +1286,15 @@ export const frFR: WebMessages = {
             showGrid: 'Afficher la grille',
             showLegend: 'Afficher la légende',
             showAxisBreak: "Afficher la rupture d'axe",
+            xLabelOrientation: "Orientation des libellés de l'axe x",
+          },
+          'candlestick-chart': {
+            size: 'Taille',
+            animation: 'Animation',
+            animationDuration: 'Durée de l’animation',
+            height: 'Hauteur',
+            hollow: 'Chandeliers haussiers creux',
+            showGrid: 'Afficher la grille',
             xLabelOrientation: "Orientation des libellés de l'axe x",
           },
           'line-chart': {
@@ -1621,6 +1641,33 @@ export const frFR: WebMessages = {
               'Disposition des libellés de catégorie sous un graphique vertical : horizontaux, à 45 degrés, à 90 degrés ou automatique, qui les tourne de 45 puis 90 degrés quand ils se serrent.',
             referenceLines:
               'Lignes pointillées qui traversent la zone de tracé à des valeurs fixées, comme un objectif ou une moyenne, chacune avec un libellé et une couleur facultatifs ; l’axe des valeurs s’élargit pour les inclure.',
+          },
+          'candlestick-chart': {
+            data: 'Les chandeliers à dessiner, du plus ancien au plus récent, chacun avec un libellé et ses cours d’ouverture, plus haut, plus bas et de clôture ; un chandelier auquel il manque un cours laisse un vide.',
+            hollow:
+              'Dessine les chandeliers haussiers en contour et les baissiers pleins, pour que le sens se lise sans la couleur.',
+            risingColor:
+              'Toute couleur CSS pour les chandeliers haussiers ; la couleur de succès par défaut.',
+            fallingColor:
+              'Toute couleur CSS pour les chandeliers baissiers ; la couleur d’erreur par défaut.',
+            showGrid:
+              'Trace des lignes de grille à chaque graduation de l’axe des valeurs.',
+            xLabelOrientation:
+              'Disposition des libellés de période : horizontaux, à 45 degrés, à 90 degrés ou automatique, qui les tourne de 45 puis 90 degrés quand ils se serrent.',
+            referenceLines:
+              'Lignes pointillées en travers du graphique à des cours donnés, comme un prix d’achat ou une moyenne mobile, chacune avec un libellé et une couleur facultatifs ; l’axe des cours s’élargit pour les inclure.',
+            height:
+              'Hauteur de la zone de tracé en pixels ; la largeur remplit le conteneur.',
+            size: 'Taille visuelle du texte de l’axe et de l’infobulle.',
+            animation:
+              'Animation d’entrée, rejouée à chaque changement des données : croissance de chaque chandelier depuis son cours d’ouverture, cascade d’un chandelier après l’autre, fondu ou aucune.',
+            animationDuration: 'Durée de l’animation d’entrée en millisecondes.',
+            formatValue:
+              'Formate les valeurs sur l’axe, dans l’infobulle et dans le tableau de données ; groupées selon la locale active par défaut.',
+            candleClick:
+              'Émis lorsqu’un chandelier est cliqué, ou choisi avec Entrée ou Espace.',
+            activeCandleChange:
+              'Émis lorsque le chandelier mis en évidence change via le pointeur ou le clavier, avec null une fois effacé.',
           },
           'line-chart': {
             labels:
