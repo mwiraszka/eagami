@@ -1196,6 +1196,16 @@ export const de: WebMessages = {
           buyPrice: 'Kaufkurs',
           price: 'Kurs',
         },
+        waterfallChart: {
+          steps: 'Schritte',
+          step: 'Schritt',
+          value: 'Wert',
+          total: 'Summe',
+          referenceLines: 'Referenzlinien',
+          target: 'Ziel',
+          opening: 'Anfang',
+          closing: 'Ende',
+        },
         lineChart: {
           visitors: 'Besucher',
           signUps: 'Registrierungen',
@@ -1270,6 +1280,16 @@ export const de: WebMessages = {
             animationDuration: 'Animationsdauer',
             height: 'Höhe',
             hollow: 'Hohle steigende Kerzen',
+            showGrid: 'Raster anzeigen',
+            xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
+          },
+          'waterfall-chart': {
+            size: 'Größe',
+            animation: 'Animation',
+            animationDuration: 'Animationsdauer',
+            height: 'Höhe',
+            showValues: 'Werte anzeigen',
+            showConnectors: 'Verbindungslinien anzeigen',
             showGrid: 'Raster anzeigen',
             xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
           },
@@ -1641,6 +1661,36 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn eine Kerze angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
             activeCandleChange:
               'Wird ausgelöst, wenn sich die hervorgehobene Kerze per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
+          },
+          'waterfall-chart': {
+            data: 'Die zu zeichnenden Schritte in Reihenfolge, jeder mit einer Beschriftung und dem Anstieg oder Rückgang, den er in der laufenden Summe bewirkt; ein Summenschritt steht mit der bisherigen laufenden Summe auf der Grundlinie oder setzt sie auf seinen eigenen Wert zurück, etwa einen Anfangsbestand. Eine Veränderung ohne Wert hinterlässt eine Lücke.',
+            risingColor:
+              'Beliebige CSS-Farbe für Anstiege; standardmäßig die Erfolgsfarbe.',
+            fallingColor:
+              'Beliebige CSS-Farbe für Rückgänge; standardmäßig die Fehlerfarbe.',
+            totalColor:
+              'Beliebige CSS-Farbe für Summen; standardmäßig die erste Farbe der Diagrammpalette.',
+            showGrid: 'Zeichnet Rasterlinien an jedem Teilstrich der Werteachse.',
+            showValues:
+              'Schreibt jede Veränderung mit Vorzeichen und jede Summe hinter das Ende ihres Balkens.',
+            showConnectors:
+              'Verbindet jeden Balken mit dem nächsten auf Höhe der laufenden Summe zwischen ihnen.',
+            xLabelOrientation:
+              'Wie die Schrittbeschriftungen stehen: waagerecht, um 45 Grad, um 90 Grad oder automatisch, also um 45, dann 90 Grad gedreht, wenn es eng wird.',
+            referenceLines:
+              'Gestrichelte Linien quer über die Zeichenfläche bei festgelegten Werten, etwa einem Ziel oder einem Durchschnitt, jeweils mit optionaler Beschriftung und Farbe; die Werteachse erweitert sich, um sie einzuschließen.',
+            height:
+              'Höhe des Diagrammbereichs in Pixeln; die Breite füllt den Container aus.',
+            size: 'Visuelle Größe des Achsen- und Tooltip-Texts.',
+            animation:
+              'Einblendanimation, die bei jeder Datenänderung erneut abgespielt wird: jeden Balken aus der Höhe wachsen, auf der er beginnt, kaskadierend ein Schritt nach dem anderen, einblenden oder keine.',
+            animationDuration: 'Dauer der Einblendanimation in Millisekunden.',
+            formatValue:
+              'Formatiert Werte auf der Achse, im Tooltip und in der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            stepClick:
+              'Wird ausgelöst, wenn ein Balken angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
+            activeStepChange:
+              'Wird ausgelöst, wenn sich der hervorgehobene Balken per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           'line-chart': {
             labels:

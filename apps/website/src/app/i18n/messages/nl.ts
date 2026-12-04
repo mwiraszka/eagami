@@ -1184,6 +1184,16 @@ export const nl: WebMessages = {
           buyPrice: 'Aankoopprijs',
           price: 'Koers',
         },
+        waterfallChart: {
+          steps: 'Stappen',
+          step: 'Stap',
+          value: 'Waarde',
+          total: 'Totaal',
+          referenceLines: 'Referentielijnen',
+          target: 'Doel',
+          opening: 'Begin',
+          closing: 'Eind',
+        },
         lineChart: {
           visitors: 'Bezoekers',
           signUps: 'Aanmeldingen',
@@ -1258,6 +1268,16 @@ export const nl: WebMessages = {
             animationDuration: 'Animatieduur',
             height: 'Hoogte',
             hollow: 'Holle stijgende kaarsen',
+            showGrid: 'Raster tonen',
+            xLabelOrientation: 'Richting van x-aslabels',
+          },
+          'waterfall-chart': {
+            size: 'Grootte',
+            animation: 'Animatie',
+            animationDuration: 'Animatieduur',
+            height: 'Hoogte',
+            showValues: 'Waarden tonen',
+            showConnectors: 'Verbindingslijnen tonen',
             showGrid: 'Raster tonen',
             xLabelOrientation: 'Richting van x-aslabels',
           },
@@ -1625,6 +1645,33 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer op een kaars wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
             activeCandleChange:
               'Wordt geactiveerd wanneer de gemarkeerde kaars verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
+          },
+          'waterfall-chart': {
+            data: 'De te tekenen stappen, op volgorde, elk met een label en de stijging of daling die ze in het lopend totaal brengen; een totaalstap staat op de basislijn met het lopend totaal tot dan toe, of zet het terug op zijn eigen waarde, zoals een beginsaldo. Een wijziging zonder waarde laat een gat.',
+            risingColor: 'Elke CSS-kleur voor stijgingen; standaard de succeskleur.',
+            fallingColor: 'Elke CSS-kleur voor dalingen; standaard de foutkleur.',
+            totalColor:
+              'Elke CSS-kleur voor totalen; standaard de eerste kleur van het grafiekpalet.',
+            showGrid: 'Tekent rasterlijnen bij elke maatstreep van de waarde-as.',
+            showValues:
+              'Zet elke wijziging met teken en elk totaal voorbij het uiteinde van de staaf.',
+            showConnectors:
+              'Verbindt elke staaf met de volgende ter hoogte van het lopend totaal ertussen.',
+            xLabelOrientation:
+              'Hoe de staplabels staan: horizontaal, op 45 graden, op 90 graden of automatisch, wat ze 45 en daarna 90 graden draait als ze krap komen te staan.',
+            referenceLines:
+              'Gestippelde lijnen dwars over het tekengebied bij vaste waarden, zoals een doel of een gemiddelde, elk met een optioneel label en een optionele kleur; de waardeas wordt breder om ze op te nemen.',
+            height: 'Hoogte van het tekengebied in pixels; de breedte vult de container.',
+            size: 'Visuele grootte van de tekst van de as en de tooltip.',
+            animation:
+              'Intro-animatie, opnieuw afgespeeld telkens wanneer de gegevens veranderen: elke staaf groeit vanuit het niveau waar hij begint, trapsgewijs stap na stap, infaden of geen.',
+            animationDuration: 'Duur van de intro-animatie in milliseconden.',
+            formatValue:
+              'Formatteert waarden op de as, in de tooltip en in de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            stepClick:
+              'Wordt geactiveerd wanneer op een staaf wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
+            activeStepChange:
+              'Wordt geactiveerd wanneer de gemarkeerde staaf verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
           },
           'line-chart': {
             labels:

@@ -1199,6 +1199,16 @@ export const esES: WebMessages = {
           buyPrice: 'Precio de compra',
           price: 'Precio',
         },
+        waterfallChart: {
+          steps: 'Pasos',
+          step: 'Paso',
+          value: 'Valor',
+          total: 'Total',
+          referenceLines: 'Líneas de referencia',
+          target: 'Objetivo',
+          opening: 'Apertura',
+          closing: 'Cierre',
+        },
         lineChart: {
           visitors: 'Visitantes',
           signUps: 'Registros',
@@ -1273,6 +1283,16 @@ export const esES: WebMessages = {
             animationDuration: 'Duración de la animación',
             height: 'Alto',
             hollow: 'Velas alcistas huecas',
+            showGrid: 'Mostrar cuadrícula',
+            xLabelOrientation: 'Orientación de las etiquetas del eje x',
+          },
+          'waterfall-chart': {
+            size: 'Tamaño',
+            animation: 'Animación',
+            animationDuration: 'Duración de la animación',
+            height: 'Alto',
+            showValues: 'Mostrar valores',
+            showConnectors: 'Mostrar conectores',
             showGrid: 'Mostrar cuadrícula',
             xLabelOrientation: 'Orientación de las etiquetas del eje x',
           },
@@ -1645,6 +1665,36 @@ export const esES: WebMessages = {
               'Se emite cuando se hace clic en una vela o se elige con Intro o Espacio.',
             activeCandleChange:
               'Se emite cuando la vela resaltada cambia mediante el puntero o el teclado, con null al borrarse.',
+          },
+          'waterfall-chart': {
+            data: 'Los pasos que se dibujan, en orden, cada uno con una etiqueta y la subida o bajada que produce en el total acumulado; un paso de total se apoya en la línea base con el total acumulado hasta ese punto, o lo restablece a su propio valor, como un saldo inicial. Una variación sin valor deja un hueco.',
+            risingColor:
+              'Cualquier color CSS para las subidas; el color de éxito por defecto.',
+            fallingColor:
+              'Cualquier color CSS para las bajadas; el color de error por defecto.',
+            totalColor:
+              'Cualquier color CSS para los totales; el primer color de la paleta de gráficos por defecto.',
+            showGrid: 'Dibuja líneas de cuadrícula en cada marca del eje de valores.',
+            showValues:
+              'Muestra cada variación con su signo y cada total más allá del extremo de su barra.',
+            showConnectors:
+              'Une cada barra con la siguiente a la altura del total acumulado entre ellas.',
+            xLabelOrientation:
+              'Cómo se colocan las etiquetas de paso: horizontales, a 45 grados, a 90 grados o en automático, que las gira 45 y luego 90 grados cuando se amontonan.',
+            referenceLines:
+              'Líneas discontinuas que cruzan el área del gráfico en valores fijos, como un objetivo o una media, cada una con etiqueta y color opcionales; el eje de valores se amplía para incluirlas.',
+            height:
+              'Altura del área de trazado en píxeles; el ancho ocupa todo el contenedor.',
+            size: 'Tamaño visual del texto del eje y el tooltip.',
+            animation:
+              'Animación de entrada, que se repite cada vez que cambian los datos: crecer cada barra desde el nivel en que empieza, aparecer en cascada un paso tras otro, aparecer gradualmente o ninguna.',
+            animationDuration: 'Duración de la animación de entrada en milisegundos.',
+            formatValue:
+              'Formatea los valores del eje, el tooltip y la tabla de datos; por defecto, agrupados según la configuración regional activa.',
+            stepClick:
+              'Se emite cuando se hace clic en una barra o se elige con Intro o Espacio.',
+            activeStepChange:
+              'Se emite cuando la barra resaltada cambia mediante el puntero o el teclado, con null al borrarse.',
           },
           'line-chart': {
             labels:

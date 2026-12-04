@@ -1191,6 +1191,16 @@ export const pl: WebMessages = {
           buyPrice: 'Cena zakupu',
           price: 'Cena',
         },
+        waterfallChart: {
+          steps: 'Kroki',
+          step: 'Krok',
+          value: 'Wartość',
+          total: 'Suma',
+          referenceLines: 'Linie odniesienia',
+          target: 'Cel',
+          opening: 'Otwarcie',
+          closing: 'Zamknięcie',
+        },
         lineChart: {
           visitors: 'Odwiedzający',
           signUps: 'Rejestracje',
@@ -1265,6 +1275,16 @@ export const pl: WebMessages = {
             animationDuration: 'Czas trwania animacji',
             height: 'Wysokość',
             hollow: 'Puste świece wzrostowe',
+            showGrid: 'Pokaż siatkę',
+            xLabelOrientation: 'Orientacja etykiet osi x',
+          },
+          'waterfall-chart': {
+            size: 'Rozmiar',
+            animation: 'Animacja',
+            animationDuration: 'Czas trwania animacji',
+            height: 'Wysokość',
+            showValues: 'Pokaż wartości',
+            showConnectors: 'Pokaż łączniki',
             showGrid: 'Pokaż siatkę',
             xLabelOrientation: 'Orientacja etykiet osi x',
           },
@@ -1633,6 +1653,33 @@ export const pl: WebMessages = {
               'Emitowane, gdy świeca zostanie kliknięta lub wybrana klawiszem Enter lub spacją.',
             activeCandleChange:
               'Emitowane, gdy wyróżniona świeca zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
+          },
+          'waterfall-chart': {
+            data: 'Kroki do narysowania, po kolei, każdy z etykietą i wzrostem lub spadkiem, jaki wnosi do sumy narastającej; krok sumy stoi na linii bazowej z dotychczasową sumą narastającą albo ustawia ją na własną wartość, jak saldo otwarcia. Zmiana bez wartości zostawia lukę.',
+            risingColor: 'Dowolny kolor CSS dla wzrostów; domyślnie kolor sukcesu.',
+            fallingColor: 'Dowolny kolor CSS dla spadków; domyślnie kolor błędu.',
+            totalColor:
+              'Dowolny kolor CSS dla sum; domyślnie pierwszy kolor palety wykresów.',
+            showGrid: 'Rysuje linie siatki przy każdej podziałce osi wartości.',
+            showValues:
+              'Wypisuje każdą zmianę ze znakiem i każdą sumę za końcem jej słupka.',
+            showConnectors:
+              'Łączy każdy słupek z następnym na wysokości sumy narastającej między nimi.',
+            xLabelOrientation:
+              'Ułożenie etykiet kroków: poziomo, pod kątem 45 stopni, 90 stopni lub automatycznie, co obraca je o 45, a potem 90 stopni, gdy robi się ciasno.',
+            referenceLines:
+              'Przerywane linie biegnące w poprzek obszaru wykresu przy ustalonych wartościach, np. celu lub średniej, każda z opcjonalną etykietą i kolorem; oś wartości poszerza się, aby je objąć.',
+            height: 'Wysokość obszaru wykresu w pikselach; szerokość wypełnia kontener.',
+            size: 'Wizualny rozmiar tekstu osi i podpowiedzi.',
+            animation:
+              'Animacja wejścia, odtwarzana ponownie przy każdej zmianie danych: wzrost każdego słupka od poziomu, na którym się zaczyna, kaskada krok po kroku, pojawienie się lub brak.',
+            animationDuration: 'Czas trwania animacji wejścia w milisekundach.',
+            formatValue:
+              'Formatuje wartości na osi, w podpowiedzi i w tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            stepClick:
+              'Emitowane, gdy słupek zostanie kliknięty lub wybrany klawiszem Enter lub spacją.',
+            activeStepChange:
+              'Emitowane, gdy wyróżniony słupek zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
           },
           'line-chart': {
             labels:

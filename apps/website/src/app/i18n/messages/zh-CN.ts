@@ -1121,6 +1121,16 @@ export const zhCN: WebMessages = {
           buyPrice: '买入价',
           price: '价格',
         },
+        waterfallChart: {
+          steps: '步骤',
+          step: '步骤',
+          value: '数值',
+          total: '合计',
+          referenceLines: '参考线',
+          target: '目标',
+          opening: '期初',
+          closing: '期末',
+        },
         lineChart: {
           visitors: '访客',
           signUps: '注册',
@@ -1193,6 +1203,16 @@ export const zhCN: WebMessages = {
             animationDuration: '动画时长',
             height: '高度',
             hollow: '空心上涨 K 线',
+            showGrid: '显示网格',
+            xLabelOrientation: 'x 轴标签方向',
+          },
+          'waterfall-chart': {
+            size: '尺寸',
+            animation: '动画',
+            animationDuration: '动画时长',
+            height: '高度',
+            showValues: '显示数值',
+            showConnectors: '显示连接线',
             showGrid: '显示网格',
             xLabelOrientation: 'x 轴标签方向',
           },
@@ -1552,6 +1572,28 @@ export const zhCN: WebMessages = {
               '格式化坐标轴、工具提示和数据表中的数值；默认按当前语言环境分组。',
             candleClick: '当点击 K 线，或通过 Enter 或空格键选择 K 线时触发。',
             activeCandleChange: '当通过指针或键盘更改高亮的 K 线时触发，清除后为 null。',
+          },
+          'waterfall-chart': {
+            data: '按顺序绘制的步骤，每个步骤带有标签以及它给累计带来的增加或减少；合计步骤以截至此处的累计立在基线上，或将累计重置为自身的值，例如期初余额。缺少数值的变化会留下空缺。',
+            risingColor: '用于增加的任意 CSS 颜色；默认为成功色。',
+            fallingColor: '用于减少的任意 CSS 颜色；默认为错误色。',
+            totalColor: '用于合计的任意 CSS 颜色；默认为图表调色板的第一种颜色。',
+            showGrid: '在数值轴的每个刻度处绘制网格线。',
+            showValues: '在每根柱子末端之外标出带符号的变化和每个合计。',
+            showConnectors: '在两根柱子之间的累计处将每根柱子与下一根相连。',
+            xLabelOrientation:
+              '步骤标签的排列方式：水平、45 度、90 度，或自动，在拥挤时依次旋转 45 度和 90 度。',
+            referenceLines:
+              '在指定数值处横贯绘图区的虚线，如目标或平均值，每条可带可选的标签和颜色；数值轴会扩展以容纳它们。',
+            height: '绘图区域的高度（像素）；宽度填满容器。',
+            size: '坐标轴和工具提示文本的视觉尺寸。',
+            animation:
+              '入场动画，每当数据变化时重播：每根柱子从其起始位置生长、逐个步骤级联出现、淡入，或无动画。',
+            animationDuration: '入场动画的时长（毫秒）。',
+            formatValue:
+              '格式化坐标轴、工具提示和数据表中的数值；默认按当前语言环境分组。',
+            stepClick: '点击柱子或使用 Enter 或空格键选中时触发。',
+            activeStepChange: '通过指针或键盘更改高亮柱子时触发，清除后为 null。',
           },
           'line-chart': {
             labels:
