@@ -60,6 +60,10 @@ const messages: EagamiMessages = {
       `من ${first} إلى ${last}، الأدنى ${low}، الأعلى ${high}`,
     referenceLine: (label, value) =>
       label ? `خط مرجعي، ${label}: ${value}` : `خط مرجعي: ${value}`,
+    gauge: 'مقياس',
+    gaugeValue: (value, band) => (band ? `${value}، ${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}: من ${from} إلى ${to}.` : `من ${from} إلى ${to}.`,
   },
   codeInput: {
     groupLabel: length => `رمز التحقق، ${length} أرقام`,
@@ -214,6 +218,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: 'جارٍ التحميل',
+  },
+  stat: {
+    up: change => `ارتفاع ${change}`,
+    down: change => `انخفاض ${change}`,
+    unchanged: 'بلا تغيير',
   },
   stepper: {
     stepsLabel: 'الخطوات',

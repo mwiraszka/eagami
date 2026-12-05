@@ -61,6 +61,10 @@ const messages: EagamiMessages = {
       `С ${first} до ${last}, минимум ${low}, максимум ${high}`,
     referenceLine: (label, value) =>
       label ? `Опорная линия, ${label}: ${value}` : `Опорная линия: ${value}`,
+    gauge: 'Индикатор',
+    gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}: от ${from} до ${to}.` : `От ${from} до ${to}.`,
   },
   codeInput: {
     groupLabel: length => `Код подтверждения, ${length} цифр`,
@@ -207,6 +211,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: 'Загрузка',
+  },
+  stat: {
+    up: change => `Рост на ${change}`,
+    down: change => `Снижение на ${change}`,
+    unchanged: 'Без изменений',
   },
   stepper: {
     stepsLabel: 'Шаги',

@@ -61,6 +61,10 @@ const messages: EagamiMessages = {
       `Od ${first} do ${last}, minimum ${low}, maksimum ${high}`,
     referenceLine: (label, value) =>
       label ? `Linia odniesienia, ${label}: ${value}` : `Linia odniesienia: ${value}`,
+    gauge: 'Wskaźnik',
+    gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}: od ${from} do ${to}.` : `Od ${from} do ${to}.`,
   },
   codeInput: {
     groupLabel: length => `Kod weryfikacyjny, ${length} cyfr`,
@@ -207,6 +211,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: 'Ładowanie',
+  },
+  stat: {
+    up: change => `Wzrost o ${change}`,
+    down: change => `Spadek o ${change}`,
+    unchanged: 'Bez zmian',
   },
   stepper: {
     stepsLabel: 'Kroki',

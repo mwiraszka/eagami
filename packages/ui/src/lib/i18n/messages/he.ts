@@ -60,6 +60,10 @@ const messages: EagamiMessages = {
       `מ־${first} ל־${last}, מינימום ${low}, מקסימום ${high}`,
     referenceLine: (label, value) =>
       label ? `קו ייחוס, ${label}: ${value}` : `קו ייחוס: ${value}`,
+    gauge: 'מד',
+    gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}: ${from} עד ${to}.` : `${from} עד ${to}.`,
   },
   codeInput: {
     groupLabel: length => `קוד אימות, ${length} ספרות`,
@@ -206,6 +210,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: 'טוען',
+  },
+  stat: {
+    up: change => `עלייה של ${change}`,
+    down: change => `ירידה של ${change}`,
+    unchanged: 'ללא שינוי',
   },
   stepper: {
     stepsLabel: 'שלבים',

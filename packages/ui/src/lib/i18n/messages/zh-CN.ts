@@ -59,6 +59,10 @@ const messages: EagamiMessages = {
       `从 ${first} 到 ${last}，最低 ${low}，最高 ${high}`,
     referenceLine: (label, value) =>
       label ? `参考线，${label}：${value}` : `参考线：${value}`,
+    gauge: '仪表盘',
+    gaugeValue: (value, band) => (band ? `${value}，${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}：${from} 至 ${to}。` : `${from} 至 ${to}。`,
   },
   codeInput: {
     groupLabel: length => `验证码，共 ${length} 位`,
@@ -205,6 +209,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: '加载中',
+  },
+  stat: {
+    up: change => `上升 ${change}`,
+    down: change => `下降 ${change}`,
+    unchanged: '无变化',
   },
   stepper: {
     stepsLabel: '步骤',

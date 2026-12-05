@@ -61,6 +61,10 @@ const messages: EagamiMessages = {
       `Frá ${first} í ${last}, lægst ${low}, hæst ${high}`,
     referenceLine: (label, value) =>
       label ? `Viðmiðunarlína, ${label}: ${value}` : `Viðmiðunarlína: ${value}`,
+    gauge: 'Mælir',
+    gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}: ${from} til ${to}.` : `${from} til ${to}.`,
   },
   codeInput: {
     groupLabel: length => `Staðfestingarkóði, ${length} tölustafir`,
@@ -207,6 +211,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: 'Hleð',
+  },
+  stat: {
+    up: change => `Hækkun um ${change}`,
+    down: change => `Lækkun um ${change}`,
+    unchanged: 'Engin breyting',
   },
   stepper: {
     stepsLabel: 'Skref',

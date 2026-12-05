@@ -1,0 +1,134 @@
+@use '../chart/chart' as chart;
+
+ea-gauge {
+  display: block;
+}
+
+.ea-gauge {
+  @include chart.chart-base;
+
+  &__meter {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__figure {
+    position: relative;
+  }
+
+  &__svg {
+    overflow: visible;
+    display: block;
+    direction: ltr;
+  }
+
+  &__track,
+  &__arc,
+  &__band {
+    fill: none;
+    stroke-linecap: butt;
+  }
+
+  &__track {
+    stroke: var(--color-bg-muted);
+  }
+
+  &__arc,
+  &__band {
+    stroke: var(--ea-chart-color);
+  }
+
+  &__limit {
+    @include chart.chart-axis;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__center {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    line-height: var(--line-height-tight);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  &__value,
+  &__caption {
+    overflow: hidden;
+    max-width: var(--ea-gauge-room);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__value {
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__caption {
+    font-size: 0.875em;
+    color: var(--color-text-secondary);
+  }
+
+  // The keyframe fills only backwards, so once it ends the arc follows its own
+  // dash length again and can ease to each new value
+  &--animate-sweep .ea-gauge__arc {
+    animation-name: ea-gauge-sweep;
+    animation-duration: var(--ea-chart-duration, 600ms);
+    animation-timing-function: var(--ease-out);
+    animation-fill-mode: backwards;
+  }
+
+  &--animate-fade {
+    .ea-gauge__svg,
+    .ea-gauge__center {
+      animation-name: ea-chart-fade;
+      @include chart.chart-motion;
+    }
+  }
+
+  &--animate-sweep .ea-gauge__center {
+    animation-name: ea-chart-fade;
+    @include chart.chart-motion;
+  }
+
+  &--animate-sweep,
+  &--animate-fade {
+    .ea-gauge__arc {
+      transition:
+        stroke-dasharray var(--ea-chart-duration, 600ms) var(--ease-out),
+        stroke var(--ea-chart-duration, 600ms) var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ea-gauge__arc {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  // System colours keep the filled arc apart from the track it runs along
+  @media (forced-colors: active) {
+    .ea-gauge__track {
+      stroke: GrayText;
+    }
+
+    .ea-gauge__arc {
+      stroke: Highlight;
+    }
+
+    .ea-gauge__band {
+      stroke: CanvasText;
+    }
+  }
+}
+
+@keyframes ea-gauge-sweep {
+  from {
+    stroke-dasharray: 0 1;
+  }
+}
