@@ -1231,6 +1231,18 @@ export const de: WebMessages = {
           values: 'Werte',
           valuesHint: 'Durch Kommas getrennte Zahlen',
         },
+        stat: {
+          sparkline: 'Werte der Sparkline',
+          sparklineHint: 'Durch Kommas getrennte Zahlen',
+        },
+        gauge: {
+          bands: 'Bereiche',
+          from: 'Von',
+          to: 'Bis',
+          low: 'Geringes Risiko',
+          medium: 'Mittleres Risiko',
+          high: 'Hohes Risiko',
+        },
       },
       playground: {
         controls: 'Steuerungen',
@@ -1327,6 +1339,29 @@ export const de: WebMessages = {
             animation: 'Animation',
             animationDuration: 'Animationsdauer',
             height: 'Höhe',
+            color: 'Farbe',
+          },
+          stat: {
+            label: 'Beschriftung',
+            value: 'Wert',
+            previousValue: 'Vorheriger Wert',
+            changeFormat: 'Format der Veränderung',
+            invertTone: 'Farbton umkehren',
+            caption: 'Zusatztext',
+            sparklineVariant: 'Sparkline-Variante',
+            variant: 'Variante',
+            size: 'Größe',
+          },
+          gauge: {
+            value: 'Wert',
+            min: 'Minimum',
+            max: 'Maximum',
+            caption: 'Zusatztext',
+            showLimits: 'Grenzwerte anzeigen',
+            width: 'Breite',
+            size: 'Größe',
+            animation: 'Animation',
+            animationDuration: 'Animationsdauer',
             color: 'Farbe',
           },
           timeline: { orientation: 'Ausrichtung', align: 'Anordnung', size: 'Größe' },
@@ -1782,6 +1817,48 @@ export const de: WebMessages = {
             animationDuration: 'Dauer der Einblendanimation in Millisekunden.',
             formatValue:
               'Formatiert die Werte im Tooltip und die, die Hilfstechnologien vorgelesen werden; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+          },
+          stat: {
+            label: 'Name der Kennzahl, über ihr angezeigt.',
+            value: 'Die Kennzahl für den aktuellen Zeitraum.',
+            previousValue:
+              'Die Kennzahl für den vorherigen Zeitraum; die Veränderung dazu erscheint unter dem Wert.',
+            changeFormat:
+              'Gibt die Veränderung als Anteil am vorherigen Wert oder als Differenz aus; eine Veränderung ausgehend von null erscheint immer als Differenz.',
+            invertTone:
+              'Wertet einen Anstieg als schlecht und einen Rückgang als gut, etwa bei Kosten, und tauscht so den positiven und den negativen Farbton.',
+            caption: 'Text nach der Veränderung, etwa „ggü. Vormonat“.',
+            sparkline:
+              'Werte für eine Sparkline unter der Kennzahl, die ältesten zuerst; null lässt eine Lücke.',
+            sparklineVariant:
+              'Zeichnet die Sparkline als Linie, als Linie über einer gefüllten Fläche oder als Balken.',
+            variant:
+              'Eine umrandete Kachel, eine dezente Füllung oder gar keine Fläche, um in einer Karte zu stehen.',
+            size: 'Visuelle Größe von Text, Abständen und Sparkline.',
+            formatValue:
+              'Formatiert den Wert, eine absolute Veränderung und die Werte der Sparkline; standardmäßig für die aktive Sprache gruppiert.',
+          },
+          gauge: {
+            value:
+              'Der anzuzeigende Wert; ein Wert außerhalb der Skala füllt den Bogen bis zum näheren Ende.',
+            min: 'Beginn der Skala, am linken Ende des Bogens.',
+            max: 'Ende der Skala, am rechten Ende des Bogens.',
+            bands:
+              'Abschnitte der Skala, als Ring um den Bogen gezeichnet, jeweils mit Anfang, Ende sowie optionaler Beschriftung und Farbe; ein Wert auf der Grenze zweier Bereiche gehört zum späteren.',
+            caption:
+              'Text unter dem Wert; standardmäßig die Beschriftung des Bereichs, in den der Wert fällt.',
+            color:
+              'Beliebige CSS-Farbe für den Bogen; standardmäßig die Farbe des Bereichs, in den der Wert fällt, sonst die erste Farbe der Diagrammpalette.',
+            showLimits: 'Gibt Minimum und Maximum unter den Enden des Bogens aus.',
+            width:
+              'Größte Breite der Anzeige in Pixeln; in einem schmaleren Container schrumpft sie.',
+            size: 'Visuelle Größe des Zusatztexts und der Grenzwerte.',
+            animation:
+              'Einstiegsanimation, wiederholt bei jeder Änderung der Animationseinstellungen: den Bogen bis zum Wert füllen, einblenden oder keine. Beide lassen den Bogen auch sanft zu jedem neuen Wert gleiten.',
+            animationDuration:
+              'Dauer der Einstiegsanimation und des Übergangs zu einem neuen Wert in Millisekunden.',
+            formatValue:
+              'Formatiert den Wert, die Grenzwerte und die vorgelesenen Werte; standardmäßig für die aktive Sprache gruppiert.',
           },
           timeline: {
             items: 'Die anzuzeigenden Ereignisse, in Reihenfolge.',
@@ -3188,6 +3265,10 @@ export const de: WebMessages = {
           },
           spinner: {
             label: 'Ladezustand',
+          },
+          stat: {
+            label: 'Umsatz',
+            caption: 'ggü. Vormonat',
           },
           switch: {
             label: 'Schalt mich um',

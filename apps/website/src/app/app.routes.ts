@@ -264,6 +264,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/gauge',
+        loadComponent: () =>
+          import('./pages/ui/components/gauge/gauge-demo-page.component').then(
+            c => c.GaugeDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/input',
         loadComponent: () =>
           import('./pages/ui/components/input/input-demo-page.component').then(
@@ -380,6 +387,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/ui/components/spinner/spinner-demo-page.component').then(
             c => c.SpinnerDemoPageComponent,
+          ),
+      },
+      {
+        path: 'components/stat',
+        loadComponent: () =>
+          import('./pages/ui/components/stat/stat-demo-page.component').then(
+            c => c.StatDemoPageComponent,
           ),
       },
       {

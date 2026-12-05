@@ -1190,6 +1190,18 @@ export const en: WebMessages = {
           values: 'Values',
           valuesHint: 'Numbers separated by commas',
         },
+        stat: {
+          sparkline: 'Sparkline values',
+          sparklineHint: 'Numbers separated by commas',
+        },
+        gauge: {
+          bands: 'Bands',
+          from: 'From',
+          to: 'To',
+          low: 'Low risk',
+          medium: 'Medium risk',
+          high: 'High risk',
+        },
       },
       playground: {
         controls: 'Controls',
@@ -1286,6 +1298,29 @@ export const en: WebMessages = {
             animation: 'Animation',
             animationDuration: 'Animation duration',
             height: 'Height',
+            color: 'Color',
+          },
+          stat: {
+            label: 'Label',
+            value: 'Value',
+            previousValue: 'Previous value',
+            changeFormat: 'Change format',
+            invertTone: 'Invert tone',
+            caption: 'Caption',
+            sparklineVariant: 'Sparkline variant',
+            variant: 'Variant',
+            size: 'Size',
+          },
+          gauge: {
+            value: 'Value',
+            min: 'Min',
+            max: 'Max',
+            caption: 'Caption',
+            showLimits: 'Show limits',
+            width: 'Width',
+            size: 'Size',
+            animation: 'Animation',
+            animationDuration: 'Animation duration',
             color: 'Color',
           },
           timeline: { orientation: 'Orientation', align: 'Alignment', size: 'Size' },
@@ -1721,6 +1756,48 @@ export const en: WebMessages = {
             animationDuration: 'Length of the entrance animation in milliseconds.',
             formatValue:
               'Formats the values in the tooltip and those read out to assistive technology; grouped for the active locale by default.',
+          },
+          stat: {
+            label: 'Name of the figure, shown above it.',
+            value: 'The figure for the current period.',
+            previousValue:
+              'The figure for the previous period; the change against it shows beneath the value.',
+            changeFormat:
+              'Prints the change as a share of the previous value or as the difference; a change from zero always prints the difference.',
+            invertTone:
+              'Treats a rise as bad and a fall as good, as for costs, swapping the positive and negative tones.',
+            caption: 'Text after the change, such as "vs last month".',
+            sparkline:
+              'Values for a sparkline under the figure, oldest first; null leaves a gap.',
+            sparklineVariant:
+              'Draws the sparkline as a line, a line over a filled area, or bars.',
+            variant:
+              'A bordered tile, a subtle fill, or no surface at all, to sit inside a card.',
+            size: 'Visual size of the text, spacing, and sparkline.',
+            formatValue:
+              'Formats the value, an absolute change, and the sparkline values; grouped for the active locale by default.',
+          },
+          gauge: {
+            value:
+              'The value to show; one outside the scale fills the arc to the nearer end.',
+            min: 'Start of the scale, at the left end of the arc.',
+            max: 'End of the scale, at the right end of the arc.',
+            bands:
+              'Stretches of the scale drawn in a ring around the arc, each with a start, an end, and an optional label and color; a value on the boundary of two bands falls in the later one.',
+            caption:
+              'Text beneath the value; the label of the band the value falls in by default.',
+            color:
+              'Any CSS color for the arc; the color of the band the value falls in, or the first chart palette color, by default.',
+            showLimits: 'Prints the minimum and maximum beneath the ends of the arc.',
+            width:
+              'Largest width of the gauge in pixels; it shrinks to fit a narrower container.',
+            size: 'Visual size of the caption and limit text.',
+            animation:
+              'Entrance animation, replayed whenever the animation settings change: sweep the arc up to the value, fade in, or none. Either one also eases the arc to each new value.',
+            animationDuration:
+              'Length of the entrance animation, and of the move to a new value, in milliseconds.',
+            formatValue:
+              'Formats the value and limits, and the values read out; grouped for the active locale by default.',
           },
           timeline: {
             items: 'The events to render, in order.',
@@ -3021,6 +3098,10 @@ export const en: WebMessages = {
           },
           spinner: {
             label: 'Loading',
+          },
+          stat: {
+            label: 'Revenue',
+            caption: 'vs last month',
           },
           switch: {
             label: 'Toggle me',
