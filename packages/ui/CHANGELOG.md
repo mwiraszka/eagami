@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.101.0] - 2026-12-05
+
+### Added
+
+- Add a stat tile that shows a dashboard figure with its change against a previous period and an optional sparkline.
+- Add a gauge that shows one value on a semicircular arc, with optional threshold bands.
+
 ## [5.100.0] - 2026-12-04
 
 ### Added
@@ -2301,6 +2308,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.101.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.100.0...ui-v5.101.0
 [5.100.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.99.0...ui-v5.100.0
 [5.99.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.98.0...ui-v5.99.0
 [5.98.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.97.0...ui-v5.98.0
