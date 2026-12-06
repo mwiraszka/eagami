@@ -15,7 +15,7 @@ export interface ChangelogRelease {
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
     version: '5.101.0',
-    date: '2026-12-05',
+    date: '2026-12-06',
     sections: [
       {
         heading: 'Added',
