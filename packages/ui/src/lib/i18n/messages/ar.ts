@@ -64,6 +64,18 @@ const messages: EagamiMessages = {
     gaugeValue: (value, band) => (band ? `${value}، ${band}` : value),
     gaugeBand: (label, from, to) =>
       label ? `${label}: من ${from} إلى ${to}.` : `من ${from} إلى ${to}.`,
+    heatmap: 'خريطة حرارية',
+    treemap: 'خريطة شجرية',
+    tileChange: (label, value, share, change) =>
+      `${label}: ${value}، ${share}، التغيّر ${change}`,
+    scatterChart: 'مخطط مبعثر',
+    series: 'السلسلة',
+    xValue: 'س',
+    yValue: 'ص',
+    bubbleSize: 'الحجم',
+    axisValue: (name, value) => `${name} ${value}`,
+    scatterPoint: (series, label, x, y, size) =>
+      `${label ? `${series}، ${label}` : series}: ${x}، ${y}${size ? `، ${size}` : ''}`,
   },
   codeInput: {
     groupLabel: length => `رمز التحقق، ${length} أرقام`,

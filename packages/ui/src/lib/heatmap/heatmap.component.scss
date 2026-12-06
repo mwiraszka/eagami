@@ -1,0 +1,179 @@
+@use '../../styles/mixins' as ea;
+@use '../chart/chart' as chart;
+
+ea-heatmap {
+  display: block;
+}
+
+// Each arm of the scale runs from a faint start, close to the surface, to its
+// hue pulled toward the text color, so the strong end gains contrast against
+// the surface in either theme
+.ea-heatmap {
+  --_ea-heatmap-surface: var(--ea-chart-surface, var(--color-bg-base));
+  --_ea-heatmap-start: color-mix(
+    in oklab,
+    var(--ea-heatmap-color, var(--color-chart-1)) 8%,
+    var(--_ea-heatmap-surface)
+  );
+  --_ea-heatmap-high: color-mix(
+    in oklab,
+    var(--ea-heatmap-color, var(--color-chart-1)) 70%,
+    var(--color-text-primary)
+  );
+  @include chart.chart-base;
+
+  // A diverging scale starts from a neutral gray, so its midpoint reads as no change
+  &--diverging {
+    --_ea-heatmap-start: color-mix(
+      in oklab,
+      var(--color-text-primary) 8%,
+      var(--_ea-heatmap-surface)
+    );
+    --_ea-heatmap-high: color-mix(
+      in oklab,
+      var(--ea-heatmap-high-color, var(--color-success-default)) 70%,
+      var(--color-text-primary)
+    );
+    --_ea-heatmap-low: color-mix(
+      in oklab,
+      var(--ea-heatmap-low-color, var(--color-error-default)) 70%,
+      var(--color-text-primary)
+    );
+  }
+
+  &__plot {
+    @include chart.chart-plot;
+  }
+
+  &__svg {
+    direction: ltr;
+    touch-action: pan-y;
+  }
+
+  &__hit {
+    fill: transparent;
+  }
+
+  &__axis {
+    @include chart.chart-axis;
+  }
+
+  &__cell {
+    --_ea-heatmap-end: var(--_ea-heatmap-high);
+    fill: color-mix(
+      in oklab,
+      var(--_ea-heatmap-end) var(--ea-heatmap-mix, 0%),
+      var(--_ea-heatmap-start)
+    );
+    stroke: var(--_ea-heatmap-surface);
+    stroke-width: 2px;
+    pointer-events: none;
+
+    &--below {
+      --_ea-heatmap-end: var(--_ea-heatmap-low);
+    }
+  }
+
+  // Haloed in the surface color, so a value stays legible on any cell color
+  &__value {
+    @include chart.chart-axis;
+    font-variant-numeric: tabular-nums;
+    stroke: var(--_ea-heatmap-surface);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    fill: var(--color-text-primary);
+    pointer-events: none;
+    paint-order: stroke;
+  }
+
+  &__marker {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 2px;
+    pointer-events: none;
+  }
+
+  &__tooltip {
+    @include chart.chart-tooltip;
+  }
+
+  &__anchor {
+    @include chart.chart-anchor;
+  }
+
+  &__tooltip-title {
+    @include chart.chart-tooltip-title;
+  }
+
+  &__tooltip-row {
+    @include chart.chart-tooltip-row;
+  }
+
+  &__tooltip-value {
+    @include chart.chart-tooltip-value;
+  }
+
+  // Low to high reads left to right, like the plot above it
+  &__legend {
+    display: flex;
+    align-self: center;
+    flex-direction: column;
+    gap: 0.25em;
+    width: min(100%, 16em);
+    font-size: 0.75em;
+    color: var(--color-text-secondary);
+    direction: ltr;
+  }
+
+  &__legend-bar {
+    height: 0.75em;
+    border-radius: var(--radius-sm);
+    background-image: linear-gradient(
+      in oklab to right,
+      var(--_ea-heatmap-start),
+      var(--_ea-heatmap-high)
+    );
+  }
+
+  &--diverging &__legend-bar {
+    background-image: linear-gradient(
+      in oklab to right,
+      var(--_ea-heatmap-low),
+      var(--_ea-heatmap-start),
+      var(--_ea-heatmap-high)
+    );
+  }
+
+  &__legend-stops {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__table,
+  &__live {
+    @include ea.visually-hidden;
+  }
+
+  &__empty {
+    @include chart.chart-empty;
+  }
+
+  &--animate-fade,
+  &--animate-cascade {
+    .ea-heatmap__cell,
+    .ea-heatmap__value {
+      animation-name: ea-chart-fade;
+      @include chart.chart-motion;
+    }
+  }
+
+  &--animate-cascade {
+    .ea-heatmap__cell,
+    .ea-heatmap__value {
+      animation-delay: var(--ea-chart-delay, 0ms);
+      animation-duration: calc(var(--ea-chart-duration, 600ms) * 0.5);
+    }
+  }
+}

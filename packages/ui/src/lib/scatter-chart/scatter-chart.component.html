@@ -1,0 +1,284 @@
+<div
+  class="ea-scatter-chart"
+  [class]="hostClasses()"
+  [style.--ea-chart-duration]="animationDuration() + 'ms'">
+  @if (hasData()) {
+    <div
+      class="ea-scatter-chart__plot"
+      role="group"
+      tabindex="0"
+      [attr.aria-roledescription]="i18n.messages().chart.roleDescription"
+      [attr.aria-label]="label()"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)">
+      @for (pass of renderPass(); track pass) {
+        <svg
+          class="ea-scatter-chart__svg"
+          aria-hidden="true"
+          [attr.width]="layout().width"
+          [attr.height]="layout().height"
+          [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
+          (pointermove)="onPointerMove($event)"
+          (pointerdown)="onPointerMove($event)"
+          (pointerleave)="onPointerLeave()"
+          (click)="onClick()">
+          <rect
+            class="ea-scatter-chart__hit"
+            [attr.x]="layout().left"
+            [attr.y]="layout().top"
+            [attr.width]="layout().plotWidth"
+            [attr.height]="layout().plotHeight" />
+          @for (tick of layout().yTicks; track tick.value) {
+            @if (showGrid()) {
+              <line
+                class="ea-scatter-chart__grid"
+                [attr.x1]="layout().left"
+                [attr.x2]="layout().left + layout().plotWidth"
+                [attr.y1]="tick.pos"
+                [attr.y2]="tick.pos" />
+            }
+            <text
+              class="ea-scatter-chart__axis"
+              text-anchor="end"
+              dominant-baseline="middle"
+              [attr.x]="layout().left - layout().axisPx / 2"
+              [attr.y]="tick.pos">
+              {{ tick.text }}
+            </text>
+          }
+          @for (tick of layout().xTicks; track tick.value) {
+            @if (showGrid()) {
+              <line
+                class="ea-scatter-chart__grid"
+                [attr.x1]="tick.pos"
+                [attr.x2]="tick.pos"
+                [attr.y1]="layout().top"
+                [attr.y2]="layout().axisY" />
+            }
+            <line
+              class="ea-scatter-chart__x-tick"
+              [attr.x1]="tick.pos"
+              [attr.x2]="tick.pos"
+              [attr.y1]="layout().axisY"
+              [attr.y2]="layout().tickEndY" />
+            <text
+              class="ea-scatter-chart__axis"
+              text-anchor="middle"
+              [attr.x]="tick.pos"
+              [attr.y]="layout().labelY">
+              {{ tick.text }}
+            </text>
+          }
+          <line
+            class="ea-scatter-chart__baseline"
+            [attr.x1]="layout().left"
+            [attr.x2]="layout().left + layout().plotWidth"
+            [attr.y1]="layout().axisY"
+            [attr.y2]="layout().axisY" />
+          @if (xTitle()) {
+            <text
+              class="ea-scatter-chart__title"
+              text-anchor="middle"
+              [attr.x]="layout().xTitle.x"
+              [attr.y]="layout().xTitle.y">
+              {{ xTitle() }}
+            </text>
+          }
+          @if (yTitle()) {
+            <text
+              class="ea-scatter-chart__title"
+              text-anchor="middle"
+              dominant-baseline="central"
+              [attr.transform]="
+                'rotate(-90 ' + layout().yTitle.x + ' ' + layout().yTitle.y + ')'
+              "
+              [attr.x]="layout().yTitle.x"
+              [attr.y]="layout().yTitle.y">
+              {{ yTitle() }}
+            </text>
+          }
+          @for (line of layout().referenceLines; track line.key) {
+            <g
+              class="ea-scatter-chart__reference"
+              [style.--ea-chart-reference-color]="line.color">
+              <line
+                class="ea-scatter-chart__reference-line"
+                [attr.x1]="layout().left"
+                [attr.x2]="layout().left + layout().plotWidth"
+                [attr.y1]="line.pos"
+                [attr.y2]="line.pos" />
+              @if (line.label) {
+                <text
+                  class="ea-scatter-chart__reference-label"
+                  text-anchor="end"
+                  [attr.x]="line.labelX"
+                  [attr.y]="line.labelY">
+                  {{ line.label }}
+                </text>
+              }
+            </g>
+          }
+          @for (line of layout().xReferenceLines; track line.key) {
+            <g
+              class="ea-scatter-chart__reference"
+              [style.--ea-chart-reference-color]="line.color">
+              <line
+                class="ea-scatter-chart__reference-line"
+                [attr.x1]="line.pos"
+                [attr.x2]="line.pos"
+                [attr.y1]="layout().top"
+                [attr.y2]="layout().axisY" />
+              @if (line.label) {
+                <text
+                  class="ea-scatter-chart__reference-label"
+                  [attr.text-anchor]="line.anchor"
+                  [attr.x]="line.labelX"
+                  [attr.y]="line.labelY">
+                  {{ line.label }}
+                </text>
+              }
+            </g>
+          }
+          @if (tooltip(); as tip) {
+            <line
+              class="ea-scatter-chart__guide"
+              [attr.x1]="layout().left"
+              [attr.x2]="tip.x - tip.r"
+              [attr.y1]="tip.y"
+              [attr.y2]="tip.y" />
+            <line
+              class="ea-scatter-chart__guide"
+              [attr.x1]="tip.x"
+              [attr.x2]="tip.x"
+              [attr.y1]="tip.y + tip.r"
+              [attr.y2]="layout().axisY" />
+          }
+          @for (s of layout().series; track $index; let i = $index) {
+            <g
+              class="ea-scatter-chart__series"
+              [class.ea-scatter-chart__series--dimmed]="isDimmed(i)"
+              [class.ea-scatter-chart__series--bubbles]="bubbles()"
+              [style.--ea-chart-color]="s.color">
+              @for (point of s.points; track point.key) {
+                <circle
+                  class="ea-scatter-chart__point"
+                  [class.ea-scatter-chart__point--active]="isActive(point)"
+                  [style.--ea-chart-delay]="point.delay + 'ms'"
+                  [attr.cx]="point.cx"
+                  [attr.cy]="point.cy"
+                  [attr.r]="point.r" />
+              }
+            </g>
+          }
+          @for (tip of tooltips(); track tip.key) {
+            <rect
+              class="ea-scatter-chart__anchor"
+              [attr.width]="tip.r * 2"
+              [attr.height]="tip.r * 2"
+              [attr.x]="tip.x - tip.r"
+              [attr.y]="tip.y - tip.r"
+              [eaTooltip]="tooltipContent"
+              [tooltipOpen]="true"
+              [maxWidth]="undefined" />
+          }
+        </svg>
+      }
+      <ng-template #tooltipContent>
+        @if (tooltip(); as tip) {
+          <div class="ea-scatter-chart__tooltip">
+            <span class="ea-scatter-chart__tooltip-title">
+              @if (tip.color) {
+                <span
+                  class="ea-scatter-chart__swatch"
+                  [style.--ea-chart-color]="tip.color">
+                </span>
+              }
+              {{ tip.title }}
+            </span>
+            @for (row of tip.rows; track $index) {
+              <span class="ea-scatter-chart__tooltip-row">
+                @if (row.color) {
+                  <span
+                    class="ea-scatter-chart__swatch"
+                    [style.--ea-chart-color]="row.color">
+                  </span>
+                }
+                <span class="ea-scatter-chart__tooltip-name">{{ row.name }}</span>
+                @if (row.value) {
+                  <span class="ea-scatter-chart__tooltip-value">{{ row.value }}</span>
+                }
+              </span>
+            }
+          </div>
+        }
+      </ng-template>
+      <!-- Hidden through a block, since a table ignores the 1px size and keeps its full height -->
+      <div class="ea-scatter-chart__table">
+        <table>
+          <caption>
+            {{ label() }}
+          </caption>
+          <thead>
+            <tr>
+              @for (column of tableColumns(); track $index) {
+                <th scope="col">{{ column }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of tableRows(); track $index) {
+              <tr>
+                @for (cell of row; track $index; let first = $first) {
+                  @if (first) {
+                    <th scope="row">{{ cell }}</th>
+                  } @else {
+                    <td>{{ cell }}</td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (references().length || xReferences().length) {
+          <ul>
+            @for (line of xReferences(); track $index) {
+              <li>{{ referenceText(line, 'x') }}</li>
+            }
+            @for (line of references(); track $index) {
+              <li>{{ referenceText(line, 'y') }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+    <div
+      class="ea-scatter-chart__live"
+      aria-live="polite">
+      {{ announcement() }}
+    </div>
+  } @else {
+    <div
+      class="ea-scatter-chart__empty"
+      role="img"
+      [attr.aria-label]="label()"
+      [style.height.px]="height()">
+      {{ i18n.messages().chart.noData }}
+    </div>
+  }
+  @if (showsLegend()) {
+    <ul
+      class="ea-scatter-chart__legend"
+      aria-hidden="true">
+      @for (s of series(); track $index; let i = $index) {
+        <li class="ea-scatter-chart__legend-item">
+          <span
+            class="ea-scatter-chart__legend-dot"
+            [style.--ea-chart-color]="seriesColor(i)">
+          </span>
+          {{ s.name }}
+        </li>
+      }
+    </ul>
+  }
+</div>
