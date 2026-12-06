@@ -1243,6 +1243,39 @@ export const de: WebMessages = {
           medium: 'Mittleres Risiko',
           high: 'Hohes Risiko',
         },
+        treemap: {
+          holdings: 'Positionen',
+          holding: 'Position',
+          value: 'Wert',
+          change: 'Veränderung (%)',
+          usEquities: 'US-Aktien',
+          internationalEquities: 'Internationale Aktien',
+          bonds: 'Anleihen',
+          realEstate: 'Immobilien',
+          emergingMarkets: 'Schwellenländer',
+          gold: 'Gold',
+          cash: 'Bargeld',
+          commodities: 'Rohstoffe',
+        },
+        scatterChart: {
+          equities: 'Aktien',
+          bonds: 'Anleihen',
+          holding: 'Position',
+          risk: 'Risiko',
+          annualReturn: 'Rendite',
+          value: 'Wert',
+          returnLines: 'Referenzlinien (Rendite)',
+          riskLines: 'Referenzlinien (Risiko)',
+          target: 'Ziel',
+          riskLimit: 'Risikolimit',
+          usLargeCap: 'US-Standardwerte',
+          usSmallCap: 'US-Nebenwerte',
+          international: 'International',
+          emergingMarkets: 'Schwellenländer',
+          government: 'Staatsanleihen',
+          corporate: 'Unternehmensanleihen',
+          highYield: 'Hochzinsanleihen',
+        },
       },
       playground: {
         controls: 'Steuerungen',
@@ -1304,6 +1337,33 @@ export const de: WebMessages = {
             showConnectors: 'Verbindungslinien anzeigen',
             showGrid: 'Raster anzeigen',
             xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
+          },
+          heatmap: {
+            scale: 'Skala',
+            size: 'Größe',
+            animation: 'Animation',
+            animationDuration: 'Animationsdauer',
+            height: 'Höhe',
+            showValues: 'Werte anzeigen',
+            showLegend: 'Legende anzeigen',
+            xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
+          },
+          treemap: {
+            size: 'Größe',
+            animation: 'Animation',
+            animationDuration: 'Animationsdauer',
+            height: 'Höhe',
+            showValues: 'Werte anzeigen',
+            colorByChange: 'Nach Veränderung einfärben',
+          },
+          'scatter-chart': {
+            size: 'Größe',
+            animation: 'Animation',
+            animationDuration: 'Animationsdauer',
+            height: 'Höhe',
+            maxBubbleRadius: 'Radius der größten Blase',
+            showGrid: 'Raster anzeigen',
+            showLegend: 'Legende anzeigen',
           },
           'line-chart': {
             curve: 'Kurve',
@@ -1726,6 +1786,105 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn ein Balken angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
             activeStepChange:
               'Wird ausgelöst, wenn sich der hervorgehobene Balken per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
+          },
+          heatmap: {
+            rows: 'Zeilenbeschriftungen von oben nach unten; jede benennt ein Array von Werten.',
+            columns:
+              'Spaltenbeschriftungen von links nach rechts; jede benennt einen Wert in jeder Zeile.',
+            values:
+              'Ein Array pro Zeile mit einem Wert pro Spalte; ein fehlender Wert oder null lässt seine Zelle leer.',
+            scale:
+              'Wie Werte auf Farbe abgebildet werden: ein Farbton von blass bis kräftig bei einer sequenziellen Skala oder zwei Farbtöne, die bei einer divergierenden Skala von einer neutralen Mitte ausgehen.',
+            min: 'Wert am unteren Ende der Skala; standardmäßig der kleinste Wert. Kleinere Werte erhalten die Endfarbe.',
+            max: 'Wert am oberen Ende der Skala; standardmäßig der größte Wert. Größere Werte erhalten die Endfarbe.',
+            midpoint:
+              'Wert in der neutralen Mitte einer divergierenden Skala; die Skala reicht zu beiden Seiten so weit wie das entferntere Ende, sodass gleiche Abstände gleich kräftig erscheinen.',
+            color:
+              'Beliebige CSS-Farbe für eine sequenzielle Skala; standardmäßig die erste Farbe der Diagrammpalette.',
+            lowColor:
+              'Beliebige CSS-Farbe für Werte unterhalb der Mitte einer divergierenden Skala; standardmäßig die Fehlerfarbe.',
+            highColor:
+              'Beliebige CSS-Farbe für Werte oberhalb der Mitte einer divergierenden Skala; standardmäßig die Erfolgsfarbe.',
+            showValues: 'Schreibt jeden Wert in seine Zelle, wo er hineinpasst.',
+            showLegend: 'Zeigt die Farbskala mit ihren Endwerten unter dem Raster.',
+            xLabelOrientation:
+              'Wie die Spaltenbeschriftungen stehen: waagerecht, um 45 Grad, um 90 Grad oder automatisch, also um 45, dann 90 Grad gedreht, wenn es eng wird.',
+            height:
+              'Höhe des Diagrammbereichs in Pixeln; die Breite füllt den Container aus.',
+            size: 'Visuelle Größe des Beschriftungs-, Wert-, Legenden- und Tooltip-Texts.',
+            animation:
+              'Einblendanimation, die bei jeder Datenänderung erneut abgespielt wird: alle Zellen gemeinsam einblenden, kaskadierend von der oberen linken Ecke aus oder keine.',
+            animationDuration: 'Dauer der Einblendanimation in Millisekunden.',
+            formatValue:
+              'Formatiert Werte in den Zellen, der Legende, dem Tooltip und der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            cellClick:
+              'Wird ausgelöst, wenn eine Zelle angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
+            activeCellChange:
+              'Wird ausgelöst, wenn sich die hervorgehobene Zelle per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
+          },
+          treemap: {
+            data: 'Die zu zeichnenden Elemente, jedes mit einer Beschriftung und einem Wert, der seine Kachel bemisst, sowie optional einer Veränderung und einer Farbe; ein Element ohne positiven Wert zeichnet keine Kachel.',
+            color:
+              'Beliebige CSS-Farbe für alle Kacheln; standardmäßig die erste Farbe der Diagrammpalette.',
+            colorByChange:
+              'Färbt jede Kachel stattdessen nach ihrer Veränderung ein: Anstiege und Rückgänge erhalten den positiven und negativen Ton, umso kräftiger, je größer die Veränderung, und eine Kachel ohne Veränderung bleibt neutral.',
+            changeRange:
+              'Größe der Veränderung, bei der eine Kachel ihre volle Farbe erreicht; standardmäßig die größte Veränderung.',
+            risingColor:
+              'Beliebige CSS-Farbe für Anstiege; standardmäßig die Erfolgsfarbe.',
+            fallingColor:
+              'Beliebige CSS-Farbe für Rückgänge; standardmäßig die Fehlerfarbe.',
+            showValues:
+              'Schreibt den Wert jeder Kachel, oder beim Einfärben nach Veränderung ihre Veränderung, unter ihre Beschriftung, wo er hineinpasst.',
+            height:
+              'Höhe des Diagrammbereichs in Pixeln; die Breite füllt den Container aus.',
+            size: 'Visuelle Größe des Beschriftungs-, Wert- und Tooltip-Texts.',
+            animation:
+              'Einblendanimation, die bei jeder Datenänderung erneut abgespielt wird: jede Kachel aus ihrer Mitte wachsen, einblenden oder keine.',
+            animationDuration: 'Dauer der Einblendanimation in Millisekunden.',
+            formatValue:
+              'Formatiert Werte auf den Kacheln, im Tooltip und in der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            formatChange:
+              'Formatiert Veränderungen, die dann bei positivem Wert ein Pluszeichen erhalten; standardmäßig formatValue.',
+            tileClick:
+              'Wird ausgelöst, wenn eine Kachel angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
+            activeTileChange:
+              'Wird ausgelöst, wenn sich die hervorgehobene Kachel per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
+          },
+          'scatter-chart': {
+            series:
+              'Die darzustellenden Reihen, jeweils mit einem Namen, einer optionalen Farbe und ihren Punkten: einem x- und einem y-Wert, einer optionalen Beschriftung wie einer Position und einer optionalen Größe, die den Punkt zur Blase macht. Ein Punkt ohne endlichen x- oder y-Wert wird ausgelassen.',
+            xTitle:
+              'Name der horizontalen Achse, etwa Risiko; wird darunter angezeigt und mit jedem Punkt vorgelesen.',
+            yTitle:
+              'Name der vertikalen Achse, etwa Rendite; wird daneben angezeigt und mit jedem Punkt vorgelesen.',
+            sizeTitle:
+              'Name der Blasengröße, etwa Wert; wird im Tooltip angezeigt und mit jedem Punkt vorgelesen.',
+            maxBubbleRadius:
+              'Radius der größten Blase in Pixeln; die übrigen werden nach Fläche verkleinert.',
+            showGrid: 'Zeichnet Rasterlinien an jedem Teilstrich beider Achsen.',
+            showLegend:
+              'Zeigt eine Legende unter dem Diagramm an, wenn es mehr als eine Reihe darstellt.',
+            referenceLines:
+              'Gestrichelte Linien quer über die Zeichenfläche bei festgelegten y-Werten, etwa einer Zielrendite, jeweils mit optionaler Beschriftung und Farbe; die vertikale Achse erweitert sich, um sie einzuschließen.',
+            xReferenceLines:
+              'Gestrichelte Linien senkrecht durch die Zeichenfläche bei festgelegten x-Werten, etwa einem Risikolimit, jeweils mit optionaler Beschriftung und Farbe; die horizontale Achse erweitert sich, um sie einzuschließen.',
+            height:
+              'Höhe des Diagrammbereichs in Pixeln; die Breite füllt den Container aus.',
+            size: 'Visuelle Größe des Achsen-, Legenden- und Tooltip-Texts.',
+            animation:
+              'Einblendanimation, die bei jeder Datenänderung erneut abgespielt wird: jeden Punkt von links nach rechts aus seiner Mitte aufspringen lassen, einblenden oder keine.',
+            animationDuration: 'Dauer der Einblendanimation in Millisekunden.',
+            formatX:
+              'Formatiert x-Werte auf der Achse, im Tooltip und in der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            formatY:
+              'Formatiert y-Werte auf der Achse, im Tooltip und in der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            formatSize:
+              'Formatiert Blasengrößen im Tooltip und in der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            pointClick:
+              'Wird ausgelöst, wenn ein Punkt angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
+            activePointChange:
+              'Wird ausgelöst, wenn sich der hervorgehobene Punkt per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           'line-chart': {
             labels:

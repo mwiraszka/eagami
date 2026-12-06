@@ -1202,6 +1202,39 @@ export const en: WebMessages = {
           medium: 'Medium risk',
           high: 'High risk',
         },
+        treemap: {
+          holdings: 'Holdings',
+          holding: 'Holding',
+          value: 'Value',
+          change: 'Change (%)',
+          usEquities: 'US equities',
+          internationalEquities: 'International equities',
+          bonds: 'Bonds',
+          realEstate: 'Real estate',
+          emergingMarkets: 'Emerging markets',
+          gold: 'Gold',
+          cash: 'Cash',
+          commodities: 'Commodities',
+        },
+        scatterChart: {
+          equities: 'Equities',
+          bonds: 'Bonds',
+          holding: 'Holding',
+          risk: 'Risk',
+          annualReturn: 'Return',
+          value: 'Value',
+          returnLines: 'Return reference lines',
+          riskLines: 'Risk reference lines',
+          target: 'Target',
+          riskLimit: 'Risk limit',
+          usLargeCap: 'US large cap',
+          usSmallCap: 'US small cap',
+          international: 'International',
+          emergingMarkets: 'Emerging markets',
+          government: 'Government',
+          corporate: 'Corporate',
+          highYield: 'High yield',
+        },
       },
       playground: {
         controls: 'Controls',
@@ -1263,6 +1296,33 @@ export const en: WebMessages = {
             showConnectors: 'Show connectors',
             showGrid: 'Show grid',
             xLabelOrientation: 'X-axis label orientation',
+          },
+          heatmap: {
+            scale: 'Scale',
+            size: 'Size',
+            animation: 'Animation',
+            animationDuration: 'Animation duration',
+            height: 'Height',
+            showValues: 'Show values',
+            showLegend: 'Show legend',
+            xLabelOrientation: 'X-axis label orientation',
+          },
+          treemap: {
+            size: 'Size',
+            animation: 'Animation',
+            animationDuration: 'Animation duration',
+            height: 'Height',
+            showValues: 'Show values',
+            colorByChange: 'Color by change',
+          },
+          'scatter-chart': {
+            size: 'Size',
+            animation: 'Animation',
+            animationDuration: 'Animation duration',
+            height: 'Height',
+            maxBubbleRadius: 'Largest bubble radius',
+            showGrid: 'Show grid',
+            showLegend: 'Show legend',
           },
           'line-chart': {
             curve: 'Curve',
@@ -1676,6 +1736,96 @@ export const en: WebMessages = {
             stepClick: 'Fires when a bar is clicked, or chosen with Enter or Space.',
             activeStepChange:
               'Fires when the highlighted bar changes by pointer or keyboard, with null once cleared.',
+          },
+          heatmap: {
+            rows: 'Row labels, top to bottom; each names one array of values.',
+            columns: 'Column labels, left to right; each names one value in every row.',
+            values:
+              'One array per row with one value per column; a null or missing value leaves its cell empty.',
+            scale:
+              'How values map to color: one hue from faint to strong for a sequential scale, or two hues running out from a neutral midpoint for a diverging one.',
+            min: 'Value at the low end of the scale; the lowest value by default. Lower values take the end color.',
+            max: 'Value at the high end of the scale; the highest value by default. Higher values take the end color.',
+            midpoint:
+              'Value at the neutral middle of a diverging scale; the scale reaches as far either side of it as the farther end, so equal distances take equal strength.',
+            color:
+              'Any CSS color for a sequential scale; the first chart palette color by default.',
+            lowColor:
+              'Any CSS color for values below the midpoint of a diverging scale; the error color by default.',
+            highColor:
+              'Any CSS color for values above the midpoint of a diverging scale; the success color by default.',
+            showValues: 'Prints each value in its cell, wherever it fits.',
+            showLegend: 'Shows the color scale, with its end values, beneath the grid.',
+            xLabelOrientation:
+              'How the column labels are set: level, at 45 degrees, at 90 degrees, or auto, which turns them 45 then 90 degrees as they crowd.',
+            height: 'Height of the plot in pixels; the width fills the container.',
+            size: 'Visual size of the label, value, legend, and tooltip text.',
+            animation:
+              'Entrance animation, replayed whenever the data changes: fade every cell in together, cascade them in from the top-left corner, or none.',
+            animationDuration: 'Length of the entrance animation in milliseconds.',
+            formatValue:
+              'Formats values in the cells, legend, tooltip, and data table; grouped for the active locale by default.',
+            cellClick: 'Fires when a cell is clicked, or chosen with Enter or Space.',
+            activeCellChange:
+              'Fires when the highlighted cell changes by pointer or keyboard, with null once cleared.',
+          },
+          treemap: {
+            data: 'The items to draw, each with a label and a value that sizes its tile, plus an optional change and color; an item without a positive value draws no tile.',
+            color:
+              'Any CSS color for every tile; the first chart palette color by default.',
+            colorByChange:
+              'Colors each tile by its change instead: rises and falls take the positive and negative tones, stronger the larger the change, and a tile without one stays neutral.',
+            changeRange:
+              'Size of a change at which a tile takes its full color; the largest change by default.',
+            risingColor: 'Any CSS color for rises; the success color by default.',
+            fallingColor: 'Any CSS color for falls; the error color by default.',
+            showValues:
+              "Prints each tile's value, or its change when colored by change, beneath its label where it fits.",
+            height: 'Height of the plot in pixels; the width fills the container.',
+            size: 'Visual size of the label, value, and tooltip text.',
+            animation:
+              'Entrance animation, replayed whenever the data changes: grow every tile out from its center, fade in, or none.',
+            animationDuration: 'Length of the entrance animation in milliseconds.',
+            formatValue:
+              'Formats values on the tiles, tooltip, and data table; grouped for the active locale by default.',
+            formatChange:
+              'Formats changes, which then take a plus sign when positive; formatValue by default.',
+            tileClick: 'Fires when a tile is clicked, or chosen with Enter or Space.',
+            activeTileChange:
+              'Fires when the highlighted tile changes by pointer or keyboard, with null once cleared.',
+          },
+          'scatter-chart': {
+            series:
+              'The series to plot, each with a name, an optional color, and its points: an x and y value, an optional label such as a holding, and an optional size that turns the point into a bubble. A point missing a finite x or y is left out.',
+            xTitle:
+              'Name of the horizontal axis, such as Risk; printed beneath it and read out with each point.',
+            yTitle:
+              'Name of the vertical axis, such as Return; printed beside it and read out with each point.',
+            sizeTitle:
+              'Name of the bubble size, such as Value; shown in the tooltip and read out with each point.',
+            maxBubbleRadius:
+              'Radius in pixels of the largest bubble; the others scale down by area.',
+            showGrid: 'Draws gridlines at each tick of both axes.',
+            showLegend:
+              'Shows a legend beneath the chart when it plots more than one series.',
+            referenceLines:
+              'Dashed rules across the plot at set y values, such as a target return, each with an optional label and color; the vertical axis widens to take them in.',
+            xReferenceLines:
+              'Dashed rules up the plot at set x values, such as a risk limit, each with an optional label and color; the horizontal axis widens to take them in.',
+            height: 'Height of the plot in pixels; the width fills the container.',
+            size: 'Visual size of the axis, legend, and tooltip text.',
+            animation:
+              'Entrance animation, replayed whenever the data changes: pop each point out of its center in a sweep from left to right, fade in, or none.',
+            animationDuration: 'Length of the entrance animation in milliseconds.',
+            formatX:
+              'Formats x values on the axis, tooltip, and data table; grouped for the active locale by default.',
+            formatY:
+              'Formats y values on the axis, tooltip, and data table; grouped for the active locale by default.',
+            formatSize:
+              'Formats bubble sizes in the tooltip and data table; grouped for the active locale by default.',
+            pointClick: 'Fires when a point is clicked, or chosen with Enter or Space.',
+            activePointChange:
+              'Fires when the highlighted point changes by pointer or keyboard, with null once cleared.',
           },
           'line-chart': {
             labels:

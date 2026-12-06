@@ -1,0 +1,154 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-scatter-chart
+      class="playground-fill"
+      [series]="series()"
+      [xTitle]="messages().ui.component.demos.scatterChart.risk"
+      [yTitle]="messages().ui.component.demos.scatterChart.annualReturn"
+      [sizeTitle]="messages().ui.component.demos.scatterChart.value"
+      [formatX]="formatPercent()"
+      [formatY]="formatPercent()"
+      [formatSize]="formatSize()"
+      [referenceLines]="referenceLines()"
+      [xReferenceLines]="xReferenceLines()"
+      [size]="state().size"
+      [animation]="state().animation"
+      [animationDuration]="state().animationDuration"
+      [height]="state().height"
+      [maxBubbleRadius]="state().maxBubbleRadius"
+      [showGrid]="state().showGrid"
+      [showLegend]="state().showLegend" />
+
+    <div
+      customControls
+      class="demo-items-editor">
+      @for (name of seriesNames(); track $index; let s = $index) {
+        <h3 class="demo-items-editor__heading">{{ name }}</h3>
+        @for (point of pointsIn(s); track point.id) {
+          <div class="demo-item-row">
+            <ea-input
+              class="demo-item-row__grow"
+              [placeholder]="messages().ui.component.common.label"
+              [value]="point.label"
+              (valueChange)="updatePoint(point.id, { label: $event })" />
+            <ea-input
+              [placeholder]="messages().ui.component.demos.scatterChart.risk"
+              [aria-label]="messages().ui.component.demos.scatterChart.risk"
+              [value]="'' + point.x"
+              (valueChange)="updatePoint(point.id, { x: toNumber($event, point.x) })" />
+            <ea-input
+              [placeholder]="messages().ui.component.demos.scatterChart.annualReturn"
+              [aria-label]="messages().ui.component.demos.scatterChart.annualReturn"
+              [value]="'' + point.y"
+              (valueChange)="updatePoint(point.id, { y: toNumber($event, point.y) })" />
+            <ea-input
+              [placeholder]="messages().ui.component.demos.scatterChart.value"
+              [aria-label]="messages().ui.component.demos.scatterChart.value"
+              [value]="point.size === null ? '' : '' + point.size"
+              (valueChange)="updateSize(point.id, $event)" />
+            <ea-button
+              variant="ghost"
+              size="sm"
+              [eaTooltip]="messages().ui.component.common.deleteItem"
+              [aria-label]="messages().ui.component.common.deleteItem"
+              (clicked)="removePoint(point.id)">
+              <ea-icon-trash class="demo-item-row__delete-icon" />
+            </ea-button>
+          </div>
+        }
+        <ea-button
+          class="demo-items-editor__add"
+          variant="secondary"
+          size="sm"
+          [eaTooltip]="messages().ui.component.common.addItem"
+          [aria-label]="messages().ui.component.common.addItem"
+          (clicked)="addPoint(s)">
+          <ea-icon-plus />
+        </ea-button>
+      }
+
+      <h3 class="demo-items-editor__heading">
+        {{ messages().ui.component.demos.scatterChart.returnLines }}
+      </h3>
+      @for (line of returnLines(); track line.id) {
+        <div class="demo-item-row">
+          <ea-input
+            [placeholder]="messages().ui.component.demos.scatterChart.annualReturn"
+            [aria-label]="messages().ui.component.demos.scatterChart.annualReturn"
+            [value]="'' + line.value"
+            (valueChange)="
+              updateReturnLine(line.id, { value: toNumber($event, line.value) })
+            " />
+          <ea-input
+            class="demo-item-row__grow"
+            [placeholder]="messages().ui.component.common.label"
+            [value]="line.label"
+            (valueChange)="updateReturnLine(line.id, { label: $event })" />
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.deleteItem"
+            [aria-label]="messages().ui.component.common.deleteItem"
+            (clicked)="removeReturnLine(line.id)">
+            <ea-icon-trash class="demo-item-row__delete-icon" />
+          </ea-button>
+        </div>
+      }
+      <ea-button
+        class="demo-items-editor__add"
+        variant="secondary"
+        size="sm"
+        [eaTooltip]="messages().ui.component.common.addItem"
+        [aria-label]="messages().ui.component.common.addItem"
+        (clicked)="addReturnLine()">
+        <ea-icon-plus />
+      </ea-button>
+
+      <h3 class="demo-items-editor__heading">
+        {{ messages().ui.component.demos.scatterChart.riskLines }}
+      </h3>
+      @for (line of riskLines(); track line.id) {
+        <div class="demo-item-row">
+          <ea-input
+            [placeholder]="messages().ui.component.demos.scatterChart.risk"
+            [aria-label]="messages().ui.component.demos.scatterChart.risk"
+            [value]="'' + line.value"
+            (valueChange)="
+              updateRiskLine(line.id, { value: toNumber($event, line.value) })
+            " />
+          <ea-input
+            class="demo-item-row__grow"
+            [placeholder]="messages().ui.component.common.label"
+            [value]="line.label"
+            (valueChange)="updateRiskLine(line.id, { label: $event })" />
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.deleteItem"
+            [aria-label]="messages().ui.component.common.deleteItem"
+            (clicked)="removeRiskLine(line.id)">
+            <ea-icon-trash class="demo-item-row__delete-icon" />
+          </ea-button>
+        </div>
+      }
+      <ea-button
+        class="demo-items-editor__add"
+        variant="secondary"
+        size="sm"
+        [eaTooltip]="messages().ui.component.common.addItem"
+        [aria-label]="messages().ui.component.common.addItem"
+        (clicked)="addRiskLine()">
+        <ea-icon-plus />
+      </ea-button>
+    </div>
+  </web-component-playground>
+</web-ui-component-demo-layout>

@@ -40,6 +40,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'file-uploader', name: 'File Uploader', selector: 'ea-file-uploader' },
   { slug: 'form-field', name: 'Form Field', selector: 'ea-form-field' },
   { slug: 'gauge', name: 'Gauge', selector: 'ea-gauge' },
+  { slug: 'heatmap', name: 'Heatmap', selector: 'ea-heatmap' },
   { slug: 'input', name: 'Input', selector: 'ea-input' },
   { slug: 'line-chart', name: 'Line Chart', selector: 'ea-line-chart' },
   { slug: 'menu', name: 'Menu', selector: 'ea-menu' },
@@ -52,6 +53,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'radio', name: 'Radio', selector: 'ea-radio-group' },
   { slug: 'range-slider', name: 'Range Slider', selector: 'ea-range-slider' },
   { slug: 'rating', name: 'Rating', selector: 'ea-rating' },
+  { slug: 'scatter-chart', name: 'Scatter Chart', selector: 'ea-scatter-chart' },
   { slug: 'segmented', name: 'Segmented', selector: 'ea-segmented' },
   { slug: 'skeleton', name: 'Skeleton', selector: 'ea-skeleton' },
   { slug: 'slider', name: 'Slider', selector: 'ea-slider' },
@@ -70,6 +72,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'tooltip', name: 'Tooltip', selector: 'eaTooltip', kind: 'directive' },
   { slug: 'transfer-list', name: 'Transfer List', selector: 'ea-transfer-list' },
   { slug: 'tree', name: 'Tree', selector: 'ea-tree' },
+  { slug: 'treemap', name: 'Treemap', selector: 'ea-treemap' },
   { slug: 'virtual-list', name: 'Virtual List', selector: 'ea-virtual-list' },
   {
     slug: 'waterfall-chart',

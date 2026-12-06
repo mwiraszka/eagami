@@ -176,6 +176,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://eagami.com/ui/components/heatmap</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://eagami.com/ui/components/input</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -232,6 +237,11 @@
   </url>
   <url>
     <loc>https://eagami.com/ui/components/rating</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eagami.com/ui/components/scatter-chart</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -322,6 +332,11 @@
   </url>
   <url>
     <loc>https://eagami.com/ui/components/tree</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eagami.com/ui/components/treemap</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

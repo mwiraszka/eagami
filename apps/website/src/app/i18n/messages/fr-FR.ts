@@ -1267,6 +1267,39 @@ export const frFR: WebMessages = {
           medium: 'Risque moyen',
           high: 'Risque élevé',
         },
+        treemap: {
+          holdings: 'Positions',
+          holding: 'Position',
+          value: 'Valeur',
+          change: 'Variation (%)',
+          usEquities: 'Actions américaines',
+          internationalEquities: 'Actions internationales',
+          bonds: 'Obligations',
+          realEstate: 'Immobilier',
+          emergingMarkets: 'Marchés émergents',
+          gold: 'Or',
+          cash: 'Liquidités',
+          commodities: 'Matières premières',
+        },
+        scatterChart: {
+          equities: 'Actions',
+          bonds: 'Obligations',
+          holding: 'Position',
+          risk: 'Risque',
+          annualReturn: 'Rendement',
+          value: 'Valeur',
+          returnLines: 'Lignes de référence (rendement)',
+          riskLines: 'Lignes de référence (risque)',
+          target: 'Objectif',
+          riskLimit: 'Limite de risque',
+          usLargeCap: 'Grandes capitalisations US',
+          usSmallCap: 'Petites capitalisations US',
+          international: 'International',
+          emergingMarkets: 'Marchés émergents',
+          government: 'Souveraines',
+          corporate: 'Entreprises',
+          highYield: 'Haut rendement',
+        },
       },
       playground: {
         controls: 'Options',
@@ -1328,6 +1361,33 @@ export const frFR: WebMessages = {
             showConnectors: 'Afficher les connecteurs',
             showGrid: 'Afficher la grille',
             xLabelOrientation: "Orientation des libellés de l'axe x",
+          },
+          heatmap: {
+            scale: 'Échelle',
+            size: 'Taille',
+            animation: 'Animation',
+            animationDuration: 'Durée de l’animation',
+            height: 'Hauteur',
+            showValues: 'Afficher les valeurs',
+            showLegend: 'Afficher la légende',
+            xLabelOrientation: "Orientation des libellés de l'axe x",
+          },
+          treemap: {
+            size: 'Taille',
+            animation: 'Animation',
+            animationDuration: 'Durée de l’animation',
+            height: 'Hauteur',
+            showValues: 'Afficher les valeurs',
+            colorByChange: 'Colorer selon la variation',
+          },
+          'scatter-chart': {
+            size: 'Taille',
+            animation: 'Animation',
+            animationDuration: 'Durée de l’animation',
+            height: 'Hauteur',
+            maxBubbleRadius: 'Rayon de la plus grande bulle',
+            showGrid: 'Afficher la grille',
+            showLegend: 'Afficher la légende',
           },
           'line-chart': {
             curve: 'Courbe',
@@ -1754,6 +1814,106 @@ export const frFR: WebMessages = {
               'Émis lorsqu’une barre est cliquée, ou choisie avec Entrée ou Espace.',
             activeStepChange:
               'Émis lorsque la barre mise en évidence change via le pointeur ou le clavier, avec null une fois effacée.',
+          },
+          heatmap: {
+            rows: 'Libellés des lignes, de haut en bas ; chacun nomme un tableau de valeurs.',
+            columns:
+              'Libellés des colonnes, de gauche à droite ; chacun nomme une valeur de chaque ligne.',
+            values:
+              'Un tableau par ligne avec une valeur par colonne ; une valeur null ou absente laisse sa cellule vide.',
+            scale:
+              'Correspondance entre valeurs et couleurs : une teinte allant de pâle à intense pour une échelle séquentielle, ou deux teintes partant d’un milieu neutre pour une échelle divergente.',
+            min: 'Valeur à l’extrémité basse de l’échelle ; la plus petite valeur par défaut. Les valeurs inférieures prennent la couleur de l’extrémité.',
+            max: 'Valeur à l’extrémité haute de l’échelle ; la plus grande valeur par défaut. Les valeurs supérieures prennent la couleur de l’extrémité.',
+            midpoint:
+              'Valeur au milieu neutre d’une échelle divergente ; l’échelle s’étend de part et d’autre aussi loin que l’extrémité la plus éloignée, afin que des écarts égaux aient la même intensité.',
+            color:
+              'Toute couleur CSS pour une échelle séquentielle ; la première couleur de la palette des graphiques par défaut.',
+            lowColor:
+              'Toute couleur CSS pour les valeurs sous le milieu d’une échelle divergente ; la couleur d’erreur par défaut.',
+            highColor:
+              'Toute couleur CSS pour les valeurs au-dessus du milieu d’une échelle divergente ; la couleur de succès par défaut.',
+            showValues: 'Affiche chaque valeur dans sa cellule, là où elle tient.',
+            showLegend:
+              'Affiche l’échelle de couleurs, avec ses valeurs extrêmes, sous la grille.',
+            xLabelOrientation:
+              'Disposition des libellés de colonne : horizontaux, à 45 degrés, à 90 degrés ou automatique, qui les tourne de 45 puis 90 degrés quand ils se serrent.',
+            height:
+              'Hauteur de la zone de tracé en pixels ; la largeur remplit le conteneur.',
+            size: 'Taille visuelle du texte des libellés, des valeurs, de la légende et de l’infobulle.',
+            animation:
+              'Animation d’entrée, rejouée à chaque changement des données : faire apparaître toutes les cellules ensemble, en cascade depuis le coin supérieur gauche, ou aucune.',
+            animationDuration: 'Durée de l’animation d’entrée en millisecondes.',
+            formatValue:
+              'Formate les valeurs dans les cellules, la légende, l’infobulle et le tableau de données ; groupées selon la locale active par défaut.',
+            cellClick:
+              'Émis lorsqu’une cellule est cliquée, ou choisie avec Entrée ou Espace.',
+            activeCellChange:
+              'Émis lorsque la cellule mise en évidence change via le pointeur ou le clavier, avec null une fois effacée.',
+          },
+          treemap: {
+            data: 'Les éléments à dessiner, chacun avec un libellé et une valeur qui dimensionne sa tuile, ainsi qu’une variation et une couleur facultatives ; un élément sans valeur positive ne dessine aucune tuile.',
+            color:
+              'Toute couleur CSS pour toutes les tuiles ; la première couleur de la palette des graphiques par défaut.',
+            colorByChange:
+              'Colore plutôt chaque tuile selon sa variation : les hausses et les baisses prennent les tons positif et négatif, d’autant plus intenses que la variation est grande, et une tuile sans variation reste neutre.',
+            changeRange:
+              'Ampleur de la variation à laquelle une tuile atteint sa pleine couleur ; la plus grande variation par défaut.',
+            risingColor:
+              'Toute couleur CSS pour les hausses ; la couleur de succès par défaut.',
+            fallingColor:
+              'Toute couleur CSS pour les baisses ; la couleur d’erreur par défaut.',
+            showValues:
+              'Affiche la valeur de chaque tuile, ou sa variation lorsqu’elle est colorée selon la variation, sous son libellé là où elle tient.',
+            height:
+              'Hauteur de la zone de tracé en pixels ; la largeur remplit le conteneur.',
+            size: 'Taille visuelle du texte des libellés, des valeurs et de l’infobulle.',
+            animation:
+              'Animation d’entrée, rejouée à chaque changement des données : faire grandir chaque tuile depuis son centre, fondu, ou aucune.',
+            animationDuration: 'Durée de l’animation d’entrée en millisecondes.',
+            formatValue:
+              'Formate les valeurs sur les tuiles, dans l’infobulle et dans le tableau de données ; groupées selon la locale active par défaut.',
+            formatChange:
+              'Formate les variations, qui prennent alors un signe plus lorsqu’elles sont positives ; formatValue par défaut.',
+            tileClick:
+              'Émis lorsqu’une tuile est cliquée, ou choisie avec Entrée ou Espace.',
+            activeTileChange:
+              'Émis lorsque la tuile mise en évidence change via le pointeur ou le clavier, avec null une fois effacée.',
+          },
+          'scatter-chart': {
+            series:
+              'Les séries à tracer, chacune avec un nom, une couleur facultative et ses points : une valeur x et une valeur y, un libellé facultatif comme une position, et une taille facultative qui transforme le point en bulle. Un point sans x ou y fini est ignoré.',
+            xTitle:
+              'Nom de l’axe horizontal, comme Risque ; affiché sous l’axe et lu avec chaque point.',
+            yTitle:
+              'Nom de l’axe vertical, comme Rendement ; affiché à côté de l’axe et lu avec chaque point.',
+            sizeTitle:
+              'Nom de la taille des bulles, comme Valeur ; affiché dans l’infobulle et lu avec chaque point.',
+            maxBubbleRadius:
+              'Rayon en pixels de la plus grande bulle ; les autres sont réduites selon leur aire.',
+            showGrid: 'Trace des lignes de grille à chaque graduation des deux axes.',
+            showLegend:
+              'Affiche une légende sous le graphique lorsqu’il trace plus d’une série.',
+            referenceLines:
+              'Lignes pointillées qui traversent la zone de tracé à des valeurs y fixées, comme un rendement cible, chacune avec un libellé et une couleur facultatifs ; l’axe vertical s’élargit pour les inclure.',
+            xReferenceLines:
+              'Lignes pointillées qui montent dans la zone de tracé à des valeurs x fixées, comme une limite de risque, chacune avec un libellé et une couleur facultatifs ; l’axe horizontal s’élargit pour les inclure.',
+            height:
+              'Hauteur de la zone de tracé en pixels ; la largeur remplit le conteneur.',
+            size: 'Taille visuelle du texte de l’axe, de la légende et de l’infobulle.',
+            animation:
+              'Animation d’entrée, rejouée à chaque changement des données : faire surgir chaque point depuis son centre, de gauche à droite, fondu, ou aucune.',
+            animationDuration: 'Durée de l’animation d’entrée en millisecondes.',
+            formatX:
+              'Formate les valeurs x sur l’axe, dans l’infobulle et dans le tableau de données ; groupées selon la locale active par défaut.',
+            formatY:
+              'Formate les valeurs y sur l’axe, dans l’infobulle et dans le tableau de données ; groupées selon la locale active par défaut.',
+            formatSize:
+              'Formate les tailles des bulles dans l’infobulle et dans le tableau de données ; groupées selon la locale active par défaut.',
+            pointClick:
+              'Émis lorsqu’un point est cliqué, ou choisi avec Entrée ou Espace.',
+            activePointChange:
+              'Émis lorsque le point mis en évidence change via le pointeur ou le clavier, avec null une fois effacé.',
           },
           'line-chart': {
             labels:

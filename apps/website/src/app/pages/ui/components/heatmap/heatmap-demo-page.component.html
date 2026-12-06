@@ -1,0 +1,27 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-heatmap
+      class="playground-fill"
+      [rows]="rows()"
+      [columns]="columns()"
+      [values]="values"
+      [formatValue]="formatValue()"
+      [scale]="state().scale"
+      [size]="state().size"
+      [animation]="state().animation"
+      [animationDuration]="state().animationDuration"
+      [height]="state().height"
+      [showValues]="state().showValues"
+      [showLegend]="state().showLegend"
+      [xLabelOrientation]="state().xLabelOrientation" />
+  </web-component-playground>
+</web-ui-component-demo-layout>
