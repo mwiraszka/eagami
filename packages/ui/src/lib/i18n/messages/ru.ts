@@ -65,6 +65,18 @@ const messages: EagamiMessages = {
     gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
     gaugeBand: (label, from, to) =>
       label ? `${label}: от ${from} до ${to}.` : `От ${from} до ${to}.`,
+    heatmap: 'Тепловая карта',
+    treemap: 'Древовидная карта',
+    tileChange: (label, value, share, change) =>
+      `${label}: ${value}, ${share}, изменение ${change}`,
+    scatterChart: 'Точечная диаграмма',
+    series: 'Ряд',
+    xValue: 'X',
+    yValue: 'Y',
+    bubbleSize: 'Размер',
+    axisValue: (name, value) => `${name} ${value}`,
+    scatterPoint: (series, label, x, y, size) =>
+      `${label ? `${series}, ${label}` : series}: ${x}, ${y}${size ? `, ${size}` : ''}`,
   },
   codeInput: {
     groupLabel: length => `Код подтверждения, ${length} цифр`,

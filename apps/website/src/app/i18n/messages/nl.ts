@@ -1231,6 +1231,39 @@ export const nl: WebMessages = {
           medium: 'Gemiddeld risico',
           high: 'Hoog risico',
         },
+        treemap: {
+          holdings: 'Posities',
+          holding: 'Positie',
+          value: 'Waarde',
+          change: 'Wijziging (%)',
+          usEquities: 'Amerikaanse aandelen',
+          internationalEquities: 'Internationale aandelen',
+          bonds: 'Obligaties',
+          realEstate: 'Vastgoed',
+          emergingMarkets: 'Opkomende markten',
+          gold: 'Goud',
+          cash: 'Contanten',
+          commodities: 'Grondstoffen',
+        },
+        scatterChart: {
+          equities: 'Aandelen',
+          bonds: 'Obligaties',
+          holding: 'Positie',
+          risk: 'Risico',
+          annualReturn: 'Rendement',
+          value: 'Waarde',
+          returnLines: 'Referentielijnen (rendement)',
+          riskLines: 'Referentielijnen (risico)',
+          target: 'Doel',
+          riskLimit: 'Risicolimiet',
+          usLargeCap: 'VS large cap',
+          usSmallCap: 'VS small cap',
+          international: 'Internationaal',
+          emergingMarkets: 'Opkomende markten',
+          government: 'Staatsobligaties',
+          corporate: 'Bedrijfsobligaties',
+          highYield: 'High yield',
+        },
       },
       playground: {
         controls: 'Bediening',
@@ -1292,6 +1325,33 @@ export const nl: WebMessages = {
             showConnectors: 'Verbindingslijnen tonen',
             showGrid: 'Raster tonen',
             xLabelOrientation: 'Richting van x-aslabels',
+          },
+          heatmap: {
+            scale: 'Schaal',
+            size: 'Grootte',
+            animation: 'Animatie',
+            animationDuration: 'Animatieduur',
+            height: 'Hoogte',
+            showValues: 'Waarden tonen',
+            showLegend: 'Legenda tonen',
+            xLabelOrientation: 'Richting van x-aslabels',
+          },
+          treemap: {
+            size: 'Grootte',
+            animation: 'Animatie',
+            animationDuration: 'Animatieduur',
+            height: 'Hoogte',
+            showValues: 'Waarden tonen',
+            colorByChange: 'Kleuren op wijziging',
+          },
+          'scatter-chart': {
+            size: 'Grootte',
+            animation: 'Animatie',
+            animationDuration: 'Animatieduur',
+            height: 'Hoogte',
+            maxBubbleRadius: 'Straal van de grootste bel',
+            showGrid: 'Raster tonen',
+            showLegend: 'Legenda tonen',
           },
           'line-chart': {
             curve: 'Curve',
@@ -1707,6 +1767,100 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer op een staaf wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
             activeStepChange:
               'Wordt geactiveerd wanneer de gemarkeerde staaf verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
+          },
+          heatmap: {
+            rows: 'Rijlabels van boven naar beneden; elk benoemt één array met waarden.',
+            columns:
+              'Kolomlabels van links naar rechts; elk benoemt één waarde in elke rij.',
+            values:
+              'Eén array per rij met één waarde per kolom; een ontbrekende waarde of null laat de cel leeg.',
+            scale:
+              'Hoe waarden op kleur worden afgebeeld: één tint van vaag naar krachtig bij een sequentiële schaal, of twee tinten die bij een divergerende schaal vanuit een neutraal midden uitlopen.',
+            min: 'Waarde aan de onderkant van de schaal; standaard de laagste waarde. Lagere waarden krijgen de eindkleur.',
+            max: 'Waarde aan de bovenkant van de schaal; standaard de hoogste waarde. Hogere waarden krijgen de eindkleur.',
+            midpoint:
+              'Waarde in het neutrale midden van een divergerende schaal; de schaal reikt aan beide kanten even ver als het verste uiteinde, zodat gelijke afstanden even krachtig kleuren.',
+            color:
+              'Elke CSS-kleur voor een sequentiële schaal; standaard de eerste kleur van het grafiekpalet.',
+            lowColor:
+              'Elke CSS-kleur voor waarden onder het midden van een divergerende schaal; standaard de foutkleur.',
+            highColor:
+              'Elke CSS-kleur voor waarden boven het midden van een divergerende schaal; standaard de succeskleur.',
+            showValues: 'Zet elke waarde in haar cel, waar die past.',
+            showLegend: 'Toont de kleurschaal met haar eindwaarden onder het raster.',
+            xLabelOrientation:
+              'Hoe de kolomlabels staan: horizontaal, op 45 graden, op 90 graden of automatisch, wat ze 45 en daarna 90 graden draait als ze krap komen te staan.',
+            height: 'Hoogte van het tekengebied in pixels; de breedte vult de container.',
+            size: 'Visuele grootte van de tekst van labels, waarden, legenda en tooltip.',
+            animation:
+              'Intro-animatie, opnieuw afgespeeld telkens wanneer de gegevens veranderen: alle cellen tegelijk laten infaden, als cascade vanuit de linkerbovenhoek, of geen.',
+            animationDuration: 'Duur van de intro-animatie in milliseconden.',
+            formatValue:
+              'Formatteert waarden in de cellen, de legenda, de tooltip en de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            cellClick:
+              'Wordt geactiveerd wanneer op een cel wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
+            activeCellChange:
+              'Wordt geactiveerd wanneer de gemarkeerde cel verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
+          },
+          treemap: {
+            data: 'De te tekenen items, elk met een label en een waarde die de tegel bepaalt, plus een optionele wijziging en kleur; een item zonder positieve waarde tekent geen tegel.',
+            color:
+              'Elke CSS-kleur voor alle tegels; standaard de eerste kleur van het grafiekpalet.',
+            colorByChange:
+              'Kleurt elke tegel in plaats daarvan op zijn wijziging: stijgingen en dalingen krijgen de positieve en negatieve tint, krachtiger naarmate de wijziging groter is, en een tegel zonder wijziging blijft neutraal.',
+            changeRange:
+              'Grootte van de wijziging waarbij een tegel zijn volle kleur krijgt; standaard de grootste wijziging.',
+            risingColor: 'Elke CSS-kleur voor stijgingen; standaard de succeskleur.',
+            fallingColor: 'Elke CSS-kleur voor dalingen; standaard de foutkleur.',
+            showValues:
+              'Zet de waarde van elke tegel, of bij kleuren op wijziging zijn wijziging, onder het label waar die past.',
+            height: 'Hoogte van het tekengebied in pixels; de breedte vult de container.',
+            size: 'Visuele grootte van de tekst van labels, waarden en tooltip.',
+            animation:
+              'Intro-animatie, opnieuw afgespeeld telkens wanneer de gegevens veranderen: elke tegel vanuit zijn midden laten groeien, infaden of geen.',
+            animationDuration: 'Duur van de intro-animatie in milliseconden.',
+            formatValue:
+              'Formatteert waarden op de tegels, in de tooltip en in de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            formatChange:
+              'Formatteert wijzigingen, die bij een positieve waarde een plusteken krijgen; standaard formatValue.',
+            tileClick:
+              'Wordt geactiveerd wanneer op een tegel wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
+            activeTileChange:
+              'Wordt geactiveerd wanneer de gemarkeerde tegel verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
+          },
+          'scatter-chart': {
+            series:
+              'De reeksen om te tekenen, elk met een naam, een optionele kleur en de bijbehorende punten: een x- en een y-waarde, een optioneel label zoals een positie en een optionele grootte die het punt tot een bel maakt. Een punt zonder eindige x of y wordt weggelaten.',
+            xTitle:
+              'Naam van de horizontale as, zoals Risico; eronder weergegeven en bij elk punt voorgelezen.',
+            yTitle:
+              'Naam van de verticale as, zoals Rendement; ernaast weergegeven en bij elk punt voorgelezen.',
+            sizeTitle:
+              'Naam van de belgrootte, zoals Waarde; in de tooltip weergegeven en bij elk punt voorgelezen.',
+            maxBubbleRadius:
+              'Straal in pixels van de grootste bel; de andere worden naar oppervlakte verkleind.',
+            showGrid: 'Tekent rasterlijnen bij elke maatstreep van beide assen.',
+            showLegend:
+              'Toont een legenda onder de grafiek wanneer deze meer dan één reeks weergeeft.',
+            referenceLines:
+              'Gestippelde lijnen dwars over het tekengebied bij vaste y-waarden, zoals een doelrendement, elk met een optioneel label en een optionele kleur; de verticale as wordt breder om ze op te nemen.',
+            xReferenceLines:
+              'Gestippelde lijnen omhoog door het tekengebied bij vaste x-waarden, zoals een risicolimiet, elk met een optioneel label en een optionele kleur; de horizontale as wordt breder om ze op te nemen.',
+            height: 'Hoogte van het tekengebied in pixels; de breedte vult de container.',
+            size: 'Visuele grootte van de tekst van de as, de legenda en de tooltip.',
+            animation:
+              'Intro-animatie, opnieuw afgespeeld telkens wanneer de gegevens veranderen: elk punt van links naar rechts vanuit zijn midden laten opkomen, infaden of geen.',
+            animationDuration: 'Duur van de intro-animatie in milliseconden.',
+            formatX:
+              'Formatteert x-waarden op de as, in de tooltip en in de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            formatY:
+              'Formatteert y-waarden op de as, in de tooltip en in de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            formatSize:
+              'Formatteert belgroottes in de tooltip en in de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            pointClick:
+              'Wordt geactiveerd wanneer op een punt wordt geklikt, of wanneer dit met Enter of spatiebalk wordt gekozen.',
+            activePointChange:
+              'Wordt geactiveerd wanneer het gemarkeerde punt via aanwijzer of toetsenbord verandert, met null zodra de markering is gewist.',
           },
           'line-chart': {
             labels:

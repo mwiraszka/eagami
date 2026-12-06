@@ -63,6 +63,18 @@ const messages: EagamiMessages = {
     gaugeValue: (value, band) => (band ? `${value}，${band}` : value),
     gaugeBand: (label, from, to) =>
       label ? `${label}：${from} 至 ${to}。` : `${from} 至 ${to}。`,
+    heatmap: '热力图',
+    treemap: '矩形树图',
+    tileChange: (label, value, share, change) =>
+      `${label}：${value}，${share}，变化 ${change}`,
+    scatterChart: '散点图',
+    series: '系列',
+    xValue: 'X',
+    yValue: 'Y',
+    bubbleSize: '大小',
+    axisValue: (name, value) => `${name} ${value}`,
+    scatterPoint: (series, label, x, y, size) =>
+      `${label ? `${series}，${label}` : series}：${x}，${y}${size ? `，${size}` : ''}`,
   },
   codeInput: {
     groupLabel: length => `验证码，共 ${length} 位`,

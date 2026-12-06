@@ -1242,6 +1242,39 @@ export const is: WebMessages = {
           medium: 'Miðlungs áhætta',
           high: 'Mikil áhætta',
         },
+        treemap: {
+          holdings: 'Eignir',
+          holding: 'Eign',
+          value: 'Virði',
+          change: 'Breyting (%)',
+          usEquities: 'Bandarísk hlutabréf',
+          internationalEquities: 'Alþjóðleg hlutabréf',
+          bonds: 'Skuldabréf',
+          realEstate: 'Fasteignir',
+          emergingMarkets: 'Nýmarkaðir',
+          gold: 'Gull',
+          cash: 'Reiðufé',
+          commodities: 'Hrávörur',
+        },
+        scatterChart: {
+          equities: 'Hlutabréf',
+          bonds: 'Skuldabréf',
+          holding: 'Eign',
+          risk: 'Áhætta',
+          annualReturn: 'Ávöxtun',
+          value: 'Virði',
+          returnLines: 'Viðmiðunarlínur (ávöxtun)',
+          riskLines: 'Viðmiðunarlínur (áhætta)',
+          target: 'Markmið',
+          riskLimit: 'Áhættumörk',
+          usLargeCap: 'Stór bandarísk félög',
+          usSmallCap: 'Lítil bandarísk félög',
+          international: 'Alþjóðleg',
+          emergingMarkets: 'Nýmarkaðir',
+          government: 'Ríkisskuldabréf',
+          corporate: 'Fyrirtækjaskuldabréf',
+          highYield: 'Hávaxtabréf',
+        },
       },
       playground: {
         controls: 'Stýringar',
@@ -1303,6 +1336,33 @@ export const is: WebMessages = {
             showConnectors: 'Sýna tengilínur',
             showGrid: 'Sýna hnitanet',
             xLabelOrientation: 'Stefna merkja á x-ás',
+          },
+          heatmap: {
+            scale: 'Kvarði',
+            size: 'Stærð',
+            animation: 'Hreyfimynd',
+            animationDuration: 'Lengd hreyfimyndar',
+            height: 'Hæð',
+            showValues: 'Sýna gildi',
+            showLegend: 'Sýna skýringar',
+            xLabelOrientation: 'Stefna merkja á x-ás',
+          },
+          treemap: {
+            size: 'Stærð',
+            animation: 'Hreyfimynd',
+            animationDuration: 'Lengd hreyfimyndar',
+            height: 'Hæð',
+            showValues: 'Sýna gildi',
+            colorByChange: 'Lita eftir breytingu',
+          },
+          'scatter-chart': {
+            size: 'Stærð',
+            animation: 'Hreyfimynd',
+            animationDuration: 'Lengd hreyfimyndar',
+            height: 'Hæð',
+            maxBubbleRadius: 'Radíus stærstu bólunnar',
+            showGrid: 'Sýna hnitanet',
+            showLegend: 'Sýna skýringar',
           },
           'line-chart': {
             curve: 'Ferill',
@@ -1720,6 +1780,101 @@ export const is: WebMessages = {
               'Kviknar þegar smellt er á súlu eða hún valin með Enter eða bilslá.',
             activeStepChange:
               'Kviknar þegar auðkennda súlan breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
+          },
+          heatmap: {
+            rows: 'Línumerki að ofan og niður; hvert nefnir eitt fylki gilda.',
+            columns:
+              'Dálkamerki frá vinstri til hægri; hvert nefnir eitt gildi í hverri línu.',
+            values:
+              'Eitt fylki á línu með einu gildi á dálk; null eða gildi sem vantar skilur reitinn eftir auðan.',
+            scale:
+              'Hvernig gildi verða að lit: einn litblær frá daufum til sterks á raðkvarða, eða tveir litblæir sem ganga út frá hlutlausum miðpunkti á tvístefnukvarða.',
+            min: 'Gildi við neðri enda kvarðans; sjálfgefið lægsta gildið. Lægri gildi fá lit endans.',
+            max: 'Gildi við efri enda kvarðans; sjálfgefið hæsta gildið. Hærri gildi fá lit endans.',
+            midpoint:
+              'Gildi í hlutlausri miðju tvístefnukvarða; kvarðinn nær jafnlangt til beggja hliða og fjarlægari endinn, svo jöfn fjarlægð fær jafnan styrk.',
+            color:
+              'Hvaða CSS-litur sem er fyrir raðkvarða; sjálfgefið fyrsti litur litaspjalds grafa.',
+            lowColor:
+              'Hvaða CSS-litur sem er fyrir gildi undir miðpunkti tvístefnukvarða; sjálfgefið villulitur.',
+            highColor:
+              'Hvaða CSS-litur sem er fyrir gildi yfir miðpunkti tvístefnukvarða; sjálfgefið árangurslitur.',
+            showValues: 'Prentar hvert gildi í reitinn sinn þar sem það kemst fyrir.',
+            showLegend: 'Sýnir litakvarðann, með endagildum sínum, undir hnitanetinu.',
+            xLabelOrientation:
+              'Hvernig dálkamerkin standa: lárétt, í 45 gráðum, í 90 gráðum eða sjálfvirkt, sem snýr þeim 45 og síðan 90 gráður þegar þau þrengjast.',
+            height: 'Hæð teiknisvæðisins í pixlum; breiddin fyllir ílátið.',
+            size: 'Sjónræn stærð texta á merkjum, gildum, skýringum og í ábendingu.',
+            animation:
+              'Innkomuhreyfing, endurspiluð í hvert sinn sem gögnin breytast: allir reitir birtast saman, í fossi frá efra vinstra horni, eða engin.',
+            animationDuration: 'Lengd innkomuhreyfingarinnar í millisekúndum.',
+            formatValue:
+              'Sniðsetur gildi í reitunum, skýringunum, ábendingunni og gagnatöflunni; flokkuð samkvæmt virka staðfanginu sjálfgefið.',
+            cellClick:
+              'Kviknar þegar smellt er á reit eða hann valinn með Enter eða bilslá.',
+            activeCellChange:
+              'Kviknar þegar auðkenndi reiturinn breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
+          },
+          treemap: {
+            data: 'Atriðin sem á að teikna, hvert með merki og gildi sem ræður stærð flísarinnar, auk valfrjálsrar breytingar og litar; atriði án jákvæðs gildis teiknar enga flís.',
+            color:
+              'Hvaða CSS-litur sem er fyrir allar flísar; sjálfgefið fyrsti litur litaspjalds grafa.',
+            colorByChange:
+              'Litar í staðinn hverja flís eftir breytingu hennar: hækkanir og lækkanir fá jákvæða og neikvæða tóninn, sterkari eftir því sem breytingin er meiri, og flís án breytingar helst hlutlaus.',
+            changeRange:
+              'Stærð breytingar þar sem flís nær fullum lit; sjálfgefið stærsta breytingin.',
+            risingColor:
+              'Hvaða CSS-litur sem er fyrir hækkanir; sjálfgefið árangurslitur.',
+            fallingColor: 'Hvaða CSS-litur sem er fyrir lækkanir; sjálfgefið villulitur.',
+            showValues:
+              'Prentar gildi hverrar flísar, eða breytingu hennar þegar litað er eftir breytingu, undir merkið þar sem það kemst fyrir.',
+            height: 'Hæð teiknisvæðisins í pixlum; breiddin fyllir ílátið.',
+            size: 'Sjónræn stærð texta á merkjum, gildum og í ábendingu.',
+            animation:
+              'Innkomuhreyfing, endurspiluð í hvert sinn sem gögnin breytast: hver flís vex út frá miðju sinni, birtist smám saman, eða engin.',
+            animationDuration: 'Lengd innkomuhreyfingarinnar í millisekúndum.',
+            formatValue:
+              'Sniðsetur gildi á flísunum, í ábendingunni og í gagnatöflunni; flokkuð samkvæmt virka staðfanginu sjálfgefið.',
+            formatChange:
+              'Sniðsetur breytingar, sem fá plúsmerki þegar þær eru jákvæðar; sjálfgefið formatValue.',
+            tileClick:
+              'Kviknar þegar smellt er á flís eða hún valin með Enter eða bilslá.',
+            activeTileChange:
+              'Kviknar þegar auðkennda flísin breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
+          },
+          'scatter-chart': {
+            series:
+              'Raðirnar sem á að teikna, hver með nafni, valfrjálsum lit og punktum sínum: x-gildi og y-gildi, valfrjálsri merkingu eins og eign og valfrjálsri stærð sem gerir punktinn að bólu. Punktur án endanlegs x- eða y-gildis er skilinn út undan.',
+            xTitle:
+              'Heiti lárétta ássins, svo sem Áhætta; prentað undir honum og lesið upp með hverjum punkti.',
+            yTitle:
+              'Heiti lóðrétta ássins, svo sem Ávöxtun; prentað við hlið hans og lesið upp með hverjum punkti.',
+            sizeTitle:
+              'Heiti bólustærðarinnar, svo sem Virði; birt í ábendingunni og lesið upp með hverjum punkti.',
+            maxBubbleRadius:
+              'Radíus stærstu bólunnar í dílum; hinar minnka í hlutfalli við flatarmál.',
+            showGrid: 'Teiknar hnitalínur við hvert kvarðastrik beggja ása.',
+            showLegend:
+              'Sýnir skýringar fyrir neðan ritið þegar það teiknar fleiri en eina röð.',
+            referenceLines:
+              'Strikalínur þvert yfir teiknisvæðið við ákveðin y-gildi, svo sem markávöxtun, hver með valfrjálsri merkingu og lit; lóðrétti ásinn víkkar til að ná yfir þær.',
+            xReferenceLines:
+              'Strikalínur upp eftir teiknisvæðinu við ákveðin x-gildi, svo sem áhættumörk, hver með valfrjálsri merkingu og lit; lárétti ásinn víkkar til að ná yfir þær.',
+            height: 'Hæð teiknisvæðisins í pixlum; breiddin fyllir ílátið.',
+            size: 'Sjónræn stærð texta á ás, í skýringum og í ábendingu.',
+            animation:
+              'Innkomuhreyfing, endurspiluð í hvert sinn sem gögnin breytast: hver punktur sprettur út frá miðju sinni frá vinstri til hægri, birtist smám saman, eða engin.',
+            animationDuration: 'Lengd innkomuhreyfingarinnar í millisekúndum.',
+            formatX:
+              'Sniðsetur x-gildi á ásnum, í ábendingunni og í gagnatöflunni; flokkuð samkvæmt virka staðfanginu sjálfgefið.',
+            formatY:
+              'Sniðsetur y-gildi á ásnum, í ábendingunni og í gagnatöflunni; flokkuð samkvæmt virka staðfanginu sjálfgefið.',
+            formatSize:
+              'Sniðsetur bólustærðir í ábendingunni og í gagnatöflunni; flokkaðar samkvæmt virka staðfanginu sjálfgefið.',
+            pointClick:
+              'Kviknar þegar smellt er á punkt eða hann valinn með Enter eða bilslá.',
+            activePointChange:
+              'Kviknar þegar auðkenndi punkturinn breytist með bendli eða lyklaborði, með null þegar auðkenning er hreinsuð.',
           },
           'line-chart': {
             labels:

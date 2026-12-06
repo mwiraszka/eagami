@@ -1229,6 +1229,39 @@ export const ptBR: WebMessages = {
           medium: 'Risco médio',
           high: 'Risco alto',
         },
+        treemap: {
+          holdings: 'Posições',
+          holding: 'Posição',
+          value: 'Valor',
+          change: 'Variação (%)',
+          usEquities: 'Ações dos EUA',
+          internationalEquities: 'Ações internacionais',
+          bonds: 'Títulos',
+          realEstate: 'Imóveis',
+          emergingMarkets: 'Mercados emergentes',
+          gold: 'Ouro',
+          cash: 'Caixa',
+          commodities: 'Commodities',
+        },
+        scatterChart: {
+          equities: 'Ações',
+          bonds: 'Títulos',
+          holding: 'Posição',
+          risk: 'Risco',
+          annualReturn: 'Retorno',
+          value: 'Valor',
+          returnLines: 'Linhas de referência (retorno)',
+          riskLines: 'Linhas de referência (risco)',
+          target: 'Meta',
+          riskLimit: 'Limite de risco',
+          usLargeCap: 'EUA large cap',
+          usSmallCap: 'EUA small cap',
+          international: 'Internacional',
+          emergingMarkets: 'Mercados emergentes',
+          government: 'Públicos',
+          corporate: 'Corporativos',
+          highYield: 'High yield',
+        },
       },
       playground: {
         controls: 'Controles',
@@ -1290,6 +1323,33 @@ export const ptBR: WebMessages = {
             showConnectors: 'Mostrar conectores',
             showGrid: 'Mostrar grade',
             xLabelOrientation: 'Orientação dos rótulos do eixo x',
+          },
+          heatmap: {
+            scale: 'Escala',
+            size: 'Tamanho',
+            animation: 'Animação',
+            animationDuration: 'Duração da animação',
+            height: 'Altura',
+            showValues: 'Mostrar valores',
+            showLegend: 'Mostrar legenda',
+            xLabelOrientation: 'Orientação dos rótulos do eixo x',
+          },
+          treemap: {
+            size: 'Tamanho',
+            animation: 'Animação',
+            animationDuration: 'Duração da animação',
+            height: 'Altura',
+            showValues: 'Mostrar valores',
+            colorByChange: 'Colorir pela variação',
+          },
+          'scatter-chart': {
+            size: 'Tamanho',
+            animation: 'Animação',
+            animationDuration: 'Duração da animação',
+            height: 'Altura',
+            maxBubbleRadius: 'Raio da maior bolha',
+            showGrid: 'Mostrar grade',
+            showLegend: 'Mostrar legenda',
           },
           'line-chart': {
             curve: 'Curva',
@@ -1710,6 +1770,104 @@ export const ptBR: WebMessages = {
               'Dispara quando uma barra é clicada, ou escolhida com Enter ou Espaço.',
             activeStepChange:
               'Dispara quando a barra destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
+          },
+          heatmap: {
+            rows: 'Rótulos das linhas, de cima para baixo; cada um nomeia um array de valores.',
+            columns:
+              'Rótulos das colunas, da esquerda para a direita; cada um nomeia um valor em cada linha.',
+            values:
+              'Um array por linha com um valor por coluna; um valor null ou ausente deixa a célula vazia.',
+            scale:
+              'Como os valores viram cor: um tom de suave a intenso em uma escala sequencial, ou dois tons partindo de um ponto médio neutro em uma divergente.',
+            min: 'Valor no extremo inferior da escala; o menor valor por padrão. Valores menores ficam com a cor do extremo.',
+            max: 'Valor no extremo superior da escala; o maior valor por padrão. Valores maiores ficam com a cor do extremo.',
+            midpoint:
+              'Valor no meio neutro de uma escala divergente; a escala vai para cada lado tão longe quanto o extremo mais distante, para que distâncias iguais tenham a mesma intensidade.',
+            color:
+              'Qualquer cor CSS para uma escala sequencial; a primeira cor da paleta de gráficos por padrão.',
+            lowColor:
+              'Qualquer cor CSS para valores abaixo do ponto médio de uma escala divergente; a cor de erro por padrão.',
+            highColor:
+              'Qualquer cor CSS para valores acima do ponto médio de uma escala divergente; a cor de sucesso por padrão.',
+            showValues: 'Mostra cada valor na sua célula, onde couber.',
+            showLegend:
+              'Mostra a escala de cores, com seus valores extremos, abaixo da grade.',
+            xLabelOrientation:
+              'Como os rótulos das colunas são dispostos: horizontais, a 45 graus, a 90 graus ou automático, que os gira 45 e depois 90 graus conforme se apertam.',
+            height:
+              'Altura da área de plotagem em pixels; a largura preenche o contêiner.',
+            size: 'Tamanho visual do texto dos rótulos, valores, legenda e tooltip.',
+            animation:
+              'Animação de entrada, repetida sempre que os dados mudam: fazer surgir todas as células juntas, em cascata a partir do canto superior esquerdo, ou nenhuma.',
+            animationDuration: 'Duração da animação de entrada em milissegundos.',
+            formatValue:
+              'Formata os valores nas células, na legenda, no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            cellClick:
+              'Dispara quando uma célula é clicada, ou escolhida com Enter ou Espaço.',
+            activeCellChange:
+              'Dispara quando a célula destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
+          },
+          treemap: {
+            data: 'Os itens a desenhar, cada um com um rótulo e um valor que dimensiona seu bloco, além de uma variação e uma cor opcionais; um item sem valor positivo não desenha bloco.',
+            color:
+              'Qualquer cor CSS para todos os blocos; a primeira cor da paleta de gráficos por padrão.',
+            colorByChange:
+              'Colore cada bloco pela sua variação: altas e quedas ficam com os tons positivo e negativo, mais intensos quanto maior a variação, e um bloco sem variação fica neutro.',
+            changeRange:
+              'Tamanho da variação em que um bloco atinge a cor plena; a maior variação por padrão.',
+            risingColor: 'Qualquer cor CSS para as altas; a cor de sucesso por padrão.',
+            fallingColor: 'Qualquer cor CSS para as quedas; a cor de erro por padrão.',
+            showValues:
+              'Mostra o valor de cada bloco, ou sua variação ao colorir pela variação, abaixo do rótulo onde couber.',
+            height:
+              'Altura da área de plotagem em pixels; a largura preenche o contêiner.',
+            size: 'Tamanho visual do texto dos rótulos, valores e tooltip.',
+            animation:
+              'Animação de entrada, repetida sempre que os dados mudam: fazer cada bloco crescer a partir do centro, surgir gradualmente ou nenhuma.',
+            animationDuration: 'Duração da animação de entrada em milissegundos.',
+            formatValue:
+              'Formata os valores nos blocos, no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            formatChange:
+              'Formata as variações, que recebem sinal de mais quando positivas; formatValue por padrão.',
+            tileClick:
+              'Dispara quando um bloco é clicado, ou escolhido com Enter ou Espaço.',
+            activeTileChange:
+              'Dispara quando o bloco destacado muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
+          },
+          'scatter-chart': {
+            series:
+              'As séries a desenhar, cada uma com um nome, uma cor opcional e seus pontos: um valor x e um valor y, um rótulo opcional, como uma posição, e um tamanho opcional que transforma o ponto em bolha. Um ponto sem x ou y finito é omitido.',
+            xTitle:
+              'Nome do eixo horizontal, como Risco; exibido abaixo dele e lido com cada ponto.',
+            yTitle:
+              'Nome do eixo vertical, como Retorno; exibido ao lado dele e lido com cada ponto.',
+            sizeTitle:
+              'Nome do tamanho da bolha, como Valor; exibido no tooltip e lido com cada ponto.',
+            maxBubbleRadius:
+              'Raio em pixels da maior bolha; as demais diminuem conforme a área.',
+            showGrid: 'Desenha linhas de grade em cada marcação dos dois eixos.',
+            showLegend:
+              'Mostra uma legenda abaixo do gráfico quando ele plota mais de uma série.',
+            referenceLines:
+              'Linhas tracejadas que atravessam a área do gráfico em valores y definidos, como um retorno-alvo, cada uma com rótulo e cor opcionais; o eixo vertical se amplia para incluí-las.',
+            xReferenceLines:
+              'Linhas tracejadas que sobem pela área do gráfico em valores x definidos, como um limite de risco, cada uma com rótulo e cor opcionais; o eixo horizontal se amplia para incluí-las.',
+            height:
+              'Altura da área de plotagem em pixels; a largura preenche o contêiner.',
+            size: 'Tamanho visual do texto do eixo, da legenda e do tooltip.',
+            animation:
+              'Animação de entrada, repetida sempre que os dados mudam: fazer cada ponto surgir do centro em uma varredura da esquerda para a direita, surgir gradualmente ou nenhuma.',
+            animationDuration: 'Duração da animação de entrada em milissegundos.',
+            formatX:
+              'Formata os valores x no eixo, no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            formatY:
+              'Formata os valores y no eixo, no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            formatSize:
+              'Formata os tamanhos das bolhas no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            pointClick:
+              'Dispara quando um ponto é clicado, ou escolhido com Enter ou Espaço.',
+            activePointChange:
+              'Dispara quando o ponto destacado muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           'line-chart': {
             labels:

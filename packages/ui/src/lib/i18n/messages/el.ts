@@ -65,6 +65,18 @@ const messages: EagamiMessages = {
     gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
     gaugeBand: (label, from, to) =>
       label ? `${label}: ${from} έως ${to}.` : `${from} έως ${to}.`,
+    heatmap: 'Θερμικός χάρτης',
+    treemap: 'Δενδρικός χάρτης',
+    tileChange: (label, value, share, change) =>
+      `${label}: ${value}, ${share}, μεταβολή ${change}`,
+    scatterChart: 'Διάγραμμα διασποράς',
+    series: 'Σειρά',
+    xValue: 'X',
+    yValue: 'Y',
+    bubbleSize: 'Μέγεθος',
+    axisValue: (name, value) => `${name} ${value}`,
+    scatterPoint: (series, label, x, y, size) =>
+      `${label ? `${series}, ${label}` : series}: ${x}, ${y}${size ? `, ${size}` : ''}`,
   },
   codeInput: {
     groupLabel: length => `Κωδικός επαλήθευσης, ${length} ψηφία`,

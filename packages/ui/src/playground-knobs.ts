@@ -24,6 +24,7 @@ import { EMPTY_STATE_KNOBS } from './lib/empty-state/empty-state.component.knobs
 import { FORM_FIELD_KNOBS } from './lib/field/form-field.component.knobs';
 import { FILE_UPLOADER_KNOBS } from './lib/file-uploader/file-uploader.component.knobs';
 import { GAUGE_KNOBS } from './lib/gauge/gauge.component.knobs';
+import { HEATMAP_KNOBS } from './lib/heatmap/heatmap.component.knobs';
 import { INPUT_KNOBS } from './lib/input/input.component.knobs';
 import { LINE_CHART_KNOBS } from './lib/line-chart/line-chart.component.knobs';
 import { MENU_KNOBS } from './lib/menu/menu.component.knobs';
@@ -36,6 +37,7 @@ import { PROGRESS_BAR_KNOBS } from './lib/progress-bar/progress-bar.component.kn
 import { RADIO_KNOBS } from './lib/radio/radio.component.knobs';
 import { RANGE_SLIDER_KNOBS } from './lib/range-slider/range-slider.component.knobs';
 import { RATING_KNOBS } from './lib/rating/rating.component.knobs';
+import { SCATTER_CHART_KNOBS } from './lib/scatter-chart/scatter-chart.component.knobs';
 import { SEGMENTED_KNOBS } from './lib/segmented/segmented.component.knobs';
 import { SKELETON_KNOBS } from './lib/skeleton/skeleton.component.knobs';
 import { SLIDER_KNOBS } from './lib/slider/slider.component.knobs';
@@ -54,6 +56,7 @@ import { TOGGLE_CHIP_KNOBS } from './lib/toggle-chip/toggle-chip.component.knobs
 import { TOOLTIP_KNOBS } from './lib/tooltip/tooltip.directive.knobs';
 import { TRANSFER_LIST_KNOBS } from './lib/transfer-list/transfer-list.component.knobs';
 import { TREE_KNOBS } from './lib/tree/tree.component.knobs';
+import { TREEMAP_KNOBS } from './lib/treemap/treemap.component.knobs';
 import { VIRTUAL_LIST_KNOBS } from './lib/virtual-list/virtual-list.component.knobs';
 import { WATERFALL_CHART_KNOBS } from './lib/waterfall-chart/waterfall-chart.component.knobs';
 
@@ -97,6 +100,7 @@ export const PLAYGROUND_KNOBS = {
   'file-uploader': FILE_UPLOADER_KNOBS,
   'form-field': FORM_FIELD_KNOBS,
   gauge: GAUGE_KNOBS,
+  heatmap: HEATMAP_KNOBS,
   input: INPUT_KNOBS,
   'line-chart': LINE_CHART_KNOBS,
   menu: MENU_KNOBS,
@@ -109,6 +113,7 @@ export const PLAYGROUND_KNOBS = {
   radio: RADIO_KNOBS,
   'range-slider': RANGE_SLIDER_KNOBS,
   rating: RATING_KNOBS,
+  'scatter-chart': SCATTER_CHART_KNOBS,
   segmented: SEGMENTED_KNOBS,
   skeleton: SKELETON_KNOBS,
   slider: SLIDER_KNOBS,
@@ -127,6 +132,7 @@ export const PLAYGROUND_KNOBS = {
   tooltip: TOOLTIP_KNOBS,
   'transfer-list': TRANSFER_LIST_KNOBS,
   tree: TREE_KNOBS,
+  treemap: TREEMAP_KNOBS,
   'virtual-list': VIRTUAL_LIST_KNOBS,
   'waterfall-chart': WATERFALL_CHART_KNOBS,
 } as const;

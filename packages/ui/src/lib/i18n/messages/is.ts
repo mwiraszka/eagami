@@ -65,6 +65,18 @@ const messages: EagamiMessages = {
     gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
     gaugeBand: (label, from, to) =>
       label ? `${label}: ${from} til ${to}.` : `${from} til ${to}.`,
+    heatmap: 'Hitakort',
+    treemap: 'Trjákort',
+    tileChange: (label, value, share, change) =>
+      `${label}: ${value}, ${share}, breyting ${change}`,
+    scatterChart: 'Dreifirit',
+    series: 'Röð',
+    xValue: 'X',
+    yValue: 'Y',
+    bubbleSize: 'Stærð',
+    axisValue: (name, value) => `${name} ${value}`,
+    scatterPoint: (series, label, x, y, size) =>
+      `${label ? `${series}, ${label}` : series}: ${x}, ${y}${size ? `, ${size}` : ''}`,
   },
   codeInput: {
     groupLabel: length => `Staðfestingarkóði, ${length} tölustafir`,

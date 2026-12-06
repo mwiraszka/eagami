@@ -14,6 +14,20 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.102.0',
+    date: '2026-12-06',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a heatmap that colors a grid of rows and columns on a sequential or diverging scale, with a color scale legend.',
+          "Add a treemap that sizes tiles by value in a squarified layout, with optional coloring by each item's change.",
+          'Add a scatter chart that plots points on two numeric axes, with optional bubble sizing and reference lines on either axis.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.101.0',
     date: '2026-12-06',
     sections: [

@@ -1024,6 +1024,39 @@ export interface WebMessages {
           medium: string;
           high: string;
         };
+        treemap: {
+          holdings: string;
+          holding: string;
+          value: string;
+          change: string;
+          usEquities: string;
+          internationalEquities: string;
+          bonds: string;
+          realEstate: string;
+          emergingMarkets: string;
+          gold: string;
+          cash: string;
+          commodities: string;
+        };
+        scatterChart: {
+          equities: string;
+          bonds: string;
+          holding: string;
+          risk: string;
+          annualReturn: string;
+          value: string;
+          returnLines: string;
+          riskLines: string;
+          target: string;
+          riskLimit: string;
+          usLargeCap: string;
+          usSmallCap: string;
+          international: string;
+          emergingMarkets: string;
+          government: string;
+          corporate: string;
+          highYield: string;
+        };
         commandPalette: {
           hint: string;
           openButton: string;

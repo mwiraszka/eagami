@@ -1,0 +1,131 @@
+<div
+  class="ea-treemap"
+  [class]="hostClasses()"
+  [style.--ea-chart-duration]="animationDuration() + 'ms'"
+  [style.--ea-treemap-color]="color() || null"
+  [style.--ea-treemap-rising-color]="risingColor() || null"
+  [style.--ea-treemap-falling-color]="fallingColor() || null">
+  @if (hasData()) {
+    <div
+      class="ea-treemap__plot"
+      role="group"
+      tabindex="0"
+      [attr.aria-roledescription]="i18n.messages().chart.roleDescription"
+      [attr.aria-label]="label()"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)">
+      @for (pass of renderPass(); track pass) {
+        <svg
+          class="ea-treemap__svg"
+          aria-hidden="true"
+          [attr.width]="layout().width"
+          [attr.height]="layout().height"
+          [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
+          (pointermove)="onPointerMove($event)"
+          (pointerdown)="onPointerMove($event)"
+          (pointerleave)="onPointerLeave()"
+          (click)="onClick()">
+          @for (tile of layout().tiles; track tile.index) {
+            <g
+              class="ea-treemap__tile"
+              [class.ea-treemap__tile--falling]="tile.falling"
+              [class.ea-treemap__tile--dimmed]="isDimmed(tile)"
+              [style.--ea-treemap-tile-color]="tile.color"
+              [style.--ea-treemap-mix]="tile.mix">
+              <rect
+                class="ea-treemap__rect"
+                [attr.x]="tile.x"
+                [attr.y]="tile.y"
+                [attr.width]="tile.width"
+                [attr.height]="tile.height" />
+              @if (tile.label; as label) {
+                <text
+                  class="ea-treemap__label"
+                  dominant-baseline="central"
+                  [attr.x]="label.x"
+                  [attr.y]="label.y">
+                  {{ label.text }}
+                </text>
+              }
+              @if (tile.detail; as detail) {
+                <text
+                  class="ea-treemap__detail"
+                  dominant-baseline="central"
+                  [attr.x]="detail.x"
+                  [attr.y]="detail.y">
+                  {{ detail.text }}
+                </text>
+              }
+            </g>
+          }
+          @for (tip of tooltips(); track tip.key) {
+            <rect
+              class="ea-treemap__anchor"
+              width="2"
+              height="2"
+              [attr.x]="tip.x - 1"
+              [attr.y]="tip.y - 1"
+              [eaTooltip]="tooltipContent"
+              [tooltipOpen]="true"
+              [maxWidth]="undefined" />
+          }
+        </svg>
+      }
+      <ng-template #tooltipContent>
+        @if (tooltip(); as tip) {
+          <div class="ea-treemap__tooltip">
+            <span class="ea-treemap__tooltip-title">{{ tip.title }}</span>
+            @for (row of tip.rows; track $index) {
+              <span class="ea-treemap__tooltip-row">
+                <span class="ea-treemap__tooltip-name">{{ row.name }}</span>
+                <span class="ea-treemap__tooltip-value">{{ row.value }}</span>
+              </span>
+            }
+          </div>
+        }
+      </ng-template>
+      <!-- Hidden through a block, since a table ignores the 1px size and keeps its full height -->
+      <div class="ea-treemap__table">
+        <table>
+          <caption>
+            {{ label() }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.messages().chart.category }}</th>
+              <th scope="col">{{ i18n.messages().chart.value }}</th>
+              <th scope="col">{{ i18n.messages().chart.share }}</th>
+              @if (hasChanges()) {
+                <th scope="col">{{ i18n.messages().chart.change }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of data(); track $index; let i = $index) {
+              <tr>
+                <th scope="row">{{ item.label }}</th>
+                @for (cell of tableCells(i); track $index) {
+                  <td>{{ cell }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div
+      class="ea-treemap__live"
+      aria-live="polite">
+      {{ announcement() }}
+    </div>
+  } @else {
+    <div
+      class="ea-treemap__empty"
+      role="img"
+      [attr.aria-label]="label()"
+      [style.height.px]="height()">
+      {{ i18n.messages().chart.noData }}
+    </div>
+  }
+</div>

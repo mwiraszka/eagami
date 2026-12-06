@@ -1246,6 +1246,39 @@ export const esES: WebMessages = {
           medium: 'Riesgo medio',
           high: 'Riesgo alto',
         },
+        treemap: {
+          holdings: 'Posiciones',
+          holding: 'Posición',
+          value: 'Valor',
+          change: 'Variación (%)',
+          usEquities: 'Renta variable de EE. UU.',
+          internationalEquities: 'Renta variable internacional',
+          bonds: 'Bonos',
+          realEstate: 'Inmobiliario',
+          emergingMarkets: 'Mercados emergentes',
+          gold: 'Oro',
+          cash: 'Efectivo',
+          commodities: 'Materias primas',
+        },
+        scatterChart: {
+          equities: 'Renta variable',
+          bonds: 'Renta fija',
+          holding: 'Posición',
+          risk: 'Riesgo',
+          annualReturn: 'Rentabilidad',
+          value: 'Valor',
+          returnLines: 'Líneas de referencia (rentabilidad)',
+          riskLines: 'Líneas de referencia (riesgo)',
+          target: 'Objetivo',
+          riskLimit: 'Límite de riesgo',
+          usLargeCap: 'EE. UU. gran capitalización',
+          usSmallCap: 'EE. UU. pequeña capitalización',
+          international: 'Internacional',
+          emergingMarkets: 'Mercados emergentes',
+          government: 'Deuda pública',
+          corporate: 'Deuda corporativa',
+          highYield: 'Alto rendimiento',
+        },
       },
       playground: {
         controls: 'Opciones',
@@ -1307,6 +1340,33 @@ export const esES: WebMessages = {
             showConnectors: 'Mostrar conectores',
             showGrid: 'Mostrar cuadrícula',
             xLabelOrientation: 'Orientación de las etiquetas del eje x',
+          },
+          heatmap: {
+            scale: 'Escala',
+            size: 'Tamaño',
+            animation: 'Animación',
+            animationDuration: 'Duración de la animación',
+            height: 'Alto',
+            showValues: 'Mostrar valores',
+            showLegend: 'Mostrar leyenda',
+            xLabelOrientation: 'Orientación de las etiquetas del eje x',
+          },
+          treemap: {
+            size: 'Tamaño',
+            animation: 'Animación',
+            animationDuration: 'Duración de la animación',
+            height: 'Alto',
+            showValues: 'Mostrar valores',
+            colorByChange: 'Colorear por variación',
+          },
+          'scatter-chart': {
+            size: 'Tamaño',
+            animation: 'Animación',
+            animationDuration: 'Duración de la animación',
+            height: 'Alto',
+            maxBubbleRadius: 'Radio de la burbuja mayor',
+            showGrid: 'Mostrar cuadrícula',
+            showLegend: 'Mostrar leyenda',
           },
           'line-chart': {
             curve: 'Curva',
@@ -1730,6 +1790,106 @@ export const esES: WebMessages = {
               'Se emite cuando se hace clic en una barra o se elige con Intro o Espacio.',
             activeStepChange:
               'Se emite cuando la barra resaltada cambia mediante el puntero o el teclado, con null al borrarse.',
+          },
+          heatmap: {
+            rows: 'Etiquetas de fila, de arriba abajo; cada una nombra un array de valores.',
+            columns:
+              'Etiquetas de columna, de izquierda a derecha; cada una nombra un valor de cada fila.',
+            values:
+              'Un array por fila con un valor por columna; un valor null o ausente deja su celda vacía.',
+            scale:
+              'Cómo se asignan colores a los valores: un tono de tenue a intenso en una escala secuencial, o dos tonos que parten de un punto medio neutro en una divergente.',
+            min: 'Valor del extremo inferior de la escala; por defecto, el valor más bajo. Los valores menores toman el color del extremo.',
+            max: 'Valor del extremo superior de la escala; por defecto, el valor más alto. Los valores mayores toman el color del extremo.',
+            midpoint:
+              'Valor del centro neutro de una escala divergente; la escala llega a ambos lados tan lejos como el extremo más alejado, de modo que distancias iguales tienen la misma intensidad.',
+            color:
+              'Cualquier color CSS para una escala secuencial; el primer color de la paleta de gráficos por defecto.',
+            lowColor:
+              'Cualquier color CSS para los valores por debajo del punto medio de una escala divergente; el color de error por defecto.',
+            highColor:
+              'Cualquier color CSS para los valores por encima del punto medio de una escala divergente; el color de éxito por defecto.',
+            showValues: 'Muestra cada valor en su celda, siempre que quepa.',
+            showLegend:
+              'Muestra la escala de color, con sus valores extremos, bajo la cuadrícula.',
+            xLabelOrientation:
+              'Cómo se colocan las etiquetas de columna: horizontales, a 45 grados, a 90 grados o en automático, que las gira 45 y luego 90 grados cuando se amontonan.',
+            height:
+              'Altura del área de trazado en píxeles; el ancho ocupa todo el contenedor.',
+            size: 'Tamaño visual del texto de las etiquetas, los valores, la leyenda y el tooltip.',
+            animation:
+              'Animación de entrada, que se repite cada vez que cambian los datos: hacer aparecer todas las celdas a la vez, en cascada desde la esquina superior izquierda, o ninguna.',
+            animationDuration: 'Duración de la animación de entrada en milisegundos.',
+            formatValue:
+              'Formatea los valores de las celdas, la leyenda, el tooltip y la tabla de datos; por defecto, agrupados según la configuración regional activa.',
+            cellClick:
+              'Se emite cuando se hace clic en una celda o se elige con Intro o Espacio.',
+            activeCellChange:
+              'Se emite cuando la celda resaltada cambia mediante el puntero o el teclado, con null al borrarse.',
+          },
+          treemap: {
+            data: 'Los elementos que se dibujan, cada uno con una etiqueta y un valor que dimensiona su recuadro, además de una variación y un color opcionales; un elemento sin valor positivo no dibuja recuadro.',
+            color:
+              'Cualquier color CSS para todos los recuadros; el primer color de la paleta de gráficos por defecto.',
+            colorByChange:
+              'Colorea cada recuadro por su variación: las subidas y bajadas toman los tonos positivo y negativo, más intensos cuanto mayor es la variación, y un recuadro sin variación queda neutro.',
+            changeRange:
+              'Tamaño de la variación con el que un recuadro alcanza su color pleno; por defecto, la mayor variación.',
+            risingColor:
+              'Cualquier color CSS para las subidas; el color de éxito por defecto.',
+            fallingColor:
+              'Cualquier color CSS para las bajadas; el color de error por defecto.',
+            showValues:
+              'Muestra el valor de cada recuadro, o su variación al colorear por variación, bajo su etiqueta cuando cabe.',
+            height:
+              'Altura del área de trazado en píxeles; el ancho ocupa todo el contenedor.',
+            size: 'Tamaño visual del texto de las etiquetas, los valores y el tooltip.',
+            animation:
+              'Animación de entrada, que se repite cada vez que cambian los datos: hacer crecer cada recuadro desde su centro, aparecer gradualmente o ninguna.',
+            animationDuration: 'Duración de la animación de entrada en milisegundos.',
+            formatValue:
+              'Formatea los valores de los recuadros, el tooltip y la tabla de datos; por defecto, agrupados según la configuración regional activa.',
+            formatChange:
+              'Formatea las variaciones, que llevan un signo más cuando son positivas; por defecto, formatValue.',
+            tileClick:
+              'Se emite cuando se hace clic en un recuadro o se elige con Intro o Espacio.',
+            activeTileChange:
+              'Se emite cuando el recuadro resaltado cambia mediante el puntero o el teclado, con null al borrarse.',
+          },
+          'scatter-chart': {
+            series:
+              'Las series que se dibujan, cada una con un nombre, un color opcional y sus puntos: un valor x y un valor y, una etiqueta opcional, como una posición, y un tamaño opcional que convierte el punto en una burbuja. Un punto sin un x o un y finito se omite.',
+            xTitle:
+              'Nombre del eje horizontal, como Riesgo; se muestra debajo de él y se lee con cada punto.',
+            yTitle:
+              'Nombre del eje vertical, como Rentabilidad; se muestra a su lado y se lee con cada punto.',
+            sizeTitle:
+              'Nombre del tamaño de la burbuja, como Valor; se muestra en el tooltip y se lee con cada punto.',
+            maxBubbleRadius:
+              'Radio en píxeles de la burbuja mayor; las demás se reducen según su área.',
+            showGrid: 'Dibuja líneas de cuadrícula en cada marca de ambos ejes.',
+            showLegend:
+              'Muestra una leyenda debajo del gráfico cuando representa más de una serie.',
+            referenceLines:
+              'Líneas discontinuas que cruzan el área del gráfico en valores y fijos, como una rentabilidad objetivo, cada una con etiqueta y color opcionales; el eje vertical se amplía para incluirlas.',
+            xReferenceLines:
+              'Líneas discontinuas que suben por el área del gráfico en valores x fijos, como un límite de riesgo, cada una con etiqueta y color opcionales; el eje horizontal se amplía para incluirlas.',
+            height:
+              'Altura del área de trazado en píxeles; el ancho ocupa todo el contenedor.',
+            size: 'Tamaño visual del texto del eje, la leyenda y el tooltip.',
+            animation:
+              'Animación de entrada, que se repite cada vez que cambian los datos: hacer surgir cada punto desde su centro en un barrido de izquierda a derecha, aparecer gradualmente o ninguna.',
+            animationDuration: 'Duración de la animación de entrada en milisegundos.',
+            formatX:
+              'Formatea los valores x del eje, el tooltip y la tabla de datos; por defecto, agrupados según la configuración regional activa.',
+            formatY:
+              'Formatea los valores y del eje, el tooltip y la tabla de datos; por defecto, agrupados según la configuración regional activa.',
+            formatSize:
+              'Formatea los tamaños de las burbujas en el tooltip y la tabla de datos; por defecto, agrupados según la configuración regional activa.',
+            pointClick:
+              'Se emite cuando se hace clic en un punto o se elige con Intro o Espacio.',
+            activePointChange:
+              'Se emite cuando el punto resaltado cambia mediante el puntero o el teclado, con null al borrarse.',
           },
           'line-chart': {
             labels:

@@ -271,6 +271,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/heatmap',
+        loadComponent: () =>
+          import('./pages/ui/components/heatmap/heatmap-demo-page.component').then(
+            c => c.HeatmapDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/input',
         loadComponent: () =>
           import('./pages/ui/components/input/input-demo-page.component').then(
@@ -352,6 +359,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/ui/components/rating/rating-demo-page.component').then(
             c => c.RatingDemoPageComponent,
+          ),
+      },
+      {
+        path: 'components/scatter-chart',
+        loadComponent: () =>
+          import('./pages/ui/components/scatter-chart/scatter-chart-demo-page.component').then(
+            c => c.ScatterChartDemoPageComponent,
           ),
       },
       {
@@ -478,6 +492,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/ui/components/tree/tree-demo-page.component').then(
             c => c.TreeDemoPageComponent,
+          ),
+      },
+      {
+        path: 'components/treemap',
+        loadComponent: () =>
+          import('./pages/ui/components/treemap/treemap-demo-page.component').then(
+            c => c.TreemapDemoPageComponent,
           ),
       },
       {

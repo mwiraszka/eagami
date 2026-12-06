@@ -1,0 +1,143 @@
+@use '../../styles/mixins' as ea;
+@use '../chart/chart' as chart;
+
+ea-treemap {
+  display: block;
+}
+
+.ea-treemap {
+  --_ea-treemap-surface: var(--ea-chart-surface, var(--color-bg-base));
+  @include chart.chart-base;
+
+  // A change colors a tile from a neutral gray, for no change, toward its rise
+  // or fall hue pulled toward the text color, so the strongest tiles gain
+  // contrast against the surface in either theme
+  &--by-change {
+    --_ea-treemap-start: color-mix(
+      in oklab,
+      var(--color-text-primary) 8%,
+      var(--_ea-treemap-surface)
+    );
+    --_ea-treemap-rise: color-mix(
+      in oklab,
+      var(--ea-treemap-rising-color, var(--color-success-default)) 70%,
+      var(--color-text-primary)
+    );
+    --_ea-treemap-fall: color-mix(
+      in oklab,
+      var(--ea-treemap-falling-color, var(--color-error-default)) 70%,
+      var(--color-text-primary)
+    );
+
+    .ea-treemap__rect {
+      fill: color-mix(
+        in oklab,
+        var(--_ea-treemap-rise) var(--ea-treemap-mix, 0%),
+        var(--_ea-treemap-start)
+      );
+    }
+
+    .ea-treemap__tile--falling .ea-treemap__rect {
+      fill: color-mix(
+        in oklab,
+        var(--_ea-treemap-fall) var(--ea-treemap-mix, 0%),
+        var(--_ea-treemap-start)
+      );
+    }
+  }
+
+  &__plot {
+    @include chart.chart-plot;
+  }
+
+  &__svg {
+    direction: ltr;
+    touch-action: pan-y;
+  }
+
+  &__tile {
+    transition: opacity var(--duration-fast) var(--ease-out);
+    transform-box: fill-box;
+    transform-origin: center;
+
+    &--dimmed {
+      @include chart.chart-dimmed;
+    }
+  }
+
+  &__rect {
+    fill: var(--ea-treemap-tile-color, var(--ea-treemap-color, var(--color-chart-1)));
+    stroke: var(--_ea-treemap-surface);
+    stroke-width: 2px;
+    pointer-events: none;
+  }
+
+  // Haloed in the surface color, so the text stays legible on any tile color
+  &__label,
+  &__detail {
+    stroke: var(--_ea-treemap-surface);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    fill: var(--color-text-primary);
+    pointer-events: none;
+    paint-order: stroke;
+  }
+
+  &__label {
+    font-size: 0.875em;
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__detail {
+    font-size: 0.75em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__tooltip {
+    @include chart.chart-tooltip;
+  }
+
+  &__anchor {
+    @include chart.chart-anchor;
+  }
+
+  &__tooltip-title {
+    @include chart.chart-tooltip-title;
+  }
+
+  &__tooltip-row {
+    @include chart.chart-tooltip-row;
+  }
+
+  &__tooltip-value {
+    @include chart.chart-tooltip-value;
+  }
+
+  &__table,
+  &__live {
+    @include ea.visually-hidden;
+  }
+
+  &__empty {
+    @include chart.chart-empty;
+  }
+
+  &--animate-grow {
+    .ea-treemap__tile {
+      animation-name: ea-chart-grow;
+      @include chart.chart-motion;
+    }
+
+    .ea-treemap__label,
+    .ea-treemap__detail {
+      animation-name: ea-chart-fade;
+      animation-delay: calc(var(--ea-chart-duration, 600ms) * 0.8);
+      @include chart.chart-motion;
+    }
+  }
+
+  &--animate-fade .ea-treemap__tile {
+    animation-name: ea-chart-fade;
+    @include chart.chart-motion;
+  }
+}

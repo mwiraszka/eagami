@@ -1238,6 +1238,39 @@ export const pl: WebMessages = {
           medium: 'Średnie ryzyko',
           high: 'Wysokie ryzyko',
         },
+        treemap: {
+          holdings: 'Pozycje',
+          holding: 'Pozycja',
+          value: 'Wartość',
+          change: 'Zmiana (%)',
+          usEquities: 'Akcje amerykańskie',
+          internationalEquities: 'Akcje zagraniczne',
+          bonds: 'Obligacje',
+          realEstate: 'Nieruchomości',
+          emergingMarkets: 'Rynki wschodzące',
+          gold: 'Złoto',
+          cash: 'Gotówka',
+          commodities: 'Surowce',
+        },
+        scatterChart: {
+          equities: 'Akcje',
+          bonds: 'Obligacje',
+          holding: 'Pozycja',
+          risk: 'Ryzyko',
+          annualReturn: 'Stopa zwrotu',
+          value: 'Wartość',
+          returnLines: 'Linie odniesienia (stopa zwrotu)',
+          riskLines: 'Linie odniesienia (ryzyko)',
+          target: 'Cel',
+          riskLimit: 'Limit ryzyka',
+          usLargeCap: 'Duże spółki z USA',
+          usSmallCap: 'Małe spółki z USA',
+          international: 'Międzynarodowe',
+          emergingMarkets: 'Rynki wschodzące',
+          government: 'Skarbowe',
+          corporate: 'Korporacyjne',
+          highYield: 'Wysokodochodowe',
+        },
       },
       playground: {
         controls: 'Opcje',
@@ -1299,6 +1332,33 @@ export const pl: WebMessages = {
             showConnectors: 'Pokaż łączniki',
             showGrid: 'Pokaż siatkę',
             xLabelOrientation: 'Orientacja etykiet osi x',
+          },
+          heatmap: {
+            scale: 'Skala',
+            size: 'Rozmiar',
+            animation: 'Animacja',
+            animationDuration: 'Czas trwania animacji',
+            height: 'Wysokość',
+            showValues: 'Pokaż wartości',
+            showLegend: 'Pokaż legendę',
+            xLabelOrientation: 'Orientacja etykiet osi x',
+          },
+          treemap: {
+            size: 'Rozmiar',
+            animation: 'Animacja',
+            animationDuration: 'Czas trwania animacji',
+            height: 'Wysokość',
+            showValues: 'Pokaż wartości',
+            colorByChange: 'Koloruj według zmiany',
+          },
+          'scatter-chart': {
+            size: 'Rozmiar',
+            animation: 'Animacja',
+            animationDuration: 'Czas trwania animacji',
+            height: 'Wysokość',
+            maxBubbleRadius: 'Promień największego bąbla',
+            showGrid: 'Pokaż siatkę',
+            showLegend: 'Pokaż legendę',
           },
           'line-chart': {
             curve: 'Krzywa',
@@ -1715,6 +1775,100 @@ export const pl: WebMessages = {
               'Emitowane, gdy słupek zostanie kliknięty lub wybrany klawiszem Enter lub spacją.',
             activeStepChange:
               'Emitowane, gdy wyróżniony słupek zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
+          },
+          heatmap: {
+            rows: 'Etykiety wierszy od góry do dołu; każda nazywa jedną tablicę wartości.',
+            columns:
+              'Etykiety kolumn od lewej do prawej; każda nazywa jedną wartość w każdym wierszu.',
+            values:
+              'Jedna tablica na wiersz z jedną wartością na kolumnę; wartość null lub brakująca pozostawia komórkę pustą.',
+            scale:
+              'Sposób przypisania kolorów wartościom: jeden odcień od bladego do intensywnego w skali sekwencyjnej lub dwa odcienie rozchodzące się od neutralnego środka w skali rozbieżnej.',
+            min: 'Wartość na dolnym końcu skali; domyślnie najmniejsza wartość. Mniejsze wartości przyjmują kolor końca.',
+            max: 'Wartość na górnym końcu skali; domyślnie największa wartość. Większe wartości przyjmują kolor końca.',
+            midpoint:
+              'Wartość w neutralnym środku skali rozbieżnej; skala sięga w obie strony tak daleko jak dalszy koniec, więc równe odległości mają równą intensywność.',
+            color:
+              'Dowolny kolor CSS dla skali sekwencyjnej; domyślnie pierwszy kolor palety wykresów.',
+            lowColor:
+              'Dowolny kolor CSS dla wartości poniżej środka skali rozbieżnej; domyślnie kolor błędu.',
+            highColor:
+              'Dowolny kolor CSS dla wartości powyżej środka skali rozbieżnej; domyślnie kolor sukcesu.',
+            showValues: 'Wypisuje każdą wartość w jej komórce, o ile się mieści.',
+            showLegend: 'Pokazuje skalę kolorów z jej skrajnymi wartościami pod siatką.',
+            xLabelOrientation:
+              'Ułożenie etykiet kolumn: poziomo, pod kątem 45 stopni, 90 stopni lub automatycznie, co obraca je o 45, a potem 90 stopni, gdy robi się ciasno.',
+            height: 'Wysokość obszaru wykresu w pikselach; szerokość wypełnia kontener.',
+            size: 'Wizualny rozmiar tekstu etykiet, wartości, legendy i podpowiedzi.',
+            animation:
+              'Animacja wejścia, odtwarzana ponownie przy każdej zmianie danych: pojawienie się wszystkich komórek naraz, kaskadowo od lewego górnego rogu lub brak.',
+            animationDuration: 'Czas trwania animacji wejścia w milisekundach.',
+            formatValue:
+              'Formatuje wartości w komórkach, legendzie, podpowiedzi i tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            cellClick:
+              'Emitowane, gdy komórka zostanie kliknięta lub wybrana klawiszem Enter lub spacją.',
+            activeCellChange:
+              'Emitowane, gdy wyróżniona komórka zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
+          },
+          treemap: {
+            data: 'Elementy do narysowania, każdy z etykietą i wartością wyznaczającą rozmiar kafelka oraz opcjonalną zmianą i kolorem; element bez dodatniej wartości nie rysuje kafelka.',
+            color:
+              'Dowolny kolor CSS dla wszystkich kafelków; domyślnie pierwszy kolor palety wykresów.',
+            colorByChange:
+              'Koloruje zamiast tego każdy kafelek według jego zmiany: wzrosty i spadki przyjmują tony dodatni i ujemny, tym intensywniejsze, im większa zmiana, a kafelek bez zmiany pozostaje neutralny.',
+            changeRange:
+              'Wielkość zmiany, przy której kafelek osiąga pełny kolor; domyślnie największa zmiana.',
+            risingColor: 'Dowolny kolor CSS dla wzrostów; domyślnie kolor sukcesu.',
+            fallingColor: 'Dowolny kolor CSS dla spadków; domyślnie kolor błędu.',
+            showValues:
+              'Wypisuje wartość każdego kafelka, lub jego zmianę przy kolorowaniu według zmiany, pod etykietą, o ile się mieści.',
+            height: 'Wysokość obszaru wykresu w pikselach; szerokość wypełnia kontener.',
+            size: 'Wizualny rozmiar tekstu etykiet, wartości i podpowiedzi.',
+            animation:
+              'Animacja wejścia, odtwarzana ponownie przy każdej zmianie danych: wyrastanie każdego kafelka od środka, pojawienie się lub brak.',
+            animationDuration: 'Czas trwania animacji wejścia w milisekundach.',
+            formatValue:
+              'Formatuje wartości na kafelkach, w podpowiedzi i w tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            formatChange:
+              'Formatuje zmiany, które przy wartości dodatniej otrzymują znak plus; domyślnie formatValue.',
+            tileClick:
+              'Emitowane, gdy kafelek zostanie kliknięty lub wybrany klawiszem Enter lub spacją.',
+            activeTileChange:
+              'Emitowane, gdy wyróżniony kafelek zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
+          },
+          'scatter-chart': {
+            series:
+              'Serie do narysowania, każda z nazwą, opcjonalnym kolorem i swoimi punktami: wartością x i wartością y, opcjonalną etykietą, np. pozycją, oraz opcjonalnym rozmiarem, który zamienia punkt w bąbel. Punkt bez skończonej wartości x lub y jest pomijany.',
+            xTitle:
+              'Nazwa osi poziomej, np. Ryzyko; wyświetlana pod nią i odczytywana z każdym punktem.',
+            yTitle:
+              'Nazwa osi pionowej, np. Stopa zwrotu; wyświetlana obok niej i odczytywana z każdym punktem.',
+            sizeTitle:
+              'Nazwa rozmiaru bąbla, np. Wartość; wyświetlana w podpowiedzi i odczytywana z każdym punktem.',
+            maxBubbleRadius:
+              'Promień największego bąbla w pikselach; pozostałe zmniejszają się proporcjonalnie do pola.',
+            showGrid: 'Rysuje linie siatki przy każdej podziałce obu osi.',
+            showLegend:
+              'Wyświetla legendę pod wykresem, gdy przedstawia on więcej niż jedną serię.',
+            referenceLines:
+              'Przerywane linie biegnące w poprzek obszaru wykresu przy ustalonych wartościach y, np. docelowej stopie zwrotu, każda z opcjonalną etykietą i kolorem; oś pionowa poszerza się, aby je objąć.',
+            xReferenceLines:
+              'Przerywane linie biegnące w górę obszaru wykresu przy ustalonych wartościach x, np. limicie ryzyka, każda z opcjonalną etykietą i kolorem; oś pozioma poszerza się, aby je objąć.',
+            height: 'Wysokość obszaru wykresu w pikselach; szerokość wypełnia kontener.',
+            size: 'Wizualny rozmiar tekstu osi, legendy i podpowiedzi.',
+            animation:
+              'Animacja wejścia, odtwarzana ponownie przy każdej zmianie danych: wyskakiwanie każdego punktu z jego środka od lewej do prawej, pojawienie się lub brak.',
+            animationDuration: 'Czas trwania animacji wejścia w milisekundach.',
+            formatX:
+              'Formatuje wartości x na osi, w podpowiedzi i w tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            formatY:
+              'Formatuje wartości y na osi, w podpowiedzi i w tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            formatSize:
+              'Formatuje rozmiary bąbli w podpowiedzi i w tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            pointClick:
+              'Emitowane, gdy punkt zostanie kliknięty lub wybrany klawiszem Enter lub spacją.',
+            activePointChange:
+              'Emitowane, gdy wyróżniony punkt zmieni się za pomocą wskaźnika lub klawiatury, z null po wyczyszczeniu.',
           },
           'line-chart': {
             labels:

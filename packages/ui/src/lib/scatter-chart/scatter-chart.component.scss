@@ -1,0 +1,154 @@
+@use '../../styles/mixins' as ea;
+@use '../chart/chart' as chart;
+
+ea-scatter-chart {
+  display: block;
+}
+
+.ea-scatter-chart {
+  @include chart.chart-base;
+
+  &__plot {
+    @include chart.chart-plot;
+  }
+
+  &__svg {
+    direction: ltr;
+    touch-action: pan-y;
+  }
+
+  &__hit {
+    fill: transparent;
+  }
+
+  &__grid {
+    @include chart.chart-grid-line;
+  }
+
+  &__baseline,
+  &__x-tick {
+    @include chart.chart-baseline;
+    pointer-events: none;
+  }
+
+  &__axis {
+    @include chart.chart-axis;
+  }
+
+  &__title {
+    @include chart.chart-axis;
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__reference-line {
+    @include chart.chart-reference-line;
+  }
+
+  &__reference-label {
+    @include chart.chart-reference-label;
+  }
+
+  &__guide {
+    stroke: var(--color-border-strong);
+    stroke-width: 1px;
+    stroke-dasharray: 2 3;
+    shape-rendering: crispEdges;
+    pointer-events: none;
+  }
+
+  &__series {
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease-out);
+
+    &--dimmed {
+      @include chart.chart-dimmed;
+    }
+  }
+
+  &__point {
+    stroke: var(--ea-chart-surface, var(--color-bg-base));
+    stroke-width: 1.5px;
+    fill: var(--ea-chart-color);
+    transform-box: fill-box;
+    transform-origin: center;
+
+    &--active {
+      stroke: var(--color-text-primary);
+      stroke-width: 2px;
+    }
+  }
+
+  // Bubbles overlap, so each one is translucent with its edge drawn in the series color
+  &__series--bubbles &__point {
+    stroke: var(--ea-chart-color);
+    stroke-width: 1px;
+    fill-opacity: 0.55;
+
+    &--active {
+      stroke: var(--color-text-primary);
+      stroke-width: 2px;
+      fill-opacity: 0.8;
+    }
+  }
+
+  &__tooltip {
+    @include chart.chart-tooltip;
+  }
+
+  &__anchor {
+    @include chart.chart-anchor;
+  }
+
+  &__tooltip-title {
+    @include chart.chart-tooltip-title;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  &__tooltip-row {
+    @include chart.chart-tooltip-row;
+  }
+
+  &__tooltip-value {
+    @include chart.chart-tooltip-value;
+  }
+
+  &__swatch {
+    @include chart.chart-swatch;
+    border-radius: var(--radius-full);
+  }
+
+  &__legend {
+    @include chart.chart-legend;
+  }
+
+  &__legend-item {
+    @include chart.chart-legend-item;
+  }
+
+  &__legend-dot {
+    @include chart.chart-swatch;
+    border-radius: var(--radius-full);
+  }
+
+  &__table,
+  &__live {
+    @include ea.visually-hidden;
+  }
+
+  &__empty {
+    @include chart.chart-empty;
+  }
+
+  &--animate-pop .ea-scatter-chart__point {
+    animation-name: ea-chart-grow;
+    animation-delay: var(--ea-chart-delay, 0ms);
+    @include chart.chart-motion;
+  }
+
+  &--animate-fade .ea-scatter-chart__point {
+    animation-name: ea-chart-fade;
+    @include chart.chart-motion;
+  }
+}

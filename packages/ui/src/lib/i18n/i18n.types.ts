@@ -159,6 +159,33 @@ export interface EagamiMessages {
     gaugeValue: (value: string, band: string) => string;
     /** Describes one band of a gauge; `label` is empty when the band has none. */
     gaugeBand: (label: string, from: string, to: string) => string;
+    /** Default accessible name of a heatmap. */
+    heatmap: string;
+    /** Default accessible name of a treemap. */
+    treemap: string;
+    /** Announces the highlighted tile of a treemap that is coloured by change. */
+    tileChange: (label: string, value: string, share: string, change: string) => string;
+    /** Default accessible name of a scatter chart. */
+    scatterChart: string;
+    /** Header of a scatter chart's series column. */
+    series: string;
+    /** Default names of a scatter chart's horizontal and vertical axes and bubble size. */
+    xValue: string;
+    yValue: string;
+    bubbleSize: string;
+    /** Pairs a scatter chart axis name with a value, such as "Risk 12%". */
+    axisValue: (name: string, value: string) => string;
+    /**
+     * Announces the highlighted point of a scatter chart. `x`, `y`, and `size` come
+     * from `axisValue`; `label` and `size` are empty when the point has none.
+     */
+    scatterPoint: (
+      series: string,
+      label: string,
+      x: string,
+      y: string,
+      size: string,
+    ) => string;
   };
   codeInput: {
     groupLabel: (length: number) => string;

@@ -64,6 +64,18 @@ const messages: EagamiMessages = {
     gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
     gaugeBand: (label, from, to) =>
       label ? `${label}: ${from} से ${to}।` : `${from} से ${to}।`,
+    heatmap: 'हीटमैप',
+    treemap: 'ट्रीमैप',
+    tileChange: (label, value, share, change) =>
+      `${label}: ${value}, ${share}, बदलाव ${change}`,
+    scatterChart: 'स्कैटर चार्ट',
+    series: 'शृंखला',
+    xValue: 'X',
+    yValue: 'Y',
+    bubbleSize: 'आकार',
+    axisValue: (name, value) => `${name} ${value}`,
+    scatterPoint: (series, label, x, y, size) =>
+      `${label ? `${series}, ${label}` : series}: ${x}, ${y}${size ? `, ${size}` : ''}`,
   },
   codeInput: {
     groupLabel: length => `सत्यापन कोड, ${length} अंक`,

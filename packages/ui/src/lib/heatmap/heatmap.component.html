@@ -1,0 +1,175 @@
+<div
+  class="ea-heatmap"
+  [class]="hostClasses()"
+  [style.--ea-chart-duration]="animationDuration() + 'ms'"
+  [style.--ea-heatmap-color]="color() || null"
+  [style.--ea-heatmap-low-color]="lowColor() || null"
+  [style.--ea-heatmap-high-color]="highColor() || null">
+  @if (hasData()) {
+    <div
+      class="ea-heatmap__plot"
+      role="group"
+      tabindex="0"
+      [attr.aria-roledescription]="i18n.messages().chart.roleDescription"
+      [attr.aria-label]="label()"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)">
+      @for (pass of renderPass(); track pass) {
+        <svg
+          class="ea-heatmap__svg"
+          aria-hidden="true"
+          [attr.width]="layout().width"
+          [attr.height]="layout().height"
+          [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
+          (pointermove)="onPointerMove($event)"
+          (pointerdown)="onPointerMove($event)"
+          (pointerleave)="onPointerLeave()"
+          (click)="onClick()">
+          <rect
+            class="ea-heatmap__hit"
+            [attr.x]="layout().left"
+            [attr.y]="layout().top"
+            [attr.width]="layout().plotWidth"
+            [attr.height]="layout().plotHeight" />
+          @for (rowLabel of layout().rowLabels; track rowLabel.index) {
+            <text
+              class="ea-heatmap__axis"
+              text-anchor="end"
+              dominant-baseline="middle"
+              [attr.x]="layout().left - layout().axisPx / 2"
+              [attr.y]="rowLabel.pos">
+              {{ rowLabel.text }}
+            </text>
+          }
+          @for (columnLabel of layout().columnLabels; track columnLabel.index) {
+            <text
+              class="ea-heatmap__axis"
+              [attr.text-anchor]="layout().labelAngle ? 'end' : 'middle'"
+              [attr.dominant-baseline]="layout().labelAngle ? 'central' : null"
+              [attr.transform]="
+                layout().labelAngle
+                  ? 'rotate(' +
+                    -layout().labelAngle +
+                    ' ' +
+                    columnLabel.pos +
+                    ' ' +
+                    layout().labelY +
+                    ')'
+                  : null
+              "
+              [attr.x]="columnLabel.pos"
+              [attr.y]="layout().labelY">
+              {{ columnLabel.text }}
+            </text>
+          }
+          @for (cell of layout().cells; track cell.row + ':' + cell.column) {
+            <rect
+              class="ea-heatmap__cell"
+              [class.ea-heatmap__cell--below]="cell.below"
+              [style.--ea-heatmap-mix]="cell.mix"
+              [style.--ea-chart-delay]="cell.delay + 'ms'"
+              [attr.x]="cell.x"
+              [attr.y]="cell.y"
+              [attr.width]="layout().cellWidth"
+              [attr.height]="layout().cellHeight" />
+          }
+          @for (cell of layout().cells; track cell.row + ':' + cell.column) {
+            @if (cell.text !== null) {
+              <text
+                class="ea-heatmap__value"
+                text-anchor="middle"
+                dominant-baseline="central"
+                [style.--ea-chart-delay]="cell.delay + 'ms'"
+                [attr.x]="cell.x + layout().cellWidth / 2"
+                [attr.y]="cell.y + layout().cellHeight / 2">
+                {{ cell.text }}
+              </text>
+            }
+          }
+          @if (marker(); as box) {
+            <rect
+              class="ea-heatmap__marker"
+              [attr.x]="box.x"
+              [attr.y]="box.y"
+              [attr.width]="box.width"
+              [attr.height]="box.height" />
+          }
+          @for (tip of tooltips(); track tip.key) {
+            <rect
+              class="ea-heatmap__anchor"
+              width="2"
+              height="2"
+              [attr.x]="tip.x - 1"
+              [attr.y]="tip.y - 1"
+              [eaTooltip]="tooltipContent"
+              [tooltipOpen]="true"
+              [maxWidth]="undefined" />
+          }
+        </svg>
+      }
+      <ng-template #tooltipContent>
+        @if (tooltip(); as tip) {
+          <div class="ea-heatmap__tooltip">
+            <span class="ea-heatmap__tooltip-title">{{ tip.title }}</span>
+            <span class="ea-heatmap__tooltip-row">
+              <span class="ea-heatmap__tooltip-name">{{ tip.name }}</span>
+              <span class="ea-heatmap__tooltip-value">{{ tip.value }}</span>
+            </span>
+          </div>
+        }
+      </ng-template>
+      <!-- Hidden through a block, since a table ignores the 1px size and keeps its full height -->
+      <div class="ea-heatmap__table">
+        <table>
+          <caption>
+            {{ label() }}
+          </caption>
+          <thead>
+            <tr>
+              <td></td>
+              @for (column of columns(); track $index) {
+                <th scope="col">{{ column }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (values of grid(); track $index; let i = $index) {
+              <tr>
+                <th scope="row">{{ rows()[i] }}</th>
+                @for (value of values; track $index) {
+                  <td>{{ tableValue(value) }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    @if (showLegend()) {
+      <div
+        class="ea-heatmap__legend"
+        aria-hidden="true">
+        <span class="ea-heatmap__legend-bar"></span>
+        <span class="ea-heatmap__legend-stops">
+          @for (stop of legendStops(); track $index) {
+            <span class="ea-heatmap__legend-stop">{{ stop }}</span>
+          }
+        </span>
+      </div>
+    }
+    <div
+      class="ea-heatmap__live"
+      aria-live="polite">
+      {{ announcement() }}
+    </div>
+  } @else {
+    <div
+      class="ea-heatmap__empty"
+      role="img"
+      [attr.aria-label]="label()"
+      [style.height.px]="height()">
+      {{ i18n.messages().chart.noData }}
+    </div>
+  }
+</div>

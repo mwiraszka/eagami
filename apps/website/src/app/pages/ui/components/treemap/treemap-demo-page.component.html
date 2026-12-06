@@ -1,0 +1,69 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-treemap
+      class="playground-fill"
+      [data]="data()"
+      [formatChange]="formatChange()"
+      [size]="state().size"
+      [animation]="state().animation"
+      [animationDuration]="state().animationDuration"
+      [height]="state().height"
+      [showValues]="state().showValues"
+      [colorByChange]="state().colorByChange" />
+
+    <div
+      customControls
+      class="demo-items-editor">
+      <h3 class="demo-items-editor__heading">
+        {{ messages().ui.component.demos.treemap.holdings }}
+      </h3>
+      @for (item of items(); track item.id) {
+        <div class="demo-item-row">
+          <ea-input
+            class="demo-item-row__grow"
+            [placeholder]="messages().ui.component.common.label"
+            [value]="item.label"
+            (valueChange)="updateItem(item.id, { label: $event })" />
+          <ea-input
+            [placeholder]="messages().ui.component.demos.treemap.value"
+            [aria-label]="messages().ui.component.demos.treemap.value"
+            [value]="'' + item.value"
+            (valueChange)="
+              updateItem(item.id, { value: toNumber($event, item.value) })
+            " />
+          <ea-input
+            [placeholder]="messages().ui.component.demos.treemap.change"
+            [aria-label]="messages().ui.component.demos.treemap.change"
+            [value]="item.change === null ? '' : '' + item.change"
+            (valueChange)="updateChange(item.id, $event)" />
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.deleteItem"
+            [aria-label]="messages().ui.component.common.deleteItem"
+            (clicked)="removeItem(item.id)">
+            <ea-icon-trash class="demo-item-row__delete-icon" />
+          </ea-button>
+        </div>
+      }
+      <ea-button
+        class="demo-items-editor__add"
+        variant="secondary"
+        size="sm"
+        [eaTooltip]="messages().ui.component.common.addItem"
+        [aria-label]="messages().ui.component.common.addItem"
+        (clicked)="addItem()">
+        <ea-icon-plus />
+      </ea-button>
+    </div>
+  </web-component-playground>
+</web-ui-component-demo-layout>
