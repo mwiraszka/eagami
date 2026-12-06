@@ -1,0 +1,35 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-stat
+      class="playground-stat"
+      [label]="state().label"
+      [value]="state().value"
+      [previousValue]="state().previousValue"
+      [changeFormat]="state().changeFormat"
+      [invertTone]="state().invertTone"
+      [caption]="state().caption"
+      [sparkline]="sparkline()"
+      [sparklineVariant]="state().sparklineVariant"
+      [variant]="state().variant"
+      [size]="state().size" />
+
+    <div
+      customControls
+      class="demo-items-editor">
+      <ea-input
+        [label]="messages().ui.component.demos.stat.sparkline"
+        [hint]="messages().ui.component.demos.stat.sparklineHint"
+        [value]="sparklineText()"
+        (valueChange)="sparklineText.set($event)" />
+    </div>
+  </web-component-playground>
+</web-ui-component-demo-layout>

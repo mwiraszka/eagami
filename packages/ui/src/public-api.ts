@@ -50,6 +50,7 @@ export type {
 } from './lib/forms/control-error-state';
 export type { EaShowErrorsOn, EagamiFormsConfig } from './lib/forms/forms-config';
 export * from './lib/file-uploader/file-uploader.component';
+export * from './lib/gauge/gauge.component';
 export * from './lib/input/input.component';
 export * from './lib/line-chart/line-chart.component';
 export * from './lib/menu/menu.component';
@@ -73,6 +74,7 @@ export * from './lib/skeleton/skeleton.component';
 export * from './lib/slider/slider.component';
 export * from './lib/sparkline/sparkline.component';
 export * from './lib/spinner/spinner.component';
+export * from './lib/stat/stat.component';
 export * from './lib/stepper/step.component';
 export * from './lib/stepper/stepper.component';
 export * from './lib/switch/switch.component';

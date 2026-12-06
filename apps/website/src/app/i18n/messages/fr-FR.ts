@@ -1255,6 +1255,18 @@ export const frFR: WebMessages = {
           values: 'Valeurs',
           valuesHint: 'Nombres séparés par des virgules',
         },
+        stat: {
+          sparkline: 'Valeurs de la sparkline',
+          sparklineHint: 'Nombres séparés par des virgules',
+        },
+        gauge: {
+          bands: 'Plages',
+          from: 'Début',
+          to: 'Fin',
+          low: 'Risque faible',
+          medium: 'Risque moyen',
+          high: 'Risque élevé',
+        },
       },
       playground: {
         controls: 'Options',
@@ -1351,6 +1363,29 @@ export const frFR: WebMessages = {
             animation: 'Animation',
             animationDuration: 'Durée de l’animation',
             height: 'Hauteur',
+            color: 'Couleur',
+          },
+          stat: {
+            label: 'Libellé',
+            value: 'Valeur',
+            previousValue: 'Valeur précédente',
+            changeFormat: 'Format de la variation',
+            invertTone: 'Inverser la tonalité',
+            caption: 'Légende',
+            sparklineVariant: 'Variante de la sparkline',
+            variant: 'Variante',
+            size: 'Taille',
+          },
+          gauge: {
+            value: 'Valeur',
+            min: 'Minimum',
+            max: 'Maximum',
+            caption: 'Légende',
+            showLimits: 'Afficher les limites',
+            width: 'Largeur',
+            size: 'Taille',
+            animation: 'Animation',
+            animationDuration: 'Durée de l’animation',
             color: 'Couleur',
           },
           timeline: { orientation: 'Orientation', align: 'Alignement', size: 'Taille' },
@@ -1807,6 +1842,49 @@ export const frFR: WebMessages = {
             animationDuration: 'Durée de l’animation d’entrée en millisecondes.',
             formatValue:
               'Met en forme les valeurs de l’infobulle et celles lues aux technologies d’assistance ; groupées selon la langue active par défaut.',
+          },
+          stat: {
+            label: 'Nom de l’indicateur, affiché au-dessus.',
+            value: 'La valeur pour la période en cours.',
+            previousValue:
+              'La valeur pour la période précédente ; la variation par rapport à elle s’affiche sous la valeur.',
+            changeFormat:
+              'Affiche la variation en pourcentage de la valeur précédente ou en différence ; une variation depuis zéro s’affiche toujours en différence.',
+            invertTone:
+              'Considère une hausse comme mauvaise et une baisse comme bonne, comme pour des coûts, en inversant les tonalités positive et négative.',
+            caption:
+              'Texte après la variation, par exemple « par rapport au mois dernier ».',
+            sparkline:
+              'Valeurs d’une sparkline sous l’indicateur, de la plus ancienne à la plus récente ; null laisse un vide.',
+            sparklineVariant:
+              'Dessine la sparkline sous forme de ligne, de ligne au-dessus d’une aire remplie ou de barres.',
+            variant:
+              'Une tuile bordée, un fond discret ou aucune surface, pour se placer dans une carte.',
+            size: 'Taille visuelle du texte, des espacements et de la sparkline.',
+            formatValue:
+              'Formate la valeur, une variation absolue et les valeurs de la sparkline ; groupées selon la langue active par défaut.',
+          },
+          gauge: {
+            value:
+              'La valeur à afficher ; une valeur hors de l’échelle remplit l’arc jusqu’à l’extrémité la plus proche.',
+            min: 'Début de l’échelle, à l’extrémité gauche de l’arc.',
+            max: 'Fin de l’échelle, à l’extrémité droite de l’arc.',
+            bands:
+              'Portions de l’échelle tracées dans un anneau autour de l’arc, chacune avec un début, une fin, ainsi qu’un libellé et une couleur facultatifs ; une valeur à la limite de deux plages appartient à la suivante.',
+            caption:
+              'Texte sous la valeur ; par défaut, le libellé de la plage où se trouve la valeur.',
+            color:
+              'Toute couleur CSS pour l’arc ; par défaut, la couleur de la plage où se trouve la valeur, ou la première couleur de la palette des graphiques.',
+            showLimits: 'Affiche le minimum et le maximum sous les extrémités de l’arc.',
+            width:
+              'Largeur maximale de la jauge en pixels ; elle se réduit dans un conteneur plus étroit.',
+            size: 'Taille visuelle de la légende et des limites.',
+            animation:
+              'Animation d’entrée, rejouée à chaque changement des réglages d’animation : remplir l’arc jusqu’à la valeur, apparition en fondu ou aucune. Les deux font aussi glisser l’arc en douceur vers chaque nouvelle valeur.',
+            animationDuration:
+              'Durée de l’animation d’entrée, et du passage à une nouvelle valeur, en millisecondes.',
+            formatValue:
+              'Formate la valeur, les limites et les valeurs lues à voix haute ; groupées selon la langue active par défaut.',
           },
           timeline: {
             items: 'Les événements à afficher, dans l’ordre.',
@@ -3188,6 +3266,10 @@ export const frFR: WebMessages = {
           },
           spinner: {
             label: 'Chargement',
+          },
+          stat: {
+            label: 'Chiffre d’affaires',
+            caption: 'par rapport au mois dernier',
           },
           switch: {
             label: 'Basculez-moi',

@@ -1,0 +1,38 @@
+<div
+  class="ea-stat"
+  [class]="hostClasses()">
+  @if (label()) {
+    <div class="ea-stat__label">{{ label() }}</div>
+  }
+  <div class="ea-stat__value">
+    <bdi>{{ formattedValue() }}</bdi>
+  </div>
+  @if (change() || caption()) {
+    <div class="ea-stat__meta">
+      @if (change(); as change) {
+        <span
+          class="ea-stat__change"
+          [class]="'ea-stat__change--' + change.tone">
+          @if (change.direction === 'up') {
+            <ea-icon-arrow-up class="ea-stat__arrow" />
+          } @else if (change.direction === 'down') {
+            <ea-icon-arrow-down class="ea-stat__arrow" />
+          }
+          <bdi aria-hidden="true">{{ change.text }}</bdi>
+          <span class="ea-stat__spoken">{{ change.spoken }}</span>
+        </span>
+      }
+      @if (caption()) {
+        <span class="ea-stat__caption">{{ caption() }}</span>
+      }
+    </div>
+  }
+  @if (hasSparkline()) {
+    <ea-sparkline
+      class="ea-stat__sparkline"
+      [data]="sparkline()"
+      [variant]="sparklineVariant()"
+      [height]="sparklineHeight()"
+      [formatValue]="formatValue()" />
+  }
+</div>

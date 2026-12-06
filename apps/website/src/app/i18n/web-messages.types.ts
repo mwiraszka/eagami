@@ -1012,6 +1012,18 @@ export interface WebMessages {
           values: string;
           valuesHint: string;
         };
+        stat: {
+          sparkline: string;
+          sparklineHint: string;
+        };
+        gauge: {
+          bands: string;
+          from: string;
+          to: string;
+          low: string;
+          medium: string;
+          high: string;
+        };
         commandPalette: {
           hint: string;
           openButton: string;

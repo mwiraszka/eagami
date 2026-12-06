@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.101.0',
+    date: '2026-12-06',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a stat tile that shows a dashboard figure with its change against a previous period and an optional sparkline.',
+          'Add a gauge that shows one value on a semicircular arc, with optional threshold bands.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.100.0',
     date: '2026-12-04',
     sections: [

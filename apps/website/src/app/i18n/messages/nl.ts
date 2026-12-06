@@ -1219,6 +1219,18 @@ export const nl: WebMessages = {
           values: 'Waarden',
           valuesHint: 'Getallen gescheiden door komma’s',
         },
+        stat: {
+          sparkline: 'Waarden van de sparkline',
+          sparklineHint: "Getallen gescheiden door komma's",
+        },
+        gauge: {
+          bands: 'Banden',
+          from: 'Van',
+          to: 'Tot',
+          low: 'Laag risico',
+          medium: 'Gemiddeld risico',
+          high: 'Hoog risico',
+        },
       },
       playground: {
         controls: 'Bediening',
@@ -1315,6 +1327,29 @@ export const nl: WebMessages = {
             animation: 'Animatie',
             animationDuration: 'Animatieduur',
             height: 'Hoogte',
+            color: 'Kleur',
+          },
+          stat: {
+            label: 'Label',
+            value: 'Waarde',
+            previousValue: 'Vorige waarde',
+            changeFormat: 'Notatie van verandering',
+            invertTone: 'Toon omkeren',
+            caption: 'Bijschrift',
+            sparklineVariant: 'Sparkline-variant',
+            variant: 'Variant',
+            size: 'Grootte',
+          },
+          gauge: {
+            value: 'Waarde',
+            min: 'Minimum',
+            max: 'Maximum',
+            caption: 'Bijschrift',
+            showLimits: 'Grenzen tonen',
+            width: 'Breedte',
+            size: 'Grootte',
+            animation: 'Animatie',
+            animationDuration: 'Animatieduur',
             color: 'Kleur',
           },
           timeline: { orientation: 'Oriëntatie', align: 'Uitlijning', size: 'Grootte' },
@@ -1758,6 +1793,48 @@ export const nl: WebMessages = {
             animationDuration: 'Duur van de intro-animatie in milliseconden.',
             formatValue:
               'Maakt de waarden in de tooltip op, en die aan hulptechnologie worden voorgelezen; standaard gegroepeerd volgens de actieve taal.',
+          },
+          stat: {
+            label: 'Naam van het cijfer, erboven getoond.',
+            value: 'Het cijfer voor de huidige periode.',
+            previousValue:
+              'Het cijfer voor de vorige periode; de verandering ten opzichte daarvan staat onder de waarde.',
+            changeFormat:
+              'Toont de verandering als aandeel van de vorige waarde of als verschil; een verandering vanaf nul toont altijd het verschil.',
+            invertTone:
+              'Beschouwt een stijging als slecht en een daling als goed, zoals bij kosten, en wisselt de positieve en negatieve toon om.',
+            caption: 'Tekst na de verandering, zoals "t.o.v. vorige maand".',
+            sparkline:
+              'Waarden voor een sparkline onder het cijfer, oudste eerst; null laat een gat.',
+            sparklineVariant:
+              'Tekent de sparkline als een lijn, een lijn boven een gevuld vlak, of staven.',
+            variant:
+              'Een tegel met rand, een subtiele vulling of geen vlak, om in een kaart te plaatsen.',
+            size: 'Visuele grootte van de tekst, de tussenruimte en de sparkline.',
+            formatValue:
+              'Maakt de waarde, een absolute verandering en de waarden van de sparkline op; standaard gegroepeerd voor de actieve taal.',
+          },
+          gauge: {
+            value:
+              'De te tonen waarde; een waarde buiten de schaal vult de boog tot het dichtstbijzijnde uiteinde.',
+            min: 'Begin van de schaal, aan het linkeruiteinde van de boog.',
+            max: 'Einde van de schaal, aan het rechteruiteinde van de boog.',
+            bands:
+              'Delen van de schaal, getekend in een ring rond de boog, elk met een begin, een einde en een optioneel label en kleur; een waarde op de grens van twee banden valt in de latere.',
+            caption:
+              'Tekst onder de waarde; standaard het label van de band waarin de waarde valt.',
+            color:
+              'Elke CSS-kleur voor de boog; standaard de kleur van de band waarin de waarde valt, of de eerste kleur van het grafiekpalet.',
+            showLimits: 'Toont het minimum en maximum onder de uiteinden van de boog.',
+            width:
+              'Grootste breedte van de meter in pixels; hij krimpt om in een smallere container te passen.',
+            size: 'Visuele grootte van het bijschrift en de grenswaarden.',
+            animation:
+              'Intro-animatie, opnieuw afgespeeld bij elke wijziging van de animatie-instellingen: de boog tot de waarde vullen, invagen of geen. Beide laten de boog ook vloeiend naar elke nieuwe waarde gaan.',
+            animationDuration:
+              'Duur van de intro-animatie, en van de overgang naar een nieuwe waarde, in milliseconden.',
+            formatValue:
+              'Maakt de waarde, de grenswaarden en de voorgelezen waarden op; standaard gegroepeerd voor de actieve taal.',
           },
           timeline: {
             items: 'De weer te geven gebeurtenissen, op volgorde.',
@@ -3163,6 +3240,10 @@ export const nl: WebMessages = {
           },
           spinner: {
             label: 'Laden',
+          },
+          stat: {
+            label: 'Omzet',
+            caption: 't.o.v. vorige maand',
           },
           switch: {
             label: 'Schakel mij',

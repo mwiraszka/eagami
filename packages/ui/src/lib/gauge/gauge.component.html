@@ -1,0 +1,84 @@
+<div
+  class="ea-gauge"
+  [class]="hostClasses()"
+  [style.--ea-chart-duration]="animationDuration() + 'ms'">
+  <div
+    class="ea-gauge__meter"
+    role="meter"
+    [attr.aria-label]="label()"
+    [attr.aria-valuenow]="current()"
+    [attr.aria-valuemin]="min()"
+    [attr.aria-valuemax]="max()"
+    [attr.aria-valuetext]="valueText()"
+    [attr.aria-describedby]="bandsSummary() ? bandsId : null">
+    <div
+      class="ea-gauge__figure"
+      [style.width.px]="layout().width"
+      [style.height.px]="layout().height">
+      @for (pass of renderPass(); track pass) {
+        <svg
+          class="ea-gauge__svg"
+          aria-hidden="true"
+          [attr.width]="layout().width"
+          [attr.height]="layout().height"
+          [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height">
+          @for (band of layout().bands; track band.index) {
+            <path
+              class="ea-gauge__band"
+              [style.--ea-chart-color]="band.color"
+              [attr.stroke-width]="layout().bandThickness"
+              [attr.d]="band.path" />
+          }
+          <path
+            class="ea-gauge__track"
+            [attr.stroke-width]="layout().thickness"
+            [attr.d]="layout().track" />
+          <path
+            class="ea-gauge__arc"
+            pathLength="1"
+            [style.--ea-chart-color]="fill()"
+            [attr.stroke-dasharray]="fraction() + ' 1'"
+            [attr.stroke-width]="layout().thickness"
+            [attr.d]="layout().track" />
+          @if (showLimits()) {
+            <text
+              class="ea-gauge__limit"
+              text-anchor="middle"
+              [attr.x]="layout().limits.minX"
+              [attr.y]="layout().limits.y">
+              {{ minText() }}
+            </text>
+            <text
+              class="ea-gauge__limit"
+              text-anchor="middle"
+              [attr.x]="layout().limits.maxX"
+              [attr.y]="layout().limits.y">
+              {{ maxText() }}
+            </text>
+          }
+        </svg>
+        <div
+          class="ea-gauge__center"
+          aria-hidden="true"
+          [style.left.px]="layout().center.left"
+          [style.width.px]="layout().center.width"
+          [style.height.px]="layout().center.height"
+          [style.--ea-gauge-room]="layout().center.room + 'px'">
+          <span
+            class="ea-gauge__value"
+            [style.font-size.px]="layout().center.valuePx">
+            {{ layout().center.value }}
+          </span>
+          @if (captionText()) {
+            <span class="ea-gauge__caption">{{ captionText() }}</span>
+          }
+        </div>
+      }
+    </div>
+    <span
+      hidden
+      [id]="bandsId">
+      {{ bandsSummary() }}
+    </span>
+  </div>
+</div>

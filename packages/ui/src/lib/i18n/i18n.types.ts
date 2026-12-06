@@ -153,6 +153,12 @@ export interface EagamiMessages {
     trendSummary: (first: string, last: string, low: string, high: string) => string;
     /** Reads out a reference line; `label` is empty when the line has none. */
     referenceLine: (label: string, value: string) => string;
+    /** Default accessible name of a gauge. */
+    gauge: string;
+    /** Reads out a gauge's value; `band` is the label of the band it falls in, or empty. */
+    gaugeValue: (value: string, band: string) => string;
+    /** Describes one band of a gauge; `label` is empty when the band has none. */
+    gaugeBand: (label: string, from: string, to: string) => string;
   };
   codeInput: {
     groupLabel: (length: number) => string;
@@ -306,6 +312,13 @@ export interface EagamiMessages {
   };
   spinner: {
     label: string;
+  };
+  stat: {
+    /** Reads out a stat tile's rise, given its size. */
+    up: (change: string) => string;
+    /** Reads out a stat tile's fall, given its size. */
+    down: (change: string) => string;
+    unchanged: string;
   };
   stepper: {
     stepsLabel: string;

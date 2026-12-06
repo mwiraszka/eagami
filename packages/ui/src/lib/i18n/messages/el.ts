@@ -61,6 +61,10 @@ const messages: EagamiMessages = {
       `Από ${first} σε ${last}, ελάχιστο ${low}, μέγιστο ${high}`,
     referenceLine: (label, value) =>
       label ? `Γραμμή αναφοράς, ${label}: ${value}` : `Γραμμή αναφοράς: ${value}`,
+    gauge: 'Μετρητής',
+    gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}: ${from} έως ${to}.` : `${from} έως ${to}.`,
   },
   codeInput: {
     groupLabel: length => `Κωδικός επαλήθευσης, ${length} ψηφία`,
@@ -207,6 +211,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: 'Φόρτωση',
+  },
+  stat: {
+    up: change => `Αύξηση ${change}`,
+    down: change => `Μείωση ${change}`,
+    unchanged: 'Χωρίς μεταβολή',
   },
   stepper: {
     stepsLabel: 'Βήματα',

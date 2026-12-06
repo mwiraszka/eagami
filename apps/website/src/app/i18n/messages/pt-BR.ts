@@ -1217,6 +1217,18 @@ export const ptBR: WebMessages = {
           values: 'Valores',
           valuesHint: 'Números separados por vírgulas',
         },
+        stat: {
+          sparkline: 'Valores do sparkline',
+          sparklineHint: 'Números separados por vírgulas',
+        },
+        gauge: {
+          bands: 'Faixas',
+          from: 'De',
+          to: 'Até',
+          low: 'Risco baixo',
+          medium: 'Risco médio',
+          high: 'Risco alto',
+        },
       },
       playground: {
         controls: 'Controles',
@@ -1313,6 +1325,29 @@ export const ptBR: WebMessages = {
             animation: 'Animação',
             animationDuration: 'Duração da animação',
             height: 'Altura',
+            color: 'Cor',
+          },
+          stat: {
+            label: 'Rótulo',
+            value: 'Valor',
+            previousValue: 'Valor anterior',
+            changeFormat: 'Formato da variação',
+            invertTone: 'Inverter tom',
+            caption: 'Legenda',
+            sparklineVariant: 'Variante do sparkline',
+            variant: 'Variante',
+            size: 'Tamanho',
+          },
+          gauge: {
+            value: 'Valor',
+            min: 'Mínimo',
+            max: 'Máximo',
+            caption: 'Legenda',
+            showLimits: 'Mostrar limites',
+            width: 'Largura',
+            size: 'Tamanho',
+            animation: 'Animação',
+            animationDuration: 'Duração da animação',
             color: 'Cor',
           },
           timeline: { orientation: 'Orientação', align: 'Alinhamento', size: 'Tamanho' },
@@ -1761,6 +1796,48 @@ export const ptBR: WebMessages = {
             animationDuration: 'Duração da animação de entrada em milissegundos.',
             formatValue:
               'Formata os valores do tooltip e os lidos para as tecnologias assistivas; agrupados de acordo com o idioma ativo por padrão.',
+          },
+          stat: {
+            label: 'Nome do indicador, exibido acima dele.',
+            value: 'O valor do período atual.',
+            previousValue:
+              'O valor do período anterior; a variação em relação a ele aparece abaixo do valor.',
+            changeFormat:
+              'Mostra a variação como porcentagem do valor anterior ou como diferença; uma variação a partir de zero sempre mostra a diferença.',
+            invertTone:
+              'Trata uma alta como ruim e uma queda como boa, como em custos, trocando os tons positivo e negativo.',
+            caption: 'Texto após a variação, como "em relação ao mês passado".',
+            sparkline:
+              'Valores para um sparkline abaixo do indicador, do mais antigo ao mais recente; null deixa uma lacuna.',
+            sparklineVariant:
+              'Desenha o sparkline como uma linha, uma linha sobre uma área preenchida ou barras.',
+            variant:
+              'Um bloco com borda, um preenchimento sutil ou nenhuma superfície, para ficar dentro de um card.',
+            size: 'Tamanho visual do texto, dos espaçamentos e do sparkline.',
+            formatValue:
+              'Formata o valor, uma variação absoluta e os valores do sparkline; agrupados conforme o idioma ativo por padrão.',
+          },
+          gauge: {
+            value:
+              'O valor a mostrar; um valor fora da escala preenche o arco até a ponta mais próxima.',
+            min: 'Início da escala, na ponta esquerda do arco.',
+            max: 'Fim da escala, na ponta direita do arco.',
+            bands:
+              'Trechos da escala desenhados em um anel ao redor do arco, cada um com início, fim e rótulo e cor opcionais; um valor no limite entre duas faixas pertence à posterior.',
+            caption:
+              'Texto abaixo do valor; por padrão, o rótulo da faixa em que o valor está.',
+            color:
+              'Qualquer cor CSS para o arco; por padrão, a cor da faixa em que o valor está ou a primeira cor da paleta de gráficos.',
+            showLimits: 'Mostra o mínimo e o máximo abaixo das pontas do arco.',
+            width:
+              'Largura máxima do medidor em pixels; ele encolhe para caber em um contêiner mais estreito.',
+            size: 'Tamanho visual da legenda e dos limites.',
+            animation:
+              'Animação de entrada, repetida sempre que as configurações de animação mudam: preencher o arco até o valor, surgir gradualmente ou nenhuma. Ambas também levam o arco suavemente a cada novo valor.',
+            animationDuration:
+              'Duração da animação de entrada, e da passagem para um novo valor, em milissegundos.',
+            formatValue:
+              'Formata o valor, os limites e os valores lidos em voz alta; agrupados conforme o idioma ativo por padrão.',
           },
           timeline: {
             items: 'Os eventos a serem exibidos, em ordem.',
@@ -3131,6 +3208,10 @@ export const ptBR: WebMessages = {
           },
           spinner: {
             label: 'Carregando',
+          },
+          stat: {
+            label: 'Receita',
+            caption: 'em relação ao mês passado',
           },
           switch: {
             label: 'Alterne aqui',

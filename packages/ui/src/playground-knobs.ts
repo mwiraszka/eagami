@@ -23,6 +23,7 @@ import { EAGAMI_WORDMARK_KNOBS } from './lib/eagami-wordmark/eagami-wordmark.com
 import { EMPTY_STATE_KNOBS } from './lib/empty-state/empty-state.component.knobs';
 import { FORM_FIELD_KNOBS } from './lib/field/form-field.component.knobs';
 import { FILE_UPLOADER_KNOBS } from './lib/file-uploader/file-uploader.component.knobs';
+import { GAUGE_KNOBS } from './lib/gauge/gauge.component.knobs';
 import { INPUT_KNOBS } from './lib/input/input.component.knobs';
 import { LINE_CHART_KNOBS } from './lib/line-chart/line-chart.component.knobs';
 import { MENU_KNOBS } from './lib/menu/menu.component.knobs';
@@ -40,6 +41,7 @@ import { SKELETON_KNOBS } from './lib/skeleton/skeleton.component.knobs';
 import { SLIDER_KNOBS } from './lib/slider/slider.component.knobs';
 import { SPARKLINE_KNOBS } from './lib/sparkline/sparkline.component.knobs';
 import { SPINNER_KNOBS } from './lib/spinner/spinner.component.knobs';
+import { STAT_KNOBS } from './lib/stat/stat.component.knobs';
 import { STEPPER_KNOBS } from './lib/stepper/stepper.component.knobs';
 import { SWITCH_KNOBS } from './lib/switch/switch.component.knobs';
 import { TABS_KNOBS } from './lib/tabs/tabs.component.knobs';
@@ -94,6 +96,7 @@ export const PLAYGROUND_KNOBS = {
   'empty-state': EMPTY_STATE_KNOBS,
   'file-uploader': FILE_UPLOADER_KNOBS,
   'form-field': FORM_FIELD_KNOBS,
+  gauge: GAUGE_KNOBS,
   input: INPUT_KNOBS,
   'line-chart': LINE_CHART_KNOBS,
   menu: MENU_KNOBS,
@@ -111,6 +114,7 @@ export const PLAYGROUND_KNOBS = {
   slider: SLIDER_KNOBS,
   sparkline: SPARKLINE_KNOBS,
   spinner: SPINNER_KNOBS,
+  stat: STAT_KNOBS,
   stepper: STEPPER_KNOBS,
   switch: SWITCH_KNOBS,
   tabs: TABS_KNOBS,

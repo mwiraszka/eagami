@@ -1226,6 +1226,18 @@ export const pl: WebMessages = {
           values: 'Wartości',
           valuesHint: 'Liczby oddzielone przecinkami',
         },
+        stat: {
+          sparkline: 'Wartości sparkline',
+          sparklineHint: 'Liczby oddzielone przecinkami',
+        },
+        gauge: {
+          bands: 'Przedziały',
+          from: 'Od',
+          to: 'Do',
+          low: 'Niskie ryzyko',
+          medium: 'Średnie ryzyko',
+          high: 'Wysokie ryzyko',
+        },
       },
       playground: {
         controls: 'Opcje',
@@ -1322,6 +1334,29 @@ export const pl: WebMessages = {
             animation: 'Animacja',
             animationDuration: 'Czas trwania animacji',
             height: 'Wysokość',
+            color: 'Kolor',
+          },
+          stat: {
+            label: 'Etykieta',
+            value: 'Wartość',
+            previousValue: 'Poprzednia wartość',
+            changeFormat: 'Format zmiany',
+            invertTone: 'Odwróć ton',
+            caption: 'Podpis',
+            sparklineVariant: 'Wariant sparkline',
+            variant: 'Wariant',
+            size: 'Rozmiar',
+          },
+          gauge: {
+            value: 'Wartość',
+            min: 'Minimum',
+            max: 'Maksimum',
+            caption: 'Podpis',
+            showLimits: 'Pokaż granice',
+            width: 'Szerokość',
+            size: 'Rozmiar',
+            animation: 'Animacja',
+            animationDuration: 'Czas trwania animacji',
             color: 'Kolor',
           },
           timeline: { orientation: 'Orientacja', align: 'Wyrównanie', size: 'Rozmiar' },
@@ -1764,6 +1799,48 @@ export const pl: WebMessages = {
             animationDuration: 'Czas trwania animacji wejścia w milisekundach.',
             formatValue:
               'Formatuje wartości w podpowiedzi i te odczytywane technologiom wspomagającym; domyślnie grupowane według aktywnego języka.',
+          },
+          stat: {
+            label: 'Nazwa wskaźnika, wyświetlana nad nim.',
+            value: 'Wartość dla bieżącego okresu.',
+            previousValue:
+              'Wartość dla poprzedniego okresu; zmiana względem niej pojawia się pod wartością.',
+            changeFormat:
+              'Pokazuje zmianę jako procent poprzedniej wartości albo jako różnicę; zmiana od zera zawsze pokazuje różnicę.',
+            invertTone:
+              'Traktuje wzrost jako zły, a spadek jako dobry, jak w przypadku kosztów, zamieniając ton pozytywny i negatywny.',
+            caption: 'Tekst po zmianie, np. „w porównaniu z poprzednim miesiącem”.',
+            sparkline:
+              'Wartości sparkline pod wskaźnikiem, od najstarszej; null zostawia lukę.',
+            sparklineVariant:
+              'Rysuje sparkline jako linię, linię nad wypełnionym obszarem lub słupki.',
+            variant:
+              'Kafelek z obramowaniem, subtelne wypełnienie lub brak powierzchni, do umieszczenia w karcie.',
+            size: 'Wizualny rozmiar tekstu, odstępów i sparkline.',
+            formatValue:
+              'Formatuje wartość, zmianę bezwzględną i wartości sparkline; domyślnie grupowane według aktywnego języka.',
+          },
+          gauge: {
+            value:
+              'Wartość do pokazania; wartość spoza skali wypełnia łuk do bliższego końca.',
+            min: 'Początek skali, na lewym końcu łuku.',
+            max: 'Koniec skali, na prawym końcu łuku.',
+            bands:
+              'Odcinki skali rysowane w pierścieniu wokół łuku, każdy z początkiem, końcem oraz opcjonalną etykietą i kolorem; wartość na granicy dwóch przedziałów należy do późniejszego.',
+            caption:
+              'Tekst pod wartością; domyślnie etykieta przedziału, w którym leży wartość.',
+            color:
+              'Dowolny kolor CSS łuku; domyślnie kolor przedziału, w którym leży wartość, lub pierwszy kolor palety wykresów.',
+            showLimits: 'Pokazuje minimum i maksimum pod końcami łuku.',
+            width:
+              'Największa szerokość wskaźnika w pikselach; zwęża się w węższym kontenerze.',
+            size: 'Wizualny rozmiar podpisu i granic.',
+            animation:
+              'Animacja wejścia, odtwarzana ponownie przy każdej zmianie ustawień animacji: wypełnienie łuku do wartości, pojawienie się lub brak. Obie płynnie przesuwają też łuk do każdej nowej wartości.',
+            animationDuration:
+              'Czas trwania animacji wejścia oraz przejścia do nowej wartości w milisekundach.',
+            formatValue:
+              'Formatuje wartość, granice i odczytywane wartości; domyślnie grupowane według aktywnego języka.',
           },
           timeline: {
             items: 'Zdarzenia do wyświetlenia, w kolejności.',
@@ -3112,6 +3189,10 @@ export const pl: WebMessages = {
           },
           spinner: {
             label: 'Ładowanie',
+          },
+          stat: {
+            label: 'Przychód',
+            caption: 'w porównaniu z poprzednim miesiącem',
           },
           switch: {
             label: 'Przełącz mnie',

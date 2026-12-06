@@ -72,6 +72,13 @@
   max-width: 32rem;
 }
 
+// A stat tile reads as a dashboard card, so it keeps a card's width rather than
+// stretching across the preview.
+.playground-stat {
+  width: 100%;
+  max-width: 20rem;
+}
+
 // Editable item list projected into a playground's custom controls (accordion
 // items, autocomplete options): one row per item with add/delete affordances.
 .demo-items-editor {

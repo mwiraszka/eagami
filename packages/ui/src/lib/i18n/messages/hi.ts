@@ -60,6 +60,10 @@ const messages: EagamiMessages = {
       `${first} से ${last} तक, न्यूनतम ${low}, अधिकतम ${high}`,
     referenceLine: (label, value) =>
       label ? `संदर्भ रेखा, ${label}: ${value}` : `संदर्भ रेखा: ${value}`,
+    gauge: 'गेज',
+    gaugeValue: (value, band) => (band ? `${value}, ${band}` : value),
+    gaugeBand: (label, from, to) =>
+      label ? `${label}: ${from} से ${to}।` : `${from} से ${to}।`,
   },
   codeInput: {
     groupLabel: length => `सत्यापन कोड, ${length} अंक`,
@@ -206,6 +210,11 @@ const messages: EagamiMessages = {
   },
   spinner: {
     label: 'लोड हो रहा है',
+  },
+  stat: {
+    up: change => `${change} की बढ़त`,
+    down: change => `${change} की गिरावट`,
+    unchanged: 'कोई बदलाव नहीं',
   },
   stepper: {
     stepsLabel: 'चरण',

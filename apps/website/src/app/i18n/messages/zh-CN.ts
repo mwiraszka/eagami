@@ -1156,6 +1156,18 @@ export const zhCN: WebMessages = {
           values: '数值',
           valuesHint: '用逗号分隔的数字',
         },
+        stat: {
+          sparkline: '迷你图数值',
+          sparklineHint: '用逗号分隔的数字',
+        },
+        gauge: {
+          bands: '区间',
+          from: '起点',
+          to: '终点',
+          low: '低风险',
+          medium: '中风险',
+          high: '高风险',
+        },
       },
       playground: {
         controls: '控件',
@@ -1250,6 +1262,29 @@ export const zhCN: WebMessages = {
             animation: '动画',
             animationDuration: '动画时长',
             height: '高度',
+            color: '颜色',
+          },
+          stat: {
+            label: '标签',
+            value: '数值',
+            previousValue: '上期数值',
+            changeFormat: '变化格式',
+            invertTone: '反转色调',
+            caption: '说明文字',
+            sparklineVariant: '迷你图变体',
+            variant: '变体',
+            size: '尺寸',
+          },
+          gauge: {
+            value: '数值',
+            min: '最小值',
+            max: '最大值',
+            caption: '说明文字',
+            showLimits: '显示上下限',
+            width: '宽度',
+            size: '尺寸',
+            animation: '动画',
+            animationDuration: '动画时长',
             color: '颜色',
           },
           timeline: { orientation: '方向', align: '对齐', size: '尺寸' },
@@ -1667,6 +1702,37 @@ export const zhCN: WebMessages = {
             animationDuration: '入场动画的时长（毫秒）。',
             formatValue:
               '格式化提示框中的数值，以及朗读给辅助技术的数值；默认按当前语言分组。',
+          },
+          stat: {
+            label: '指标名称，显示在数值上方。',
+            value: '本期的指标数值。',
+            previousValue: '上期的指标数值；相对它的变化显示在数值下方。',
+            changeFormat:
+              '将变化显示为相对上期数值的百分比或差值；从零开始的变化始终显示差值。',
+            invertTone: '将上升视为不利、下降视为有利（如成本），互换正面与负面色调。',
+            caption: '变化之后的文字，例如“较上月”。',
+            sparkline: '指标下方迷你图的数值，按时间从早到晚排列；null 会留下空缺。',
+            sparklineVariant: '将迷你图绘制为折线、带填充区域的折线或柱形。',
+            variant: '带边框的磁贴、浅色填充或无背景，便于放在卡片内。',
+            size: '文字、间距和迷你图的视觉尺寸。',
+            formatValue: '格式化数值、绝对变化和迷你图的数值；默认按当前语言分组。',
+          },
+          gauge: {
+            value: '要显示的数值；超出刻度的数值会将弧线填充到较近的一端。',
+            min: '刻度起点，位于弧线左端。',
+            max: '刻度终点，位于弧线右端。',
+            bands:
+              '在弧线外圈绘制的刻度区间，每个区间包含起点、终点以及可选的标签和颜色；位于两个区间边界上的数值归入后一个区间。',
+            caption: '数值下方的文字；默认为数值所在区间的标签。',
+            color:
+              '弧线的任意 CSS 颜色；默认为数值所在区间的颜色，或图表调色板的第一种颜色。',
+            showLimits: '在弧线两端下方显示最小值和最大值。',
+            width: '仪表盘的最大宽度（像素）；在更窄的容器中会缩小。',
+            size: '说明文字和上下限文字的视觉尺寸。',
+            animation:
+              '入场动画，每当动画设置改变时重播：将弧线填充到数值、淡入或无。两者都会让弧线平滑移动到每个新数值。',
+            animationDuration: '入场动画以及移动到新数值的时长（毫秒）。',
+            formatValue: '格式化数值、上下限以及朗读的数值；默认按当前语言分组。',
           },
           timeline: {
             items: '要显示的事件，按顺序排列。',
@@ -2751,6 +2817,10 @@ export const zhCN: WebMessages = {
           },
           spinner: {
             label: '加载中',
+          },
+          stat: {
+            label: '收入',
+            caption: '较上月',
           },
           switch: {
             label: '切换我',

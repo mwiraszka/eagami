@@ -1230,6 +1230,18 @@ export const is: WebMessages = {
           values: 'Gildi',
           valuesHint: 'Tölur aðskildar með kommum',
         },
+        stat: {
+          sparkline: 'Gildi sparkline',
+          sparklineHint: 'Tölur aðskildar með kommum',
+        },
+        gauge: {
+          bands: 'Bil',
+          from: 'Frá',
+          to: 'Til',
+          low: 'Lítil áhætta',
+          medium: 'Miðlungs áhætta',
+          high: 'Mikil áhætta',
+        },
       },
       playground: {
         controls: 'Stýringar',
@@ -1326,6 +1338,29 @@ export const is: WebMessages = {
             animation: 'Hreyfimynd',
             animationDuration: 'Lengd hreyfimyndar',
             height: 'Hæð',
+            color: 'Litur',
+          },
+          stat: {
+            label: 'Merki',
+            value: 'Gildi',
+            previousValue: 'Fyrra gildi',
+            changeFormat: 'Snið breytingar',
+            invertTone: 'Snúa við litatóni',
+            caption: 'Skýringartexti',
+            sparklineVariant: 'Afbrigði sparkline',
+            variant: 'Afbrigði',
+            size: 'Stærð',
+          },
+          gauge: {
+            value: 'Gildi',
+            min: 'Lágmark',
+            max: 'Hámark',
+            caption: 'Skýringartexti',
+            showLimits: 'Sýna mörk',
+            width: 'Breidd',
+            size: 'Stærð',
+            animation: 'Hreyfimynd',
+            animationDuration: 'Lengd hreyfimyndar',
             color: 'Litur',
           },
           timeline: { orientation: 'Stefna', align: 'Jöfnun', size: 'Stærð' },
@@ -1768,6 +1803,47 @@ export const is: WebMessages = {
             animationDuration: 'Lengd innkomuhreyfingarinnar í millisekúndum.',
             formatValue:
               'Sníður gildin í ábendingunni og þau sem hjálpartækni les upp; sjálfgefið flokkuð eftir virku tungumáli.',
+          },
+          stat: {
+            label: 'Heiti tölunnar, birt fyrir ofan hana.',
+            value: 'Talan fyrir yfirstandandi tímabil.',
+            previousValue:
+              'Talan fyrir fyrra tímabil; breytingin miðað við hana birtist undir gildinu.',
+            changeFormat:
+              'Birtir breytinguna sem hlutfall af fyrra gildi eða sem mismun; breyting frá núlli birtist alltaf sem mismunur.',
+            invertTone:
+              'Telur hækkun slæma og lækkun góða, eins og fyrir kostnað, og víxlar jákvæða og neikvæða litatóninum.',
+            caption: 'Texti á eftir breytingunni, til dæmis „miðað við síðasta mánuð“.',
+            sparkline:
+              'Gildi fyrir sparkline undir tölunni, elstu fyrst; null skilur eftir bil.',
+            sparklineVariant:
+              'Teiknar sparkline sem línu, línu yfir fylltum fleti eða súlur.',
+            variant:
+              'Reitur með ramma, dauf fylling eða enginn flötur, til að sitja inni í korti.',
+            size: 'Sjónræn stærð texta, bila og sparkline.',
+            formatValue:
+              'Sníður gildið, algilda breytingu og gildi sparkline; sjálfgefið flokkað fyrir virkt tungumál.',
+          },
+          gauge: {
+            value:
+              'Gildið sem á að sýna; gildi utan kvarðans fyllir bogann að nær endanum.',
+            min: 'Upphaf kvarðans, við vinstri enda bogans.',
+            max: 'Endir kvarðans, við hægri enda bogans.',
+            bands:
+              'Hlutar kvarðans teiknaðir í hring utan um bogann, hver með upphaf, endi og valfrjálst merki og lit; gildi á mörkum tveggja bila tilheyrir því síðara.',
+            caption: 'Texti undir gildinu; sjálfgefið merki bilsins sem gildið fellur í.',
+            color:
+              'Hvaða CSS-litur sem er fyrir bogann; sjálfgefið litur bilsins sem gildið fellur í, eða fyrsti litur grafalitaspjaldsins.',
+            showLimits: 'Sýnir lágmark og hámark undir endum bogans.',
+            width:
+              'Mesta breidd mælisins í dílum; hann minnkar til að passa í þrengra ílát.',
+            size: 'Sjónræn stærð skýringartexta og marka.',
+            animation:
+              'Innkomuhreyfing, endurtekin þegar stillingum hreyfingar er breytt: fylla bogann upp að gildinu, birtast smám saman eða engin. Báðar færa bogann líka mjúklega að hverju nýju gildi.',
+            animationDuration:
+              'Lengd innkomuhreyfingar, og færslu að nýju gildi, í millisekúndum.',
+            formatValue:
+              'Sníður gildið, mörkin og gildin sem lesin eru upp; sjálfgefið flokkað fyrir virkt tungumál.',
           },
           timeline: {
             items: 'Atburðirnir sem á að birta, í röð.',
@@ -3106,6 +3182,10 @@ export const is: WebMessages = {
           },
           spinner: {
             label: 'Hleður',
+          },
+          stat: {
+            label: 'Tekjur',
+            caption: 'miðað við síðasta mánuð',
           },
           switch: {
             label: 'Skiptu um',
