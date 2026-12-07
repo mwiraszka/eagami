@@ -985,6 +985,7 @@ export interface WebMessages {
           high: string;
           low: string;
           close: string;
+          volume: string;
           referenceLines: string;
           buyPrice: string;
           price: string;

@@ -1195,6 +1195,7 @@ export const esES: WebMessages = {
           high: 'Máximo',
           low: 'Mínimo',
           close: 'Cierre',
+          volume: 'Volumen',
           referenceLines: 'Líneas de referencia',
           buyPrice: 'Precio de compra',
           price: 'Precio',
@@ -1328,6 +1329,7 @@ export const esES: WebMessages = {
             animationDuration: 'Duración de la animación',
             height: 'Alto',
             hollow: 'Velas alcistas huecas',
+            showVolume: 'Mostrar volumen',
             showGrid: 'Mostrar cuadrícula',
             xLabelOrientation: 'Orientación de las etiquetas del eje x',
           },
@@ -1736,14 +1738,17 @@ export const esES: WebMessages = {
               'Líneas discontinuas que cruzan el área del gráfico en valores fijos, como un objetivo o una media, cada una con etiqueta y color opcionales; el eje de valores se amplía para incluirlas.',
           },
           'candlestick-chart': {
-            data: 'Las velas que se dibujan, de la más antigua a la más reciente, cada una con una etiqueta y sus precios de apertura, máximo, mínimo y cierre; una vela a la que le falta un precio deja un hueco.',
+            data: 'Las velas que se dibujan, de la más antigua a la más reciente, cada una con una etiqueta y sus precios de apertura, máximo, mínimo y cierre; una vela a la que le falta un precio deja un hueco. Un volumen opcional dibuja una barra en el panel de volumen bajo las velas.',
             hollow:
               'Dibuja las velas alcistas como contornos y las bajistas rellenas, para que la dirección se lea sin depender del color.',
             risingColor:
               'Cualquier color CSS para las velas alcistas; el color de éxito por defecto.',
             fallingColor:
               'Cualquier color CSS para las velas bajistas; el color de error por defecto.',
-            showGrid: 'Dibuja líneas de cuadrícula en cada marca del eje de valores.',
+            showGrid:
+              'Dibuja líneas de cuadrícula en cada marca de los ejes de precio y de volumen.',
+            showVolume:
+              'Dibuja bajo las velas un panel de barras de volumen, con su propio eje, siempre que alguna vela tenga volumen; el volumen se mantiene en el tooltip y la tabla de datos en cualquier caso.',
             xLabelOrientation:
               'Cómo se colocan las etiquetas de periodo: horizontales, a 45 grados, a 90 grados o en automático, que las gira 45 y luego 90 grados cuando se amontonan.',
             referenceLines:
@@ -1756,6 +1761,8 @@ export const esES: WebMessages = {
             animationDuration: 'Duración de la animación de entrada en milisegundos.',
             formatValue:
               'Formatea los valores del eje, el tooltip y la tabla de datos; por defecto, agrupados según la configuración regional activa.',
+            formatVolume:
+              'Formatea los volúmenes del eje de volumen, el tooltip y la tabla de datos; por defecto, en una forma abreviada de la configuración regional activa, como 1,2 M.',
             candleClick:
               'Se emite cuando se hace clic en una vela o se elige con Intro o Espacio.',
             activeCandleChange:

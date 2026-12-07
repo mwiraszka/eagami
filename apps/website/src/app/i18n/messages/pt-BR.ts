@@ -1178,6 +1178,7 @@ export const ptBR: WebMessages = {
           high: 'Máxima',
           low: 'Mínima',
           close: 'Fechamento',
+          volume: 'Volume',
           referenceLines: 'Linhas de referência',
           buyPrice: 'Preço de compra',
           price: 'Preço',
@@ -1311,6 +1312,7 @@ export const ptBR: WebMessages = {
             animationDuration: 'Duração da animação',
             height: 'Altura',
             hollow: 'Velas de alta vazadas',
+            showVolume: 'Mostrar volume',
             showGrid: 'Mostrar grade',
             xLabelOrientation: 'Orientação dos rótulos do eixo x',
           },
@@ -1718,14 +1720,17 @@ export const ptBR: WebMessages = {
               'Linhas tracejadas que atravessam a área do gráfico em valores definidos, como uma meta ou uma média, cada uma com rótulo e cor opcionais; o eixo de valores se amplia para incluí-las.',
           },
           'candlestick-chart': {
-            data: 'As velas a desenhar, da mais antiga à mais recente, cada uma com um rótulo e seus preços de abertura, máxima, mínima e fechamento; uma vela sem algum preço deixa uma lacuna.',
+            data: 'As velas a desenhar, da mais antiga à mais recente, cada uma com um rótulo e seus preços de abertura, máxima, mínima e fechamento; uma vela sem algum preço deixa uma lacuna. Um volume opcional desenha uma barra no painel de volume abaixo das velas.',
             hollow:
               'Desenha as velas de alta como contornos e as de baixa preenchidas, para que a direção seja lida sem depender da cor.',
             risingColor:
               'Qualquer cor CSS para as velas de alta; a cor de sucesso por padrão.',
             fallingColor:
               'Qualquer cor CSS para as velas de baixa; a cor de erro por padrão.',
-            showGrid: 'Desenha linhas de grade em cada marcação do eixo de valores.',
+            showGrid:
+              'Desenha linhas de grade em cada marcação dos eixos de preço e de volume.',
+            showVolume:
+              'Desenha abaixo das velas um painel de barras de volume, com eixo próprio, sempre que alguma vela tiver volume; o volume continua no tooltip e na tabela de dados de qualquer forma.',
             xLabelOrientation:
               'Como os rótulos de período são dispostos: horizontais, a 45 graus, a 90 graus ou automático, que os gira 45 e depois 90 graus conforme se apertam.',
             referenceLines:
@@ -1738,6 +1743,8 @@ export const ptBR: WebMessages = {
             animationDuration: 'Duração da animação de entrada em milissegundos.',
             formatValue:
               'Formata os valores no eixo, no tooltip e na tabela de dados; agrupados conforme a localidade ativa por padrão.',
+            formatVolume:
+              'Formata os volumes no eixo de volume, no tooltip e na tabela de dados; em uma forma abreviada da localidade ativa, como 1,2 mi, por padrão.',
             candleClick:
               'Dispara quando uma vela é clicada, ou escolhida com Enter ou Espaço.',
             activeCandleChange:

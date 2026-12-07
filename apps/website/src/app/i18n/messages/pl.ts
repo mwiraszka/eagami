@@ -1187,6 +1187,7 @@ export const pl: WebMessages = {
           high: 'Maksimum',
           low: 'Minimum',
           close: 'Zamknięcie',
+          volume: 'Wolumen',
           referenceLines: 'Linie odniesienia',
           buyPrice: 'Cena zakupu',
           price: 'Cena',
@@ -1320,6 +1321,7 @@ export const pl: WebMessages = {
             animationDuration: 'Czas trwania animacji',
             height: 'Wysokość',
             hollow: 'Puste świece wzrostowe',
+            showVolume: 'Pokaż wolumen',
             showGrid: 'Pokaż siatkę',
             xLabelOrientation: 'Orientacja etykiet osi x',
           },
@@ -1725,14 +1727,16 @@ export const pl: WebMessages = {
               'Przerywane linie biegnące w poprzek obszaru wykresu przy ustalonych wartościach, np. celu lub średniej, każda z opcjonalną etykietą i kolorem; oś wartości poszerza się, aby je objąć.',
           },
           'candlestick-chart': {
-            data: 'Świece do narysowania, od najstarszej, każda z etykietą i cenami otwarcia, maksimum, minimum i zamknięcia; świeca bez którejś z cen zostawia lukę.',
+            data: 'Świece do narysowania, od najstarszej, każda z etykietą i cenami otwarcia, maksimum, minimum i zamknięcia; świeca bez którejś z cen zostawia lukę. Opcjonalny wolumen rysuje słupek w panelu wolumenu pod świecami.',
             hollow:
               'Rysuje świece wzrostowe jako kontury, a spadkowe jako wypełnione, by kierunek był czytelny bez koloru.',
             risingColor:
               'Dowolny kolor CSS dla świec wzrostowych; domyślnie kolor sukcesu.',
             fallingColor:
               'Dowolny kolor CSS dla świec spadkowych; domyślnie kolor błędu.',
-            showGrid: 'Rysuje linie siatki przy każdej podziałce osi wartości.',
+            showGrid: 'Rysuje linie siatki przy każdej podziałce osi cen i osi wolumenu.',
+            showVolume:
+              'Rysuje pod świecami panel słupków wolumenu z własną osią, gdy którakolwiek świeca ma wolumen; wolumen pozostaje w podpowiedzi i tabeli danych w każdym przypadku.',
             xLabelOrientation:
               'Ułożenie etykiet okresów: poziomo, pod kątem 45 stopni, 90 stopni lub automatycznie, co obraca je o 45, a potem 90 stopni, gdy robi się ciasno.',
             referenceLines:
@@ -1744,6 +1748,8 @@ export const pl: WebMessages = {
             animationDuration: 'Czas trwania animacji wejścia w milisekundach.',
             formatValue:
               'Formatuje wartości na osi, w podpowiedzi i w tabeli danych; domyślnie grupowane według aktywnych ustawień regionalnych.',
+            formatVolume:
+              'Formatuje wolumeny na osi wolumenu, w podpowiedzi i w tabeli danych; domyślnie w skróconej formie dla aktywnych ustawień regionalnych, np. 1,2 mln.',
             candleClick:
               'Emitowane, gdy świeca zostanie kliknięta lub wybrana klawiszem Enter lub spacją.',
             activeCandleChange:

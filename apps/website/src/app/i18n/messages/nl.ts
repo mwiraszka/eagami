@@ -1180,6 +1180,7 @@ export const nl: WebMessages = {
           high: 'Hoog',
           low: 'Laag',
           close: 'Slot',
+          volume: 'Volume',
           referenceLines: 'Referentielijnen',
           buyPrice: 'Aankoopprijs',
           price: 'Koers',
@@ -1313,6 +1314,7 @@ export const nl: WebMessages = {
             animationDuration: 'Animatieduur',
             height: 'Hoogte',
             hollow: 'Holle stijgende kaarsen',
+            showVolume: 'Volume tonen',
             showGrid: 'Raster tonen',
             xLabelOrientation: 'Richting van x-aslabels',
           },
@@ -1718,13 +1720,16 @@ export const nl: WebMessages = {
               'Gestippelde lijnen dwars over het tekengebied bij vaste waarden, zoals een doel of een gemiddelde, elk met een optioneel label en een optionele kleur; de waardeas wordt breder om ze op te nemen.',
           },
           'candlestick-chart': {
-            data: 'De te tekenen kaarsen, oudste eerst, elk met een label en de open-, hoog-, laag- en slotkoers; een kaars waarvan een koers ontbreekt laat een gat.',
+            data: 'De te tekenen kaarsen, oudste eerst, elk met een label en de open-, hoog-, laag- en slotkoers; een kaars waarvan een koers ontbreekt laat een gat. Een optioneel volume tekent een staaf in het volumepaneel onder de kaarsen.',
             hollow:
               'Tekent stijgende kaarsen als omtrek en dalende gevuld, zodat de richting ook zonder kleur te lezen is.',
             risingColor:
               'Elke CSS-kleur voor stijgende kaarsen; standaard de succeskleur.',
             fallingColor: 'Elke CSS-kleur voor dalende kaarsen; standaard de foutkleur.',
-            showGrid: 'Tekent rasterlijnen bij elke maatstreep van de waarde-as.',
+            showGrid:
+              'Tekent rasterlijnen bij elke maatstreep van de koersas en de volumeas.',
+            showVolume:
+              'Tekent onder de kaarsen een paneel met volumestaven en een eigen as zodra een kaars een volume heeft; het volume blijft hoe dan ook in de tooltip en de gegevenstabel staan.',
             xLabelOrientation:
               'Hoe de periodelabels staan: horizontaal, op 45 graden, op 90 graden of automatisch, wat ze 45 en daarna 90 graden draait als ze krap komen te staan.',
             referenceLines:
@@ -1736,6 +1741,8 @@ export const nl: WebMessages = {
             animationDuration: 'Duur van de intro-animatie in milliseconden.',
             formatValue:
               'Formatteert waarden op de as, in de tooltip en in de gegevenstabel; standaard gegroepeerd volgens de actieve landinstelling.',
+            formatVolume:
+              'Formatteert volumes op de volumeas, in de tooltip en in de gegevenstabel; standaard in een korte vorm van de actieve landinstelling, zoals 1,2 mln.',
             candleClick:
               'Wordt geactiveerd wanneer op een kaars wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
             activeCandleChange:

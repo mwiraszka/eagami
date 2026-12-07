@@ -1216,6 +1216,7 @@ export const frFR: WebMessages = {
           high: 'Plus haut',
           low: 'Plus bas',
           close: 'Clôture',
+          volume: 'Volume',
           referenceLines: 'Lignes de référence',
           buyPrice: 'Prix d’achat',
           price: 'Cours',
@@ -1349,6 +1350,7 @@ export const frFR: WebMessages = {
             animationDuration: 'Durée de l’animation',
             height: 'Hauteur',
             hollow: 'Chandeliers haussiers creux',
+            showVolume: 'Afficher le volume',
             showGrid: 'Afficher la grille',
             xLabelOrientation: "Orientation des libellés de l'axe x",
           },
@@ -1758,7 +1760,7 @@ export const frFR: WebMessages = {
               'Lignes pointillées qui traversent la zone de tracé à des valeurs fixées, comme un objectif ou une moyenne, chacune avec un libellé et une couleur facultatifs ; l’axe des valeurs s’élargit pour les inclure.',
           },
           'candlestick-chart': {
-            data: 'Les chandeliers à dessiner, du plus ancien au plus récent, chacun avec un libellé et ses cours d’ouverture, plus haut, plus bas et de clôture ; un chandelier auquel il manque un cours laisse un vide.',
+            data: 'Les chandeliers à dessiner, du plus ancien au plus récent, chacun avec un libellé et ses cours d’ouverture, plus haut, plus bas et de clôture ; un chandelier auquel il manque un cours laisse un vide. Un volume facultatif dessine une barre dans le panneau de volume sous les chandeliers.',
             hollow:
               'Dessine les chandeliers haussiers en contour et les baissiers pleins, pour que le sens se lise sans la couleur.',
             risingColor:
@@ -1766,7 +1768,9 @@ export const frFR: WebMessages = {
             fallingColor:
               'Toute couleur CSS pour les chandeliers baissiers ; la couleur d’erreur par défaut.',
             showGrid:
-              'Trace des lignes de grille à chaque graduation de l’axe des valeurs.',
+              'Trace des lignes de grille à chaque graduation de l’axe des cours et de l’axe des volumes.',
+            showVolume:
+              'Dessine sous les chandeliers un panneau de barres de volume, avec son propre axe, dès qu’un chandelier porte un volume ; le volume reste dans l’infobulle et le tableau de données dans tous les cas.',
             xLabelOrientation:
               'Disposition des libellés de période : horizontaux, à 45 degrés, à 90 degrés ou automatique, qui les tourne de 45 puis 90 degrés quand ils se serrent.',
             referenceLines:
@@ -1779,6 +1783,8 @@ export const frFR: WebMessages = {
             animationDuration: 'Durée de l’animation d’entrée en millisecondes.',
             formatValue:
               'Formate les valeurs sur l’axe, dans l’infobulle et dans le tableau de données ; groupées selon la locale active par défaut.',
+            formatVolume:
+              'Formate les volumes sur l’axe des volumes, dans l’infobulle et dans le tableau de données ; une forme abrégée selon la locale active, comme 1,2 M, par défaut.',
             candleClick:
               'Émis lorsqu’un chandelier est cliqué, ou choisi avec Entrée ou Espace.',
             activeCandleChange:
