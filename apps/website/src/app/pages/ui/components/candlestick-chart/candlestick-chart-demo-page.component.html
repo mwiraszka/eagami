@@ -17,6 +17,7 @@
       [animationDuration]="state().animationDuration"
       [height]="state().height"
       [hollow]="state().hollow"
+      [showVolume]="state().showVolume"
       [showGrid]="state().showGrid"
       [xLabelOrientation]="state().xLabelOrientation"
       [referenceLines]="referenceLines()" />
@@ -41,6 +42,11 @@
               [value]="'' + candle[price]"
               (valueChange)="updatePrice(candle.id, price, $event)" />
           }
+          <ea-input
+            [placeholder]="messages().ui.component.demos.candlestickChart.volume"
+            [aria-label]="messages().ui.component.demos.candlestickChart.volume"
+            [value]="candle.volume === null ? '' : '' + candle.volume"
+            (valueChange)="updateVolume(candle.id, $event)" />
           <ea-button
             variant="ghost"
             size="sm"

@@ -46,12 +46,14 @@ const messages: EagamiMessages = {
     high: 'Hoch',
     low: 'Tief',
     close: 'Schluss',
+    volume: 'Volumen',
     change: 'Veränderung',
     runningTotal: 'Laufende Summe',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: Eröffnung ${open}, Hoch ${high}, Tief ${low}, Schluss ${close}`,
+    candleVolume: (candle, volume) => `${candle}, Volumen ${volume}`,
     step: (label, change, runningTotal) =>
       `${label}: Veränderung ${change}, laufende Summe ${runningTotal}`,
     stepTotal: (label, total) => `${label}: Gesamt ${total}`,

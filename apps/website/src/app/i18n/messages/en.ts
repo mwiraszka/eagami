@@ -1151,6 +1151,7 @@ export const en: WebMessages = {
           high: 'High',
           low: 'Low',
           close: 'Close',
+          volume: 'Volume',
           referenceLines: 'Reference lines',
           buyPrice: 'Buy price',
           price: 'Price',
@@ -1284,6 +1285,7 @@ export const en: WebMessages = {
             animationDuration: 'Animation duration',
             height: 'Height',
             hollow: 'Hollow rising candles',
+            showVolume: 'Show volume',
             showGrid: 'Show grid',
             xLabelOrientation: 'X-axis label orientation',
           },
@@ -1688,14 +1690,16 @@ export const en: WebMessages = {
               'Dashed rules across the plot at set values, such as a target or an average, each with an optional label and color; the value axis widens to take them in.',
           },
           'candlestick-chart': {
-            data: 'The candles to draw, oldest first, each with a label and its open, high, low and close prices; a candle missing a price leaves a gap.',
+            data: 'The candles to draw, oldest first, each with a label and its open, high, low and close prices; a candle missing a price leaves a gap. An optional volume draws a bar in the volume pane beneath the candles.',
             hollow:
               'Draws rising candles as outlines and falling ones solid, so the direction reads without color.',
             risingColor:
               'Any CSS color for rising candles; the success color by default.',
             fallingColor:
               'Any CSS color for falling candles; the error color by default.',
-            showGrid: 'Draws gridlines at each value-axis tick.',
+            showGrid: 'Draws gridlines at each tick of the price and volume axes.',
+            showVolume:
+              'Draws a pane of volume bars beneath the candles, with its own axis, whenever a candle carries a volume; the volume stays in the tooltip and data table either way.',
             xLabelOrientation:
               'How the period labels are set: level, at 45 degrees, at 90 degrees, or auto, which turns them 45 then 90 degrees as they crowd.',
             referenceLines:
@@ -1707,6 +1711,8 @@ export const en: WebMessages = {
             animationDuration: 'Length of the entrance animation in milliseconds.',
             formatValue:
               'Formats values on the axis, tooltip, and data table; grouped for the active locale by default.',
+            formatVolume:
+              'Formats volumes on the volume axis, tooltip, and data table; a short form for the active locale, such as 1.2M, by default.',
             candleClick: 'Fires when a candle is clicked, or chosen with Enter or Space.',
             activeCandleChange:
               'Fires when the highlighted candle changes by pointer or keyboard, with null once cleared.',

@@ -40,6 +40,7 @@ interface CandlestickChartKnobState {
   animationDuration: number;
   height: number;
   hollow: boolean;
+  showVolume: boolean;
   showGrid: boolean;
   xLabelOrientation: ChartLabelOrientation;
 }
@@ -55,6 +56,7 @@ interface DemoCandle {
   high: number;
   low: number;
   close: number;
+  volume: number | null;
 }
 
 interface DemoReferenceLine {
@@ -63,18 +65,18 @@ interface DemoReferenceLine {
   value: number;
 }
 
-// Two weeks of trading, as [open, high, low, close]
-const SEED_PRICES: [number, number, number, number][] = [
-  [142.1, 144.8, 141.2, 144.2],
-  [144.2, 145.6, 142.9, 143.1],
-  [143.1, 143.9, 139.8, 140.4],
-  [140.4, 142.7, 140.1, 142.3],
-  [142.3, 146.2, 142.0, 145.9],
-  [145.9, 147.4, 144.6, 146.8],
-  [146.8, 148.1, 145.2, 145.5],
-  [145.5, 146.0, 142.4, 143.0],
-  [143.0, 145.1, 142.6, 144.7],
-  [144.7, 149.3, 144.5, 148.9],
+// Two weeks of trading, as [open, high, low, close, volume]
+const SEED_PRICES: [number, number, number, number, number][] = [
+  [142.1, 144.8, 141.2, 144.2, 3_840_000],
+  [144.2, 145.6, 142.9, 143.1, 2_910_000],
+  [143.1, 143.9, 139.8, 140.4, 5_260_000],
+  [140.4, 142.7, 140.1, 142.3, 3_120_000],
+  [142.3, 146.2, 142.0, 145.9, 4_480_000],
+  [145.9, 147.4, 144.6, 146.8, 3_370_000],
+  [146.8, 148.1, 145.2, 145.5, 2_650_000],
+  [145.5, 146.0, 142.4, 143.0, 4_090_000],
+  [143.0, 145.1, 142.6, 144.7, 2_980_000],
+  [144.7, 149.3, 144.5, 148.9, 6_120_000],
 ];
 // The weekdays of two weeks from Monday 2 March 2026, labelled in the active locale
 const SEED_DAYS = [2, 3, 4, 5, 6, 9, 10, 11, 12, 13];
@@ -118,12 +120,13 @@ export class CandlestickChartDemoPageComponent {
   );
 
   protected readonly data = computed<CandlestickChartCandle[]>(() =>
-    this.candles().map(({ label, open, high, low, close }) => ({
+    this.candles().map(({ label, open, high, low, close, volume }) => ({
       label,
       open,
       high,
       low,
       close,
+      volume,
     })),
   );
 
@@ -168,9 +171,24 @@ export class CandlestickChartDemoPageComponent {
     );
   }
 
+  // A blank volume leaves the period without a bar in the volume pane
+  protected updateVolume(id: number, text: string): void {
+    this.candles.update(candles =>
+      candles.map(c =>
+        c.id === id
+          ? {
+              ...c,
+              volume: text.trim() === '' ? null : this.toNumber(text, c.volume ?? 0),
+            }
+          : c,
+      ),
+    );
+  }
+
   // A new candle opens where the last one closed
   protected addCandle(): void {
-    const open = this.candles().at(-1)?.close ?? 100;
+    const last = this.candles().at(-1);
+    const open = last?.close ?? 100;
     this.candles.update(candles => [
       ...candles,
       {
@@ -180,6 +198,7 @@ export class CandlestickChartDemoPageComponent {
         high: open + 2,
         low: open - 1,
         close: open + 1,
+        volume: last?.volume ?? null,
       },
     ]);
   }
@@ -221,13 +240,14 @@ export class CandlestickChartDemoPageComponent {
       month: 'short',
       day: 'numeric',
     });
-    return SEED_PRICES.map(([open, high, low, close], i) => ({
+    return SEED_PRICES.map(([open, high, low, close, volume], i) => ({
       id: this.nextId++,
       label: day.format(new Date(2026, 2, SEED_DAYS[i])),
       open,
       high,
       low,
       close,
+      volume,
     }));
   }
 }

@@ -1062,6 +1062,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'formatVolume',
+        type: '((value: number) => string) | null',
+        default: 'null',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'height',
         type: 'number',
         default: '240',
@@ -1091,6 +1098,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'showGrid',
+        type: 'boolean',
+        default: 'true',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'showVolume',
         type: 'boolean',
         default: 'true',
         required: false,

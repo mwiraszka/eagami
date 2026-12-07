@@ -1117,6 +1117,7 @@ export const zhCN: WebMessages = {
           high: '最高',
           low: '最低',
           close: '收盘',
+          volume: '成交量',
           referenceLines: '参考线',
           buyPrice: '买入价',
           price: '价格',
@@ -1248,6 +1249,7 @@ export const zhCN: WebMessages = {
             animationDuration: '动画时长',
             height: '高度',
             hollow: '空心上涨 K 线',
+            showVolume: '显示成交量',
             showGrid: '显示网格',
             xLabelOrientation: 'x 轴标签方向',
           },
@@ -1648,12 +1650,14 @@ export const zhCN: WebMessages = {
               '在指定数值处横贯绘图区的虚线，如目标或平均值，每条可带可选的标签和颜色；数值轴会扩展以容纳它们。',
           },
           'candlestick-chart': {
-            data: '要绘制的 K 线，按时间从早到晚，每根都带有标签以及开盘价、最高价、最低价和收盘价；缺少任一价格的 K 线会留出空位。',
+            data: '要绘制的 K 线，按时间从早到晚，每根都带有标签以及开盘价、最高价、最低价和收盘价；缺少任一价格的 K 线会留出空位。可选的成交量会在 K 线下方的成交量面板中绘制一根柱形。',
             hollow:
               '将上涨的 K 线绘制为空心、下跌的绘制为实心，使涨跌方向不依赖颜色也能辨认。',
             risingColor: '上涨 K 线的任意 CSS 颜色；默认为成功色。',
             fallingColor: '下跌 K 线的任意 CSS 颜色；默认为错误色。',
-            showGrid: '在数值轴的每个刻度处绘制网格线。',
+            showGrid: '在价格轴和成交量轴的每个刻度处绘制网格线。',
+            showVolume:
+              '只要有 K 线带有成交量，就在 K 线下方绘制带独立坐标轴的成交量柱形面板；无论是否显示，成交量都会保留在工具提示和数据表中。',
             xLabelOrientation:
               '周期标签的排列方式：水平、45 度、90 度，或自动，在拥挤时先旋转 45 度再旋转 90 度。',
             referenceLines:
@@ -1665,6 +1669,8 @@ export const zhCN: WebMessages = {
             animationDuration: '入场动画的时长（毫秒）。',
             formatValue:
               '格式化坐标轴、工具提示和数据表中的数值；默认按当前语言环境分组。',
+            formatVolume:
+              '格式化成交量轴、工具提示和数据表中的成交量；默认按当前语言环境使用简写形式，如 120万。',
             candleClick: '当点击 K 线，或通过 Enter 或空格键选择 K 线时触发。',
             activeCandleChange: '当通过指针或键盘更改高亮的 K 线时触发，清除后为 null。',
           },

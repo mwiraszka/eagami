@@ -1191,6 +1191,7 @@ export const is: WebMessages = {
           high: 'Hæst',
           low: 'Lægst',
           close: 'Lokun',
+          volume: 'Velta',
           referenceLines: 'Viðmiðunarlínur',
           buyPrice: 'Kaupverð',
           price: 'Verð',
@@ -1324,6 +1325,7 @@ export const is: WebMessages = {
             animationDuration: 'Lengd hreyfimyndar',
             height: 'Hæð',
             hollow: 'Hol hækkandi kerti',
+            showVolume: 'Sýna veltu',
             showGrid: 'Sýna hnitanet',
             xLabelOrientation: 'Stefna merkja á x-ás',
           },
@@ -1729,14 +1731,17 @@ export const is: WebMessages = {
               'Strikalínur þvert yfir teiknisvæðið við ákveðin gildi, svo sem markmið eða meðaltal, hver með valfrjálsri merkingu og lit; gildisásinn víkkar til að ná yfir þær.',
           },
           'candlestick-chart': {
-            data: 'Kertin sem á að teikna, elsta fyrst, hvert með merki og opnunar-, hæsta, lægsta og lokaverð; kerti sem vantar verð skilur eftir bil.',
+            data: 'Kertin sem á að teikna, elsta fyrst, hvert með merki og opnunar-, hæsta, lægsta og lokaverð; kerti sem vantar verð skilur eftir bil. Valfrjáls velta teiknar súlu í veltusvæðinu undir kertunum.',
             hollow:
               'Teiknar hækkandi kerti sem útlínur og lækkandi kerti fyllt, svo stefnan sjáist án litar.',
             risingColor:
               'Hvaða CSS-litur sem er fyrir hækkandi kerti; sjálfgefið árangurslitur.',
             fallingColor:
               'Hvaða CSS-litur sem er fyrir lækkandi kerti; sjálfgefið villulitur.',
-            showGrid: 'Teiknar hnitalínur við hvert kvarðastrik gildisássins.',
+            showGrid:
+              'Teiknar hnitalínur við hvert kvarðastrik verðássins og veltuássins.',
+            showVolume:
+              'Teiknar svæði með veltusúlum og eigin ás undir kertunum hvenær sem kerti hefur veltu; veltan helst í ábendingunni og gagnatöflunni hvort sem er.',
             xLabelOrientation:
               'Hvernig tímabilsmerkin standa: lárétt, í 45 gráðum, í 90 gráðum eða sjálfvirkt, sem snýr þeim 45 og síðan 90 gráður þegar þau þrengjast.',
             referenceLines:
@@ -1748,6 +1753,8 @@ export const is: WebMessages = {
             animationDuration: 'Lengd innkomuhreyfingarinnar í millisekúndum.',
             formatValue:
               'Sniðsetur gildi á ásnum, í ábendingunni og í gagnatöflunni; flokkuð samkvæmt virka staðfanginu sjálfgefið.',
+            formatVolume:
+              'Sniðsetur veltu á veltuásnum, í ábendingunni og í gagnatöflunni; stutt form samkvæmt virka staðfanginu, svo sem 1,2 m., sjálfgefið.',
             candleClick:
               'Kviknar þegar smellt er á kerti eða það valið með Enter eða bilslá.',
             activeCandleChange:

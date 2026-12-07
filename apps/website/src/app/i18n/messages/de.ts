@@ -1192,6 +1192,7 @@ export const de: WebMessages = {
           high: 'Hoch',
           low: 'Tief',
           close: 'Schluss',
+          volume: 'Volumen',
           referenceLines: 'Referenzlinien',
           buyPrice: 'Kaufkurs',
           price: 'Kurs',
@@ -1325,6 +1326,7 @@ export const de: WebMessages = {
             animationDuration: 'Animationsdauer',
             height: 'Höhe',
             hollow: 'Hohle steigende Kerzen',
+            showVolume: 'Volumen anzeigen',
             showGrid: 'Raster anzeigen',
             xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
           },
@@ -1732,14 +1734,17 @@ export const de: WebMessages = {
               'Gestrichelte Linien quer über die Zeichenfläche bei festgelegten Werten, etwa einem Ziel oder einem Durchschnitt, jeweils mit optionaler Beschriftung und Farbe; die Werteachse erweitert sich, um sie einzuschließen.',
           },
           'candlestick-chart': {
-            data: 'Die zu zeichnenden Kerzen, älteste zuerst, jede mit einer Beschriftung sowie Eröffnungs-, Hoch-, Tief- und Schlusskurs; eine Kerze, der ein Kurs fehlt, hinterlässt eine Lücke.',
+            data: 'Die zu zeichnenden Kerzen, älteste zuerst, jede mit einer Beschriftung sowie Eröffnungs-, Hoch-, Tief- und Schlusskurs; eine Kerze, der ein Kurs fehlt, hinterlässt eine Lücke. Ein optionales Volumen zeichnet einen Balken im Volumenbereich unter den Kerzen.',
             hollow:
               'Zeichnet steigende Kerzen als Umriss und fallende gefüllt, sodass sich die Richtung auch ohne Farbe ablesen lässt.',
             risingColor:
               'Beliebige CSS-Farbe für steigende Kerzen; standardmäßig die Erfolgsfarbe.',
             fallingColor:
               'Beliebige CSS-Farbe für fallende Kerzen; standardmäßig die Fehlerfarbe.',
-            showGrid: 'Zeichnet Rasterlinien an jedem Teilstrich der Werteachse.',
+            showGrid:
+              'Zeichnet Rasterlinien an jedem Teilstrich der Kurs- und der Volumenachse.',
+            showVolume:
+              'Zeichnet unter den Kerzen einen Bereich mit Volumenbalken und eigener Achse, sobald eine Kerze ein Volumen hat; im Tooltip und in der Datentabelle bleibt das Volumen in jedem Fall erhalten.',
             xLabelOrientation:
               'Wie die Zeitraumbeschriftungen stehen: waagerecht, um 45 Grad, um 90 Grad oder automatisch, also um 45, dann 90 Grad gedreht, wenn es eng wird.',
             referenceLines:
@@ -1752,6 +1757,8 @@ export const de: WebMessages = {
             animationDuration: 'Dauer der Einblendanimation in Millisekunden.',
             formatValue:
               'Formatiert Werte auf der Achse, im Tooltip und in der Datentabelle; standardmäßig nach dem aktiven Gebietsschema gruppiert.',
+            formatVolume:
+              'Formatiert Volumen auf der Volumenachse, im Tooltip und in der Datentabelle; standardmäßig in einer Kurzform des aktiven Gebietsschemas, etwa 1,2 Mio.',
             candleClick:
               'Wird ausgelöst, wenn eine Kerze angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
             activeCandleChange:

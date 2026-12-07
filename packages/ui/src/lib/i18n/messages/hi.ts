@@ -45,12 +45,14 @@ const messages: EagamiMessages = {
     high: 'हाई',
     low: 'लो',
     close: 'क्लोज़',
+    volume: 'वॉल्यूम',
     change: 'बदलाव',
     runningTotal: 'चालू योग',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: ओपन ${open}, हाई ${high}, लो ${low}, क्लोज़ ${close}`,
+    candleVolume: (candle, volume) => `${candle}, वॉल्यूम ${volume}`,
     step: (label, change, runningTotal) =>
       `${label}: बदलाव ${change}, चालू योग ${runningTotal}`,
     stepTotal: (label, total) => `${label}: कुल ${total}`,

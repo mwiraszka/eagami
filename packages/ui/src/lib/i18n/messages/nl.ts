@@ -46,12 +46,14 @@ const messages: EagamiMessages = {
     high: 'Hoog',
     low: 'Laag',
     close: 'Slot',
+    volume: 'Volume',
     change: 'Wijziging',
     runningTotal: 'Lopend totaal',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: open ${open}, hoog ${high}, laag ${low}, slot ${close}`,
+    candleVolume: (candle, volume) => `${candle}, volume ${volume}`,
     step: (label, change, runningTotal) =>
       `${label}: wijziging ${change}, lopend totaal ${runningTotal}`,
     stepTotal: (label, total) => `${label}: totaal ${total}`,

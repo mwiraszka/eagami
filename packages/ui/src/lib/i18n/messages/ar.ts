@@ -45,12 +45,14 @@ const messages: EagamiMessages = {
     high: 'الأعلى',
     low: 'الأدنى',
     close: 'الإغلاق',
+    volume: 'حجم التداول',
     change: 'التغيّر',
     runningTotal: 'الإجمالي التراكمي',
     point: (series, label, value) => `${series}، ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}، ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: الافتتاح ${open}، الأعلى ${high}، الأدنى ${low}، الإغلاق ${close}`,
+    candleVolume: (candle, volume) => `${candle}، حجم التداول ${volume}`,
     step: (label, change, runningTotal) =>
       `${label}: التغيّر ${change}، الإجمالي التراكمي ${runningTotal}`,
     stepTotal: (label, total) => `${label}: الإجمالي ${total}`,

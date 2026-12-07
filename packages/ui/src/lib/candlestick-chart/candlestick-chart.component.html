@@ -49,6 +49,24 @@
               {{ tick.text }}
             </text>
           }
+          @for (tick of layout().volumeTicks; track tick.value) {
+            @if (showGrid()) {
+              <line
+                class="ea-candlestick-chart__grid"
+                [attr.x1]="layout().left"
+                [attr.x2]="layout().left + layout().plotWidth"
+                [attr.y1]="tick.pos"
+                [attr.y2]="tick.pos" />
+            }
+            <text
+              class="ea-candlestick-chart__axis ea-candlestick-chart__axis--volume"
+              text-anchor="end"
+              dominant-baseline="middle"
+              [attr.x]="layout().left - layout().axisPx / 2"
+              [attr.y]="tick.pos">
+              {{ tick.text }}
+            </text>
+          }
           @for (period of layout().periods; track period.index) {
             <line
               class="ea-candlestick-chart__x-tick"
@@ -90,6 +108,33 @@
             [attr.x2]="layout().left + layout().plotWidth"
             [attr.y1]="layout().axisY"
             [attr.y2]="layout().axisY" />
+          @if (layout().showsVolume) {
+            <line
+              class="ea-candlestick-chart__divider"
+              [attr.x1]="layout().left"
+              [attr.x2]="layout().left + layout().plotWidth"
+              [attr.y1]="layout().priceBottom"
+              [attr.y2]="layout().priceBottom" />
+            <g
+              class="ea-candlestick-chart__volume"
+              [style.--ea-candlestick-chart-volume-base]="layout().axisY + 'px'">
+              @for (bar of layout().volumeBars; track bar.index) {
+                <rect
+                  class="ea-candlestick-chart__volume-bar"
+                  [class.ea-candlestick-chart__volume-bar--falling]="
+                    bar.tone === 'falling'
+                  "
+                  [class.ea-candlestick-chart__volume-bar--neutral]="
+                    bar.tone === 'neutral'
+                  "
+                  [style.--ea-chart-delay]="bar.delay + 'ms'"
+                  [attr.x]="bar.x"
+                  [attr.y]="bar.y"
+                  [attr.width]="bar.width"
+                  [attr.height]="bar.height" />
+              }
+            </g>
+          }
           @for (candle of layout().candles; track candle.index) {
             <g
               class="ea-candlestick-chart__candle"
@@ -169,6 +214,9 @@
               <th scope="col">{{ i18n.messages().chart.high }}</th>
               <th scope="col">{{ i18n.messages().chart.low }}</th>
               <th scope="col">{{ i18n.messages().chart.close }}</th>
+              @if (hasVolume()) {
+                <th scope="col">{{ i18n.messages().chart.volume }}</th>
+              }
             </tr>
           </thead>
           <tbody>
@@ -179,6 +227,9 @@
                 <td>{{ tableValue(candle?.high) }}</td>
                 <td>{{ tableValue(candle?.low) }}</td>
                 <td>{{ tableValue(candle?.close) }}</td>
+                @if (hasVolume()) {
+                  <td>{{ tableVolume(i) }}</td>
+                }
               </tr>
             }
           </tbody>

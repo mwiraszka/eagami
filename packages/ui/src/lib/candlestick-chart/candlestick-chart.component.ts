@@ -25,10 +25,11 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { formatGroupedNumber } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
-/** One period of an `<ea-candlestick-chart>`: its label and its four prices. */
+/** One period of an `<ea-candlestick-chart>`: its label, its four prices, and its volume. */
 export interface CandlestickChartCandle {
   /** Name of the period, such as a date, shown on the axis, tooltip, and data table. */
   label: string;
@@ -36,6 +37,11 @@ export interface CandlestickChartCandle {
   high: number;
   low: number;
   close: number;
+  /**
+   * Amount traded over the period, drawn as a bar in the volume pane beneath the
+   * candles. A missing, negative, or non-finite volume draws no bar.
+   */
+  volume?: number | null;
 }
 
 /** Payload describing a single candle of a candlestick chart. */
@@ -46,6 +52,8 @@ export interface CandlestickChartCandleEvent {
   high: number;
   low: number;
   close: number;
+  /** Amount traded over the period, or `null` for a candle without one. */
+  volume: number | null;
 }
 
 /**
@@ -73,16 +81,34 @@ interface PlotCandle {
   delay: number;
 }
 
+type VolumeTone = 'rising' | 'falling' | 'neutral';
+
+interface VolumeBar {
+  index: number;
+  /** The direction of the period's candle, or `neutral` where it has none. */
+  tone: VolumeTone;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  delay: number;
+}
+
 const MAX_BODY_RATIO = 0.7;
 const MIN_OUTLINED_PX = 3;
+
+/** Share of the plot's height, below the gap between them, given to the volume pane. */
+const VOLUME_SHARE = 0.25;
 
 /**
  * Shows how a price moved over a run of periods, one candle per period: a wick
  * from its low to its high, and a body from its open to its close. Rising
  * candles take the positive tone and falling ones the negative, and rising ones
  * are drawn hollow by default so the direction never rests on color alone.
- * Hovering or arrowing through the chart reveals each period's prices in a
- * tooltip, and a visually hidden table carries the full data for screen readers.
+ * Periods that carry a volume add a pane of volume bars beneath the candles,
+ * with an axis of its own. Hovering or arrowing through the chart reveals each
+ * period's prices in a tooltip, and a visually hidden table carries the full
+ * data for screen readers.
  */
 @Component({
   selector: 'ea-candlestick-chart',
@@ -109,8 +135,13 @@ export class CandlestickChartComponent {
   readonly risingColor = input<string | undefined>(undefined);
   /** Any CSS color for falling candles; defaults to the error color. */
   readonly fallingColor = input<string | undefined>(undefined);
-  /** Draws gridlines at each price-axis tick. */
+  /** Draws gridlines at each price-axis and volume-axis tick. */
   readonly showGrid = input<boolean>(true);
+  /**
+   * Draws the volume pane beneath the candles whenever a candle carries a volume.
+   * The volume stays in the tooltip and data table either way.
+   */
+  readonly showVolume = input<boolean>(true);
   /** How the period labels are set; `auto` turns them as they run out of room. */
   readonly xLabelOrientation = input<ChartLabelOrientation>('horizontal');
   /**
@@ -128,6 +159,11 @@ export class CandlestickChartComponent {
   readonly animationDuration = input<number>(600);
   /** Formats prices on the axis, tooltip, and data table; locale-grouped by default. */
   readonly formatValue = input<((value: number) => string) | null>(null);
+  /**
+   * Formats volumes on the volume axis, tooltip, and data table; a short locale
+   * form such as 1.2M by default.
+   */
+  readonly formatVolume = input<((value: number) => string) | null>(null);
   /** Accessible name for the chart; defaults to a localized "Candlestick chart". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
 
@@ -139,6 +175,20 @@ export class CandlestickChartComponent {
   private readonly viewport = injectChartViewport(this.size);
   private readonly format = injectChartFormatter(this.formatValue);
   protected readonly active = signal<number | null>(null);
+
+  private readonly formatVolumeValue = computed(() => {
+    const custom = this.formatVolume();
+    if (custom) {
+      return custom;
+    }
+    const locale = this.i18n.locale();
+    const format = this.i18n.messages().numberFormat;
+    return (value: number) =>
+      formatGroupedNumber(value, locale, format, {
+        notation: 'compact',
+        maximumFractionDigits: 1,
+      });
+  });
 
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.candlestickChart,
@@ -161,6 +211,15 @@ export class CandlestickChartComponent {
 
   protected readonly hasData = computed(() => this.prices().some(p => p !== null));
 
+  // Each period's volume, or `null` where it has none that can be drawn
+  protected readonly volumes = computed<(number | null)[]>(() =>
+    this.data().map(({ volume }) =>
+      volume != null && isFinite(volume) && volume >= 0 ? volume : null,
+    ),
+  );
+
+  protected readonly hasVolume = computed(() => this.volumes().some(v => v !== null));
+
   protected readonly references = computed(() =>
     plottableReferenceLines(this.referenceLines()),
   );
@@ -170,6 +229,7 @@ export class CandlestickChartComponent {
   protected readonly renderPass = computed(() => {
     this.data();
     this.hollow();
+    this.showVolume();
     this.animation();
     this.animationDuration();
     return [{}];
@@ -188,7 +248,11 @@ export class CandlestickChartComponent {
     const fontPx = this.viewport.fontSize();
     const axisPx = fontPx * 0.75;
     const format = this.format();
+    const formatVolume = this.formatVolumeValue();
     const hollow = this.hollow();
+    const volumes = this.volumes();
+    const showsVolume = this.showVolume() && this.hasVolume();
+    const topVolume = Math.max(0, ...volumes.map(v => v ?? 0));
 
     let lo = Infinity;
     let hi = -Infinity;
@@ -213,6 +277,11 @@ export class CandlestickChartComponent {
       ...niceScale(lo, hi)
         .ticks.map(format)
         .map(t => estimateTextWidth(t, axisPx)),
+      ...(showsVolume
+        ? niceScale(0, topVolume)
+            .ticks.map(formatVolume)
+            .map(t => estimateTextWidth(t, axisPx))
+        : []),
     );
     const left = widestTick + axisPx;
     const right = axisPx / 2;
@@ -234,14 +303,40 @@ export class CandlestickChartComponent {
       height,
     );
     const plotHeight = Math.max(1, height - top - bottom);
+    const axisY = top + plotHeight;
 
-    const scale = niceScale(lo, hi, Math.max(2, Math.floor(plotHeight / (axisPx * 3))));
+    // The volume pane takes the foot of the plot, below a gap that keeps the lowest
+    // price label clear of the highest volume label
+    const gap = showsVolume ? axisPx * 1.5 : 0;
+    const volumeHeight = showsVolume
+      ? Math.max(1, Math.round((plotHeight - gap) * VOLUME_SHARE))
+      : 0;
+    const priceHeight = Math.max(1, plotHeight - gap - volumeHeight);
+    const volumeScale = niceScale(
+      0,
+      topVolume,
+      Math.max(1, Math.floor(volumeHeight / (axisPx * 2.5))),
+    );
+    const volumePos = (value: number) =>
+      axisY - (clamp(value, 0, volumeScale.max) / (volumeScale.max || 1)) * volumeHeight;
+    // Zero sits on the axis beneath the bars, so only the ticks above it are labelled
+    const volumeTicks = showsVolume
+      ? volumeScale.ticks
+          .filter(value => value > 0 && value <= volumeScale.max)
+          .map(value => ({
+            value,
+            text: formatVolume(value),
+            pos: volumePos(value),
+          }))
+      : [];
+
+    const scale = niceScale(lo, hi, Math.max(2, Math.floor(priceHeight / (axisPx * 3))));
     const step = scale.ticks[1] - scale.ticks[0];
     const ticks = [...scale.ticks];
     let { min, max } = scale;
     // A price on or just inside a bound extends the axis one step past it, so the
     // highest high and lowest low never touch the plot's edges
-    const px = (value: number) => (value / (max - min || 1)) * plotHeight;
+    const px = (value: number) => (value / (max - min || 1)) * priceHeight;
     if (isFinite(lo) && px(lo - min) < axisPx) {
       min = Number((min - step).toPrecision(12));
       ticks.unshift(min);
@@ -251,7 +346,7 @@ export class CandlestickChartComponent {
       ticks.push(max);
     }
     const valuePos = (value: number) =>
-      top + (1 - (clamp(value, min, max) - min) / (max - min || 1)) * plotHeight;
+      top + (1 - (clamp(value, min, max) - min) / (max - min || 1)) * priceHeight;
 
     const bodyWidth = Math.max(1, Math.min(band * MAX_BODY_RATIO, fontPx * 1.25));
     const duration = this.animationDuration();
@@ -295,6 +390,26 @@ export class CandlestickChartComponent {
       });
     });
 
+    const volumeBars: VolumeBar[] = [];
+    if (showsVolume) {
+      volumes.forEach((volume, index) => {
+        if (volume === null) {
+          return;
+        }
+        const candle = prices[index];
+        const y = volumePos(volume);
+        volumeBars.push({
+          index,
+          tone: !candle ? 'neutral' : candle.close >= candle.open ? 'rising' : 'falling',
+          x: left + (index + 0.5) * band - bodyWidth / 2,
+          y,
+          width: bodyWidth,
+          height: axisY - y,
+          delay: index * cascadeStep,
+        });
+      });
+    }
+
     const referenceLines = references
       .map((line, key) => ({ ...line, key, pos: valuePos(line.value) }))
       .filter(line => line.value >= min && line.value <= max)
@@ -314,7 +429,6 @@ export class CandlestickChartComponent {
       .map((text, index) => ({ text, index, pos: left + (index + 0.5) * band }))
       .filter(period => period.index % labelStep === 0);
 
-    const axisY = top + plotHeight;
     return {
       width,
       height,
@@ -328,6 +442,10 @@ export class CandlestickChartComponent {
       ticks: ticks
         .filter(value => value >= min && value <= max)
         .map(value => ({ value, text: format(value), pos: valuePos(value) })),
+      showsVolume,
+      priceBottom: top + priceHeight,
+      volumeTicks,
+      volumeBars,
       periods,
       candles,
       referenceLines,
@@ -356,6 +474,7 @@ export class CandlestickChartComponent {
     const layout = this.layout();
     const messages = this.i18n.messages().chart;
     const format = this.format();
+    const volume = this.volumes()[index];
     return {
       x: layout.left + (index + 0.5) * layout.band,
       y: layout.valuePos(candle.high),
@@ -365,6 +484,9 @@ export class CandlestickChartComponent {
         { name: messages.high, value: format(candle.high) },
         { name: messages.low, value: format(candle.low) },
         { name: messages.close, value: format(candle.close) },
+        ...(volume === null
+          ? []
+          : [{ name: messages.volume, value: this.formatVolumeValue()(volume) }]),
       ],
       key: index,
     };
@@ -382,15 +504,17 @@ export class CandlestickChartComponent {
       return '';
     }
     const format = this.format();
-    return this.i18n
-      .messages()
-      .chart.candle(
-        event.label,
-        format(event.open),
-        format(event.high),
-        format(event.low),
-        format(event.close),
-      );
+    const messages = this.i18n.messages().chart;
+    const candle = messages.candle(
+      event.label,
+      format(event.open),
+      format(event.high),
+      format(event.low),
+      format(event.close),
+    );
+    return event.volume === null
+      ? candle
+      : messages.candleVolume(candle, this.formatVolumeValue()(event.volume));
   });
 
   protected referenceText(line: ChartReferenceLine): string {
@@ -401,6 +525,11 @@ export class CandlestickChartComponent {
 
   protected tableValue(value: number | null | undefined): string {
     return value == null || !isFinite(value) ? '–' : this.format()(value);
+  }
+
+  protected tableVolume(index: number): string {
+    const volume = this.volumes()[index];
+    return volume === null ? '–' : this.formatVolumeValue()(volume);
   }
 
   protected onPointerMove(event: PointerEvent): void {
@@ -490,7 +619,12 @@ export class CandlestickChartComponent {
     if (index === null || !candle) {
       return null;
     }
-    return { index, label: this.data()[index]?.label ?? '', ...candle };
+    return {
+      index,
+      label: this.data()[index]?.label ?? '',
+      ...candle,
+      volume: this.volumes()[index],
+    };
   }
 
   private setActive(next: number | null): void {

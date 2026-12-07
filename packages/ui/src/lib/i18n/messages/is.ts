@@ -46,12 +46,14 @@ const messages: EagamiMessages = {
     high: 'Hæst',
     low: 'Lægst',
     close: 'Lokun',
+    volume: 'Velta',
     change: 'Breyting',
     runningTotal: 'Uppsöfnuð samtala',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: opnun ${open}, hæst ${high}, lægst ${low}, lokun ${close}`,
+    candleVolume: (candle, volume) => `${candle}, velta ${volume}`,
     step: (label, change, runningTotal) =>
       `${label}: breyting ${change}, uppsöfnuð samtala ${runningTotal}`,
     stepTotal: (label, total) => `${label}: samtals ${total}`,

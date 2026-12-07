@@ -46,12 +46,14 @@ const messages: EagamiMessages = {
     high: 'Υψηλό',
     low: 'Χαμηλό',
     close: 'Κλείσιμο',
+    volume: 'Όγκος',
     change: 'Μεταβολή',
     runningTotal: 'Τρέχον σύνολο',
     point: (series, label, value) => `${series}, ${label}: ${value}`,
     slice: (label, value, percent) => `${label}: ${value}, ${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}: άνοιγμα ${open}, υψηλό ${high}, χαμηλό ${low}, κλείσιμο ${close}`,
+    candleVolume: (candle, volume) => `${candle}, όγκος ${volume}`,
     step: (label, change, runningTotal) =>
       `${label}: μεταβολή ${change}, τρέχον σύνολο ${runningTotal}`,
     stepTotal: (label, total) => `${label}: σύνολο ${total}`,
