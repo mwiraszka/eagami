@@ -6,18 +6,18 @@ import {
 } from './candlestick-chart.component';
 import { CANDLESTICK_CHART_KNOBS } from './candlestick-chart.component.knobs';
 
-// Two weeks of trading, as [open, high, low, close]
-const PRICES: [number, number, number, number][] = [
-  [142.1, 144.8, 141.2, 144.2],
-  [144.2, 145.6, 142.9, 143.1],
-  [143.1, 143.9, 139.8, 140.4],
-  [140.4, 142.7, 140.1, 142.3],
-  [142.3, 146.2, 142.0, 145.9],
-  [145.9, 147.4, 144.6, 146.8],
-  [146.8, 148.1, 145.2, 145.5],
-  [145.5, 146.0, 142.4, 143.0],
-  [143.0, 145.1, 142.6, 144.7],
-  [144.7, 149.3, 144.5, 148.9],
+// Two weeks of trading, as [open, high, low, close, volume]
+const PRICES: [number, number, number, number, number][] = [
+  [142.1, 144.8, 141.2, 144.2, 3_840_000],
+  [144.2, 145.6, 142.9, 143.1, 2_910_000],
+  [143.1, 143.9, 139.8, 140.4, 5_260_000],
+  [140.4, 142.7, 140.1, 142.3, 3_120_000],
+  [142.3, 146.2, 142.0, 145.9, 4_480_000],
+  [145.9, 147.4, 144.6, 146.8, 3_370_000],
+  [146.8, 148.1, 145.2, 145.5, 2_650_000],
+  [145.5, 146.0, 142.4, 143.0, 4_090_000],
+  [143.0, 145.1, 142.6, 144.7, 2_980_000],
+  [144.7, 149.3, 144.5, 148.9, 6_120_000],
 ];
 
 const DAYS = [
@@ -33,13 +33,16 @@ const DAYS = [
   'Mar 13',
 ];
 
-const DATA: CandlestickChartCandle[] = PRICES.map(([open, high, low, close], i) => ({
-  label: DAYS[i],
-  open,
-  high,
-  low,
-  close,
-}));
+const DATA: CandlestickChartCandle[] = PRICES.map(
+  ([open, high, low, close, volume], i) => ({
+    label: DAYS[i],
+    open,
+    high,
+    low,
+    close,
+    volume,
+  }),
+);
 
 const meta: Meta<CandlestickChartComponent> = {
   title: 'Components/Candlestick Chart',
@@ -59,6 +62,16 @@ type Story = StoryObj<CandlestickChartComponent>;
 export const Playground: Story = {};
 
 export const Solid: Story = { args: { hollow: false } };
+
+export const WithoutVolume: Story = { args: { showVolume: false } };
+
+export const VolumeInShares: Story = {
+  args: {
+    height: 320,
+    formatVolume: (value: number) =>
+      `${new Intl.NumberFormat('en-US', { notation: 'compact' }).format(value)} shares`,
+  },
+};
 
 export const ReferenceLines: Story = {
   args: {

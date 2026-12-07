@@ -214,6 +214,167 @@ describe('CandlestickChartComponent', () => {
     });
   });
 
+  describe('Volume', () => {
+    const VOLUMES = [4200, 6800, 3100, 9000, null];
+    const WITH_VOLUME = DATA.map((candle, i) => ({ ...candle, volume: VOLUMES[i] }));
+
+    function bars(): SVGRectElement[] {
+      return queryAll('.ea-candlestick-chart__volume-bar') as SVGRectElement[];
+    }
+
+    function attr(element: Element, name: string): number {
+      return Number(element.getAttribute(name));
+    }
+
+    beforeEach(() => set('data', WITH_VOLUME));
+
+    it('draws no volume pane when no candle carries a volume', () => {
+      set('data', DATA);
+
+      expect(query('.ea-candlestick-chart__volume')).toBeNull();
+      expect(query('.ea-candlestick-chart__divider')).toBeNull();
+    });
+
+    it('draws a bar per period with a volume, even where its prices are missing', () => {
+      expect(bars()).toHaveLength(4);
+    });
+
+    it('sizes each bar by its volume, standing on the axis', () => {
+      const baseline = attr(query('.ea-candlestick-chart__baseline')!, 'y1');
+      const [mon, tue, , thu] = bars();
+
+      for (const bar of bars()) {
+        expect(attr(bar, 'y') + attr(bar, 'height')).toBeCloseTo(baseline);
+      }
+      expect(attr(thu, 'height')).toBeGreaterThan(attr(tue, 'height'));
+      expect(attr(tue, 'height')).toBeGreaterThan(attr(mon, 'height'));
+    });
+
+    it('lines each bar up beneath its candle', () => {
+      const body = candles()[1].querySelector('.ea-candlestick-chart__body')!;
+      const bar = bars()[1];
+
+      expect(attr(bar, 'x') + attr(bar, 'width') / 2).toBeCloseTo(
+        attr(body, 'x') + attr(body, 'width') / 2,
+      );
+    });
+
+    it("tints each bar by its candle's direction, and neutral without a candle", () => {
+      const tone = (bar: Element) =>
+        ['falling', 'neutral'].find(t =>
+          bar.classList.contains(`ea-candlestick-chart__volume-bar--${t}`),
+        ) ?? 'rising';
+
+      expect(bars().map(tone)).toEqual(['rising', 'falling', 'neutral', 'rising']);
+    });
+
+    it('keeps the candles above the volume pane', () => {
+      const divider = attr(query('.ea-candlestick-chart__divider')!, 'y1');
+      const tallest = Math.min(...bars().map(bar => attr(bar, 'y')));
+      const lowest = Math.max(
+        ...candles().map(candle => {
+          const d = candle
+            .querySelector('.ea-candlestick-chart__wick')!
+            .getAttribute('d')!;
+          return Math.max(
+            ...(d.match(/V(-?[\d.]+)/g) ?? []).map(v => Number(v.slice(1))),
+          );
+        }),
+      );
+
+      expect(lowest).toBeLessThanOrEqual(divider);
+      expect(tallest).toBeGreaterThan(divider);
+    });
+
+    it('labels the volume axis in a short form above zero', () => {
+      const labels = queryAll('.ea-candlestick-chart__axis--volume').map(t =>
+        t.textContent?.trim(),
+      );
+
+      expect(labels.length).toBeGreaterThan(0);
+      expect(labels).not.toContain('0');
+      expect(labels.every(label => /K$/.test(label ?? ''))).toBe(true);
+    });
+
+    it('hides the pane but keeps the volume in the tooltip when showVolume is false', () => {
+      set('showVolume', false);
+      press('ArrowRight');
+
+      expect(query('.ea-candlestick-chart__volume')).toBeNull();
+      expect(live()).toBe('Mon: open 100, high 108, low 98, close 106, volume 4.2K');
+    });
+
+    it('adds the volume to the tooltip and the announcement', () => {
+      press('ArrowRight');
+      const rows = Array.from(
+        document.querySelectorAll('.ea-candlestick-chart__tooltip-row'),
+      ).map(row =>
+        Array.from(row.children)
+          .map(cell => cell.textContent?.trim())
+          .join(' '),
+      );
+
+      expect(rows).toEqual([
+        'Open 100',
+        'High 108',
+        'Low 98',
+        'Close 106',
+        'Volume 4.2K',
+      ]);
+      expect(live()).toBe('Mon: open 100, high 108, low 98, close 106, volume 4.2K');
+    });
+
+    it('leaves the volume out for a candle without one', () => {
+      press('End');
+
+      expect(live()).toBe('Fri: open 110, high 112, low 105, close 110');
+    });
+
+    it('carries the volume in the data table, with a dash where there is none', () => {
+      const headers = queryAll('.ea-candlestick-chart__table thead th').map(h =>
+        h.textContent?.trim(),
+      );
+      const volumes = queryAll('.ea-candlestick-chart__table tbody tr').map(row =>
+        row.lastElementChild?.textContent?.trim(),
+      );
+
+      expect(headers).toEqual(['Period', 'Open', 'High', 'Low', 'Close', 'Volume']);
+      expect(volumes).toEqual(['4.2K', '6.8K', '3.1K', '9K', '–']);
+    });
+
+    it('uses custom volume formatting', () => {
+      set('formatVolume', (value: number) => `${value} shares`);
+      press('ArrowRight');
+
+      expect(live()).toBe(
+        'Mon: open 100, high 108, low 98, close 106, volume 4200 shares',
+      );
+    });
+
+    it('emits the volume with the candle', () => {
+      const clicks: CandlestickChartCandleEvent[] = [];
+      fixture.componentInstance.candleClick.subscribe(e => clicks.push(e));
+      press('ArrowRight');
+
+      press('Enter');
+
+      expect(clicks.map(c => c.volume)).toEqual([4200]);
+    });
+
+    it('grows the bars out of the axis, in step with their candles', () => {
+      set('animation', 'cascade');
+      const pane = query<SVGGElement>('.ea-candlestick-chart__volume')!;
+      const baseline = attr(query('.ea-candlestick-chart__baseline')!, 'y1');
+
+      expect(pane.style.getPropertyValue('--ea-candlestick-chart-volume-base')).toBe(
+        `${baseline}px`,
+      );
+      expect(bars()[3].style.getPropertyValue('--ea-chart-delay')).toBe(
+        candles()[2].style.getPropertyValue('--ea-chart-delay'),
+      );
+    });
+  });
+
   describe('Empty state', () => {
     it('shows the localized no-data message when no candle has all four prices', () => {
       set('data', [{ label: 'Mon', open: 1, high: NaN, low: 1, close: 1 }]);
@@ -342,7 +503,15 @@ describe('CandlestickChartComponent', () => {
       press('Enter');
 
       expect(clicks).toEqual([
-        { index: 4, label: 'Fri', open: 110, high: 112, low: 105, close: 110 },
+        {
+          index: 4,
+          label: 'Fri',
+          open: 110,
+          high: 112,
+          low: 105,
+          close: 110,
+          volume: null,
+        },
       ]);
     });
 

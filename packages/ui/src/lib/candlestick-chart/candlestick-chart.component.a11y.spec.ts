@@ -68,6 +68,20 @@ describe('CandlestickChartComponent a11y', () => {
     expect(results).toHaveNoViolations();
   });
 
+  it('has no detectable violations with a volume pane and a candle highlighted', async () => {
+    const { fixture, el } = await render(host => {
+      host.data = host.data.map((candle, i) => ({ ...candle, volume: (i + 2) * 1000 }));
+    });
+    el.querySelector('.ea-candlestick-chart__plot')!.dispatchEvent(
+      new FocusEvent('focus'),
+    );
+    fixture.detectChanges();
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
   it('has no detectable violations in the empty state', async () => {
     const { el } = await render(host => (host.data = []));
 

@@ -35,6 +35,11 @@ ea-candlestick-chart {
     @include chart.chart-axis;
   }
 
+  &__divider {
+    @include chart.chart-baseline;
+    pointer-events: none;
+  }
+
   &__crosshair {
     stroke: var(--color-border-strong);
     stroke-width: 1px;
@@ -80,6 +85,31 @@ ea-candlestick-chart {
     shape-rendering: crispEdges;
   }
 
+  &__volume-bar {
+    --_ea-candle-color: var(
+      --ea-candlestick-chart-rising-color,
+      var(--color-success-default)
+    );
+
+    fill: var(--_ea-candle-color);
+    fill-opacity: 0.45;
+    shape-rendering: crispEdges;
+    pointer-events: none;
+    transform-box: view-box;
+    transform-origin: 0 var(--ea-candlestick-chart-volume-base);
+
+    &--falling {
+      --_ea-candle-color: var(
+        --ea-candlestick-chart-falling-color,
+        var(--color-error-default)
+      );
+    }
+
+    &--neutral {
+      --_ea-candle-color: var(--color-text-tertiary);
+    }
+  }
+
   // Filled with the surface rather than left empty, so a gridline never shows through
   &__candle--hollow &__body {
     stroke: var(--_ea-candle-color);
@@ -118,18 +148,25 @@ ea-candlestick-chart {
 
   &--animate-grow,
   &--animate-cascade {
-    .ea-candlestick-chart__candle {
+    .ea-candlestick-chart__candle,
+    .ea-candlestick-chart__volume-bar {
       animation-name: ea-chart-grow-y;
       @include chart.chart-motion;
     }
   }
 
-  &--animate-cascade .ea-candlestick-chart__candle {
-    animation-delay: var(--ea-chart-delay, 0ms);
+  &--animate-cascade {
+    .ea-candlestick-chart__candle,
+    .ea-candlestick-chart__volume-bar {
+      animation-delay: var(--ea-chart-delay, 0ms);
+    }
   }
 
-  &--animate-fade .ea-candlestick-chart__candle {
-    animation-name: ea-chart-fade;
-    @include chart.chart-motion;
+  &--animate-fade {
+    .ea-candlestick-chart__candle,
+    .ea-candlestick-chart__volume-bar {
+      animation-name: ea-chart-fade;
+      @include chart.chart-motion;
+    }
   }
 }

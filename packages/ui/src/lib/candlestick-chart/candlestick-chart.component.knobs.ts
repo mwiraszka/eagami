@@ -25,6 +25,7 @@ export const CANDLESTICK_CHART_KNOBS: ComponentKnobs = {
     },
     height: { control: 'number', unit: 'px', min: 120, max: 600, step: 20, maxLength: 3 },
     hollow: { control: 'boolean' },
+    showVolume: { control: 'boolean' },
     showGrid: { control: 'boolean' },
     xLabelOrientation: {
       control: 'select',
@@ -37,6 +38,7 @@ export const CANDLESTICK_CHART_KNOBS: ComponentKnobs = {
     animationDuration: 600,
     height: 240,
     hollow: true,
+    showVolume: true,
     showGrid: true,
     xLabelOrientation: 'horizontal',
   },

@@ -44,12 +44,14 @@ const messages: EagamiMessages = {
     high: '最高',
     low: '最低',
     close: '收盘',
+    volume: '成交量',
     change: '变化',
     runningTotal: '累计',
     point: (series, label, value) => `${series}，${label}：${value}`,
     slice: (label, value, percent) => `${label}：${value}，${percent}`,
     candle: (label, open, high, low, close) =>
       `${label}：开盘 ${open}，最高 ${high}，最低 ${low}，收盘 ${close}`,
+    candleVolume: (candle, volume) => `${candle}，成交量 ${volume}`,
     step: (label, change, runningTotal) =>
       `${label}：变化 ${change}，累计 ${runningTotal}`,
     stepTotal: (label, total) => `${label}：总计 ${total}`,

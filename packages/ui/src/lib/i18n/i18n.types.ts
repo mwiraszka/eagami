@@ -126,6 +126,8 @@ export interface EagamiMessages {
     high: string;
     low: string;
     close: string;
+    /** Header of a candlestick chart's volume column, and its volume tooltip row. */
+    volume: string;
     /** Headers of a waterfall chart's change and running total columns. */
     change: string;
     runningTotal: string;
@@ -141,6 +143,8 @@ export interface EagamiMessages {
       low: string,
       close: string,
     ) => string;
+    /** Adds a period's volume to the announcement `candle` makes for it. */
+    candleVolume: (candle: string, volume: string) => string;
     /** Announces the highlighted change of a waterfall chart. */
     step: (label: string, change: string, runningTotal: string) => string;
     /** Announces the highlighted total of a waterfall chart. */
