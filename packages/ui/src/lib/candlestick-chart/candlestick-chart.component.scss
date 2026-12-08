@@ -146,6 +146,15 @@ ea-candlestick-chart {
     @include chart.chart-empty;
   }
 
+  &--pannable .ea-candlestick-chart__svg {
+    cursor: grab;
+  }
+
+  &--panning .ea-candlestick-chart__svg {
+    cursor: grabbing;
+    user-select: none;
+  }
+
   &--animate-grow,
   &--animate-cascade {
     .ea-candlestick-chart__candle,

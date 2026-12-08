@@ -4,6 +4,7 @@ import {
   type CandlestickChartCandle,
   type CandlestickChartCandleEvent,
   CandlestickChartComponent,
+  type CandlestickChartVisibleRange,
 } from './candlestick-chart.component';
 
 const DATA: CandlestickChartCandle[] = [
@@ -576,6 +577,249 @@ describe('CandlestickChartComponent', () => {
 
       expect(clicks.map(c => c.label)).toEqual(['Fri']);
       expect(live()).toBe('');
+    });
+  });
+
+  describe('Visible window', () => {
+    // Twelve rising candles, each opening 10 above the last, with growing volumes
+    const LONG: CandlestickChartCandle[] = Array.from({ length: 12 }, (_, i) => ({
+      label: `D${i}`,
+      open: 100 + i * 10,
+      high: 107 + i * 10,
+      low: 98 + i * 10,
+      close: 105 + i * 10,
+      volume: (i + 1) * 1000,
+    }));
+    const ranges: CandlestickChartVisibleRange[] = [];
+
+    function svg(): SVGSVGElement {
+      return query<SVGSVGElement>('.ea-candlestick-chart__svg')!;
+    }
+
+    function inView(): string[] {
+      const hit = query('.ea-candlestick-chart__hit')!;
+      const left = Number(hit.getAttribute('x'));
+      const right = left + Number(hit.getAttribute('width'));
+      return candles()
+        .map((candle, i) => {
+          const body = candle.querySelector('.ea-candlestick-chart__body')!;
+          const x =
+            Number(body.getAttribute('x')) + Number(body.getAttribute('width')) / 2;
+          return { label: LONG[i].label, x };
+        })
+        .filter(candle => candle.x >= left && candle.x <= right)
+        .map(candle => candle.label);
+    }
+
+    function axisValues(volume: boolean): number[] {
+      return queryAll('.ea-candlestick-chart__axis')
+        .filter(
+          t =>
+            t.getAttribute('text-anchor') === 'end' &&
+            t.classList.contains('ea-candlestick-chart__axis--volume') === volume,
+        )
+        .map(t => Number(t.textContent!.replace(/[^\d.]/g, '')));
+    }
+
+    function mouse(type: string, clientX: number, buttons = 1): void {
+      svg().dispatchEvent(new MouseEvent(type, { clientX, buttons, bubbles: true }));
+      fixture.detectChanges();
+    }
+
+    function pinch(deltaY: number): WheelEvent {
+      const wheel = new WheelEvent('wheel', { deltaY, cancelable: true });
+      // happy-dom drops modifier keys and pointer coordinates from a WheelEvent's init dictionary
+      Object.defineProperty(wheel, 'ctrlKey', { value: true });
+      Object.defineProperty(wheel, 'clientX', { value: 0 });
+      svg().dispatchEvent(wheel);
+      fixture.detectChanges();
+      return wheel;
+    }
+
+    beforeEach(() => {
+      ranges.length = 0;
+      fixture.componentInstance.visibleRangeChange.subscribe(r => ranges.push(r));
+      fixture.componentRef.setInput('data', LONG);
+      set('visibleXSpan', 4);
+    });
+
+    it('opens on the latest candles, clipped to the plot', () => {
+      expect(inView()).toEqual(['D8', 'D9', 'D10', 'D11']);
+      expect(query('.ea-candlestick-chart--pannable')).toBeTruthy();
+      expect(
+        query('g[clip-path]')!.querySelectorAll('.ea-candlestick-chart__candle'),
+      ).toHaveLength(12);
+    });
+
+    it('labels only the periods in view', () => {
+      const labels = queryAll('.ea-candlestick-chart__axis')
+        .filter(t => t.getAttribute('text-anchor') !== 'end')
+        .map(t => t.textContent!.trim());
+
+      expect(labels.length).toBeGreaterThan(0);
+      expect(labels.every(label => ['D8', 'D9', 'D10', 'D11'].includes(label))).toBe(
+        true,
+      );
+    });
+
+    it('fits the price and volume axes to the candles in view', () => {
+      expect(Math.min(...axisValues(false))).toBeGreaterThan(170);
+
+      press('Home');
+
+      expect(Math.max(...axisValues(false))).toBeLessThan(150);
+      expect(Math.max(...axisValues(true))).toBeLessThan(10);
+    });
+
+    it('keeps the whole price range when no candle in view has its prices', () => {
+      set(
+        'data',
+        LONG.map((candle, i) => (i >= 8 ? { ...candle, high: NaN } : candle)),
+      );
+
+      expect(Math.min(...axisValues(false))).toBeLessThan(110);
+    });
+
+    it('pans with a horizontal wheel and with Shift + wheel', () => {
+      const swipe = new WheelEvent('wheel', { deltaX: -10000, cancelable: true });
+      svg().dispatchEvent(swipe);
+      fixture.detectChanges();
+
+      expect(swipe.defaultPrevented).toBe(true);
+      expect(inView()).toEqual(['D0', 'D1', 'D2', 'D3']);
+      expect(ranges.at(-1)).toEqual({ start: 0, end: 4 });
+
+      const shifted = new WheelEvent('wheel', {
+        deltaY: 10,
+        deltaMode: WheelEvent.DOM_DELTA_LINE,
+        cancelable: true,
+      });
+      Object.defineProperty(shifted, 'shiftKey', { value: true });
+      svg().dispatchEvent(shifted);
+      fixture.detectChanges();
+
+      expect(ranges.at(-1)!.start).toBeGreaterThan(0);
+    });
+
+    it('leaves a vertical wheel to scroll the page', () => {
+      const scroll = new WheelEvent('wheel', { deltaY: 40, cancelable: true });
+
+      svg().dispatchEvent(scroll);
+
+      expect(scroll.defaultPrevented).toBe(false);
+      expect(ranges).toEqual([]);
+    });
+
+    it('widens and narrows the window with a pinch reported as Ctrl + wheel', () => {
+      const out = pinch(60);
+
+      expect(out.defaultPrevented).toBe(true);
+      const widened = ranges.at(-1)!;
+      expect(widened.end - widened.start).toBeGreaterThan(4);
+
+      pinch(1000);
+
+      expect(query('.ea-candlestick-chart--pannable')).toBeNull();
+
+      pinch(-1000);
+
+      const narrowed = ranges.at(-1)!;
+      expect(narrowed.end - narrowed.start).toBe(2);
+      expect(query('.ea-candlestick-chart--pannable')).toBeTruthy();
+    });
+
+    it('scales the window with Safari pinch gestures', () => {
+      const start = new Event('gesturestart', { cancelable: true });
+      svg().dispatchEvent(start);
+      const change = new Event('gesturechange', { cancelable: true });
+      Object.defineProperty(change, 'scale', { value: 0.5 });
+      Object.defineProperty(change, 'clientX', { value: 0 });
+      svg().dispatchEvent(change);
+      svg().dispatchEvent(new Event('gestureend'));
+      fixture.detectChanges();
+
+      expect(start.defaultPrevented).toBe(true);
+      expect(change.defaultPrevented).toBe(true);
+      const range = ranges.at(-1)!;
+      expect(range.end - range.start).toBeCloseTo(8);
+    });
+
+    it('ignores a pinch on a chart with no window', () => {
+      set('visibleXSpan', null);
+
+      const wheel = pinch(60);
+      const gesture = new Event('gesturestart', { cancelable: true });
+      svg().dispatchEvent(gesture);
+
+      expect(wheel.defaultPrevented).toBe(false);
+      expect(gesture.defaultPrevented).toBe(false);
+      expect(ranges).toEqual([]);
+    });
+
+    it('pans with a drag and swallows the click that ends it', () => {
+      const clicks: CandlestickChartCandleEvent[] = [];
+      fixture.componentInstance.candleClick.subscribe(e => clicks.push(e));
+
+      mouse('pointerdown', 300);
+      mouse('pointermove', 302);
+      expect(ranges).toEqual([]);
+
+      mouse('pointermove', 800);
+      expect(query('.ea-candlestick-chart--panning')).toBeTruthy();
+      mouse('pointerup', 800, 0);
+      svg().dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+      expect(ranges.at(-1)!.end).toBeLessThan(12);
+      expect(query('.ea-candlestick-chart--panning')).toBeNull();
+      expect(clicks).toEqual([]);
+    });
+
+    it('forgets a drag released outside the chart', () => {
+      mouse('pointerdown', 300);
+      mouse('pointermove', 800, 0);
+
+      expect(ranges).toEqual([]);
+    });
+
+    it('highlights the candle under the pointer within the window', () => {
+      const body = candles()[9].querySelector('.ea-candlestick-chart__body')!;
+      const x = Number(body.getAttribute('x')) + Number(body.getAttribute('width')) / 2;
+
+      mouse('pointermove', x, 0);
+
+      expect(live()).toMatch(/^D9: /);
+    });
+
+    it('focuses the first candle in view and pans as the arrows leave it', () => {
+      plot().dispatchEvent(new FocusEvent('focus'));
+      fixture.detectChanges();
+
+      expect(live()).toMatch(/^D8: /);
+
+      press('ArrowLeft');
+
+      expect(ranges.at(-1)).toEqual({ start: 7, end: 11 });
+      expect(inView()).toContain('D7');
+
+      press('Home');
+
+      expect(ranges.at(-1)).toEqual({ start: 0, end: 4 });
+
+      press('End');
+
+      expect(ranges.at(-1)).toEqual({ start: 8, end: 12 });
+    });
+
+    it('lists every candle in the data table', () => {
+      expect(queryAll('.ea-candlestick-chart__table tbody tr')).toHaveLength(12);
+    });
+
+    it('shows every candle once the span covers them', () => {
+      set('visibleXSpan', 20);
+
+      expect(inView()).toHaveLength(12);
+      expect(query('.ea-candlestick-chart--pannable')).toBeNull();
+      expect(query('g[clip-path]')).toBeNull();
     });
   });
 });

@@ -22,9 +22,26 @@
           [attr.height]="layout().height"
           [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
           (pointermove)="onPointerMove($event)"
-          (pointerdown)="onPointerMove($event)"
+          (pointerdown)="onPointerDown($event)"
+          (pointerup)="onPointerUp($event)"
+          (pointercancel)="onPointerCancel($event)"
           (pointerleave)="onPointerLeave()"
+          (wheel)="onWheel($event)"
+          (gesturestart)="onGestureStart($event)"
+          (gesturechange)="onGestureChange($event)"
+          (gestureend)="onGestureEnd()"
           (click)="onClick()">
+          @if (layout().windowed) {
+            <defs>
+              <clipPath [attr.id]="clipId">
+                <rect
+                  [attr.x]="layout().left"
+                  y="0"
+                  [attr.width]="layout().plotWidth"
+                  [attr.height]="layout().height" />
+              </clipPath>
+            </defs>
+          }
           <rect
             class="ea-candlestick-chart__hit"
             [attr.x]="layout().left"
@@ -89,7 +106,7 @@
                     ')'
                   : null
               "
-              [attr.x]="period.pos"
+              [attr.x]="period.textX"
               [attr.y]="layout().labelY">
               {{ period.text }}
             </text>
@@ -115,45 +132,49 @@
               [attr.x2]="layout().left + layout().plotWidth"
               [attr.y1]="layout().priceBottom"
               [attr.y2]="layout().priceBottom" />
-            <g
-              class="ea-candlestick-chart__volume"
-              [style.--ea-candlestick-chart-volume-base]="layout().axisY + 'px'">
-              @for (bar of layout().volumeBars; track bar.index) {
+          }
+          <g [attr.clip-path]="layout().windowed ? 'url(#' + clipId + ')' : null">
+            @if (layout().showsVolume) {
+              <g
+                class="ea-candlestick-chart__volume"
+                [style.--ea-candlestick-chart-volume-base]="layout().axisY + 'px'">
+                @for (bar of layout().volumeBars; track bar.index) {
+                  <rect
+                    class="ea-candlestick-chart__volume-bar"
+                    [class.ea-candlestick-chart__volume-bar--falling]="
+                      bar.tone === 'falling'
+                    "
+                    [class.ea-candlestick-chart__volume-bar--neutral]="
+                      bar.tone === 'neutral'
+                    "
+                    [style.--ea-chart-delay]="bar.delay + 'ms'"
+                    [attr.x]="bar.x"
+                    [attr.y]="bar.y"
+                    [attr.width]="bar.width"
+                    [attr.height]="bar.height" />
+                }
+              </g>
+            }
+            @for (candle of layout().candles; track candle.index) {
+              <g
+                class="ea-candlestick-chart__candle"
+                [class.ea-candlestick-chart__candle--rising]="candle.rising"
+                [class.ea-candlestick-chart__candle--falling]="!candle.rising"
+                [class.ea-candlestick-chart__candle--hollow]="candle.hollow"
+                [style.--ea-chart-delay]="candle.delay + 'ms'"
+                [style.--ea-candlestick-chart-origin]="candle.origin + 'px'">
+                <path
+                  class="ea-candlestick-chart__wick"
+                  [attr.d]="candle.wick" />
                 <rect
-                  class="ea-candlestick-chart__volume-bar"
-                  [class.ea-candlestick-chart__volume-bar--falling]="
-                    bar.tone === 'falling'
-                  "
-                  [class.ea-candlestick-chart__volume-bar--neutral]="
-                    bar.tone === 'neutral'
-                  "
-                  [style.--ea-chart-delay]="bar.delay + 'ms'"
-                  [attr.x]="bar.x"
-                  [attr.y]="bar.y"
-                  [attr.width]="bar.width"
-                  [attr.height]="bar.height" />
-              }
-            </g>
-          }
-          @for (candle of layout().candles; track candle.index) {
-            <g
-              class="ea-candlestick-chart__candle"
-              [class.ea-candlestick-chart__candle--rising]="candle.rising"
-              [class.ea-candlestick-chart__candle--falling]="!candle.rising"
-              [class.ea-candlestick-chart__candle--hollow]="candle.hollow"
-              [style.--ea-chart-delay]="candle.delay + 'ms'"
-              [style.--ea-candlestick-chart-origin]="candle.origin + 'px'">
-              <path
-                class="ea-candlestick-chart__wick"
-                [attr.d]="candle.wick" />
-              <rect
-                class="ea-candlestick-chart__body"
-                [attr.x]="candle.body.x"
-                [attr.y]="candle.body.y"
-                [attr.width]="candle.body.width"
-                [attr.height]="candle.body.height" />
-            </g>
-          }
+                  class="ea-candlestick-chart__body"
+                  [attr.x]="candle.body.x"
+                  [attr.y]="candle.body.y"
+                  [attr.width]="candle.body.width"
+                  [attr.height]="candle.body.height" />
+              </g>
+            }
+          </g>
           @for (line of layout().referenceLines; track line.key) {
             <g
               class="ea-candlestick-chart__reference"
