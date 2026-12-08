@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.104.0] - 2026-12-08
+
+### Added
+
+- Let the candlestick chart pan and zoom through a window of candles, with its price and volume axes fitting the candles in view.
+
 ## [5.103.0] - 2026-12-07
 
 ### Added
@@ -2322,6 +2328,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.104.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.103.0...ui-v5.104.0
 [5.103.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.102.0...ui-v5.103.0
 [5.102.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.101.0...ui-v5.102.0
 [5.101.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.100.0...ui-v5.101.0
