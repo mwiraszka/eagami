@@ -1118,6 +1118,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'visibleXSpan',
+        type: 'number | null',
+        default: 'null',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'xLabelOrientation',
         type: 'ChartLabelOrientation',
         default: "'horizontal'",
@@ -1136,6 +1143,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       {
         name: 'candleClick',
         type: 'CandlestickChartCandleEvent',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'visibleRangeChange',
+        type: 'CandlestickChartVisibleRange',
         default: '',
         required: false,
         twoWay: false,
