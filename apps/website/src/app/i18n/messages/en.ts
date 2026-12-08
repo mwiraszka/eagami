@@ -1288,6 +1288,7 @@ export const en: WebMessages = {
             showVolume: 'Show volume',
             showGrid: 'Show grid',
             xLabelOrientation: 'X-axis label orientation',
+            visibleXSpan: 'Visible x span',
           },
           'waterfall-chart': {
             size: 'Size',
@@ -1691,6 +1692,8 @@ export const en: WebMessages = {
           },
           'candlestick-chart': {
             data: 'The candles to draw, oldest first, each with a label and its open, high, low and close prices; a candle missing a price leaves a gap. An optional volume draws a bar in the volume pane beneath the candles.',
+            visibleXSpan:
+              'Number of candles shown at once; a longer run opens on its latest candles and pans by trackpad, Shift + wheel, drag, or the arrow keys, refitting the price and volume axes to the candles in view. A trackpad pinch or Ctrl + wheel widens or narrows the window.',
             hollow:
               'Draws rising candles as outlines and falling ones solid, so the direction reads without color.',
             risingColor:
@@ -1716,6 +1719,8 @@ export const en: WebMessages = {
             candleClick: 'Fires when a candle is clicked, or chosen with Enter or Space.',
             activeCandleChange:
               'Fires when the highlighted candle changes by pointer or keyboard, with null once cleared.',
+            visibleRangeChange:
+              'Fires with the start and end of the visible range, counted in candles, whenever a windowed chart pans. It also fires when the window is zoomed.',
           },
           'waterfall-chart': {
             data: 'The steps to draw, in order, each with a label and the rise or fall it makes in the running total; a total step stands on the baseline with the running total so far, or resets it to its own value, such as an opening balance. A change missing a value leaves a gap.',

@@ -1252,6 +1252,7 @@ export const zhCN: WebMessages = {
             showVolume: '显示成交量',
             showGrid: '显示网格',
             xLabelOrientation: 'x 轴标签方向',
+            visibleXSpan: '可见 x 范围',
           },
           'waterfall-chart': {
             size: '尺寸',
@@ -1651,6 +1652,8 @@ export const zhCN: WebMessages = {
           },
           'candlestick-chart': {
             data: '要绘制的 K 线，按时间从早到晚，每根都带有标签以及开盘价、最高价、最低价和收盘价；缺少任一价格的 K 线会留出空位。可选的成交量会在 K 线下方的成交量面板中绘制一根柱形。',
+            visibleXSpan:
+              '一次显示的 K 线数量；更长的数据会从最新的 K 线打开，并可通过触控板、Shift + 滚轮、拖动或方向键平移，价格轴和成交量轴随可见的 K 线自动调整。在触控板上捏合或按住 Ctrl 滚动滚轮可放宽或收窄窗口。',
             hollow:
               '将上涨的 K 线绘制为空心、下跌的绘制为实心，使涨跌方向不依赖颜色也能辨认。',
             risingColor: '上涨 K 线的任意 CSS 颜色；默认为成功色。',
@@ -1673,6 +1676,8 @@ export const zhCN: WebMessages = {
               '格式化成交量轴、工具提示和数据表中的成交量；默认按当前语言环境使用简写形式，如 120万。',
             candleClick: '当点击 K 线，或通过 Enter 或空格键选择 K 线时触发。',
             activeCandleChange: '当通过指针或键盘更改高亮的 K 线时触发，清除后为 null。',
+            visibleRangeChange:
+              '带窗口的图表每次平移时触发，携带以 K 线计数的可见范围的起点和终点。缩放窗口时也会触发。',
           },
           'waterfall-chart': {
             data: '按顺序绘制的步骤，每个步骤带有标签以及它给累计带来的增加或减少；合计步骤以截至此处的累计立在基线上，或将累计重置为自身的值，例如期初余额。缺少数值的变化会留下空缺。',

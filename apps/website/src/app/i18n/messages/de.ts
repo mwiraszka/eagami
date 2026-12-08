@@ -1329,6 +1329,7 @@ export const de: WebMessages = {
             showVolume: 'Volumen anzeigen',
             showGrid: 'Raster anzeigen',
             xLabelOrientation: 'Ausrichtung der x-Achsenbeschriftung',
+            visibleXSpan: 'Sichtbare x-Spanne',
           },
           'waterfall-chart': {
             size: 'Größe',
@@ -1735,6 +1736,8 @@ export const de: WebMessages = {
           },
           'candlestick-chart': {
             data: 'Die zu zeichnenden Kerzen, älteste zuerst, jede mit einer Beschriftung sowie Eröffnungs-, Hoch-, Tief- und Schlusskurs; eine Kerze, der ein Kurs fehlt, hinterlässt eine Lücke. Ein optionales Volumen zeichnet einen Balken im Volumenbereich unter den Kerzen.',
+            visibleXSpan:
+              'Anzahl der gleichzeitig sichtbaren Kerzen; längere Daten öffnen bei den neuesten Kerzen und lassen sich per Trackpad, Umschalt + Mausrad, Ziehen oder Pfeiltasten verschieben, wobei sich Kurs- und Volumenachse an die sichtbaren Kerzen anpassen. Eine Trackpad-Pinch-Geste oder Strg + Mausrad vergrößert oder verkleinert den Ausschnitt.',
             hollow:
               'Zeichnet steigende Kerzen als Umriss und fallende gefüllt, sodass sich die Richtung auch ohne Farbe ablesen lässt.',
             risingColor:
@@ -1763,6 +1766,8 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn eine Kerze angeklickt oder mit der Eingabetaste oder Leertaste ausgewählt wird.',
             activeCandleChange:
               'Wird ausgelöst, wenn sich die hervorgehobene Kerze per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
+            visibleRangeChange:
+              'Wird mit Anfang und Ende des sichtbaren Bereichs, gezählt in Kerzen, ausgelöst, wenn ein Diagramm mit Ausschnitt verschoben wird. Wird auch beim Zoomen des Ausschnitts ausgelöst.',
           },
           'waterfall-chart': {
             data: 'Die zu zeichnenden Schritte in Reihenfolge, jeder mit einer Beschriftung und dem Anstieg oder Rückgang, den er in der laufenden Summe bewirkt; ein Summenschritt steht mit der bisherigen laufenden Summe auf der Grundlinie oder setzt sie auf seinen eigenen Wert zurück, etwa einen Anfangsbestand. Eine Veränderung ohne Wert hinterlässt eine Lücke.',

@@ -1353,6 +1353,7 @@ export const frFR: WebMessages = {
             showVolume: 'Afficher le volume',
             showGrid: 'Afficher la grille',
             xLabelOrientation: "Orientation des libellés de l'axe x",
+            visibleXSpan: 'Plage x visible',
           },
           'waterfall-chart': {
             size: 'Taille',
@@ -1761,6 +1762,8 @@ export const frFR: WebMessages = {
           },
           'candlestick-chart': {
             data: 'Les chandeliers à dessiner, du plus ancien au plus récent, chacun avec un libellé et ses cours d’ouverture, plus haut, plus bas et de clôture ; un chandelier auquel il manque un cours laisse un vide. Un volume facultatif dessine une barre dans le panneau de volume sous les chandeliers.',
+            visibleXSpan:
+              'Nombre de chandeliers affichés à la fois ; des données plus longues s’ouvrent sur leurs chandeliers les plus récents et se déplacent au pavé tactile, avec Maj + molette, par glisser ou aux flèches, l’axe des cours et l’axe des volumes s’ajustant aux chandeliers visibles. Un pincement sur le trackpad ou Ctrl + molette élargit ou resserre la fenêtre.',
             hollow:
               'Dessine les chandeliers haussiers en contour et les baissiers pleins, pour que le sens se lise sans la couleur.',
             risingColor:
@@ -1789,6 +1792,8 @@ export const frFR: WebMessages = {
               'Émis lorsqu’un chandelier est cliqué, ou choisi avec Entrée ou Espace.',
             activeCandleChange:
               'Émis lorsque le chandelier mis en évidence change via le pointeur ou le clavier, avec null une fois effacé.',
+            visibleRangeChange:
+              'Émis avec le début et la fin de la plage visible, comptés en chandeliers, chaque fois qu’un graphique fenêtré se déplace. Se déclenche aussi lors d’un zoom sur la fenêtre.',
           },
           'waterfall-chart': {
             data: 'Les étapes à dessiner, dans l’ordre, chacune avec un libellé et la hausse ou la baisse qu’elle apporte au total cumulé ; une étape de total repose sur la ligne de base avec le total cumulé jusque-là, ou le remet à sa propre valeur, comme un solde d’ouverture. Une variation sans valeur laisse un vide.',

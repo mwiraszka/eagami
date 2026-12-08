@@ -1324,6 +1324,7 @@ export const pl: WebMessages = {
             showVolume: 'Pokaż wolumen',
             showGrid: 'Pokaż siatkę',
             xLabelOrientation: 'Orientacja etykiet osi x',
+            visibleXSpan: 'Widoczny zakres x',
           },
           'waterfall-chart': {
             size: 'Rozmiar',
@@ -1728,6 +1729,8 @@ export const pl: WebMessages = {
           },
           'candlestick-chart': {
             data: 'Świece do narysowania, od najstarszej, każda z etykietą i cenami otwarcia, maksimum, minimum i zamknięcia; świeca bez którejś z cen zostawia lukę. Opcjonalny wolumen rysuje słupek w panelu wolumenu pod świecami.',
+            visibleXSpan:
+              'Liczba świec widocznych naraz; dłuższe dane otwierają się na najnowszych świecach i przesuwają się gładzikiem, Shift + kółkiem, przeciąganiem lub strzałkami, a osie cen i wolumenu dopasowują się do widocznych świec. Uszczypnięcie na gładziku lub Ctrl + kółko poszerza lub zawęża okno.',
             hollow:
               'Rysuje świece wzrostowe jako kontury, a spadkowe jako wypełnione, by kierunek był czytelny bez koloru.',
             risingColor:
@@ -1754,6 +1757,8 @@ export const pl: WebMessages = {
               'Emitowane, gdy świeca zostanie kliknięta lub wybrana klawiszem Enter lub spacją.',
             activeCandleChange:
               'Emitowane, gdy wyróżniona świeca zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
+            visibleRangeChange:
+              'Emitowane z początkiem i końcem widocznego zakresu, liczonymi w świecach, przy każdym przesunięciu wykresu z oknem. Wywoływane także przy powiększaniu okna.',
           },
           'waterfall-chart': {
             data: 'Kroki do narysowania, po kolei, każdy z etykietą i wzrostem lub spadkiem, jaki wnosi do sumy narastającej; krok sumy stoi na linii bazowej z dotychczasową sumą narastającą albo ustawia ją na własną wartość, jak saldo otwarcia. Zmiana bez wartości zostawia lukę.',
