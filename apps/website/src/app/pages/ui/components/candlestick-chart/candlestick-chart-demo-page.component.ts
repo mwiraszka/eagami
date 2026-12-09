@@ -43,6 +43,7 @@ interface CandlestickChartKnobState {
   showVolume: boolean;
   showGrid: boolean;
   xLabelOrientation: ChartLabelOrientation;
+  visibleXSpan: number;
 }
 
 const SLUG = 'candlestick-chart';

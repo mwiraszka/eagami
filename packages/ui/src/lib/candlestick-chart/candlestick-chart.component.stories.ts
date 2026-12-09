@@ -44,6 +44,22 @@ const DATA: CandlestickChartCandle[] = PRICES.map(
   }),
 );
 
+// Six months of trading days from a fixed walk, so every render draws the same candles
+const HISTORY: CandlestickChartCandle[] = Array.from({ length: 120 }, (_, i) => {
+  const price = (day: number) => 140 + 8 * Math.sin(day / 9) + 3 * Math.sin(day / 2.3);
+  const open = price(i);
+  const close = price(i + 1);
+  const round = (value: number) => Math.round(value * 10) / 10;
+  return {
+    label: `Day ${i + 1}`,
+    open: round(open),
+    high: round(Math.max(open, close) + 0.5 + Math.abs(Math.sin(i * 1.7))),
+    low: round(Math.min(open, close) - 0.5 - Math.abs(Math.cos(i * 1.3))),
+    close: round(close),
+    volume: Math.round(3_000_000 + 1_500_000 * Math.sin(i * 0.8)),
+  };
+});
+
 const meta: Meta<CandlestickChartComponent> = {
   title: 'Components/Candlestick Chart',
   component: CandlestickChartComponent,
@@ -71,6 +87,14 @@ export const VolumeInShares: Story = {
     formatVolume: (value: number) =>
       `${new Intl.NumberFormat('en-US', { notation: 'compact' }).format(value)} shares`,
   },
+};
+
+export const LongHistory: Story = {
+  args: { visibleXSpan: 30 },
+  render: args => ({
+    props: { ...args, data: HISTORY },
+    template: `<ea-candlestick-chart ${argsToTemplate(args)} [data]="data" />`,
+  }),
 };
 
 export const ReferenceLines: Story = {

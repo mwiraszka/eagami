@@ -1315,6 +1315,7 @@ export const ptBR: WebMessages = {
             showVolume: 'Mostrar volume',
             showGrid: 'Mostrar grade',
             xLabelOrientation: 'Orientação dos rótulos do eixo x',
+            visibleXSpan: 'Intervalo x visível',
           },
           'waterfall-chart': {
             size: 'Tamanho',
@@ -1721,6 +1722,8 @@ export const ptBR: WebMessages = {
           },
           'candlestick-chart': {
             data: 'As velas a desenhar, da mais antiga à mais recente, cada uma com um rótulo e seus preços de abertura, máxima, mínima e fechamento; uma vela sem algum preço deixa uma lacuna. Um volume opcional desenha uma barra no painel de volume abaixo das velas.',
+            visibleXSpan:
+              'Número de velas exibidas de uma vez; dados mais longos abrem nas velas mais recentes e se deslocam pelo trackpad, Shift + roda, arrastando ou pelas setas, ajustando os eixos de preço e de volume às velas visíveis. Uma pinça no trackpad ou Ctrl + roda amplia ou estreita a janela.',
             hollow:
               'Desenha as velas de alta como contornos e as de baixa preenchidas, para que a direção seja lida sem depender da cor.',
             risingColor:
@@ -1749,6 +1752,8 @@ export const ptBR: WebMessages = {
               'Dispara quando uma vela é clicada, ou escolhida com Enter ou Espaço.',
             activeCandleChange:
               'Dispara quando a vela destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
+            visibleRangeChange:
+              'Emitido com o início e o fim do intervalo visível, contados em velas, sempre que um gráfico com janela é deslocado. Também é disparado quando a janela recebe zoom.',
           },
           'waterfall-chart': {
             data: 'As etapas a desenhar, em ordem, cada uma com um rótulo e a alta ou queda que provoca no total acumulado; uma etapa de total se apoia na linha de base com o total acumulado até ali, ou o redefine para o próprio valor, como um saldo inicial. Uma variação sem valor deixa uma lacuna.',

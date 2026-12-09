@@ -31,6 +31,13 @@ export const CANDLESTICK_CHART_KNOBS: ComponentKnobs = {
       control: 'select',
       options: ['horizontal', 'diagonal', 'vertical', 'auto'],
     },
+    visibleXSpan: {
+      control: 'number',
+      min: 2,
+      max: 50,
+      step: 1,
+      maxLength: 2,
+    },
   },
   args: {
     size: 'md',
@@ -41,5 +48,6 @@ export const CANDLESTICK_CHART_KNOBS: ComponentKnobs = {
     showVolume: true,
     showGrid: true,
     xLabelOrientation: 'horizontal',
+    visibleXSpan: 8,
   },
 };

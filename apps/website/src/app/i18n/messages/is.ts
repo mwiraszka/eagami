@@ -1328,6 +1328,7 @@ export const is: WebMessages = {
             showVolume: 'Sýna veltu',
             showGrid: 'Sýna hnitanet',
             xLabelOrientation: 'Stefna merkja á x-ás',
+            visibleXSpan: 'Sýnilegt x-bil',
           },
           'waterfall-chart': {
             size: 'Stærð',
@@ -1732,6 +1733,8 @@ export const is: WebMessages = {
           },
           'candlestick-chart': {
             data: 'Kertin sem á að teikna, elsta fyrst, hvert með merki og opnunar-, hæsta, lægsta og lokaverð; kerti sem vantar verð skilur eftir bil. Valfrjáls velta teiknar súlu í veltusvæðinu undir kertunum.',
+            visibleXSpan:
+              'Fjöldi kerta sem sjást í einu; lengri gögn opnast á nýjustu kertunum og má færa með snertifleti, Shift + skruni, drætti eða örvalyklum, og verðásinn og veltuásinn laga sig að sýnilegum kertum. Klemmubending á snertifleti eða Ctrl + hjól víkkar eða þrengir gluggann.',
             hollow:
               'Teiknar hækkandi kerti sem útlínur og lækkandi kerti fyllt, svo stefnan sjáist án litar.',
             risingColor:
@@ -1759,6 +1762,8 @@ export const is: WebMessages = {
               'Kviknar þegar smellt er á kerti eða það valið með Enter eða bilslá.',
             activeCandleChange:
               'Kviknar þegar auðkennda kertið breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
+            visibleRangeChange:
+              'Sendir upphaf og enda sýnilega bilsins, talið í kertum, í hvert sinn sem gluggarit er fært til. Kemur líka af stað þegar glugginn er aðdreginn.',
           },
           'waterfall-chart': {
             data: 'Skrefin sem á að teikna, í röð, hvert með merki og hækkunina eða lækkunina sem það veldur í uppsafnaðri samtölu; samtöluskref stendur á grunnlínunni með uppsafnaðri samtölu fram að því, eða endurstillir hana á eigið gildi, svo sem upphafsstöðu. Breyting sem vantar gildi skilur eftir bil.',

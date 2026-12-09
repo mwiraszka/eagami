@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
 } from '@angular/core';
@@ -57,6 +58,17 @@ export interface CandlestickChartCandleEvent {
 }
 
 /**
+ * The stretch a windowed candlestick chart currently shows, measured in candles:
+ * the candle at index `i` spans `i` to `i + 1`, so `{ start: 10, end: 40 }` shows
+ * the 11th candle through the 40th. Either end falls part way across a candle
+ * while the window pans.
+ */
+export interface CandlestickChartVisibleRange {
+  start: number;
+  end: number;
+}
+
+/**
  * Entrance animation, replayed whenever the data changes. `grow` draws every
  * candle out of its opening price together, `cascade` does so one candle after
  * another, and `fade` fades the candles in.
@@ -68,6 +80,21 @@ interface Prices {
   high: number;
   low: number;
   close: number;
+}
+
+interface PriceRange {
+  lo: number;
+  hi: number;
+}
+
+interface CandleDomain {
+  /** Number of candles, the full width of the scale. */
+  count: number;
+  /** Positions at the plot's left and right edges, in candles. */
+  start: number;
+  end: number;
+  /** Width of the visible window, set only when the candles outgrow it. */
+  span: number | null;
 }
 
 interface PlotCandle {
@@ -100,15 +127,82 @@ const MIN_OUTLINED_PX = 3;
 /** Share of the plot's height, below the gap between them, given to the volume pane. */
 const VOLUME_SHARE = 0.25;
 
+/** Fewest candles a window narrows to. */
+const MIN_SPAN = 2;
+
+/** Pointer travel in px before a press becomes a pan rather than a tap. */
+const DRAG_THRESHOLD = 4;
+
+/** Height in px of one line of a wheel event measured in lines. */
+const WHEEL_LINE_PX = 16;
+
+// How strongly a pinch or Ctrl + wheel scales a window, per pixel of wheel delta
+const ZOOM_RATE = 0.01;
+
+// Lowest low and highest high of the candles `shown` keeps, or `null` when it keeps none
+function priceRange(
+  prices: (Prices | null)[],
+  shown: (index: number) => boolean,
+): PriceRange | null {
+  let lo = Infinity;
+  let hi = -Infinity;
+  prices.forEach((candle, index) => {
+    if (candle && shown(index)) {
+      lo = Math.min(lo, candle.low);
+      hi = Math.max(hi, candle.high);
+    }
+  });
+  return isFinite(lo) ? { lo, hi } : null;
+}
+
+// The price axis, rounded out to whole steps, or on a window fitted to the candles in
+// view with a floor that glides as it pans and a top rounded up to the next tick
+function priceScale(
+  lo: number,
+  hi: number,
+  height: number,
+  axisPx: number,
+  windowed: boolean,
+): { min: number; max: number; ticks: number[] } {
+  const maxTicks = Math.max(2, Math.floor(height / (axisPx * 3)));
+  if (windowed && isFinite(lo) && isFinite(hi)) {
+    const spread = hi - lo || Math.abs(hi) || 1;
+    const pad = (axisPx * spread) / Math.max(1, height - 2 * axisPx);
+    const min = lo >= 0 ? Math.max(0, lo - pad) : lo - pad;
+    const { ticks } = niceScale(min, hi + pad, maxTicks);
+    const max = ticks[ticks.length - 1];
+    return { min, max, ticks: ticks.filter(t => t >= min && t <= max) };
+  }
+  const scale = niceScale(lo, hi, maxTicks);
+  const step = scale.ticks[1] - scale.ticks[0];
+  const ticks = [...scale.ticks];
+  let { min, max } = scale;
+  // A price on or just inside a bound extends the axis one step past it, so the
+  // highest high and lowest low never touch the plot's edges
+  const px = (value: number) => (value / (max - min || 1)) * height;
+  if (isFinite(lo) && px(lo - min) < axisPx) {
+    min = Number((min - step).toPrecision(12));
+    ticks.unshift(min);
+  }
+  if (isFinite(hi) && px(max - hi) < axisPx) {
+    max = Number((max + step).toPrecision(12));
+    ticks.push(max);
+  }
+  return { min, max, ticks: ticks.filter(t => t >= min && t <= max) };
+}
+
+let nextId = 0;
+
 /**
  * Shows how a price moved over a run of periods, one candle per period: a wick
  * from its low to its high, and a body from its open to its close. Rising
  * candles take the positive tone and falling ones the negative, and rising ones
  * are drawn hollow by default so the direction never rests on color alone.
  * Periods that carry a volume add a pane of volume bars beneath the candles,
- * with an axis of its own. Hovering or arrowing through the chart reveals each
- * period's prices in a tooltip, and a visually hidden table carries the full
- * data for screen readers.
+ * with an axis of its own. A `visibleXSpan` window makes a long run of candles
+ * pannable. Hovering or arrowing through the chart reveals each period's prices
+ * in a tooltip, and a visually hidden table carries the full data for screen
+ * readers.
  */
 @Component({
   selector: 'ea-candlestick-chart',
@@ -126,6 +220,13 @@ export class CandlestickChartComponent {
    * gap, and a high or low that the open or close passes is widened to take it in.
    */
   readonly data = input<CandlestickChartCandle[]>([]);
+  /**
+   * Number of candles shown at once. When there are more, the chart opens on the
+   * latest ones and pans by trackpad, Shift + wheel, drag, or the arrow keys, and a
+   * trackpad pinch or Ctrl + wheel widens or narrows the window, fitting the price
+   * and volume axes to the candles in view. `null` shows every candle.
+   */
+  readonly visibleXSpan = input<number | null>(null);
   /**
    * Draws rising candles as outlines and falling ones solid, so the direction
    * reads without color. A candle that closes at its open counts as rising.
@@ -171,10 +272,27 @@ export class CandlestickChartComponent {
   readonly candleClick = output<CandlestickChartCandleEvent>();
   /** Fires when the highlighted candle changes by pointer or keyboard, with `null` once cleared. */
   readonly activeCandleChange = output<CandlestickChartCandleEvent | null>();
+  /** Fires with the newly visible range of candles whenever a windowed chart pans or zooms. */
+  readonly visibleRangeChange = output<CandlestickChartVisibleRange>();
 
   private readonly viewport = injectChartViewport(this.size);
   private readonly format = injectChartFormatter(this.formatValue);
   protected readonly active = signal<number | null>(null);
+  protected readonly clipId = `ea-candlestick-chart-clip-${nextId++}`;
+
+  // The right edge of a panned window; `null` pins it to the latest candle, and new data re-pins it
+  private readonly panEnd = linkedSignal<number | null>(() => {
+    this.data();
+    this.visibleXSpan();
+    return null;
+  });
+  // Width of a windowed view, which a pinch widens or narrows from `visibleXSpan`
+  private readonly zoomSpan = linkedSignal<number | null>(() => this.visibleXSpan());
+  private gestureSpan: number | null = null;
+  protected readonly panning = signal(false);
+  private drag: { pointerId: number; x: number; end: number; moved: boolean } | null =
+    null;
+  private suppressClick = false;
 
   private readonly formatVolumeValue = computed(() => {
     const custom = this.formatVolume();
@@ -224,6 +342,17 @@ export class CandlestickChartComponent {
     plottableReferenceLines(this.referenceLines()),
   );
 
+  // The candles in view, where the candle at index `i` spans `i` to `i + 1`
+  private readonly domain = computed<CandleDomain>(() => {
+    const count = Math.max(1, this.data().length);
+    const span = this.zoomSpan();
+    if (span == null || !(span > 0) || count <= span) {
+      return { count, start: 0, end: count, span: null };
+    }
+    const end = clamp(this.panEnd() ?? count, span, count);
+    return { count, start: end - span, end, span };
+  });
+
   // A fresh object whenever the data or animation changes re-creates the plot,
   // which is what replays its entrance animation
   protected readonly renderPass = computed(() => {
@@ -238,11 +367,15 @@ export class CandlestickChartComponent {
   protected readonly hostClasses = computed(() => ({
     [`ea-candlestick-chart--${this.size()}`]: true,
     [`ea-candlestick-chart--animate-${this.animation()}`]: true,
+    'ea-candlestick-chart--pannable': this.domain().span != null,
+    'ea-candlestick-chart--panning': this.panning(),
   }));
 
   protected readonly layout = computed(() => {
     const prices = this.prices();
-    const count = Math.max(1, prices.length);
+    const domain = this.domain();
+    const { count } = domain;
+    const windowed = domain.span != null;
     const width = this.viewport.width();
     const height = this.height();
     const fontPx = this.viewport.fontSize();
@@ -252,42 +385,57 @@ export class CandlestickChartComponent {
     const hollow = this.hollow();
     const volumes = this.volumes();
     const showsVolume = this.showVolume() && this.hasVolume();
-    const topVolume = Math.max(0, ...volumes.map(v => v ?? 0));
 
-    let lo = Infinity;
-    let hi = -Infinity;
-    for (const candle of prices) {
-      if (candle) {
-        lo = Math.min(lo, candle.low);
-        hi = Math.max(hi, candle.high);
-      }
-    }
+    // Every candle with any part in view
+    const first = Math.floor(domain.start);
+    const last = Math.ceil(domain.end) - 1;
+    const inView = (index: number) => index >= first && index <= last;
+
+    // The axes fit the candles in view, and a window with none in view keeps the
+    // scale of every candle
     const references = this.references();
-    for (const { value } of references) {
-      lo = Math.min(lo, value);
-      hi = Math.max(hi, value);
-    }
+    const withReferences = (range: PriceRange | null): PriceRange => ({
+      lo: Math.min(range?.lo ?? Infinity, ...references.map(line => line.value)),
+      hi: Math.max(range?.hi ?? -Infinity, ...references.map(line => line.value)),
+    });
+    const wholePrices = priceRange(prices, () => true);
+    const whole = withReferences(wholePrices);
+    const { lo, hi } = windowed
+      ? withReferences(priceRange(prices, inView) ?? wholePrices)
+      : whole;
+    const peakVolume = (shown: (index: number) => boolean) =>
+      volumes.reduce<number | null>(
+        (peak, volume, index) =>
+          volume === null || !shown(index) ? peak : Math.max(peak ?? 0, volume),
+        null,
+      );
+    const wholeVolume = peakVolume(() => true) ?? 0;
+    const topVolume = (windowed ? peakVolume(inView) : null) ?? wholeVolume;
 
     const labelTexts = Array.from(
       { length: count },
       (_, i) => this.data()[i]?.label ?? '',
     );
+    const tickWidths = (texts: string[]) => texts.map(t => estimateTextWidth(t, axisPx));
+    // A window sizes its gutter for the whole range's ticks too, so the plot holds
+    // still as it pans
     const widestTick = Math.max(
       0,
-      ...niceScale(lo, hi)
-        .ticks.map(format)
-        .map(t => estimateTextWidth(t, axisPx)),
+      ...tickWidths(niceScale(whole.lo, whole.hi).ticks.map(format)),
+      ...(windowed ? tickWidths(niceScale(lo, hi).ticks.map(format)) : []),
       ...(showsVolume
-        ? niceScale(0, topVolume)
-            .ticks.map(formatVolume)
-            .map(t => estimateTextWidth(t, axisPx))
+        ? tickWidths(niceScale(0, wholeVolume).ticks.map(formatVolume))
+        : []),
+      ...(showsVolume && windowed
+        ? tickWidths(niceScale(0, topVolume).ticks.map(formatVolume))
         : []),
     );
     const left = widestTick + axisPx;
     const right = axisPx / 2;
     const top = axisPx;
     const plotWidth = Math.max(1, width - left - right);
-    const band = plotWidth / count;
+    const band = plotWidth / (domain.end - domain.start);
+    const at = (index: number) => left + (index + 0.5 - domain.start) * band;
     const orientation = this.xLabelOrientation();
     // Auto turns the labels only once level ones would no longer fit their bands
     const angle =
@@ -330,33 +478,22 @@ export class CandlestickChartComponent {
           }))
       : [];
 
-    const scale = niceScale(lo, hi, Math.max(2, Math.floor(priceHeight / (axisPx * 3))));
-    const step = scale.ticks[1] - scale.ticks[0];
-    const ticks = [...scale.ticks];
-    let { min, max } = scale;
-    // A price on or just inside a bound extends the axis one step past it, so the
-    // highest high and lowest low never touch the plot's edges
-    const px = (value: number) => (value / (max - min || 1)) * priceHeight;
-    if (isFinite(lo) && px(lo - min) < axisPx) {
-      min = Number((min - step).toPrecision(12));
-      ticks.unshift(min);
-    }
-    if (isFinite(hi) && px(max - hi) < axisPx) {
-      max = Number((max + step).toPrecision(12));
-      ticks.push(max);
-    }
+    const { min, max, ticks } = priceScale(lo, hi, priceHeight, axisPx, windowed);
     const valuePos = (value: number) =>
       top + (1 - (clamp(value, min, max) - min) / (max - min || 1)) * priceHeight;
 
     const bodyWidth = Math.max(1, Math.min(band * MAX_BODY_RATIO, fontPx * 1.25));
     const duration = this.animationDuration();
-    const cascadeStep = count > 1 ? (duration * 0.5) / (count - 1) : 0;
+    // The cascade runs across the candles in view, from the first of them
+    const inViewCount = last - first + 1;
+    const cascadeStep = inViewCount > 1 ? (duration * 0.5) / (inViewCount - 1) : 0;
+    const delay = (index: number) => Math.max(0, index - first) * cascadeStep;
     const candles: PlotCandle[] = [];
     prices.forEach((candle, index) => {
       if (!candle) {
         return;
       }
-      const center = left + (index + 0.5) * band;
+      const center = at(index);
       const rising = candle.close >= candle.open;
       const openY = valuePos(candle.open);
       const closeY = valuePos(candle.close);
@@ -386,7 +523,7 @@ export class CandlestickChartComponent {
           height: Math.max(0, bodyHeight - 2 * inset),
         },
         origin: openY,
-        delay: index * cascadeStep,
+        delay: delay(index),
       });
     });
 
@@ -401,11 +538,11 @@ export class CandlestickChartComponent {
         volumeBars.push({
           index,
           tone: !candle ? 'neutral' : candle.close >= candle.open ? 'rising' : 'falling',
-          x: left + (index + 0.5) * band - bodyWidth / 2,
+          x: at(index) - bodyWidth / 2,
           y,
           width: bodyWidth,
           height: axisY - y,
-          delay: index * cascadeStep,
+          delay: delay(index),
         });
       });
     }
@@ -426,8 +563,21 @@ export class CandlestickChartComponent {
     const widestRoom = Math.max(0, ...labelTexts.map(t => labelRoom(t, angle, axisPx)));
     const labelStep = Math.max(1, Math.ceil(widestRoom / band));
     const periods = labelTexts
-      .map((text, index) => ({ text, index, pos: left + (index + 0.5) * band }))
-      .filter(period => period.index % labelStep === 0);
+      .map((text, index) => ({ text, index, pos: at(index) }))
+      .filter(
+        period =>
+          period.index % labelStep === 0 &&
+          period.index + 0.5 >= domain.start &&
+          period.index + 0.5 <= domain.end,
+      )
+      .map(period => {
+        // A level label at a window's edge is nudged inward rather than cut off
+        const half = estimateTextWidth(period.text, axisPx) / 2;
+        return {
+          ...period,
+          textX: windowed && !angle ? clamp(period.pos, half, width - half) : period.pos,
+        };
+      });
 
     return {
       width,
@@ -439,9 +589,8 @@ export class CandlestickChartComponent {
       band,
       axisPx,
       axisY,
-      ticks: ticks
-        .filter(value => value >= min && value <= max)
-        .map(value => ({ value, text: format(value), pos: valuePos(value) })),
+      windowed,
+      ticks: ticks.map(value => ({ value, text: format(value), pos: valuePos(value) })),
       showsVolume,
       priceBottom: top + priceHeight,
       volumeTicks,
@@ -449,6 +598,7 @@ export class CandlestickChartComponent {
       periods,
       candles,
       referenceLines,
+      at,
       valuePos,
       tickEndY: axisY + tickLength(axisPx),
       labelAngle: angle,
@@ -461,8 +611,7 @@ export class CandlestickChartComponent {
     if (index === null) {
       return null;
     }
-    const layout = this.layout();
-    return layout.left + (index + 0.5) * layout.band;
+    return this.layout().at(index);
   });
 
   protected readonly tooltip = computed(() => {
@@ -476,7 +625,7 @@ export class CandlestickChartComponent {
     const format = this.format();
     const volume = this.volumes()[index];
     return {
-      x: layout.left + (index + 0.5) * layout.band,
+      x: layout.at(index),
       y: layout.valuePos(candle.high),
       title: this.data()[index]?.label ?? '',
       rows: [
@@ -532,21 +681,130 @@ export class CandlestickChartComponent {
     return volume === null ? '–' : this.formatVolumeValue()(volume);
   }
 
-  protected onPointerMove(event: PointerEvent): void {
-    const target = event.currentTarget as SVGSVGElement;
-    const rect = target.getBoundingClientRect();
-    const layout = this.layout();
-    const index = Math.floor((event.clientX - rect.left - layout.left) / layout.band);
-    this.setActive(
-      index >= 0 && index < this.prices().length && this.prices()[index] ? index : null,
-    );
+  protected onPointerDown(event: PointerEvent): void {
+    this.suppressClick = false;
+    const domain = this.domain();
+    if (domain.span != null && event.button === 0) {
+      this.drag = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        end: domain.end,
+        moved: false,
+      };
+    }
+    this.onPointerMove(event);
   }
 
-  protected onPointerLeave(): void {
+  protected onPointerMove(event: PointerEvent): void {
+    // A press released outside the chart never reported its pointerup
+    if (this.drag && event.buttons === 0) {
+      this.endDrag();
+    }
+    const drag = this.drag;
+    if (drag && drag.pointerId === event.pointerId) {
+      const dx = event.clientX - drag.x;
+      if (drag.moved || Math.abs(dx) >= DRAG_THRESHOLD) {
+        if (!drag.moved) {
+          drag.moved = true;
+          this.panning.set(true);
+          this.setActive(null);
+          (event.currentTarget as Element).setPointerCapture?.(event.pointerId);
+        }
+        this.panTo(drag.end - dx * this.unitsPerPx());
+        return;
+      }
+    }
+    const target = event.currentTarget as SVGSVGElement;
+    this.setActive(this.indexAt(event.clientX - target.getBoundingClientRect().left));
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    if (this.drag?.pointerId === event.pointerId) {
+      this.suppressClick = this.drag.moved;
+      this.endDrag();
+    }
+  }
+
+  // The browser took the press over, most often to scroll the page
+  protected onPointerCancel(event: PointerEvent): void {
+    if (this.drag?.pointerId === event.pointerId) {
+      this.endDrag();
+    }
     this.setActive(null);
   }
 
+  protected onPointerLeave(): void {
+    if (!this.drag?.moved) {
+      this.setActive(null);
+    }
+  }
+
+  // Trackpads report horizontal swipes as deltaX; a mouse wheel pans only with Shift
+  protected onWheel(event: WheelEvent): void {
+    // Chromium and Firefox report a trackpad pinch as a wheel with Ctrl held
+    if (event.ctrlKey && event.deltaY && this.visibleXSpan() != null) {
+      event.preventDefault();
+      const { start, end } = this.domain();
+      this.zoomTo((end - start) * Math.exp(event.deltaY * ZOOM_RATE), {
+        clientX: event.clientX,
+        currentTarget: event.currentTarget,
+      });
+      return;
+    }
+    const domain = this.domain();
+    if (domain.span == null) {
+      return;
+    }
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    const delta = horizontal ? event.deltaX : event.shiftKey ? event.deltaY : 0;
+    if (!delta) {
+      return;
+    }
+    event.preventDefault();
+    const unit =
+      event.deltaMode === WheelEvent.DOM_DELTA_LINE
+        ? WHEEL_LINE_PX
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+          ? this.layout().plotWidth
+          : 1;
+    this.setActive(null);
+    this.panTo(domain.end + delta * unit * this.unitsPerPx());
+  }
+
+  // Safari reports a trackpad pinch as gesture events, scaled from where the pinch began
+  protected onGestureStart(event: Event): void {
+    if (this.visibleXSpan() == null) {
+      return;
+    }
+    event.preventDefault();
+    const { start, end } = this.domain();
+    this.gestureSpan = end - start;
+  }
+
+  protected onGestureChange(event: Event): void {
+    if (this.gestureSpan == null || !('scale' in event) || !('clientX' in event)) {
+      return;
+    }
+    const { scale, clientX } = event;
+    if (typeof scale !== 'number' || typeof clientX !== 'number' || !(scale > 0)) {
+      return;
+    }
+    event.preventDefault();
+    this.zoomTo(this.gestureSpan / scale, {
+      clientX,
+      currentTarget: event.currentTarget,
+    });
+  }
+
+  protected onGestureEnd(): void {
+    this.gestureSpan = null;
+  }
+
   protected onClick(): void {
+    if (this.suppressClick) {
+      this.suppressClick = false;
+      return;
+    }
     const event = this.eventFor(this.active());
     if (event) {
       this.candleClick.emit(event);
@@ -555,7 +813,7 @@ export class CandlestickChartComponent {
 
   protected onFocus(): void {
     if (this.active() === null) {
-      this.setActive(this.firstFrom(0, 1));
+      this.highlight(this.firstShown());
     }
   }
 
@@ -565,10 +823,10 @@ export class CandlestickChartComponent {
 
   protected onKeydown(event: KeyboardEvent): void {
     const active = this.active();
-    // The first arrow press lands on the first candle rather than stepping past it
+    // The first arrow press lands on the first candle in view rather than stepping past it
     if (active === null && event.key.startsWith('Arrow')) {
       event.preventDefault();
-      this.setActive(this.firstFrom(0, 1));
+      this.highlight(this.firstShown());
       return;
     }
     if (active === null && event.key !== 'Home' && event.key !== 'End') {
@@ -600,7 +858,91 @@ export class CandlestickChartComponent {
         return;
     }
     event.preventDefault();
-    this.setActive(next);
+    this.highlight(next);
+  }
+
+  // Rescales the window to `span` candles, keeping the spot under the pointer in place
+  private zoomTo(
+    span: number,
+    { clientX, currentTarget }: { clientX: number; currentTarget: EventTarget | null },
+  ): void {
+    const domain = this.domain();
+    if (domain.count < MIN_SPAN || !(currentTarget instanceof Element)) {
+      return;
+    }
+    const next = clamp(span, MIN_SPAN, domain.count);
+    const { left, plotWidth } = this.layout();
+    const offset = clientX - currentTarget.getBoundingClientRect().left - left;
+    const ratio = clamp(offset / plotWidth, 0, 1);
+    const anchor = domain.start + ratio * (domain.end - domain.start);
+    const end = clamp(anchor + (1 - ratio) * next, next, domain.count);
+    this.setActive(null);
+    this.zoomSpan.set(next);
+    this.panEnd.set(end);
+    this.visibleRangeChange.emit({ start: end - next, end });
+  }
+
+  private unitsPerPx(): number {
+    return (this.domain().span ?? 0) / Math.max(1, this.layout().plotWidth);
+  }
+
+  private panTo(end: number): void {
+    const domain = this.domain();
+    if (domain.span == null) {
+      return;
+    }
+    const next = clamp(end, domain.span, domain.count);
+    if (next === domain.end) {
+      return;
+    }
+    this.panEnd.set(next);
+    this.visibleRangeChange.emit({ start: next - domain.span, end: next });
+  }
+
+  private endDrag(): void {
+    this.drag = null;
+    this.panning.set(false);
+  }
+
+  // Pans a window just far enough to bring the whole candle at `index` into view
+  private reveal(index: number): void {
+    const domain = this.domain();
+    if (domain.span == null) {
+      return;
+    }
+    if (index < domain.start) {
+      this.panTo(index + domain.span);
+    } else if (index + 1 > domain.end) {
+      this.panTo(index + 1);
+    }
+  }
+
+  private highlight(index: number | null): void {
+    if (index !== null) {
+      this.reveal(index);
+    }
+    this.setActive(index);
+  }
+
+  // Candle under a pointer at `px`, among those centered in view, or `null` off the
+  // plot or over a gap
+  private indexAt(px: number): number | null {
+    const { left, plotWidth, band } = this.layout();
+    const domain = this.domain();
+    if (px < left || px > left + plotWidth) {
+      return null;
+    }
+    const index = clamp(
+      Math.floor(domain.start + (px - left) / band),
+      Math.ceil(domain.start - 0.5),
+      Math.floor(domain.end - 0.5),
+    );
+    return this.prices()[index] ? index : null;
+  }
+
+  // First candle with all four prices from the left edge of the view onward
+  private firstShown(): number | null {
+    return this.firstFrom(Math.max(0, Math.ceil(this.domain().start - 0.5)), 1);
   }
 
   // First candle from `index` in `step` direction with all four prices

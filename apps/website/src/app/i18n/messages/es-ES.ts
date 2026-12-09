@@ -1332,6 +1332,7 @@ export const esES: WebMessages = {
             showVolume: 'Mostrar volumen',
             showGrid: 'Mostrar cuadrícula',
             xLabelOrientation: 'Orientación de las etiquetas del eje x',
+            visibleXSpan: 'Rango x visible',
           },
           'waterfall-chart': {
             size: 'Tamaño',
@@ -1739,6 +1740,8 @@ export const esES: WebMessages = {
           },
           'candlestick-chart': {
             data: 'Las velas que se dibujan, de la más antigua a la más reciente, cada una con una etiqueta y sus precios de apertura, máximo, mínimo y cierre; una vela a la que le falta un precio deja un hueco. Un volumen opcional dibuja una barra en el panel de volumen bajo las velas.',
+            visibleXSpan:
+              'Número de velas visibles a la vez; con más datos, el gráfico se abre en las velas más recientes y se desplaza con el trackpad, Mayús + rueda, arrastrando o con las flechas, ajustando los ejes de precio y de volumen a las velas visibles. Pellizcar el trackpad o Ctrl + rueda amplía o reduce la ventana.',
             hollow:
               'Dibuja las velas alcistas como contornos y las bajistas rellenas, para que la dirección se lea sin depender del color.',
             risingColor:
@@ -1767,6 +1770,8 @@ export const esES: WebMessages = {
               'Se emite cuando se hace clic en una vela o se elige con Intro o Espacio.',
             activeCandleChange:
               'Se emite cuando la vela resaltada cambia mediante el puntero o el teclado, con null al borrarse.',
+            visibleRangeChange:
+              'Se emite con el inicio y el fin del rango visible, contados en velas, cada vez que se desplaza un gráfico con ventana. También se emite al hacer zoom en la ventana.',
           },
           'waterfall-chart': {
             data: 'Los pasos que se dibujan, en orden, cada uno con una etiqueta y la subida o bajada que produce en el total acumulado; un paso de total se apoya en la línea base con el total acumulado hasta ese punto, o lo restablece a su propio valor, como un saldo inicial. Una variación sin valor deja un hueco.',

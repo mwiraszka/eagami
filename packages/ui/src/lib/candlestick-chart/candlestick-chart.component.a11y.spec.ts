@@ -14,7 +14,8 @@ import {
   template: `<ea-candlestick-chart
     [data]="data"
     [hollow]="hollow"
-    [referenceLines]="referenceLines" />`,
+    [referenceLines]="referenceLines"
+    [visibleXSpan]="visibleXSpan" />`,
 })
 class HostComponent {
   data: CandlestickChartCandle[] = [
@@ -24,6 +25,7 @@ class HostComponent {
   ];
   hollow = true;
   referenceLines: ChartReferenceLine[] = [];
+  visibleXSpan: number | null = null;
 }
 
 describe('CandlestickChartComponent a11y', () => {
@@ -88,5 +90,20 @@ describe('CandlestickChartComponent a11y', () => {
     const results = await axe(el);
 
     expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations on a panned window', async () => {
+    const { fixture, el } = await render(host => {
+      host.visibleXSpan = 2;
+    });
+    el.querySelector('.ea-candlestick-chart__plot')!.dispatchEvent(
+      new FocusEvent('focus'),
+    );
+    fixture.detectChanges();
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+    expect(el.querySelectorAll('.ea-candlestick-chart__table tbody tr')).toHaveLength(3);
   });
 });

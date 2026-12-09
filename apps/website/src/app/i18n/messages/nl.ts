@@ -1317,6 +1317,7 @@ export const nl: WebMessages = {
             showVolume: 'Volume tonen',
             showGrid: 'Raster tonen',
             xLabelOrientation: 'Richting van x-aslabels',
+            visibleXSpan: 'Zichtbare x-breedte',
           },
           'waterfall-chart': {
             size: 'Grootte',
@@ -1721,6 +1722,8 @@ export const nl: WebMessages = {
           },
           'candlestick-chart': {
             data: 'De te tekenen kaarsen, oudste eerst, elk met een label en de open-, hoog-, laag- en slotkoers; een kaars waarvan een koers ontbreekt laat een gat. Een optioneel volume tekent een staaf in het volumepaneel onder de kaarsen.',
+            visibleXSpan:
+              'Aantal kaarsen dat tegelijk zichtbaar is; langere gegevens openen op de nieuwste kaarsen en schuiven met trackpad, Shift + scrollwiel, slepen of de pijltoetsen, waarbij de koersas en de volumeas zich aan de zichtbare kaarsen aanpassen. Knijpen op het trackpad of Ctrl + scrollwiel verbreedt of versmalt het venster.',
             hollow:
               'Tekent stijgende kaarsen als omtrek en dalende gevuld, zodat de richting ook zonder kleur te lezen is.',
             risingColor:
@@ -1747,6 +1750,8 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer op een kaars wordt geklikt, of wanneer deze met Enter of spatiebalk wordt gekozen.',
             activeCandleChange:
               'Wordt geactiveerd wanneer de gemarkeerde kaars verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
+            visibleRangeChange:
+              'Wordt uitgezonden met het begin en einde van het zichtbare bereik, geteld in kaarsen, wanneer een grafiek met venster verschuift. Wordt ook geactiveerd wanneer het venster wordt gezoomd.',
           },
           'waterfall-chart': {
             data: 'De te tekenen stappen, op volgorde, elk met een label en de stijging of daling die ze in het lopend totaal brengen; een totaalstap staat op de basislijn met het lopend totaal tot dan toe, of zet het terug op zijn eigen waarde, zoals een beginsaldo. Een wijziging zonder waarde laat een gat.',
