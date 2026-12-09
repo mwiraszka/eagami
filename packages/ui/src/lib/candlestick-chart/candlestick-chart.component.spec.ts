@@ -667,7 +667,7 @@ describe('CandlestickChartComponent', () => {
 
       press('Home');
 
-      expect(Math.max(...axisValues(false))).toBeLessThan(150);
+      expect(Math.max(...axisValues(false))).toBeLessThan(LONG[11].high);
       expect(Math.max(...axisValues(true))).toBeLessThan(10);
     });
 
