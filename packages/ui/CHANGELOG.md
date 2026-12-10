@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.105.0] - 2026-12-10
+
+### Changed
+
+- **Breaking:** Remove the register and unregister methods from the tabs, stepper and accordion, which now find their own children.
+- **Breaking:** Stop picking up a tab, step or accordion item that another component renders in its own template.
+
+### Fixed
+
+- Keep a tab, step or accordion item that appears after the first render in its place in the template.
+
 ## [5.104.0] - 2026-12-09
 
 ### Added
@@ -2328,6 +2339,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.105.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.104.0...ui-v5.105.0
 [5.104.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.103.0...ui-v5.104.0
 [5.103.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.102.0...ui-v5.103.0
 [5.102.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.101.0...ui-v5.102.0
