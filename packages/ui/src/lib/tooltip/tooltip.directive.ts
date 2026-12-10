@@ -1,8 +1,8 @@
 import {
+  DestroyRef,
   Directive,
   ElementRef,
   type EmbeddedViewRef,
-  type OnDestroy,
   Renderer2,
   RendererStyleFlags2,
   TemplateRef,
@@ -61,7 +61,7 @@ function clampToViewport(
 @Directive({
   selector: '[eaTooltip]',
 })
-export class TooltipDirective implements OnDestroy {
+export class TooltipDirective {
   private readonly el = inject(ElementRef);
   private readonly renderer = inject(Renderer2);
   private readonly viewContainer = inject(ViewContainerRef);
@@ -223,6 +223,15 @@ export class TooltipDirective implements OnDestroy {
     this.syncPointerListeners(this.hoverMql?.matches ?? true);
     this.hoverMql?.addEventListener('change', this.hoverChangeHandler);
 
+    inject(DestroyRef).onDestroy(() => {
+      native.removeEventListener('mouseenter', this.showHandler);
+      native.removeEventListener('mouseleave', this.pointerLeaveHandler);
+      native.removeEventListener('focusin', this.focusHandler);
+      native.removeEventListener('focusout', this.focusoutHandler);
+      this.hoverMql?.removeEventListener('change', this.hoverChangeHandler);
+      this.hide();
+    });
+
     // After render, so the bubble measures a trigger whose own bindings have landed
     // Handing control back (to null) closes a bubble the input opened, since no
     // hover or focus is holding it
@@ -258,16 +267,6 @@ export class TooltipDirective implements OnDestroy {
 
   private controlled(): boolean {
     return this.tooltipOpen() !== null;
-  }
-
-  ngOnDestroy(): void {
-    const native = this.el.nativeElement;
-    native.removeEventListener('mouseenter', this.showHandler);
-    native.removeEventListener('mouseleave', this.pointerLeaveHandler);
-    native.removeEventListener('focusin', this.focusHandler);
-    native.removeEventListener('focusout', this.focusoutHandler);
-    this.hoverMql?.removeEventListener('change', this.hoverChangeHandler);
-    this.hide();
   }
 
   private syncPointerListeners(canHover: boolean): void {
@@ -462,8 +461,8 @@ export class TooltipDirective implements OnDestroy {
   }
 
   private attachRepositionListeners(): void {
-    /* Guard against server-side rendering: ngOnDestroy can fire during SSR
-       teardown and reach here even though the tooltip never actually shows. */
+    /* Guard against server-side rendering: teardown can fire during SSR and
+       reach here even though the tooltip never actually shows. */
     if (typeof window === 'undefined') {
       return;
     }

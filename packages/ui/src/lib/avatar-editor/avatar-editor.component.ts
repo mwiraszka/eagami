@@ -4,7 +4,6 @@ import {
   DestroyRef,
   type ElementRef,
   Injector,
-  type OnDestroy,
   ViewEncapsulation,
   afterNextRender,
   computed,
@@ -78,7 +77,7 @@ const WHEEL_PAGE_PIXELS = 800;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class AvatarEditorComponent implements OnDestroy {
+export class AvatarEditorComponent {
   readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl');
   readonly canvasEl = viewChild<ElementRef<HTMLCanvasElement>>('canvasEl');
   readonly fileInputEl = viewChild<ElementRef<HTMLInputElement>>('fileInputEl');
@@ -218,17 +217,17 @@ export class AvatarEditorComponent implements OnDestroy {
         this.draw();
       }
     });
-  }
 
-  ngOnDestroy(): void {
-    const canvas = this.canvasEl()?.nativeElement;
-    canvas?.removeEventListener('wheel', this.boundWheel);
-    // A drag in flight owns document-level listeners; destroying mid-drag
-    // (route change, dialog close) would otherwise leave them bound forever
-    document.removeEventListener('mousemove', this.onMouseMoveBound);
-    document.removeEventListener('mouseup', this.onMouseUpBound);
-    document.removeEventListener('touchmove', this.onTouchMoveBound);
-    document.removeEventListener('touchend', this.onTouchEndBound);
+    this.destroyRef.onDestroy(() => {
+      const canvas = this.canvasEl()?.nativeElement;
+      canvas?.removeEventListener('wheel', this.boundWheel);
+      // A drag in flight owns document-level listeners; destroying mid-drag
+      // (route change, dialog close) would otherwise leave them bound forever
+      document.removeEventListener('mousemove', this.onMouseMoveBound);
+      document.removeEventListener('mouseup', this.onMouseUpBound);
+      document.removeEventListener('touchmove', this.onTouchMoveBound);
+      document.removeEventListener('touchend', this.onTouchEndBound);
+    });
   }
 
   // Handled alongside dragover so browsers that settle the drop target on
