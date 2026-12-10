@@ -2751,11 +2751,7 @@ export const ptBR: WebMessages = {
               'Posiciona a barra de abas acima do painel (horizontal) ou em uma coluna ao lado dele (vertical).',
             changed:
               'Dispara com o valor da aba recém-ativada sempre que a aba ativa muda.',
-            registerTab:
-              'Registra uma aba filha para que apareça na barra de abas; chamado automaticamente por ea-tab.',
             selectTab: 'Ativa programaticamente a aba com o valor dado.',
-            unregisterTab:
-              'Remove uma aba filha previamente registrada; chamado automaticamente por ea-tab.',
           },
           tab: {
             disabled: 'Desativa esta aba, impedindo o usuário de selecioná-la.',

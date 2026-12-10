@@ -2791,11 +2791,7 @@ export const de: WebMessages = {
               'Platziert die Tableiste über dem Panel (horizontal) oder in einer Spalte daneben (vertical).',
             changed:
               'Wird mit dem Wert des neu aktiven Tabs ausgelöst, wann immer sich der aktive Tab ändert.',
-            registerTab:
-              'Registriert einen untergeordneten Tab, sodass er in der Tableiste erscheint; automatisch von ea-tab aufgerufen.',
             selectTab: 'Aktiviert programmatisch den Tab mit dem gegebenen Wert.',
-            unregisterTab:
-              'Entfernt einen zuvor registrierten untergeordneten Tab; automatisch von ea-tab aufgerufen.',
           },
           tab: {
             disabled:

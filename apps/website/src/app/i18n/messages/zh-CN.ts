@@ -2459,9 +2459,7 @@ export const zhCN: WebMessages = {
             orientation:
               '将标签栏放在面板上方（horizontal）或面板旁的一列中（vertical）。',
             changed: '每当活动标签页变化时，随新活动标签页的值一同触发。',
-            registerTab: '注册一个子标签页使其出现在标签栏中；由 ea-tab 自动调用。',
             selectTab: '以编程方式激活具有给定值的标签页。',
-            unregisterTab: '移除先前注册的子标签页；由 ea-tab 自动调用。',
           },
           tab: {
             disabled: '禁用此标签页，阻止用户选择它。',

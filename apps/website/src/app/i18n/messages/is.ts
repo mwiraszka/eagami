@@ -2729,11 +2729,7 @@ export const is: WebMessages = {
               'Setur flipastikuna fyrir ofan spjaldið (horizontal) eða í dálk við hlið þess (vertical).',
             changed:
               'Kviknar með gildi nýja virka flipans hvenær sem virki flipinn breytist.',
-            registerTab:
-              'Skráir undirflipa svo hann birtist í flipastikunni; kallað sjálfvirkt af ea-tab.',
             selectTab: 'Virkjar flipann með gefnu gildi forritunarlega.',
-            unregisterTab:
-              'Fjarlægir áður skráðan undirflipa; kallað sjálfvirkt af ea-tab.',
           },
           tab: {
             disabled:

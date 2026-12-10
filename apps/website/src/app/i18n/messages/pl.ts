@@ -2737,11 +2737,7 @@ export const pl: WebMessages = {
               'Umieszcza pasek kart nad panelem (horizontal) lub w kolumnie obok niego (vertical).',
             changed:
               'Emitowane z wartością nowo aktywnej karty przy każdej zmianie aktywnej karty.',
-            registerTab:
-              'Rejestruje kartę potomną, aby pojawiła się na pasku kart; wywoływane automatycznie przez ea-tab.',
             selectTab: 'Programowo aktywuje kartę o podanej wartości.',
-            unregisterTab:
-              'Usuwa wcześniej zarejestrowaną kartę potomną; wywoływane automatycznie przez ea-tab.',
           },
           tab: {
             disabled: 'Wyłącza tę kartę, uniemożliwiając użytkownikowi jej wybranie.',
