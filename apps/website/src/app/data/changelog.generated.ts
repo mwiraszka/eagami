@@ -14,6 +14,25 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.105.0',
+    date: '2026-12-10',
+    sections: [
+      {
+        heading: 'Changed',
+        entries: [
+          '**Breaking:** Remove the register and unregister methods from the tabs, stepper and accordion, which now find their own children.',
+          '**Breaking:** Stop picking up a tab, step or accordion item that another component renders in its own template.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Keep a tab, step or accordion item that appears after the first render in its place in the template.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.104.0',
     date: '2026-12-09',
     sections: [
