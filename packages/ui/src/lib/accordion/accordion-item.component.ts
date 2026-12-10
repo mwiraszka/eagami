@@ -2,8 +2,6 @@ import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  type OnDestroy,
-  type OnInit,
   type Type,
   computed,
   inject,
@@ -28,8 +26,8 @@ import { AccordionComponent } from './accordion.component';
   styleUrl: './accordion-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AccordionItemComponent implements OnInit, OnDestroy {
-  private readonly accordion = inject(AccordionComponent);
+export class AccordionItemComponent {
+  readonly accordion = inject(AccordionComponent);
 
   readonly value = input.required<string>();
   /**
@@ -49,14 +47,6 @@ export class AccordionItemComponent implements OnInit, OnDestroy {
     () => this.accordion.highlightExpanded() && this.isExpanded(),
   );
   readonly size = computed(() => this.accordion.size());
-
-  ngOnInit(): void {
-    this.accordion.registerItem(this);
-  }
-
-  ngOnDestroy(): void {
-    this.accordion.unregisterItem(this);
-  }
 
   toggle(): void {
     if (this.disabled()) {

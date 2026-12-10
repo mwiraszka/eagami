@@ -38,6 +38,41 @@ class TestHostComponent {
   ariaLabel = signal<string | undefined>(undefined);
 }
 
+@Component({
+  imports: [TabsComponent, TabComponent],
+  template: `
+    <ea-tabs [(activeTab)]="activeTab">
+      <ea-tab
+        value="one"
+        label="Tab One">
+        Content one
+      </ea-tab>
+      @if (showMiddle()) {
+        <ea-tab
+          value="middle"
+          label="Tab Middle">
+          Content middle
+        </ea-tab>
+      }
+      <ea-tab
+        value="last"
+        label="Tab Last">
+        <ea-tabs ariaLabel="Inner">
+          <ea-tab
+            value="inner"
+            label="Inner Tab">
+            Inner content
+          </ea-tab>
+        </ea-tabs>
+      </ea-tab>
+    </ea-tabs>
+  `,
+})
+class ChangingTabsHostComponent {
+  activeTab = signal('one');
+  showMiddle = signal(false);
+}
+
 describe('TabsComponent', () => {
   let fixture: ComponentFixture<TestHostComponent>;
 
@@ -287,5 +322,66 @@ describe('TabsComponent', () => {
     it('applies underline variant by default', () => {
       expect(getTabList().classList).toContain('ea-tabs__list--underline');
     });
+  });
+});
+
+describe('TabsComponent with changing tabs', () => {
+  let fixture: ComponentFixture<ChangingTabsHostComponent>;
+
+  function getOuterLabels(): (string | undefined)[] {
+    const outerList: HTMLElement =
+      fixture.nativeElement.querySelector('[role="tablist"]');
+    return Array.from(outerList.querySelectorAll('[role="tab"]')).map(tab =>
+      tab.textContent?.trim(),
+    );
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ChangingTabsHostComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ChangingTabsHostComponent);
+    fixture.detectChanges();
+  });
+
+  it('places a tab added later where it sits in the template', () => {
+    fixture.componentInstance.showMiddle.set(true);
+    fixture.detectChanges();
+
+    expect(getOuterLabels()).toEqual(['Tab One', 'Tab Middle', 'Tab Last']);
+  });
+
+  it('moves to a tab added later in template order with the arrow keys', () => {
+    fixture.componentInstance.showMiddle.set(true);
+    fixture.detectChanges();
+
+    fixture.nativeElement
+      .querySelector('[role="tablist"]')
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.activeTab()).toBe('middle');
+  });
+
+  it('drops a removed tab from the tab bar', () => {
+    fixture.componentInstance.showMiddle.set(true);
+    fixture.detectChanges();
+
+    fixture.componentInstance.showMiddle.set(false);
+    fixture.detectChanges();
+
+    expect(getOuterLabels()).toEqual(['Tab One', 'Tab Last']);
+  });
+
+  it("leaves a nested group's tabs out of the outer tab bar", () => {
+    fixture.componentInstance.activeTab.set('last');
+    fixture.detectChanges();
+
+    const tabLists = fixture.nativeElement.querySelectorAll('[role="tablist"]');
+
+    expect(tabLists.length).toBe(2);
+    expect(getOuterLabels()).toEqual(['Tab One', 'Tab Last']);
+    expect(tabLists[1].textContent?.trim()).toBe('Inner Tab');
   });
 });

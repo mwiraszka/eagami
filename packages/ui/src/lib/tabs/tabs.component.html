@@ -9,7 +9,7 @@
     [attr.aria-orientation]="orientation()"
     [attr.aria-label]="ariaLabel() || null"
     (keydown)="handleKeydown($event)">
-    @for (tab of registeredTabs(); track tab.value()) {
+    @for (tab of tabs(); track tab.value()) {
       <button
         class="ea-tabs__trigger"
         [class.ea-tabs__trigger--active]="tab.isActive()"

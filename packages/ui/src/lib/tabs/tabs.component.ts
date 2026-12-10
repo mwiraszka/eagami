@@ -2,15 +2,15 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChildren,
   input,
   model,
   output,
-  signal,
 } from '@angular/core';
 
 import { isRtl } from '../direction';
 import { type EaSize } from '../sizes';
-import type { TabComponent } from './tab.component';
+import { TabComponent } from './tab.component';
 
 /** Visual style of the tab bar. */
 export type TabsVariant = 'underline' | 'filled';
@@ -20,8 +20,8 @@ export type TabsSize = EaSize;
 export type TabsOrientation = 'horizontal' | 'vertical';
 
 /**
- * Tab bar paired with content panels. Child `ea-tab` components register
- * themselves automatically and the active panel is shown based on the
+ * Tab bar paired with content panels. Child `ea-tab` components appear in the
+ * tab bar in document order and the active panel is shown based on the
  * `activeTab` two-way binding. Supports keyboard navigation
  * (arrow keys, Home/End).
  */
@@ -32,7 +32,11 @@ export type TabsOrientation = 'horizontal' | 'vertical';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsComponent {
-  readonly registeredTabs = signal<TabComponent[]>([]);
+  // A tab inside a nested ea-tabs is matched too, but belongs to that group
+  private readonly contentTabs = contentChildren(TabComponent, { descendants: true });
+  protected readonly tabs = computed(() =>
+    this.contentTabs().filter(tab => tab.group === this),
+  );
 
   readonly variant = input<TabsVariant>('underline');
   readonly size = input<TabsSize>('md');
@@ -44,7 +48,7 @@ export class TabsComponent {
   readonly activeTab = model<string>('');
 
   readonly selectedTab = computed(() => {
-    const tabs = this.registeredTabs();
+    const tabs = this.tabs();
     const active = this.activeTab();
     if (tabs.some(t => t.value() === active)) {
       return active;
@@ -55,16 +59,6 @@ export class TabsComponent {
   /** Fires with the value of the newly active tab. */
   readonly changed = output<string>();
 
-  /** Registers a child tab so it appears in the tab bar; called automatically by `ea-tab`. */
-  registerTab(tab: TabComponent): void {
-    this.registeredTabs.update(tabs => [...tabs, tab]);
-  }
-
-  /** Removes a previously registered child tab; called automatically by `ea-tab`. */
-  unregisterTab(tab: TabComponent): void {
-    this.registeredTabs.update(tabs => tabs.filter(t => t !== tab));
-  }
-
   /** Programmatically activates the tab with the given value. */
   selectTab(value: string): void {
     this.activeTab.set(value);
@@ -72,7 +66,7 @@ export class TabsComponent {
   }
 
   handleKeydown(event: KeyboardEvent): void {
-    const tabList = this.registeredTabs().filter(t => !t.disabled());
+    const tabList = this.tabs().filter(t => !t.disabled());
     const currentIndex = tabList.findIndex(t => t.value() === this.selectedTab());
     let forwardKey = 'ArrowDown';
     let backwardKey = 'ArrowUp';

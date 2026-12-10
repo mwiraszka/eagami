@@ -1,15 +1,16 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
+  contentChildren,
   effect,
   input,
   linkedSignal,
   model,
-  signal,
 } from '@angular/core';
 
 import { type EaSize } from '../sizes';
-import type { AccordionItemComponent } from './accordion-item.component';
+import { AccordionItemComponent } from './accordion-item.component';
 
 /** Heading level exposed by each item's header for assistive technology. */
 export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -47,7 +48,13 @@ export class AccordionComponent {
 
   // Linked rather than computed, so it stays writable for callers that set it directly
   readonly expandedItems = linkedSignal(() => new Set(this.expandedValues()));
-  readonly registeredItems = signal<AccordionItemComponent[]>([]);
+  // An item inside a nested ea-accordion is matched too, but belongs to that one
+  private readonly contentItems = contentChildren(AccordionItemComponent, {
+    descendants: true,
+  });
+  private readonly items = computed(() =>
+    this.contentItems().filter(item => item.accordion === this),
+  );
 
   constructor() {
     effect(() => {
@@ -58,21 +65,11 @@ export class AccordionComponent {
       if (expanded.length <= 1) {
         return;
       }
-      const first = this.registeredItems().find(item => expanded.includes(item.value()));
+      const first = this.items().find(item => expanded.includes(item.value()));
       if (first) {
         this.expandedValues.set([first.value()]);
       }
     });
-  }
-
-  // Called automatically by ea-accordion-item, in document order
-  registerItem(item: AccordionItemComponent): void {
-    this.registeredItems.update(items => [...items, item]);
-  }
-
-  // Called automatically by ea-accordion-item
-  unregisterItem(item: AccordionItemComponent): void {
-    this.registeredItems.update(items => items.filter(i => i !== item));
   }
 
   toggle(value: string): void {

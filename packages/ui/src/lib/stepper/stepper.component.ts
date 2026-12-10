@@ -2,11 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChildren,
   inject,
   input,
   model,
   output,
-  signal,
 } from '@angular/core';
 
 import { isRtl } from '../direction';
@@ -14,7 +14,7 @@ import { EagamiI18nService } from '../i18n/i18n.service';
 import { CheckIconComponent } from '../icons/check.component';
 import { type EaSize } from '../sizes';
 import { uniqueId } from '../unique-id';
-import type { StepComponent } from './step.component';
+import { StepComponent } from './step.component';
 
 /** Visual size of the stepper. */
 export type StepperSize = EaSize;
@@ -24,8 +24,8 @@ export type StepperOrientation = 'horizontal' | 'vertical';
 
 /**
  * Multi-step navigation paired with content panels. Child `<ea-step>`
- * components register themselves automatically and the active panel is
- * shown based on the `activeStep` (zero-based index) two-way binding.
+ * components are numbered in document order and the active panel is shown
+ * based on the `activeStep` (zero-based index) two-way binding.
  *
  * In `linear` mode, steps cannot be navigated to until all earlier
  * non-optional steps are marked `completed`. Otherwise any step can be
@@ -42,7 +42,11 @@ export type StepperOrientation = 'horizontal' | 'vertical';
 export class StepperComponent {
   protected readonly i18n = inject(EagamiI18nService);
 
-  readonly registeredSteps = signal<StepComponent[]>([]);
+  // A step inside a nested ea-stepper is matched too, but belongs to that one
+  private readonly contentSteps = contentChildren(StepComponent, { descendants: true });
+  protected readonly steps = computed(() =>
+    this.contentSteps().filter(step => step.stepper === this),
+  );
 
   readonly activeStep = model<number>(0);
   readonly linear = input<boolean>(false);
@@ -60,17 +64,9 @@ export class StepperComponent {
     'ea-stepper--disabled': this.disabled(),
   }));
 
-  registerStep(step: StepComponent): void {
-    this.registeredSteps.update(steps => [...steps, step]);
-  }
-
-  unregisterStep(step: StepComponent): void {
-    this.registeredSteps.update(steps => steps.filter(s => s !== step));
-  }
-
   /** Returns the index of a given step, or `-1` if it isn't registered. */
   indexOf(step: StepComponent): number {
-    return this.registeredSteps().indexOf(step);
+    return this.steps().indexOf(step);
   }
 
   /**
@@ -82,7 +78,7 @@ export class StepperComponent {
     if (this.disabled()) {
       return false;
     }
-    const steps = this.registeredSteps();
+    const steps = this.steps();
     if (index < 0 || index >= steps.length) {
       return false;
     }
@@ -120,7 +116,7 @@ export class StepperComponent {
     if (this.disabled()) {
       return;
     }
-    const steps = this.registeredSteps();
+    const steps = this.steps();
     if (steps.length === 0) {
       return;
     }
@@ -151,7 +147,7 @@ export class StepperComponent {
         event.currentTarget as HTMLElement
       ).querySelectorAll<HTMLButtonElement>('.ea-stepper__button:not([disabled])');
       // Match the focused button to the new index (visit order matches DOM order)
-      const reachableIndices = this.registeredSteps()
+      const reachableIndices = this.steps()
         .map((_, i) => i)
         .filter(i => this.canNavigateTo(i));
       const buttonIdx = reachableIndices.indexOf(nextIndex);
@@ -160,7 +156,7 @@ export class StepperComponent {
   }
 
   private nextReachable(from: number, direction: 1 | -1): number {
-    const steps = this.registeredSteps();
+    const steps = this.steps();
     for (let i = from + direction; i >= 0 && i < steps.length; i += direction) {
       if (this.canNavigateTo(i)) {
         return i;
@@ -170,7 +166,7 @@ export class StepperComponent {
   }
 
   private firstReachable(): number {
-    const steps = this.registeredSteps();
+    const steps = this.steps();
     for (let i = 0; i < steps.length; i++) {
       if (this.canNavigateTo(i)) {
         return i;
@@ -180,7 +176,7 @@ export class StepperComponent {
   }
 
   private lastReachable(): number {
-    const steps = this.registeredSteps();
+    const steps = this.steps();
     for (let i = steps.length - 1; i >= 0; i--) {
       if (this.canNavigateTo(i)) {
         return i;

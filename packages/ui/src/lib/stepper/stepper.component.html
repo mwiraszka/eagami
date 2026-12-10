@@ -7,7 +7,7 @@
     [attr.aria-label]="i18n.messages().stepper.stepsLabel"
     [attr.aria-orientation]="orientation()"
     (keydown)="handleKeydown($event)">
-    @for (step of registeredSteps(); let i = $index; track step) {
+    @for (step of steps(); let i = $index; track step) {
       <button
         type="button"
         role="tab"
@@ -43,7 +43,7 @@
           </span>
         }
       </button>
-      @if (i < registeredSteps().length - 1) {
+      @if (i < steps().length - 1) {
         <span
           class="ea-stepper__connector"
           [class.ea-stepper__connector--completed]="step.completed()"
