@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 
 import { uniqueId } from '../unique-id';
-import { StepperComponent } from './stepper.component';
+import { EA_STEPPER } from './stepper.token';
 
 /**
  * Single step within an `<ea-stepper>`. Exposes its `label` / `completed` /
@@ -32,7 +32,7 @@ import { StepperComponent } from './stepper.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepComponent {
-  readonly stepper = inject(StepperComponent);
+  readonly stepper = inject(EA_STEPPER);
 
   readonly label = input.required<string>();
   readonly completed = input<boolean>(false);

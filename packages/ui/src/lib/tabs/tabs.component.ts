@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   contentChildren,
+  forwardRef,
   input,
   model,
   output,
@@ -11,6 +12,7 @@ import {
 import { isRtl } from '../direction';
 import { type EaSize } from '../sizes';
 import { TabComponent } from './tab.component';
+import { EA_TABS } from './tabs.token';
 
 /** Visual style of the tab bar. */
 export type TabsVariant = 'underline' | 'filled';
@@ -30,12 +32,13 @@ export type TabsOrientation = 'horizontal' | 'vertical';
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: EA_TABS, useExisting: forwardRef(() => TabsComponent) }],
 })
 export class TabsComponent {
-  // A tab inside a nested ea-tabs is matched too, but belongs to that group
+  // Also matches a nested ea-tabs' tabs, which belong to that group
   private readonly contentTabs = contentChildren(TabComponent, { descendants: true });
   protected readonly tabs = computed(() =>
-    this.contentTabs().filter(tab => tab.group === this),
+    this.contentTabs().filter(tab => tab.group === this && tab.isReady()),
   );
 
   readonly variant = input<TabsVariant>('underline');

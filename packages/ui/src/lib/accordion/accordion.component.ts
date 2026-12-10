@@ -4,6 +4,7 @@ import {
   computed,
   contentChildren,
   effect,
+  forwardRef,
   input,
   linkedSignal,
   model,
@@ -11,6 +12,7 @@ import {
 
 import { type EaSize } from '../sizes';
 import { AccordionItemComponent } from './accordion-item.component';
+import { EA_ACCORDION } from './accordion.token';
 
 /** Heading level exposed by each item's header for assistive technology. */
 export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -30,6 +32,9 @@ export type AccordionSize = EaSize;
   template: ` <div class="ea-accordion"><ng-content /></div> `,
   styleUrl: './accordion.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    { provide: EA_ACCORDION, useExisting: forwardRef(() => AccordionComponent) },
+  ],
 })
 export class AccordionComponent {
   readonly multi = input<boolean>(false);
@@ -48,12 +53,12 @@ export class AccordionComponent {
 
   // Linked rather than computed, so it stays writable for callers that set it directly
   readonly expandedItems = linkedSignal(() => new Set(this.expandedValues()));
-  // An item inside a nested ea-accordion is matched too, but belongs to that one
+  // Also matches a nested ea-accordion's items, which belong to that one
   private readonly contentItems = contentChildren(AccordionItemComponent, {
     descendants: true,
   });
   private readonly items = computed(() =>
-    this.contentItems().filter(item => item.accordion === this),
+    this.contentItems().filter(item => item.accordion === this && item.isReady()),
   );
 
   constructor() {

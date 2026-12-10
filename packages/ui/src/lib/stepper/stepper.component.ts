@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   contentChildren,
+  forwardRef,
   inject,
   input,
   model,
@@ -15,6 +16,7 @@ import { CheckIconComponent } from '../icons/check.component';
 import { type EaSize } from '../sizes';
 import { uniqueId } from '../unique-id';
 import { StepComponent } from './step.component';
+import { EA_STEPPER } from './stepper.token';
 
 /** Visual size of the stepper. */
 export type StepperSize = EaSize;
@@ -38,11 +40,12 @@ export type StepperOrientation = 'horizontal' | 'vertical';
   styleUrl: './stepper.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CheckIconComponent],
+  providers: [{ provide: EA_STEPPER, useExisting: forwardRef(() => StepperComponent) }],
 })
 export class StepperComponent {
   protected readonly i18n = inject(EagamiI18nService);
 
-  // A step inside a nested ea-stepper is matched too, but belongs to that one
+  // Also matches a nested ea-stepper's steps, which belong to that one
   private readonly contentSteps = contentChildren(StepComponent, { descendants: true });
   protected readonly steps = computed(() =>
     this.contentSteps().filter(step => step.stepper === this),

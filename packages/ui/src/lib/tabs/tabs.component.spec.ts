@@ -385,3 +385,38 @@ describe('TabsComponent with changing tabs', () => {
     expect(tabLists[1].textContent?.trim()).toBe('Inner Tab');
   });
 });
+
+@Component({
+  imports: [TabsComponent, TabComponent],
+  template: `
+    <ea-tabs [(activeTab)]="activeTab">
+      @for (value of values; track value) {
+        <ea-tab
+          [value]="value"
+          [label]="value">
+          Content {{ value }}
+        </ea-tab>
+      }
+    </ea-tabs>
+  `,
+})
+class RepeatedTabsHostComponent {
+  readonly values = ['a', 'b', 'c'];
+  activeTab = signal('b');
+}
+
+describe('TabsComponent with repeated tabs', () => {
+  it('shows the active tab once the repeated tabs render', async () => {
+    await TestBed.configureTestingModule({
+      imports: [RepeatedTabsHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(RepeatedTabsHostComponent);
+    const root: HTMLElement = fixture.nativeElement;
+
+    fixture.detectChanges();
+
+    expect(root.querySelector('[role="tabpanel"]')?.textContent?.trim()).toBe(
+      'Content b',
+    );
+  });
+});
