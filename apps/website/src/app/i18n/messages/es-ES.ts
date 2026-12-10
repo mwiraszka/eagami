@@ -2797,11 +2797,7 @@ export const esES: WebMessages = {
               'Coloca la barra de pestañas sobre el panel (horizontal) o en una columna a su lado (vertical).',
             changed:
               'Se emite con el valor de la pestaña recién activada cada vez que cambia la pestaña activa.',
-            registerTab:
-              'Registra una pestaña hija para que aparezca en la barra de pestañas; llamado automáticamente por ea-tab.',
             selectTab: 'Activa mediante programación la pestaña con el valor dado.',
-            unregisterTab:
-              'Elimina una pestaña hija previamente registrada; llamado automáticamente por ea-tab.',
           },
           tab: {
             disabled: 'Deshabilita esta pestaña, impidiendo al usuario seleccionarla.',

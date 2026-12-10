@@ -2760,11 +2760,7 @@ export const nl: WebMessages = {
               'Plaatst de tabbalk boven het paneel (horizontal) of in een kolom ernaast (vertical).',
             changed:
               'Wordt geactiveerd met de waarde van het nieuw actieve tabblad telkens wanneer het actieve tabblad verandert.',
-            registerTab:
-              'Registreert een onderliggend tabblad zodat het in de tabbalk verschijnt; automatisch aangeroepen door ea-tab.',
             selectTab: 'Activeert programmatisch het tabblad met de gegeven waarde.',
-            unregisterTab:
-              'Verwijdert een eerder geregistreerd onderliggend tabblad; automatisch aangeroepen door ea-tab.',
           },
           tab: {
             disabled:

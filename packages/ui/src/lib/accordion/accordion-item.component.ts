@@ -2,17 +2,17 @@ import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  type OnDestroy,
   type OnInit,
   type Type,
   computed,
   inject,
   input,
+  signal,
 } from '@angular/core';
 
 import { ChevronDownIconComponent } from '../icons/chevron-down.component';
 import { uniqueId } from '../unique-id';
-import { AccordionComponent } from './accordion.component';
+import { EA_ACCORDION } from './accordion.token';
 
 /**
  * Single expandable section within an `ea-accordion`. Each item exposes a
@@ -28,8 +28,8 @@ import { AccordionComponent } from './accordion.component';
   styleUrl: './accordion-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AccordionItemComponent implements OnInit, OnDestroy {
-  private readonly accordion = inject(AccordionComponent);
+export class AccordionItemComponent implements OnInit {
+  readonly accordion = inject(EA_ACCORDION);
 
   readonly value = input.required<string>();
   /**
@@ -50,12 +50,15 @@ export class AccordionItemComponent implements OnInit, OnDestroy {
   );
   readonly size = computed(() => this.accordion.size());
 
+  // The accordion's content query holds an item from creation, before its inputs are bound
+  private readonly ready = signal(false);
+
   ngOnInit(): void {
-    this.accordion.registerItem(this);
+    this.ready.set(true);
   }
 
-  ngOnDestroy(): void {
-    this.accordion.unregisterItem(this);
+  isReady(): boolean {
+    return this.ready();
   }
 
   toggle(): void {

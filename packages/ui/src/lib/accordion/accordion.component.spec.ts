@@ -314,3 +314,71 @@ describe('AccordionComponent expandedValues with repeated items', () => {
     expect(fixture.componentInstance.expanded()).toEqual(['b']);
   });
 });
+
+@Component({
+  imports: [AccordionComponent, AccordionItemComponent],
+  template: `
+    <ea-accordion [(expandedValues)]="expanded">
+      <ea-accordion-item
+        value="one"
+        label="Section One">
+        <ea-accordion>
+          <ea-accordion-item
+            value="inner"
+            label="Inner Section">
+            Inner content
+          </ea-accordion-item>
+        </ea-accordion>
+      </ea-accordion-item>
+      @if (showMiddle()) {
+        <ea-accordion-item
+          value="middle"
+          label="Section Middle">
+          Content middle
+        </ea-accordion-item>
+      }
+      <ea-accordion-item
+        value="last"
+        label="Section Last">
+        Content last
+      </ea-accordion-item>
+    </ea-accordion>
+  `,
+})
+class ChangingItemsHostComponent {
+  expanded = signal<readonly string[]>([]);
+  showMiddle = signal(false);
+}
+
+describe('AccordionComponent with changing items', () => {
+  let fixture: ComponentFixture<ChangingItemsHostComponent>;
+  let host: ChangingItemsHostComponent;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ChangingItemsHostComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ChangingItemsHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('keeps the first value in document order for an item added later', () => {
+    host.showMiddle.set(true);
+    fixture.detectChanges();
+
+    host.expanded.set(['last', 'middle']);
+    fixture.detectChanges();
+
+    expect(host.expanded()).toEqual(['middle']);
+  });
+
+  it("ignores a nested accordion's items when keeping the first value", () => {
+    host.expanded.set(['inner', 'last']);
+
+    fixture.detectChanges();
+
+    expect(host.expanded()).toEqual(['last']);
+  });
+});

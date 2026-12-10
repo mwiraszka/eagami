@@ -1,20 +1,19 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  type OnDestroy,
   type OnInit,
   computed,
   inject,
   input,
+  signal,
 } from '@angular/core';
 
 import { uniqueId } from '../unique-id';
-import { TabsComponent } from './tabs.component';
+import { EA_TABS } from './tabs.token';
 
 /**
- * Single tab within an `ea-tabs` group. Registers itself with the parent on
- * init, exposes its `value` and `label`, and shows its projected content
- * when active.
+ * Single tab within an `ea-tabs` group. Exposes its `value` and `label` to the
+ * parent's tab bar and shows its projected content when active.
  */
 @Component({
   selector: 'ea-tab',
@@ -42,22 +41,25 @@ import { TabsComponent } from './tabs.component';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TabComponent implements OnInit, OnDestroy {
-  private readonly tabs = inject(TabsComponent);
+export class TabComponent implements OnInit {
+  readonly group = inject(EA_TABS);
 
   readonly value = input.required<string>();
   readonly label = input.required<string>();
   readonly disabled = input<boolean>(false);
   readonly id = input<string>(uniqueId('ea-tab'));
 
-  readonly isActive = computed(() => this.tabs.selectedTab() === this.value());
-  protected readonly vertical = computed(() => this.tabs.orientation() === 'vertical');
+  readonly isActive = computed(() => this.group.selectedTab() === this.value());
+  protected readonly vertical = computed(() => this.group.orientation() === 'vertical');
+
+  // The group's content query holds a tab from creation, before its inputs are bound
+  private readonly ready = signal(false);
 
   ngOnInit(): void {
-    this.tabs.registerTab(this);
+    this.ready.set(true);
   }
 
-  ngOnDestroy(): void {
-    this.tabs.unregisterTab(this);
+  isReady(): boolean {
+    return this.ready();
   }
 }

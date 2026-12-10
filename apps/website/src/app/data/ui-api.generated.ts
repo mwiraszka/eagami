@@ -6422,16 +6422,8 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
     ],
     methods: [
       {
-        name: 'registerTab',
-        signature: 'registerTab(tab: TabComponent): void',
-      },
-      {
         name: 'selectTab',
         signature: 'selectTab(value: string): void',
-      },
-      {
-        name: 'unregisterTab',
-        signature: 'unregisterTab(tab: TabComponent): void',
       },
     ],
   },

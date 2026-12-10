@@ -2797,11 +2797,7 @@ export const frFR: WebMessages = {
               'Place la barre d’onglets au-dessus du panneau (horizontal) ou en colonne à côté de lui (vertical).',
             changed:
               'Émis avec la valeur du nouvel onglet actif à chaque changement d’onglet actif.',
-            registerTab:
-              'Enregistre un onglet enfant pour qu’il apparaisse dans la barre ; appelé automatiquement par ea-tab.',
             selectTab: 'Active par programme l’onglet correspondant à la valeur donnée.',
-            unregisterTab:
-              'Supprime un onglet enfant précédemment enregistré ; appelé automatiquement par ea-tab.',
           },
           tab: {
             disabled: 'Désactive cet onglet, empêchant l’utilisateur de le sélectionner.',

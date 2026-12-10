@@ -2659,11 +2659,7 @@ export const en: WebMessages = {
               'Places the tab bar above the panel (horizontal) or in a column beside it (vertical).',
             changed:
               'Fires with the value of the newly active tab whenever the active tab changes.',
-            registerTab:
-              'Registers a child tab so it appears in the tab bar; called automatically by ea-tab.',
             selectTab: 'Programmatically activates the tab with the given value.',
-            unregisterTab:
-              'Removes a previously registered child tab; called automatically by ea-tab.',
           },
           tab: {
             disabled: 'Disables this tab, preventing the user from selecting it.',

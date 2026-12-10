@@ -279,3 +279,81 @@ describe('StepperComponent', () => {
     });
   });
 });
+
+@Component({
+  template: `
+    <ea-stepper [(activeStep)]="activeStep">
+      <ea-step label="One">
+        <ea-stepper>
+          <ea-step label="Inner">Inner body</ea-step>
+        </ea-stepper>
+      </ea-step>
+      @if (showMiddle()) {
+        <ea-step label="Middle">Middle body</ea-step>
+      }
+      <ea-step label="Last">Last body</ea-step>
+    </ea-stepper>
+  `,
+  imports: [StepperComponent, StepComponent],
+})
+class ChangingStepsHostComponent {
+  activeStep = signal(0);
+  showMiddle = signal(false);
+}
+
+describe('StepperComponent with changing steps', () => {
+  let fixture: ComponentFixture<ChangingStepsHostComponent>;
+  let host: ChangingStepsHostComponent;
+
+  function getLists(): HTMLElement[] {
+    return Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
+        '.ea-stepper__list',
+      ),
+    );
+  }
+
+  function texts(list: HTMLElement, selector: string): (string | undefined)[] {
+    return Array.from(list.querySelectorAll(selector), el => el.textContent?.trim());
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ChangingStepsHostComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ChangingStepsHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('numbers a step added later where it sits in the template', () => {
+    host.showMiddle.set(true);
+    fixture.detectChanges();
+
+    const outer = getLists()[0];
+
+    expect(texts(outer, '.ea-stepper__label')).toEqual(['One', 'Middle', 'Last']);
+    expect(texts(outer, '.ea-stepper__circle')).toEqual(['1', '2', '3']);
+  });
+
+  it('shows the body of a step added later when its button is clicked', () => {
+    host.showMiddle.set(true);
+    fixture.detectChanges();
+
+    getLists()[0].querySelectorAll<HTMLButtonElement>('.ea-stepper__button')[1].click();
+    fixture.detectChanges();
+
+    expect(host.activeStep()).toBe(1);
+    expect(
+      (fixture.nativeElement as HTMLElement).textContent?.includes('Middle body'),
+    ).toBe(true);
+  });
+
+  it("leaves a nested stepper's steps out of the outer step list", () => {
+    const [outer, inner] = getLists();
+
+    expect(texts(outer, '.ea-stepper__label')).toEqual(['One', 'Last']);
+    expect(texts(inner, '.ea-stepper__label')).toEqual(['Inner']);
+  });
+});
