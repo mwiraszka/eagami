@@ -5,12 +5,16 @@ on:
     paths:
       - 'packages/ui/**'
       - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'package.json'
       - '.github/workflows/chromatic.yml'
   push:
     branches: [main]
     paths:
       - 'packages/ui/**'
       - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'package.json'
       - '.github/workflows/chromatic.yml'
 
 jobs:

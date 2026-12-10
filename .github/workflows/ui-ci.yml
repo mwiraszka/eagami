@@ -35,12 +35,14 @@ on:
       - 'package.json'
       - '.github/workflows/ui-ci.yml'
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
-  ci:
+  checks:
+    name: Lint and conventions
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
     steps:
       # Full history so the CSS property-order check can find the merge base
       # with the PR's target branch.
@@ -81,32 +83,6 @@ jobs:
 
       - run: pnpm --filter @eagami/ui lint
 
-      # Thresholds in angular.json fail this step directly, so the run itself is
-      # the coverage gate; no PR comment is posted.
-      - run: pnpm --filter @eagami/ui test:coverage
-
-      - run: pnpm --filter @eagami/ui build
-
-      # The website renders generated data (component API + changelog) committed
-      # under apps/website/src/app/data, and the icon exports in public-api.ts and
-      # icons-catalogue.ts are generated from the icon files. Regenerate them from
-      # the packages/ui source of truth, format to match the committed style, and
-      # fail on any diff so a stale generated file can never merge.
-      - name: Check generated docs data is current
-        run: |
-          pnpm --filter @eagami/ui sync-icons
-          pnpm --filter @eagami/ui docs:api
-          pnpm --filter @eagami/ui docs:changelog
-          pnpm --filter eagami-website exec prettier --write \
-            src/app/data/ui-api.generated.ts \
-            src/app/data/changelog.generated.ts
-          GENERATED='packages/ui/src/public-api.ts packages/ui/src/lib/icons/icons-catalogue.ts apps/website/src/app/data/ui-api.generated.ts apps/website/src/app/data/changelog.generated.ts'
-          if ! git diff --quiet -- $GENERATED; then
-            echo "::error::Generated docs data is stale. Run 'pnpm regen-docs', then commit the result."
-            git --no-pager diff -- $GENERATED
-            exit 1
-          fi
-
       # Demo/API parity: every input and output must carry an API-reference
       # description, every knob must map to a real input/output, and every
       # component with a knobs file must wire those knobs into its Storybook
@@ -142,6 +118,66 @@ jobs:
       - name: Check icon tags
         run: pnpm --filter @eagami/ui check-icon-tags
 
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.34.6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Thresholds in angular.json fail this step directly, so the run itself is
+      # the coverage gate; no PR comment is posted.
+      - run: pnpm --filter @eagami/ui test:coverage
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.34.6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @eagami/ui build
+
+      # The website renders generated data (component API + changelog) committed
+      # under apps/website/src/app/data, and the icon exports in public-api.ts and
+      # icons-catalogue.ts are generated from the icon files. Regenerate them from
+      # the packages/ui source of truth, format to match the committed style, and
+      # fail on any diff so a stale generated file can never merge.
+      - name: Check generated docs data is current
+        run: |
+          pnpm --filter @eagami/ui sync-icons
+          pnpm --filter @eagami/ui docs:api
+          pnpm --filter @eagami/ui docs:changelog
+          pnpm --filter eagami-website exec prettier --write \
+            src/app/data/ui-api.generated.ts \
+            src/app/data/changelog.generated.ts
+          GENERATED='packages/ui/src/public-api.ts packages/ui/src/lib/icons/icons-catalogue.ts apps/website/src/app/data/ui-api.generated.ts apps/website/src/app/data/changelog.generated.ts'
+          if ! git diff --quiet -- $GENERATED; then
+            echo "::error::Generated docs data is stale. Run 'pnpm regen-docs', then commit the result."
+            git --no-pager diff -- $GENERATED
+            exit 1
+          fi
+
       # Bundle-size budget. The FESM is the npm-published bundle that
       # consumers tree-shake from, so its raw size is a useful regression
       # guard. Budget is set generously above the current size; bump it
@@ -157,5 +193,3 @@ jobs:
             echo "::error::@eagami/ui bundle ($SIZE bytes) exceeds the $BUDGET-byte budget. Either trim or raise the budget intentionally in .github/workflows/ui-ci.yml."
             exit 1
           fi
-
-      - run: pnpm --filter @eagami/ui build-storybook
