@@ -14,6 +14,25 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.107.0',
+    date: '2026-12-11',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          "Add a `percent` pattern to every locale's number format, used where the runtime cannot format percentages for that locale.",
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          "Localize percentages in the pie chart, stat tile, treemap, progress bar and color picker, with each locale's own spacing and sign placement.",
+          "Localize the decimal mark in the file uploader's file sizes.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.106.0',
     date: '2026-12-11',
     sections: [
