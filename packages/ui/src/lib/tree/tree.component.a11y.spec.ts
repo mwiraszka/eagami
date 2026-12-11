@@ -30,6 +30,11 @@ const SAMPLE_TREE: TreeNode[] = [
       [nodes]="nodes"
       [(selectedId)]="selectedId"
       [(expandedIds)]="expandedIds"
+      [label]="label"
+      [hint]="hint"
+      [errorMsg]="errorMsg"
+      [required]="required"
+      [readonly]="readonly"
       [disabled]="disabled" />
   `,
 })
@@ -38,6 +43,11 @@ class HostComponent {
   selectedId = signal<string | null>(null);
   expandedIds = signal<readonly string[]>([]);
   disabled = false;
+  label: string | undefined = undefined;
+  hint: string | undefined = undefined;
+  errorMsg: string | undefined = undefined;
+  required = false;
+  readonly = false;
 }
 
 describe('TreeComponent a11y', () => {
@@ -82,6 +92,42 @@ describe('TreeComponent a11y', () => {
     const el = await render(host => {
       host.disabled = true;
       host.expandedIds.set(['fruits']);
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with a label and hint', async () => {
+    const el = await render(host => {
+      host.label = 'Groceries';
+      host.hint = 'Pick one item';
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations in a required error state', async () => {
+    const el = await render(host => {
+      host.label = 'Groceries';
+      host.required = true;
+      host.errorMsg = 'Choose an item';
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations when read-only', async () => {
+    const el = await render(host => {
+      host.label = 'Groceries';
+      host.readonly = true;
+      host.expandedIds.set(['fruits']);
+      host.selectedId.set('apple');
     });
 
     const results = await axe(el);
