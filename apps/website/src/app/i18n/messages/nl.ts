@@ -3185,10 +3185,24 @@ export const nl: WebMessages = {
           },
           tree: {
             ariaLabel: 'Toegankelijk label voor de boomwidget.',
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
             disabled: 'Schakelt alle nodes in de boom uit.',
+            errorMsg:
+              'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
             expandedIds:
               "Id's van momenteel uitgevouwen takknooppunten, in twee richtingen te binden via [(expandedIds)].",
+            hint: 'Hulptekst onder het veld, verborgen terwijl een fout wordt getoond.',
+            id: 'id toegepast op de bediening en het label for, automatisch gegenereerd indien weggelaten.',
+            label: 'Tekstlabel weergegeven boven de bediening.',
+            labelIcon:
+              'Optionele icooncomponent die vóór de labeltekst wordt weergegeven.',
             nodes: 'Array van boomnode-data-objecten die de hiërarchie definieert.',
+            optional:
+              'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
+            readonly:
+              'Houdt het besturingselement focusbaar en aangekondigd, maar blokkeert wijzigingen, anders dan disabled.',
+            required: 'Markeert het veld als verplicht.',
             selectedId:
               'Id van de momenteel geselecteerde node, in twee richtingen te binden via [(selectedId)].',
             size: 'Visuele grootte van de boom, die tekst en witruimte proportioneel schaalt.',
@@ -3222,11 +3236,25 @@ export const nl: WebMessages = {
             selectStep: 'Activeert de stap op de gegeven index als deze bereikbaar is.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
             disabled: 'Schakelt de hele transfer list en alle verplaatsbediening uit.',
+            errorMsg:
+              'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
             headingLevel:
               'Kopniveau gebruikt voor de kopteksten van beide deelvensters zodat ze passen in de omliggende documentstructuur.',
+            hint: 'Hulptekst onder het veld, verborgen terwijl een fout wordt getoond.',
+            id: 'id toegepast op de bediening en het label for, automatisch gegenereerd indien weggelaten.',
             items:
               'Volledige pool van items beschikbaar over beide deelvensters, geïdentificeerd door id.',
+            label: 'Tekstlabel weergegeven boven de bediening.',
+            labelIcon:
+              'Optionele icooncomponent die vóór de labeltekst wordt weergegeven.',
+            optional:
+              'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
+            readonly:
+              'Houdt het besturingselement focusbaar en aangekondigd, maar blokkeert wijzigingen, anders dan disabled.',
+            required: 'Markeert het veld als verplicht.',
             selectedIds:
               "Id's van de items die momenteel aan de doelzijde (rechts) staan, in twee richtingen te binden via [(selectedIds)].",
             size: 'Visuele grootte van de transfer list.',
@@ -3425,8 +3453,11 @@ export const nl: WebMessages = {
           tooltip: {
             eaTooltip: 'Tooltips geven extra context bij hover of focus',
           },
+          'transfer-list': {
+            label: 'Rollen',
+          },
           tree: {
-            ariaLabel: 'Bestandsboom',
+            label: 'Bestandsboom',
           },
         },
       },

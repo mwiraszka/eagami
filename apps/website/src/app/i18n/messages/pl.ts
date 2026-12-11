@@ -3137,10 +3137,23 @@ export const pl: WebMessages = {
           },
           tree: {
             ariaLabel: 'Dostępna etykieta widżetu drzewa.',
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
             disabled: 'Wyłącza wszystkie węzły drzewa.',
+            errorMsg:
+              'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
             expandedIds:
               'Identyfikatory aktualnie rozwiniętych węzłów gałęzi, dwukierunkowo wiązalne przez [(expandedIds)].',
+            hint: 'Tekst pomocniczy pod polem, ukryty gdy występuje błąd.',
+            id: 'id stosowane do kontrolki i atrybutu for etykiety, generowane automatycznie gdy pominięte.',
+            label: 'Etykieta wyświetlana nad kontrolką.',
+            labelIcon: 'Opcjonalny komponent ikony wyświetlany przed tekstem etykiety.',
             nodes: 'Tablica obiektów danych węzłów drzewa definiująca hierarchię.',
+            optional:
+              'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
+            readonly:
+              'Pozostawia kontrolkę fokusowalną i ogłaszaną, blokując zmiany, w przeciwieństwie do disabled.',
+            required: 'Oznacza pole jako wymagane.',
             selectedId:
               'Identyfikator aktualnie wybranego węzła, dwukierunkowo wiązalny przez [(selectedId)].',
             size: 'Wizualny rozmiar drzewa, skalujący tekst i odstępy proporcjonalnie.',
@@ -3174,11 +3187,24 @@ export const pl: WebMessages = {
             selectStep: 'Aktywuje krok o podanym indeksie, jeśli jest osiągalny.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
             disabled: 'Wyłącza całą listę transferu i wszystkie kontrolki przesuwania.',
+            errorMsg:
+              'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
             headingLevel:
               'Poziom nagłówka użyty dla nagłówków obu paneli, aby pasowały do otaczającej struktury dokumentu.',
+            hint: 'Tekst pomocniczy pod polem, ukryty gdy występuje błąd.',
+            id: 'id stosowane do kontrolki i atrybutu for etykiety, generowane automatycznie gdy pominięte.',
             items:
               'Pełna pula elementów dostępnych w obu panelach, identyfikowanych przez id.',
+            label: 'Etykieta wyświetlana nad kontrolką.',
+            labelIcon: 'Opcjonalny komponent ikony wyświetlany przed tekstem etykiety.',
+            optional:
+              'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
+            readonly:
+              'Pozostawia kontrolkę fokusowalną i ogłaszaną, blokując zmiany, w przeciwieństwie do disabled.',
+            required: 'Oznacza pole jako wymagane.',
             selectedIds:
               'Identyfikatory elementów aktualnie po stronie docelowej (prawej), dwukierunkowo wiązalne przez [(selectedIds)].',
             size: 'Wizualny rozmiar listy transferu.',
@@ -3373,8 +3399,11 @@ export const pl: WebMessages = {
           tooltip: {
             eaTooltip: 'Podpowiedzi dodają kontekst po najechaniu lub sfokusowaniu',
           },
+          'transfer-list': {
+            label: 'Role',
+          },
           tree: {
-            ariaLabel: 'Drzewo plików',
+            label: 'Drzewo plików',
           },
         },
       },

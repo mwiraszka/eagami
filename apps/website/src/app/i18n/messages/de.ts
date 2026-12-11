@@ -3214,10 +3214,24 @@ export const de: WebMessages = {
           },
           tree: {
             ariaLabel: 'Barrierefreies Label für das Baum-Widget.',
+            ariaLabelledby:
+              'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
             disabled: 'Deaktiviert alle Knoten im Baum.',
+            errorMsg:
+              'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
             expandedIds:
               'Ids der derzeit aufgeklappten Zweigknoten, bidirektional bindbar über [(expandedIds)].',
+            hint: 'Hilfetext unter dem Feld, ausgeblendet, solange ein Fehler angezeigt wird.',
+            id: 'id, die auf die Steuerung und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
+            label: 'Textlabel, das über der Steuerung gerendert wird.',
+            labelIcon:
+              'Optionale Icon-Komponente, die vor dem Beschriftungstext gerendert wird.',
             nodes: 'Array von Baumknoten-Datenobjekten, das die Hierarchie definiert.',
+            optional:
+              'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
+            readonly:
+              'Hält das Steuerelement fokussierbar und angesagt, blockiert aber Änderungen, anders als disabled.',
+            required: 'Kennzeichnet das Feld als erforderlich.',
             selectedId:
               'Id des aktuell ausgewählten Knotens, bidirektional bindbar über [(selectedId)].',
             size: 'Visuelle Größe des Baums, die Text und Abstände proportional skaliert.',
@@ -3253,12 +3267,26 @@ export const de: WebMessages = {
               'Aktiviert den Schritt am gegebenen Index, sofern er erreichbar ist.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
             disabled:
               'Deaktiviert die gesamte Transferliste und alle Verschiebe-Steuerungen.',
+            errorMsg:
+              'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
             headingLevel:
               'Überschriftsebene, die für die Überschriften beider Bereiche verwendet wird, damit sie in die umgebende Dokumentgliederung passen.',
+            hint: 'Hilfetext unter dem Feld, ausgeblendet, solange ein Fehler angezeigt wird.',
+            id: 'id, die auf die Steuerung und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
             items:
               'Vollständiger Pool von Einträgen, die über beide Bereiche verfügbar sind, identifiziert durch id.',
+            label: 'Textlabel, das über der Steuerung gerendert wird.',
+            labelIcon:
+              'Optionale Icon-Komponente, die vor dem Beschriftungstext gerendert wird.',
+            optional:
+              'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
+            readonly:
+              'Hält das Steuerelement fokussierbar und angesagt, blockiert aber Änderungen, anders als disabled.',
+            required: 'Kennzeichnet das Feld als erforderlich.',
             selectedIds:
               'Ids der Einträge, die sich derzeit auf der Ziel- (rechten) Seite befinden, bidirektional bindbar über [(selectedIds)].',
             size: 'Visuelle Größe der Transferliste.',
@@ -3456,8 +3484,11 @@ export const de: WebMessages = {
             eaTooltip:
               'Tooltips liefern zusätzlichen Kontext beim Überfahren oder Fokussieren',
           },
+          'transfer-list': {
+            label: 'Rollen',
+          },
           tree: {
-            ariaLabel: 'Dateibaum',
+            label: 'Dateibaum',
           },
         },
       },

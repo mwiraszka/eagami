@@ -10,8 +10,12 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-transfer-list
+      class="demo-reserve-messages"
       [items]="items()"
       [formControl]="control"
+      [label]="state().label"
+      [optional]="state().optional"
+      [readonly]="state().readonly"
       [size]="state().size"
       [sourceLabel]="state().sourceLabel || undefined"
       [targetLabel]="state().targetLabel || undefined"

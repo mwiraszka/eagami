@@ -3046,10 +3046,23 @@ export const en: WebMessages = {
           },
           tree: {
             ariaLabel: 'Accessible label for the tree widget.',
+            ariaLabelledby:
+              'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
             disabled: 'Disables all nodes in the tree.',
+            errorMsg:
+              'Error message shown below the field, replacing the hint and flagging the field invalid.',
             expandedIds:
               'Ids of currently expanded branch nodes, two-way bindable via [(expandedIds)].',
+            hint: 'Helper text shown below the field, hidden while an error is showing.',
+            id: 'id applied to the control and label for, auto-generated when omitted.',
+            label: 'Text label rendered above the control.',
+            labelIcon: 'Optional icon component rendered before the label text.',
             nodes: 'Array of tree node data objects that defines the hierarchy.',
+            optional:
+              'Adds a muted "(optional)" note after the label, unless required is also set.',
+            readonly:
+              'Keeps the control focusable and announced while blocking changes, unlike disabled.',
+            required: 'Marks the field as required.',
             selectedId:
               'Id of the currently selected node, two-way bindable via [(selectedId)].',
             size: 'Visual size of the tree, scaling text and spacing proportionally.',
@@ -3081,10 +3094,23 @@ export const en: WebMessages = {
             selectStep: 'Activate the step at the given index if it is reachable.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
             disabled: 'Disables the entire transfer list and all move controls.',
+            errorMsg:
+              'Error message shown below the field, replacing the hint and flagging the field invalid.',
             headingLevel:
               'Heading level used for both pane headings so they fit the surrounding document outline.',
+            hint: 'Helper text shown below the field, hidden while an error is showing.',
+            id: 'id applied to the control and label for, auto-generated when omitted.',
             items: 'Full pool of items available across both panes, identified by id.',
+            label: 'Text label rendered above the control.',
+            labelIcon: 'Optional icon component rendered before the label text.',
+            optional:
+              'Adds a muted "(optional)" note after the label, unless required is also set.',
+            readonly:
+              'Keeps the control focusable and announced while blocking changes, unlike disabled.',
+            required: 'Marks the field as required.',
             selectedIds:
               'Ids of the items currently on the target (right) side, two-way bindable via [(selectedIds)].',
             size: 'Visual size of the transfer list.',
@@ -3278,8 +3304,11 @@ export const en: WebMessages = {
           tooltip: {
             eaTooltip: 'Tooltips add extra context on hover or focus',
           },
+          'transfer-list': {
+            label: 'Roles',
+          },
           tree: {
-            ariaLabel: 'File tree',
+            label: 'File tree',
           },
         },
       },

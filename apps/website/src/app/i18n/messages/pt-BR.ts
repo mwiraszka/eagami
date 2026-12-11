@@ -3160,10 +3160,23 @@ export const ptBR: WebMessages = {
           },
           tree: {
             ariaLabel: 'Rótulo acessível para o widget de árvore.',
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
             disabled: 'Desativa todos os nós da árvore.',
+            errorMsg:
+              'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
             expandedIds:
               'Ids dos nós de ramificação atualmente expandidos, vinculável de forma bidirecional via [(expandedIds)].',
+            hint: 'Texto auxiliar exibido abaixo do campo, oculto enquanto um erro é exibido.',
+            id: 'id aplicado ao controle e ao for do rótulo, gerado automaticamente quando omitido.',
+            label: 'Rótulo de texto renderizado acima do controle.',
+            labelIcon: 'Componente de ícone opcional exibido antes do texto do rótulo.',
             nodes: 'Array de objetos de dados de nó de árvore que define a hierarquia.',
+            optional:
+              'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
+            readonly:
+              'Mantém o controle focável e anunciado enquanto bloqueia alterações, ao contrário de disabled.',
+            required: 'Marca o campo como obrigatório.',
             selectedId:
               'Id do nó atualmente selecionado, vinculável de forma bidirecional via [(selectedId)].',
             size: 'Tamanho visual da árvore, escalando o texto e o espaçamento proporcionalmente.',
@@ -3196,12 +3209,25 @@ export const ptBR: WebMessages = {
             selectStep: 'Ativa a etapa no índice dado se ela for alcançável.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
             disabled:
               'Desativa toda a lista de transferência e todos os controles de movimentação.',
+            errorMsg:
+              'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
             headingLevel:
               'Nível de título usado para os títulos dos dois painéis de modo que se encaixem no esquema do documento ao redor.',
+            hint: 'Texto auxiliar exibido abaixo do campo, oculto enquanto um erro é exibido.',
+            id: 'id aplicado ao controle e ao for do rótulo, gerado automaticamente quando omitido.',
             items:
               'Conjunto completo de itens disponíveis em ambos os painéis, identificados por id.',
+            label: 'Rótulo de texto renderizado acima do controle.',
+            labelIcon: 'Componente de ícone opcional exibido antes do texto do rótulo.',
+            optional:
+              'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
+            readonly:
+              'Mantém o controle focável e anunciado enquanto bloqueia alterações, ao contrário de disabled.',
+            required: 'Marca o campo como obrigatório.',
             selectedIds:
               'Ids dos itens atualmente no lado de destino (direito), vinculável de forma bidirecional via [(selectedIds)].',
             size: 'Tamanho visual da lista de transferência.',
@@ -3397,8 +3423,11 @@ export const ptBR: WebMessages = {
           tooltip: {
             eaTooltip: 'As dicas adicionam contexto ao passar o cursor ou focar',
           },
+          'transfer-list': {
+            label: 'Funções',
+          },
           tree: {
-            ariaLabel: 'Árvore de arquivos',
+            label: 'Árvore de arquivos',
           },
         },
       },

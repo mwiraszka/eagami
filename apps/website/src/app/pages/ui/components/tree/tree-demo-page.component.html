@@ -10,10 +10,13 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-tree
+      class="demo-reserve-messages"
       [nodes]="nodes"
       [formControl]="control"
+      [label]="state().label"
+      [optional]="state().optional"
+      [readonly]="state().readonly"
       [size]="state().size"
-      [aria-label]="state().ariaLabel || fallbackAriaLabel"
       [expandedIds]="['src']" />
   </web-component-playground>
 </web-ui-component-demo-layout>

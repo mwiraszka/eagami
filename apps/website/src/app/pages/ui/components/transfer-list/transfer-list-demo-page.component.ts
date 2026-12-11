@@ -24,12 +24,21 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import {
+  type KnobValue,
+  buildKnobs,
+  initialKnobState,
+  injectKnobDefaults,
+} from '../_playground/knob';
 
 interface TransferListKnobState {
   [key: string]: KnobValue;
+  label: string;
   size: TransferListSize;
   disabled: boolean;
+  readonly: boolean;
+  optional: boolean;
+  triggerError: boolean;
   sourceLabel: string;
   targetLabel: string;
   headingLevel: TransferListHeadingLevel;
@@ -52,6 +61,7 @@ export class TransferListDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
+  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['transfer-list'], UI_API[SLUG]);
   protected readonly state = signal<TransferListKnobState>(this.initialState());
 
@@ -59,6 +69,7 @@ export class TransferListDemoPageComponent {
 
   protected readonly control = new FormControl<readonly string[]>([], {
     nonNullable: true,
+    validators: () => (this.state().triggerError ? { required: true } : null),
   });
 
   protected readonly items = computed<TransferListItem[]>(() => {
@@ -74,11 +85,19 @@ export class TransferListDemoPageComponent {
   });
 
   constructor() {
+    // The demo-only `triggerError` knob forces a validation error for as long
+    // as it stays on, so the localized message persists whichever roles are moved.
     effect(() => {
       if (this.state().disabled) {
         this.control.disable({ emitEvent: false });
       } else {
         this.control.enable({ emitEvent: false });
+      }
+      this.control.updateValueAndValidity({ emitEvent: false });
+      if (this.state().triggerError) {
+        this.control.markAsTouched();
+      } else {
+        this.control.markAsUntouched();
       }
     });
   }
@@ -101,6 +120,7 @@ export class TransferListDemoPageComponent {
     const base = initialKnobState(
       this.knobs,
       PLAYGROUND_KNOBS['transfer-list'],
+      this.knobDefaults,
     ) as TransferListKnobState;
     const m = this.messages().ui.component.demos.transferList;
     return { ...base, sourceLabel: m.sourceLabel, targetLabel: m.targetLabel };
