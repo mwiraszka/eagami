@@ -2,9 +2,12 @@ import { TestBed } from '@angular/core/testing';
 
 import { AvatarEditorComponent } from '../avatar-editor/avatar-editor.component';
 import { provideEagamiUi } from '../eagami-ui.provider';
+import { FileUploaderComponent } from '../file-uploader/file-uploader.component';
 import { PaginatorComponent } from '../paginator/paginator.component';
+import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { RangeSliderComponent } from '../range-slider/range-slider.component';
 import { SliderComponent } from '../slider/slider.component';
+import { StatComponent } from '../stat/stat.component';
 import { TreeComponent } from '../tree/tree.component';
 import { EagamiI18nService } from './i18n.service';
 import { EAGAMI_ALL_LOCALES } from './messages';
@@ -93,5 +96,43 @@ describe('Component localization (de)', () => {
 
     expect(chevron.getAttribute('aria-hidden')).toBe('true');
     expect(chevron.getAttribute('role')).toBeNull();
+  });
+
+  it('progress bar writes its percentage with the locale percent pattern', () => {
+    withLocale();
+    const fixture = TestBed.createComponent(ProgressBarComponent);
+    fixture.componentRef.setInput('showPercentage', true);
+    fixture.componentRef.setInput('value', 66);
+    fixture.detectChanges();
+
+    const value = fixture.nativeElement.querySelector('.ea-progress-bar__value');
+
+    expect(value.textContent.trim()).toBe('66\u00a0%');
+  });
+
+  it('stat writes a percentage change with the locale decimal mark and pattern', () => {
+    withLocale();
+    const fixture = TestBed.createComponent(StatComponent);
+    fixture.componentRef.setInput('label', 'Umsatz');
+    fixture.componentRef.setInput('value', 1124);
+    fixture.componentRef.setInput('previousValue', 1000);
+    fixture.detectChanges();
+
+    const change = fixture.nativeElement.querySelector('.ea-stat__change bdi');
+
+    expect(change.textContent.trim()).toBe('+12,4\u00a0%');
+  });
+
+  it('file uploader writes a size limit with the locale decimal mark', () => {
+    withLocale();
+    const fixture = TestBed.createComponent(FileUploaderComponent);
+    fixture.componentRef.setInput('maxSize', 1.5 * 1024 * 1024);
+    fixture.detectChanges();
+
+    const constraints = fixture.nativeElement.querySelector(
+      '.ea-file-uploader-field__constraints',
+    );
+
+    expect(constraints.textContent).toContain('1,5 MB');
   });
 });

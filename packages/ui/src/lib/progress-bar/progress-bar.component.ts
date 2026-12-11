@@ -7,6 +7,7 @@ import {
   input,
 } from '@angular/core';
 
+import { formatPercent } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { type EaSize } from '../sizes';
 import { type EaStatusVariant } from '../variants';
@@ -58,6 +59,13 @@ export class ProgressBarComponent {
   });
 
   readonly percentageRounded = computed(() => Math.round(this.percentage()));
+  protected readonly percentageText = computed(() =>
+    formatPercent(
+      this.percentageRounded(),
+      this.i18n.locale(),
+      this.i18n.messages().numberFormat,
+    ),
+  );
 
   readonly bufferPercentage = computed<number | null>(() => {
     const buffer = this.buffer();

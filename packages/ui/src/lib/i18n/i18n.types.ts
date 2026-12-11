@@ -228,6 +228,9 @@ export interface EagamiMessages {
     /** Digit-group sizes from the right: `[3]` for most locales, `[3, 2]` for
      *  Indian-style lakh/crore grouping. */
     grouping: readonly number[];
+    /** Places an already formatted number in the locale's percent pattern, e.g.
+     *  `12,5 %` (de), for runtimes whose `Intl` lacks this locale. */
+    percent: (value: string) => string;
   };
   datePicker: {
     placeholder: string;

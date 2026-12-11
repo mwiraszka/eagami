@@ -1,4 +1,4 @@
-import { formatGroupedNumber } from './format-number';
+import { formatGroupedNumber, formatPercent } from './format-number';
 import type { EagamiMessages } from './i18n.types';
 
 type NumberFormat = EagamiMessages['numberFormat'];
@@ -7,9 +7,30 @@ type NumberFormat = EagamiMessages['numberFormat'];
 // manual bundle path, exercising the exact fallback a reduced-ICU browser hits.
 const UNKNOWN = 'zz-Zzzz';
 
-const EN: NumberFormat = { decimal: '.', group: ',', grouping: [3] };
-const IS: NumberFormat = { decimal: ',', group: '.', grouping: [3] };
-const HI: NumberFormat = { decimal: '.', group: ',', grouping: [3, 2] };
+const EN: NumberFormat = {
+  decimal: '.',
+  group: ',',
+  grouping: [3],
+  percent: value => `${value}%`,
+};
+const IS: NumberFormat = {
+  decimal: ',',
+  group: '.',
+  grouping: [3],
+  percent: value => `${value}%`,
+};
+const HI: NumberFormat = {
+  decimal: '.',
+  group: ',',
+  grouping: [3, 2],
+  percent: value => `${value}%`,
+};
+const DE: NumberFormat = {
+  decimal: ',',
+  group: '.',
+  grouping: [3],
+  percent: value => `${value}\u00a0%`,
+};
 
 describe('formatGroupedNumber fallback (Intl lacks the locale)', () => {
   it('groups thousands with the locale separators', () => {
@@ -33,5 +54,23 @@ describe('formatGroupedNumber fallback (Intl lacks the locale)', () => {
 
   it('delegates to Intl when the runtime does have the locale', () => {
     expect(formatGroupedNumber(1234567, 'en-US', EN)).toBe('1,234,567');
+  });
+});
+
+describe('formatPercent', () => {
+  it("places the number in the bundle's percent pattern when Intl lacks the locale", () => {
+    expect(formatPercent(12.5, UNKNOWN, DE)).toBe('12,5\u00a0%');
+    expect(formatPercent(12.5, UNKNOWN, EN)).toBe('12.5%');
+  });
+
+  it("uses Intl's percent format when the runtime has the locale", () => {
+    expect(formatPercent(12.5, 'de', DE, { maximumFractionDigits: 1 })).toBe(
+      '12,5\u00a0%',
+    );
+    expect(formatPercent(12.4, 'en', EN, { maximumFractionDigits: 1 })).toBe('12.4%');
+  });
+
+  it('rounds to the requested fraction digits', () => {
+    expect(formatPercent(33.333, 'en', EN, { maximumFractionDigits: 1 })).toBe('33.3%');
   });
 });
