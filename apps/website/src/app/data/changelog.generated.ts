@@ -14,6 +14,24 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.106.0',
+    date: '2026-12-11',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Give the tree and transfer list a field label, hint and error message like the other form controls.',
+          'Add a `readonly` input to the tree that keeps its nodes focusable and expandable while blocking selection.',
+          'Announce a read-only tree to screen readers with a localized note.',
+          'Add a `readonly` input to the transfer list that keeps both lists focusable while blocking moves.',
+          'Add an `ariaLabelledby` input to the tree and the transfer list.',
+          'Add an `ariaLabel` input to the transfer list.',
+          'Add an `id` input to the tree and the transfer list.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.105.0',
     date: '2026-12-10',
     sections: [
