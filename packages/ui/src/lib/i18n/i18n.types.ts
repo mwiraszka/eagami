@@ -389,6 +389,10 @@ export interface EagamiMessages {
     empty: string;
     moved: (count: string, listLabel: string) => string;
   };
+  tree: {
+    /** Note screen readers hear on the tree when it is read-only. */
+    readonly: string;
+  };
   validation: {
     required: string;
     email: string;

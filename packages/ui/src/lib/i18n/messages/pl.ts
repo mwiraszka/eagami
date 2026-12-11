@@ -269,6 +269,9 @@ const messages: EagamiMessages = {
     empty: 'Brak elementów',
     moved: (count, listLabel) => `Przeniesiono ${count} do listy „${listLabel}”`,
   },
+  tree: {
+    readonly: 'Tylko do odczytu',
+  },
   validation: {
     required: 'To pole jest wymagane',
     email: 'Podaj prawidłowy adres e-mail',

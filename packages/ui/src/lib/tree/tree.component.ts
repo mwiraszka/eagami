@@ -16,8 +16,14 @@ import {
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { isRtl } from '../direction';
+import { LabelledFieldControlBase } from '../field/field-base.directive';
+import { FieldLabelComponent } from '../field/field-label.component';
+import { FieldMessagesComponent } from '../field/field-messages.component';
+import { injectControlErrorState } from '../forms/control-error-state';
+import { EagamiI18nService } from '../i18n/i18n.service';
 import { type EaSize } from '../sizes';
 import { Typeahead } from '../typeahead';
+import { uniqueId } from '../unique-id';
 import { TreeNodeComponent } from './tree-node.component';
 import { type TreeNode, visibleNodeIds, walkTree } from './tree.types';
 
@@ -30,7 +36,7 @@ export type TreeSize = EaSize;
  * `[selectedId]` / `[expandedIds]` to control them, or bind
  * `[(selectedId)]` / `[(expandedIds)]` for two-way sync. Integrates with
  * Angular forms via `ControlValueAccessor`, with the selected id as the form
- * value.
+ * value, and takes the shared field label, hint and error inputs.
  *
  * The component implements the ARIA `tree` pattern:
  * - The outer `<ul>` carries `role="tree"`
@@ -43,7 +49,11 @@ export type TreeSize = EaSize;
   templateUrl: './tree.component.html',
   styleUrl: './tree.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TreeNodeComponent],
+  // The name belongs on the inner element that forwards it, not on the host element
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
+  imports: [FieldLabelComponent, FieldMessagesComponent, TreeNodeComponent],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -52,14 +62,23 @@ export type TreeSize = EaSize;
     },
   ],
 })
-export class TreeComponent implements ControlValueAccessor {
+export class TreeComponent
+  extends LabelledFieldControlBase
+  implements ControlValueAccessor
+{
   private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly i18n = inject(EagamiI18nService);
 
   readonly nodes = input.required<readonly TreeNode[]>();
+
+  readonly id = input<string>(uniqueId('ea-tree'));
 
   readonly size = input<TreeSize>('md');
 
   readonly disabled = input<boolean>(false);
+
+  /** Keeps the nodes focusable and expandable while blocking selection changes, unlike `disabled`. */
+  readonly readonly = input<boolean>(false);
 
   /** Currently-selected node id. `null` means nothing is selected. */
   readonly selectedId = model<string | null>(null);
@@ -70,6 +89,11 @@ export class TreeComponent implements ControlValueAccessor {
   /** Optional aria-label for the tree itself. */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
 
+  /** Space-separated ids of the elements whose text names the tree, such as a label outside the component. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
+
   readonly nodeClick = output<TreeNode>();
 
   private readonly _formDisabled = signal(false);
@@ -77,6 +101,31 @@ export class TreeComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   protected readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
+  protected readonly isReadonly = computed(() => this.readonly() && !this.isDisabled());
+
+  private readonly errorState = injectControlErrorState({
+    errorMsg: this.errorMsg,
+    errorMessages: this.errorMessages,
+    showErrorsOn: this.showErrorsOn,
+  });
+  protected readonly errorText = this.errorState.error;
+  protected readonly hasError = this.errorState.hasError;
+  protected readonly showHint = computed(() => !!this.hint() && !this.hasError());
+
+  protected readonly labelId = computed(() => `${this.id()}-label`);
+  protected readonly readonlyId = computed(() => `${this.id()}-readonly`);
+  protected readonly describedBy = computed(() => {
+    const ids: string[] = [];
+    if (this.hasError()) {
+      ids.push(`${this.id()}-error`);
+    } else if (this.showHint()) {
+      ids.push(`${this.id()}-hint`);
+    }
+    if (this.isReadonly()) {
+      ids.push(this.readonlyId());
+    }
+    return ids.length > 0 ? ids.join(' ') : null;
+  });
 
   private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
 
@@ -109,7 +158,6 @@ export class TreeComponent implements ControlValueAccessor {
 
   protected readonly hostClasses = computed(() => [
     'ea-tree',
-    `ea-tree--${this.size()}`,
     this.isDisabled() ? 'ea-tree--disabled' : '',
   ]);
 
@@ -160,9 +208,12 @@ export class TreeComponent implements ControlValueAccessor {
     if (this.isDisabled() || node.disabled) {
       return;
     }
+    this._focusedId.set(node.id);
+    if (this.readonly()) {
+      return;
+    }
     const changed = this.selectedId() !== node.id;
     this.selectedId.set(node.id);
-    this._focusedId.set(node.id);
     if (changed) {
       this.onChange(node.id);
     }

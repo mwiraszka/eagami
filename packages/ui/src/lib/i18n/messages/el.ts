@@ -269,6 +269,9 @@ const messages: EagamiMessages = {
     empty: 'Καμία εγγραφή',
     moved: (count, listLabel) => `Μεταφορά σε ${listLabel}: ${count}`,
   },
+  tree: {
+    readonly: 'Μόνο για ανάγνωση',
+  },
   validation: {
     required: 'Αυτό το πεδίο είναι υποχρεωτικό',
     email: 'Εισαγάγετε έγκυρη διεύθυνση email',

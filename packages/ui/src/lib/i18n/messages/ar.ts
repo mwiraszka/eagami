@@ -276,6 +276,9 @@ const messages: EagamiMessages = {
     empty: 'لا توجد عناصر',
     moved: (count, listLabel) => `تم نقل ${count} إلى ${listLabel}`,
   },
+  tree: {
+    readonly: 'للقراءة فقط',
+  },
   validation: {
     required: 'هذا الحقل مطلوب',
     email: 'أدخل عنوان بريد إلكتروني صالحًا',

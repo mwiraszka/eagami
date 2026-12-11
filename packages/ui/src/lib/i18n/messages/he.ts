@@ -268,6 +268,9 @@ const messages: EagamiMessages = {
     empty: 'אין פריטים',
     moved: (count, listLabel) => `העברה אל ${listLabel}: ${count}`,
   },
+  tree: {
+    readonly: 'קריאה בלבד',
+  },
   validation: {
     required: 'שדה זה הוא חובה',
     email: 'הזן כתובת אימייל תקינה',

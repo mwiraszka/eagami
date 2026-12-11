@@ -268,6 +268,9 @@ const messages: EagamiMessages = {
     empty: 'कोई आइटम नहीं',
     moved: (count, listLabel) => `${count} को ${listLabel} में ले जाया गया`,
   },
+  tree: {
+    readonly: 'केवल-पढ़ने योग्य',
+  },
   validation: {
     required: 'यह फ़ील्ड आवश्यक है',
     email: 'एक मान्य ईमेल पता दर्ज करें',

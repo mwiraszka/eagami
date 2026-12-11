@@ -1,115 +1,143 @@
-<div
-  [class]="hostClasses()"
-  (focusout)="onFocusOut($event)">
-  <div class="ea-transfer-list__pane">
-    @if (resolvedSourceLabel(); as sourceLabel) {
-      <ng-container *ngTemplateOutlet="paneLabel; context: { $implicit: sourceLabel }" />
-    }
-    <ul
-      class="ea-transfer-list__list"
-      role="listbox"
-      aria-multiselectable="true"
-      [attr.aria-label]="resolvedSourceLabel() || messages().transferList.sourceLabel"
-      [attr.aria-disabled]="isDisabled() || null">
-      @for (item of sourceItems(); track item.id) {
-        <li
-          class="ea-transfer-list__item"
-          role="option"
-          [attr.aria-selected]="isHighlighted('source', item.id)"
-          [attr.aria-disabled]="item.disabled || isDisabled() || null"
-          [class.ea-transfer-list__item--highlighted]="isHighlighted('source', item.id)"
-          [class.ea-transfer-list__item--disabled]="item.disabled || isDisabled()"
-          [attr.tabindex]="itemTabindex('source', $index, item)"
-          (click)="onItemClick('source', item, $event)"
-          (keydown)="onItemKeydown($event, 'source', item)">
-          {{ item.label }}
-        </li>
-      } @empty {
-        <li
-          class="ea-transfer-list__empty"
-          aria-hidden="true">
-          {{ messages().transferList.empty }}
-        </li>
-      }
-    </ul>
-  </div>
+<div class="ea-transfer-list-field ea-transfer-list-field--{{ size() }}">
+  @if (label(); as labelText) {
+    <ea-field-label
+      [text]="labelText"
+      [icon]="labelIcon()"
+      [help]="labelHelp()"
+      [labelId]="labelId()"
+      [required]="required()"
+      [optional]="optional()" />
+  }
 
   <div
-    class="ea-transfer-list__buttons"
+    [class]="hostClasses()"
     role="group"
-    [attr.aria-label]="messages().transferList.controlsLabel">
-    <button
-      type="button"
-      class="ea-transfer-list__button"
-      [attr.aria-label]="messages().transferList.moveAllToTarget"
-      [disabled]="!canMoveAllRight()"
-      (click)="moveAllRight()">
-      <ea-icon-chevrons-right class="ea-rtl-flip" />
-    </button>
-    <button
-      type="button"
-      class="ea-transfer-list__button"
-      [attr.aria-label]="messages().transferList.moveSelectedToTarget"
-      [disabled]="!canMoveRight()"
-      (click)="moveSelectedRight()">
-      <ea-icon-chevron-right class="ea-rtl-flip" />
-    </button>
-    <button
-      type="button"
-      class="ea-transfer-list__button"
-      [attr.aria-label]="messages().transferList.moveSelectedToSource"
-      [disabled]="!canMoveLeft()"
-      (click)="moveSelectedLeft()">
-      <ea-icon-chevron-left class="ea-rtl-flip" />
-    </button>
-    <button
-      type="button"
-      class="ea-transfer-list__button"
-      [attr.aria-label]="messages().transferList.moveAllToSource"
-      [disabled]="!canMoveAllLeft()"
-      (click)="moveAllLeft()">
-      <ea-icon-chevrons-left class="ea-rtl-flip" />
-    </button>
-  </div>
-
-  <div class="ea-transfer-list__pane">
-    @if (resolvedTargetLabel(); as targetLabel) {
-      <ng-container *ngTemplateOutlet="paneLabel; context: { $implicit: targetLabel }" />
-    }
-    <ul
-      class="ea-transfer-list__list"
-      role="listbox"
-      aria-multiselectable="true"
-      [attr.aria-label]="resolvedTargetLabel() || messages().transferList.targetLabel"
-      [attr.aria-disabled]="isDisabled() || null">
-      @for (item of targetItems(); track item.id) {
-        <li
-          class="ea-transfer-list__item"
-          role="option"
-          [attr.aria-selected]="isHighlighted('target', item.id)"
-          [attr.aria-disabled]="item.disabled || isDisabled() || null"
-          [class.ea-transfer-list__item--highlighted]="isHighlighted('target', item.id)"
-          [class.ea-transfer-list__item--disabled]="item.disabled || isDisabled()"
-          [attr.tabindex]="itemTabindex('target', $index, item)"
-          (click)="onItemClick('target', item, $event)"
-          (keydown)="onItemKeydown($event, 'target', item)">
-          {{ item.label }}
-        </li>
-      } @empty {
-        <li
-          class="ea-transfer-list__empty"
-          aria-hidden="true">
-          {{ messages().transferList.empty }}
-        </li>
+    [id]="id()"
+    [attr.aria-labelledby]="ariaLabelledby() || (label() ? labelId() : null)"
+    [attr.aria-label]="!label() && !ariaLabelledby() ? (ariaLabel() ?? null) : null"
+    [attr.aria-describedby]="describedBy()"
+    (focusout)="onFocusOut($event)">
+    <div class="ea-transfer-list__pane">
+      @if (resolvedSourceLabel(); as sourceLabel) {
+        <ng-container
+          *ngTemplateOutlet="paneLabel; context: { $implicit: sourceLabel }" />
       }
-    </ul>
+      <ul
+        class="ea-transfer-list__list"
+        role="listbox"
+        aria-multiselectable="true"
+        [attr.aria-label]="resolvedSourceLabel() || messages().transferList.sourceLabel"
+        [attr.aria-readonly]="isReadonly() || null"
+        [attr.aria-disabled]="isDisabled() || null">
+        @for (item of sourceItems(); track item.id) {
+          <li
+            class="ea-transfer-list__item"
+            role="option"
+            [attr.aria-selected]="isHighlighted('source', item.id)"
+            [attr.aria-disabled]="item.disabled || isDisabled() || null"
+            [class.ea-transfer-list__item--highlighted]="isHighlighted('source', item.id)"
+            [class.ea-transfer-list__item--disabled]="item.disabled || isDisabled()"
+            [attr.tabindex]="itemTabindex('source', $index, item)"
+            (click)="onItemClick('source', item, $event)"
+            (keydown)="onItemKeydown($event, 'source', item)">
+            {{ item.label }}
+          </li>
+        } @empty {
+          <li
+            class="ea-transfer-list__empty"
+            aria-hidden="true">
+            {{ messages().transferList.empty }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div
+      class="ea-transfer-list__buttons"
+      role="group"
+      [attr.aria-label]="messages().transferList.controlsLabel">
+      <button
+        type="button"
+        class="ea-transfer-list__button"
+        [attr.aria-label]="messages().transferList.moveAllToTarget"
+        [disabled]="!canMoveAllRight()"
+        (click)="moveAllRight()">
+        <ea-icon-chevrons-right class="ea-rtl-flip" />
+      </button>
+      <button
+        type="button"
+        class="ea-transfer-list__button"
+        [attr.aria-label]="messages().transferList.moveSelectedToTarget"
+        [disabled]="!canMoveRight()"
+        (click)="moveSelectedRight()">
+        <ea-icon-chevron-right class="ea-rtl-flip" />
+      </button>
+      <button
+        type="button"
+        class="ea-transfer-list__button"
+        [attr.aria-label]="messages().transferList.moveSelectedToSource"
+        [disabled]="!canMoveLeft()"
+        (click)="moveSelectedLeft()">
+        <ea-icon-chevron-left class="ea-rtl-flip" />
+      </button>
+      <button
+        type="button"
+        class="ea-transfer-list__button"
+        [attr.aria-label]="messages().transferList.moveAllToSource"
+        [disabled]="!canMoveAllLeft()"
+        (click)="moveAllLeft()">
+        <ea-icon-chevrons-left class="ea-rtl-flip" />
+      </button>
+    </div>
+
+    <div class="ea-transfer-list__pane">
+      @if (resolvedTargetLabel(); as targetLabel) {
+        <ng-container
+          *ngTemplateOutlet="paneLabel; context: { $implicit: targetLabel }" />
+      }
+      <ul
+        class="ea-transfer-list__list"
+        role="listbox"
+        aria-multiselectable="true"
+        [attr.aria-label]="resolvedTargetLabel() || messages().transferList.targetLabel"
+        [attr.aria-readonly]="isReadonly() || null"
+        [attr.aria-required]="required() || null"
+        [attr.aria-invalid]="hasError() || null"
+        [attr.aria-disabled]="isDisabled() || null">
+        @for (item of targetItems(); track item.id) {
+          <li
+            class="ea-transfer-list__item"
+            role="option"
+            [attr.aria-selected]="isHighlighted('target', item.id)"
+            [attr.aria-disabled]="item.disabled || isDisabled() || null"
+            [class.ea-transfer-list__item--highlighted]="isHighlighted('target', item.id)"
+            [class.ea-transfer-list__item--disabled]="item.disabled || isDisabled()"
+            [attr.tabindex]="itemTabindex('target', $index, item)"
+            (click)="onItemClick('target', item, $event)"
+            (keydown)="onItemKeydown($event, 'target', item)">
+            {{ item.label }}
+          </li>
+        } @empty {
+          <li
+            class="ea-transfer-list__empty"
+            aria-hidden="true">
+            {{ messages().transferList.empty }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <p
+      class="ea-transfer-list__announcement"
+      role="status">
+      {{ announcement() }}
+    </p>
   </div>
 
-  <p
-    class="ea-transfer-list__announcement"
-    role="status">
-    {{ announcement() }}
-  </p>
+  <ea-field-messages
+    [id]="id()"
+    [error]="errorText()"
+    [hint]="showHint() ? hint() : null" />
 </div>
 
 <ng-template

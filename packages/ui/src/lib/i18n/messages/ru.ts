@@ -269,6 +269,9 @@ const messages: EagamiMessages = {
     empty: 'Нет элементов',
     moved: (count, listLabel) => `Перемещено ${count} в список «${listLabel}»`,
   },
+  tree: {
+    readonly: 'Только для чтения',
+  },
   validation: {
     required: 'Это поле обязательно для заполнения',
     email: 'Введите действительный адрес электронной почты',

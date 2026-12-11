@@ -267,6 +267,9 @@ const messages: EagamiMessages = {
     empty: '无项目',
     moved: (count, listLabel) => `已将 ${count} 项移至 ${listLabel}`,
   },
+  tree: {
+    readonly: '只读',
+  },
   validation: {
     required: '此字段为必填项',
     email: '请输入有效的电子邮件地址',
