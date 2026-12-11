@@ -17,6 +17,12 @@ on:
       - 'package.json'
       - '.github/workflows/chromatic.yml'
 
+# A newer push to a pull request supersedes its run still in progress. Runs on main
+# are grouped by commit, so none of them is ever cancelled or left waiting
+concurrency:
+  group: chromatic-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   chromatic:
     runs-on: ubuntu-latest

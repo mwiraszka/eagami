@@ -20,6 +20,12 @@ on:
       - 'packages/ui/scripts/check-i18n-drift.mjs'
       - '.github/workflows/i18n-check.yml'
 
+# A newer push to a pull request supersedes its run still in progress. Runs on main
+# are grouped by commit, so none of them is ever cancelled or left waiting
+concurrency:
+  group: i18n-check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
