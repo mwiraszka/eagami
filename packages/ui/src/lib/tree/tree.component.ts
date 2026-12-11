@@ -162,6 +162,7 @@ export class TreeComponent
   ]);
 
   constructor() {
+    super();
     /* When the consumer passes a `selectedId` for a node that is not yet
        expanded into view, expand the chain so the selection becomes visible.
        Only runs on `selectedId` changes (not on every nodes update). */
