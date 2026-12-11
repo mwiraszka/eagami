@@ -19,6 +19,7 @@ import { LabelledFieldControlBase } from '../field/field-base.directive';
 import { FieldLabelComponent } from '../field/field-label.component';
 import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
+import { formatGroupedNumber } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { ArchiveIconComponent } from '../icons/archive.component';
 import { FileTextIconComponent } from '../icons/file-text.component';
@@ -450,22 +451,33 @@ export class FileUploaderComponent
   protected formatBytes(bytes: number): string {
     const units = this.i18n.messages().fileUploader.bytesUnit;
     if (bytes < 1024) {
-      return `${bytes} ${units.b}`;
+      return `${this.formatSize(bytes)} ${units.b}`;
     }
     const kb = bytes / 1024;
     if (kb < 1024) {
-      return `${roundTo(kb, 1)} ${units.kb}`;
+      return `${this.formatSize(roundTo(kb, 1))} ${units.kb}`;
     }
     const mb = kb / 1024;
     if (mb < 1024) {
-      return `${roundTo(mb, 1)} ${units.mb}`;
+      return `${this.formatSize(roundTo(mb, 1))} ${units.mb}`;
     }
     const gb = mb / 1024;
     if (gb < 1024) {
-      return `${roundTo(gb, 2)} ${units.gb}`;
+      return `${this.formatSize(roundTo(gb, 2))} ${units.gb}`;
     }
     const tb = gb / 1024;
-    return `${roundTo(tb, 2)} ${units.tb}`;
+    return `${this.formatSize(roundTo(tb, 2))} ${units.tb}`;
+  }
+
+  private formatSize(size: number): string {
+    return formatGroupedNumber(
+      size,
+      this.i18n.locale(),
+      this.i18n.messages().numberFormat,
+      {
+        maximumFractionDigits: 2,
+      },
+    );
   }
 
   protected iconKey(
@@ -551,7 +563,7 @@ function matchesAccept(file: File, accept: string): boolean {
   });
 }
 
-function roundTo(value: number, digits: number): string {
+function roundTo(value: number, digits: number): number {
   const factor = 10 ** digits;
-  return (Math.round(value * factor) / factor).toString();
+  return Math.round(value * factor) / factor;
 }

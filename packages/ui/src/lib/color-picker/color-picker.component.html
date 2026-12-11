@@ -158,7 +158,7 @@
                   [attr.aria-valuemin]="0"
                   [attr.aria-valuemax]="100"
                   [attr.aria-valuenow]="alphaPercentRounded()"
-                  [attr.aria-valuetext]="alphaPercentRounded() + '%'"
+                  [attr.aria-valuetext]="alphaPercentText()"
                   [style.--ea-color-picker-alpha-base]="opaqueColor()"
                   (pointerdown)="onAlphaPointerDown($event)"
                   (pointermove)="onAlphaPointerMove($event)"

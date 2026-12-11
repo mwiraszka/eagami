@@ -111,6 +111,7 @@ const messages: EagamiMessages = {
     decimal: ',',
     group: '.',
     grouping: [3],
+    percent: value => `${value}\u00a0%`,
   },
   datePicker: {
     placeholder: 'Seleccionar fecha…',

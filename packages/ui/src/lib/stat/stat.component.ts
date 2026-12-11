@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 
 import { injectChartFormatter } from '../chart/chart';
-import { formatGroupedNumber } from '../i18n/format-number';
+import { formatPercent } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { ArrowDownIconComponent } from '../icons/arrow-down.component';
 import { ArrowUpIconComponent } from '../icons/arrow-up.component';
@@ -137,13 +137,9 @@ export class StatComponent {
   });
 
   private percent(percent: number): string {
-    const number = formatGroupedNumber(
-      percent,
-      this.i18n.locale(),
-      this.i18n.messages().numberFormat,
-      { maximumFractionDigits: 1 },
-    );
-    return `${number}%`;
+    return formatPercent(percent, this.i18n.locale(), this.i18n.messages().numberFormat, {
+      maximumFractionDigits: 1,
+    });
   }
 
   private signed(text: string, value: number): string {

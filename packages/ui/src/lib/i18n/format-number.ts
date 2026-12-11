@@ -60,3 +60,21 @@ export function formatGroupedNumber(
   const body = fracPart != null ? `${grouped}${format.decimal}${fracPart}` : grouped;
   return value < 0 ? `-${body}` : body;
 }
+
+/**
+ * Formats a value given in percent points (`12.5` for 12.5%) as a percentage
+ * for the active locale, with its own sign placement and spacing (`12,5 %` in
+ * German). Uses the runtime's `Intl` when it has data for `locale`; otherwise
+ * places the bundle-formatted number in the locale bundle's `percent` pattern.
+ */
+export function formatPercent(
+  percent: number,
+  locale: string,
+  format: EagamiNumberFormat,
+  options?: Intl.NumberFormatOptions,
+): string {
+  if (intlLocalizes(locale)) {
+    return (percent / 100).toLocaleString(locale, { ...options, style: 'percent' });
+  }
+  return format.percent(formatGroupedNumber(percent, locale, format, options));
+}

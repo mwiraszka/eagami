@@ -20,6 +20,7 @@ import { LabelledFieldControlBase } from '../field/field-base.directive';
 import { FieldLabelComponent } from '../field/field-label.component';
 import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
+import { formatPercent } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { DropletIconComponent } from '../icons/droplet.component';
 import { XIconComponent } from '../icons/x.component';
@@ -448,6 +449,13 @@ export class ColorPickerComponent
   readonly alphaPointerLeft = computed(() => `${this.alpha() * 100}%`);
   readonly hueRounded = computed(() => Math.round(this.hue()));
   readonly alphaPercentRounded = computed(() => Math.round(this.alpha() * 100));
+  protected readonly alphaPercentText = computed(() =>
+    formatPercent(
+      this.alphaPercentRounded(),
+      this.i18n.locale(),
+      this.i18n.messages().numberFormat,
+    ),
+  );
   readonly satPercent = computed(() => Math.round(this.sat() * 100));
   readonly valPercent = computed(() => Math.round(this.val() * 100));
 

@@ -16,7 +16,7 @@ import {
   injectChartFormatter,
   injectChartViewport,
 } from '../chart/chart';
-import { formatGroupedNumber } from '../i18n/format-number';
+import { formatPercent } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
@@ -452,13 +452,9 @@ export class TreemapComponent {
   }
 
   private formatShare(share: number): string {
-    const number = formatGroupedNumber(
-      share,
-      this.i18n.locale(),
-      this.i18n.messages().numberFormat,
-      { maximumFractionDigits: 1 },
-    );
-    return `${number}%`;
+    return formatPercent(share, this.i18n.locale(), this.i18n.messages().numberFormat, {
+      maximumFractionDigits: 1,
+    });
   }
 
   private signedChange(change: number): string {
