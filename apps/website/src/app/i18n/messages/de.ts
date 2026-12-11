@@ -1703,6 +1703,8 @@ export const de: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             labels: 'Kategoriebeschriftungen entlang der Kategorieachse, eine pro Wert.',
             series:
               'Die darzustellenden Reihen, jeweils mit einem Namen, einem Wert pro Beschriftung und einer optionalen Farbe.',
@@ -1735,6 +1737,8 @@ export const de: WebMessages = {
               'Gestrichelte Linien quer über die Zeichenfläche bei festgelegten Werten, etwa einem Ziel oder einem Durchschnitt, jeweils mit optionaler Beschriftung und Farbe; die Werteachse erweitert sich, um sie einzuschließen.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             data: 'Die zu zeichnenden Kerzen, älteste zuerst, jede mit einer Beschriftung sowie Eröffnungs-, Hoch-, Tief- und Schlusskurs; eine Kerze, der ein Kurs fehlt, hinterlässt eine Lücke. Ein optionales Volumen zeichnet einen Balken im Volumenbereich unter den Kerzen.',
             visibleXSpan:
               'Anzahl der gleichzeitig sichtbaren Kerzen; längere Daten öffnen bei den neuesten Kerzen und lassen sich per Trackpad, Umschalt + Mausrad, Ziehen oder Pfeiltasten verschieben, wobei sich Kurs- und Volumenachse an die sichtbaren Kerzen anpassen. Eine Trackpad-Pinch-Geste oder Strg + Mausrad vergrößert oder verkleinert den Ausschnitt.',
@@ -1770,6 +1774,8 @@ export const de: WebMessages = {
               'Wird mit Anfang und Ende des sichtbaren Bereichs, gezählt in Kerzen, ausgelöst, wenn ein Diagramm mit Ausschnitt verschoben wird. Wird auch beim Zoomen des Ausschnitts ausgelöst.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             data: 'Die zu zeichnenden Schritte in Reihenfolge, jeder mit einer Beschriftung und dem Anstieg oder Rückgang, den er in der laufenden Summe bewirkt; ein Summenschritt steht mit der bisherigen laufenden Summe auf der Grundlinie oder setzt sie auf seinen eigenen Wert zurück, etwa einen Anfangsbestand. Eine Veränderung ohne Wert hinterlässt eine Lücke.',
             risingColor:
               'Beliebige CSS-Farbe für Anstiege; standardmäßig die Erfolgsfarbe.',
@@ -1800,6 +1806,8 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn sich der hervorgehobene Balken per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           heatmap: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             rows: 'Zeilenbeschriftungen von oben nach unten; jede benennt ein Array von Werten.',
             columns:
               'Spaltenbeschriftungen von links nach rechts; jede benennt einen Wert in jeder Zeile.',
@@ -1835,6 +1843,8 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn sich die hervorgehobene Zelle per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           treemap: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             data: 'Die zu zeichnenden Elemente, jedes mit einer Beschriftung und einem Wert, der seine Kachel bemisst, sowie optional einer Veränderung und einer Farbe; ein Element ohne positiven Wert zeichnet keine Kachel.',
             color:
               'Beliebige CSS-Farbe für alle Kacheln; standardmäßig die erste Farbe der Diagrammpalette.',
@@ -1864,6 +1874,8 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn sich die hervorgehobene Kachel per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             series:
               'Die darzustellenden Reihen, jeweils mit einem Namen, einer optionalen Farbe und ihren Punkten: einem x- und einem y-Wert, einer optionalen Beschriftung wie einer Position und einer optionalen Größe, die den Punkt zur Blase macht. Ein Punkt ohne endlichen x- oder y-Wert wird ausgelassen.',
             xTitle:
@@ -1899,6 +1911,8 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn sich der hervorgehobene Punkt per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             labels:
               'Name jedes Punkts, einer pro Wert, als Titel seines Tooltips und seiner Zeile in der Datentabelle; beschriftet auch die x-Achse, sofern xTicks nicht gesetzt ist.',
             series:
@@ -1945,6 +1959,8 @@ export const de: WebMessages = {
               'Gestrichelte Linien quer über die Zeichenfläche bei festgelegten Werten, etwa einem Ziel oder einem Durchschnitt, jeweils mit optionaler Beschriftung und Farbe; die y-Achse erweitert sich, um sie einzuschließen, sofern yMin oder yMax sie nicht abschneiden.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             data: 'Die Segmente, die im Uhrzeigersinn ab zwölf Uhr gezeichnet werden, jeweils mit einer Beschriftung, einem Wert und einer optionalen Farbe.',
             variant:
               'Ein ausgefülltes Kreisdiagramm oder ein Ringdiagramm mit leerer Mitte.',
@@ -1969,6 +1985,8 @@ export const de: WebMessages = {
               'Beschriftung unter der Summe eines Ringdiagramms; standardmäßig ein lokalisiertes „Gesamt“.',
           },
           sparkline: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             data: 'Die darzustellenden Werte, die ältesten zuerst; null lässt eine Lücke.',
             variant:
               'Zeichnet die Werte als Linie, als Linie über einer gefüllten Fläche oder als Balken.',
@@ -2010,6 +2028,8 @@ export const de: WebMessages = {
               'Formatiert den Wert, eine absolute Veränderung und die Werte der Sparkline; standardmäßig für die aktive Sprache gruppiert.',
           },
           gauge: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             value:
               'Der anzuzeigende Wert; ein Wert außerhalb der Skala füllt den Bogen bis zum näheren Ende.',
             min: 'Beginn der Skala, am linken Ende des Bogens.',
@@ -2783,6 +2803,8 @@ export const de: WebMessages = {
               'Gibt zurück, ob die aktive Zeile ihren hervorgehobenen Hintergrund für den gegebenen flachen Index rendern soll.',
           },
           tabs: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             activeTab:
               'Wert des aktuell aktiven Tabs, bidirektional bindbar über [(activeTab)].',
             size: 'Visuelle Größe der Tabs.',
@@ -2971,6 +2993,8 @@ export const de: WebMessages = {
             toggle: 'Schaltet die Dropdown-Liste zwischen geöffnet und geschlossen um.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             accept:
               "Kommagetrennte MIME-Typen und Dateierweiterungen, die die Dropzone akzeptiert, z.B. 'image/*,.pdf'.",
             ariaLabel:
@@ -3110,6 +3134,8 @@ export const de: WebMessages = {
             opened: 'Wird ausgelöst, sobald der Drawer angezeigt wurde.',
           },
           'data-table': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             selectable:
               'Fügt vorne eine Checkbox-Spalte zum Auswählen von Zeilen hinzu, deren Kopf-Checkbox alle angezeigten Zeilen auswählt oder abwählt. Benötigt trackBy, dessen Werte die Auswahl schlüsseln.',
             selection:

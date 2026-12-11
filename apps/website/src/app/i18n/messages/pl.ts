@@ -1698,6 +1698,8 @@ export const pl: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             labels: 'Etykiety kategorii wzdłuż osi kategorii, po jednej na wartość.',
             series:
               'Serie do wykreślenia, każda z nazwą, jedną wartością na etykietę i opcjonalnym kolorem.',
@@ -1728,6 +1730,8 @@ export const pl: WebMessages = {
               'Przerywane linie biegnące w poprzek obszaru wykresu przy ustalonych wartościach, np. celu lub średniej, każda z opcjonalną etykietą i kolorem; oś wartości poszerza się, aby je objąć.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             data: 'Świece do narysowania, od najstarszej, każda z etykietą i cenami otwarcia, maksimum, minimum i zamknięcia; świeca bez którejś z cen zostawia lukę. Opcjonalny wolumen rysuje słupek w panelu wolumenu pod świecami.',
             visibleXSpan:
               'Liczba świec widocznych naraz; dłuższe dane otwierają się na najnowszych świecach i przesuwają się gładzikiem, Shift + kółkiem, przeciąganiem lub strzałkami, a osie cen i wolumenu dopasowują się do widocznych świec. Uszczypnięcie na gładziku lub Ctrl + kółko poszerza lub zawęża okno.',
@@ -1761,6 +1765,8 @@ export const pl: WebMessages = {
               'Emitowane z początkiem i końcem widocznego zakresu, liczonymi w świecach, przy każdym przesunięciu wykresu z oknem. Wywoływane także przy powiększaniu okna.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             data: 'Kroki do narysowania, po kolei, każdy z etykietą i wzrostem lub spadkiem, jaki wnosi do sumy narastającej; krok sumy stoi na linii bazowej z dotychczasową sumą narastającą albo ustawia ją na własną wartość, jak saldo otwarcia. Zmiana bez wartości zostawia lukę.',
             risingColor: 'Dowolny kolor CSS dla wzrostów; domyślnie kolor sukcesu.',
             fallingColor: 'Dowolny kolor CSS dla spadków; domyślnie kolor błędu.',
@@ -1788,6 +1794,8 @@ export const pl: WebMessages = {
               'Emitowane, gdy wyróżniony słupek zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
           },
           heatmap: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             rows: 'Etykiety wierszy od góry do dołu; każda nazywa jedną tablicę wartości.',
             columns:
               'Etykiety kolumn od lewej do prawej; każda nazywa jedną wartość w każdym wierszu.',
@@ -1822,6 +1830,8 @@ export const pl: WebMessages = {
               'Emitowane, gdy wyróżniona komórka zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
           },
           treemap: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             data: 'Elementy do narysowania, każdy z etykietą i wartością wyznaczającą rozmiar kafelka oraz opcjonalną zmianą i kolorem; element bez dodatniej wartości nie rysuje kafelka.',
             color:
               'Dowolny kolor CSS dla wszystkich kafelków; domyślnie pierwszy kolor palety wykresów.',
@@ -1848,6 +1858,8 @@ export const pl: WebMessages = {
               'Emitowane, gdy wyróżniony kafelek zmieni się wskaźnikiem lub klawiaturą, z null po wyczyszczeniu.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             series:
               'Serie do narysowania, każda z nazwą, opcjonalnym kolorem i swoimi punktami: wartością x i wartością y, opcjonalną etykietą, np. pozycją, oraz opcjonalnym rozmiarem, który zamienia punkt w bąbel. Punkt bez skończonej wartości x lub y jest pomijany.',
             xTitle:
@@ -1882,6 +1894,8 @@ export const pl: WebMessages = {
               'Emitowane, gdy wyróżniony punkt zmieni się za pomocą wskaźnika lub klawiatury, z null po wyczyszczeniu.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             labels:
               'Nazwa każdego punktu, po jednej na wartość, będąca tytułem jego podpowiedzi i wiersza w tabeli danych; opisuje też oś x, chyba że ustawiono xTicks.',
             series:
@@ -1925,6 +1939,8 @@ export const pl: WebMessages = {
               'Przerywane linie biegnące w poprzek obszaru wykresu przy ustalonych wartościach, np. celu lub średniej, każda z opcjonalną etykietą i kolorem; oś y poszerza się, aby je objąć, chyba że yMin lub yMax je odcina.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             data: 'Wycinki rysowane zgodnie z ruchem wskazówek zegara od godziny dwunastej, każdy z etykietą, wartością i opcjonalnym kolorem.',
             variant: 'Pełne koło lub pierścień z pustym środkiem.',
             showLegend: 'Wyświetla pod wykresem legendę wszystkich wycinków.',
@@ -1946,6 +1962,8 @@ export const pl: WebMessages = {
             totalLabel: 'Podpis pod sumą pierścienia; domyślnie zlokalizowane „Suma”.',
           },
           sparkline: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             data: 'Wartości do narysowania, od najstarszej; null zostawia lukę.',
             variant:
               'Rysuje wartości jako linię, linię nad wypełnionym obszarem lub słupki.',
@@ -1986,6 +2004,8 @@ export const pl: WebMessages = {
               'Formatuje wartość, zmianę bezwzględną i wartości sparkline; domyślnie grupowane według aktywnego języka.',
           },
           gauge: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             value:
               'Wartość do pokazania; wartość spoza skali wypełnia łuk do bliższego końca.',
             min: 'Początek skali, na lewym końcu łuku.',
@@ -2729,6 +2749,8 @@ export const pl: WebMessages = {
               'Zwraca, czy aktywny wiersz powinien renderować podświetlone tło dla podanego indeksu płaskiego.',
           },
           tabs: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             activeTab:
               'Wartość aktualnie aktywnej karty, dwukierunkowo wiązalna przez [(activeTab)].',
             size: 'Wizualny rozmiar kart.',
@@ -2905,6 +2927,8 @@ export const pl: WebMessages = {
             toggle: 'Przełącza listę rozwijaną między stanem otwartym a zamkniętym.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             accept:
               "Oddzielone przecinkami typy MIME i rozszerzenia plików akceptowane przez strefę upuszczania, np. 'image/*,.pdf'.",
             ariaLabel:
@@ -3037,6 +3061,8 @@ export const pl: WebMessages = {
             opened: 'Emitowane po wyświetleniu szuflady.',
           },
           'data-table': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             selectable:
               'Dodaje na początku kolumnę pól wyboru do zaznaczania wierszy, z polem w nagłówku, które zaznacza lub odznacza wszystkie wyświetlane wiersze. Wymaga trackBy, którego wartości identyfikują zaznaczenie.',
             selection:

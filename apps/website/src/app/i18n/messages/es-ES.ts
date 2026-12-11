@@ -1706,6 +1706,8 @@ export const esES: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             labels:
               'Etiquetas de categoría a lo largo del eje de categorías, una por valor.',
             series:
@@ -1739,6 +1741,8 @@ export const esES: WebMessages = {
               'Líneas discontinuas que cruzan el área del gráfico en valores fijos, como un objetivo o una media, cada una con etiqueta y color opcionales; el eje de valores se amplía para incluirlas.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             data: 'Las velas que se dibujan, de la más antigua a la más reciente, cada una con una etiqueta y sus precios de apertura, máximo, mínimo y cierre; una vela a la que le falta un precio deja un hueco. Un volumen opcional dibuja una barra en el panel de volumen bajo las velas.',
             visibleXSpan:
               'Número de velas visibles a la vez; con más datos, el gráfico se abre en las velas más recientes y se desplaza con el trackpad, Mayús + rueda, arrastrando o con las flechas, ajustando los ejes de precio y de volumen a las velas visibles. Pellizcar el trackpad o Ctrl + rueda amplía o reduce la ventana.',
@@ -1774,6 +1778,8 @@ export const esES: WebMessages = {
               'Se emite con el inicio y el fin del rango visible, contados en velas, cada vez que se desplaza un gráfico con ventana. También se emite al hacer zoom en la ventana.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             data: 'Los pasos que se dibujan, en orden, cada uno con una etiqueta y la subida o bajada que produce en el total acumulado; un paso de total se apoya en la línea base con el total acumulado hasta ese punto, o lo restablece a su propio valor, como un saldo inicial. Una variación sin valor deja un hueco.',
             risingColor:
               'Cualquier color CSS para las subidas; el color de éxito por defecto.',
@@ -1804,6 +1810,8 @@ export const esES: WebMessages = {
               'Se emite cuando la barra resaltada cambia mediante el puntero o el teclado, con null al borrarse.',
           },
           heatmap: {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             rows: 'Etiquetas de fila, de arriba abajo; cada una nombra un array de valores.',
             columns:
               'Etiquetas de columna, de izquierda a derecha; cada una nombra un valor de cada fila.',
@@ -1840,6 +1848,8 @@ export const esES: WebMessages = {
               'Se emite cuando la celda resaltada cambia mediante el puntero o el teclado, con null al borrarse.',
           },
           treemap: {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             data: 'Los elementos que se dibujan, cada uno con una etiqueta y un valor que dimensiona su recuadro, además de una variación y un color opcionales; un elemento sin valor positivo no dibuja recuadro.',
             color:
               'Cualquier color CSS para todos los recuadros; el primer color de la paleta de gráficos por defecto.',
@@ -1869,6 +1879,8 @@ export const esES: WebMessages = {
               'Se emite cuando el recuadro resaltado cambia mediante el puntero o el teclado, con null al borrarse.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             series:
               'Las series que se dibujan, cada una con un nombre, un color opcional y sus puntos: un valor x y un valor y, una etiqueta opcional, como una posición, y un tamaño opcional que convierte el punto en una burbuja. Un punto sin un x o un y finito se omite.',
             xTitle:
@@ -1904,6 +1916,8 @@ export const esES: WebMessages = {
               'Se emite cuando el punto resaltado cambia mediante el puntero o el teclado, con null al borrarse.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             labels:
               'Nombre de cada punto, uno por valor, que titula su tooltip y su fila en la tabla de datos; también rotula el eje x salvo que se defina xTicks.',
             series:
@@ -1948,6 +1962,8 @@ export const esES: WebMessages = {
               'Líneas discontinuas que cruzan el área del gráfico en valores fijos, como un objetivo o una media, cada una con etiqueta y color opcionales; el eje y se amplía para incluirlas, salvo que yMin o yMax las dejen fuera.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             data: 'Los sectores que se dibujan en el sentido de las agujas del reloj desde las doce, cada uno con una etiqueta, un valor y un color opcional.',
             variant: 'Un círculo relleno o un anillo con el centro vacío.',
             showLegend: 'Muestra una leyenda con todos los sectores debajo del gráfico.',
@@ -1971,6 +1987,8 @@ export const esES: WebMessages = {
               'Leyenda bajo el total de un anillo; por defecto, «Total» en el idioma activo.',
           },
           sparkline: {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             data: 'Los valores que se representan, del más antiguo al más reciente; null deja un hueco.',
             variant:
               'Dibuja los valores como una línea, una línea sobre un área rellena o barras.',
@@ -2012,6 +2030,8 @@ export const esES: WebMessages = {
               'Da formato al valor, a un cambio absoluto y a los valores del sparkline; agrupado según el idioma activo por defecto.',
           },
           gauge: {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             value:
               'El valor que se muestra; uno fuera de la escala llena el arco hasta el extremo más cercano.',
             min: 'Inicio de la escala, en el extremo izquierdo del arco.',
@@ -2789,6 +2809,8 @@ export const esES: WebMessages = {
               'Devuelve si la fila activa debe mostrar su fondo resaltado para el índice plano dado.',
           },
           tabs: {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             activeTab:
               'Valor de la pestaña actualmente activa, vinculable en dos sentidos mediante [(activeTab)].',
             size: 'Tamaño visual de las pestañas.',
@@ -2975,6 +2997,8 @@ export const esES: WebMessages = {
             toggle: 'Alterna la lista desplegable entre abierta y cerrada.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             accept:
               "Tipos MIME y extensiones de archivo aceptados por la zona de arrastre, separados por comas, p. ej. 'image/*,.pdf'.",
             ariaLabel:
@@ -3114,6 +3138,8 @@ export const esES: WebMessages = {
             opened: 'Se emite una vez que el cajón se ha mostrado.',
           },
           'data-table': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             selectable:
               'Añade una columna inicial de casillas para seleccionar filas, encabezada por una casilla que selecciona o deselecciona todas las filas mostradas. Necesita trackBy, cuyos valores identifican la selección.',
             selection:

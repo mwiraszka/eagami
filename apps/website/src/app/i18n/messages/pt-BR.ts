@@ -1689,6 +1689,8 @@ export const ptBR: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             labels: 'Rótulos de categoria ao longo do eixo de categorias, um por valor.',
             series:
               'As séries a plotar, cada uma com um nome, um valor por rótulo e uma cor opcional.',
@@ -1721,6 +1723,8 @@ export const ptBR: WebMessages = {
               'Linhas tracejadas que atravessam a área do gráfico em valores definidos, como uma meta ou uma média, cada uma com rótulo e cor opcionais; o eixo de valores se amplia para incluí-las.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             data: 'As velas a desenhar, da mais antiga à mais recente, cada uma com um rótulo e seus preços de abertura, máxima, mínima e fechamento; uma vela sem algum preço deixa uma lacuna. Um volume opcional desenha uma barra no painel de volume abaixo das velas.',
             visibleXSpan:
               'Número de velas exibidas de uma vez; dados mais longos abrem nas velas mais recentes e se deslocam pelo trackpad, Shift + roda, arrastando ou pelas setas, ajustando os eixos de preço e de volume às velas visíveis. Uma pinça no trackpad ou Ctrl + roda amplia ou estreita a janela.',
@@ -1756,6 +1760,8 @@ export const ptBR: WebMessages = {
               'Emitido com o início e o fim do intervalo visível, contados em velas, sempre que um gráfico com janela é deslocado. Também é disparado quando a janela recebe zoom.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             data: 'As etapas a desenhar, em ordem, cada uma com um rótulo e a alta ou queda que provoca no total acumulado; uma etapa de total se apoia na linha de base com o total acumulado até ali, ou o redefine para o próprio valor, como um saldo inicial. Uma variação sem valor deixa uma lacuna.',
             risingColor: 'Qualquer cor CSS para as altas; a cor de sucesso por padrão.',
             fallingColor: 'Qualquer cor CSS para as quedas; a cor de erro por padrão.',
@@ -1784,6 +1790,8 @@ export const ptBR: WebMessages = {
               'Dispara quando a barra destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           heatmap: {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             rows: 'Rótulos das linhas, de cima para baixo; cada um nomeia um array de valores.',
             columns:
               'Rótulos das colunas, da esquerda para a direita; cada um nomeia um valor em cada linha.',
@@ -1820,6 +1828,8 @@ export const ptBR: WebMessages = {
               'Dispara quando a célula destacada muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           treemap: {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             data: 'Os itens a desenhar, cada um com um rótulo e um valor que dimensiona seu bloco, além de uma variação e uma cor opcionais; um item sem valor positivo não desenha bloco.',
             color:
               'Qualquer cor CSS para todos os blocos; a primeira cor da paleta de gráficos por padrão.',
@@ -1847,6 +1857,8 @@ export const ptBR: WebMessages = {
               'Dispara quando o bloco destacado muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             series:
               'As séries a desenhar, cada uma com um nome, uma cor opcional e seus pontos: um valor x e um valor y, um rótulo opcional, como uma posição, e um tamanho opcional que transforma o ponto em bolha. Um ponto sem x ou y finito é omitido.',
             xTitle:
@@ -1882,6 +1894,8 @@ export const ptBR: WebMessages = {
               'Dispara quando o ponto destacado muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             labels:
               'Nome de cada ponto, um por valor, que dá título à sua dica e à sua linha na tabela de dados; também rotula o eixo x, a menos que xTicks esteja definido.',
             series:
@@ -1926,6 +1940,8 @@ export const ptBR: WebMessages = {
               'Linhas tracejadas que atravessam a área do gráfico em valores definidos, como uma meta ou uma média, cada uma com rótulo e cor opcionais; o eixo y se amplia para incluí-las, a menos que yMin ou yMax as cortem.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             data: 'As fatias a desenhar no sentido horário a partir do meio-dia, cada uma com um rótulo, um valor e uma cor opcional.',
             variant: 'Uma pizza sólida, ou um anel de rosca com o centro vazio.',
             showLegend: 'Mostra uma legenda de todas as fatias abaixo do gráfico.',
@@ -1948,6 +1964,8 @@ export const ptBR: WebMessages = {
               'Legenda abaixo do total de uma rosca; por padrão, "Total" no idioma ativo.',
           },
           sparkline: {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             data: 'Os valores a desenhar, do mais antigo ao mais recente; null deixa uma lacuna.',
             variant:
               'Desenha os valores como uma linha, uma linha sobre uma área preenchida ou barras.',
@@ -1988,6 +2006,8 @@ export const ptBR: WebMessages = {
               'Formata o valor, uma variação absoluta e os valores do sparkline; agrupados conforme o idioma ativo por padrão.',
           },
           gauge: {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             value:
               'O valor a mostrar; um valor fora da escala preenche o arco até a ponta mais próxima.',
             min: 'Início da escala, na ponta esquerda do arco.',
@@ -2743,6 +2763,8 @@ export const ptBR: WebMessages = {
               'Retorna se a linha ativa deve renderizar seu fundo destacado para o índice plano dado.',
           },
           tabs: {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             activeTab:
               'Valor da aba atualmente ativa, vinculável de forma bidirecional via [(activeTab)].',
             size: 'Tamanho visual das abas.',
@@ -2924,6 +2946,8 @@ export const ptBR: WebMessages = {
             toggle: 'Alterna a lista do dropdown entre aberta e fechada.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             accept:
               "Tipos MIME e extensões de arquivo separados por vírgula que a área de soltar aceita, por exemplo 'image/*,.pdf'.",
             ariaLabel:
@@ -3059,6 +3083,8 @@ export const ptBR: WebMessages = {
             opened: 'Dispara assim que a gaveta é exibida.',
           },
           'data-table': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             selectable:
               'Adiciona no início uma coluna de caixas de seleção para selecionar linhas, encabeçada por uma caixa que seleciona ou desmarca todas as linhas exibidas. Requer trackBy, cujos valores identificam a seleção.',
             selection:
