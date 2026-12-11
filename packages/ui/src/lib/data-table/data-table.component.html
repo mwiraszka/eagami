@@ -20,7 +20,8 @@
     <table
       class="ea-data-table__table"
       [attr.role]="navigable() ? 'grid' : null"
-      [attr.aria-label]="caption() ? null : (ariaLabel() ?? null)"
+      [attr.aria-label]="caption() || ariaLabelledby() ? null : (ariaLabel() ?? null)"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-busy]="loading() ? 'true' : null"
       [attr.aria-multiselectable]="navigable() && selectionColumn() ? 'true' : null"
       (keydown)="onGridKeydown($event)"

@@ -7,7 +7,8 @@
     [class.ea-tabs__list--filled]="variant() === 'filled'"
     role="tablist"
     [attr.aria-orientation]="orientation()"
-    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-label]="ariaLabelledby() ? null : ariaLabel() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     (keydown)="handleKeydown($event)">
     @for (tab of tabs(); track tab.value()) {
       <button

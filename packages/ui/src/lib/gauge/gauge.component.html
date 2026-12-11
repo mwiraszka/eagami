@@ -5,7 +5,8 @@
   <div
     class="ea-gauge__meter"
     role="meter"
-    [attr.aria-label]="label()"
+    [attr.aria-label]="ariaLabelledby() ? null : label()"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-valuenow]="current()"
     [attr.aria-valuemin]="min()"
     [attr.aria-valuemax]="max()"
