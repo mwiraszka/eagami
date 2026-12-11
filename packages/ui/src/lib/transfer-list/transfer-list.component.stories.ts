@@ -34,11 +34,46 @@ export const Playground: Story = {
       <ea-transfer-list
         class="story-medium"
         [items]="items"
+        [label]="label"
+        [optional]="optional"
         [size]="size"
         [disabled]="disabled"
+        [readonly]="readonly"
         [sourceLabel]="sourceLabel"
         [targetLabel]="targetLabel"
         [headingLevel]="headingLevel" />
+    `,
+  }),
+};
+
+export const WithHintAndError: Story = {
+  render: args => ({
+    props: args,
+    template: `
+      <div class="story-stack story-medium">
+        <ea-transfer-list
+          label="Roles"
+          hint="Move the roles this member should hold to the right."
+          [items]="items" />
+        <ea-transfer-list
+          label="Roles"
+          errorMsg="Choose at least one role."
+          [required]="true"
+          [items]="items" />
+      </div>
+    `,
+  }),
+};
+
+export const LabelledByExternalLabel: Story = {
+  render: args => ({
+    props: args,
+    template: `
+      <span id="roles-label">Roles</span>
+      <ea-transfer-list
+        class="story-medium"
+        aria-labelledby="roles-label"
+        [items]="items" />
     `,
   }),
 };

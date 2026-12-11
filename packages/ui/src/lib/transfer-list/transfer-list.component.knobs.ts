@@ -12,6 +12,9 @@ export const TRANSFER_LIST_KNOBS: ComponentKnobs = {
       options: ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'],
     },
     disabled: { control: 'boolean' },
+    readonly: { control: 'boolean' },
+    optional: { control: 'boolean' },
+    triggerError: { control: 'boolean', demoOnly: true },
     sourceLabel: { control: 'text' },
     targetLabel: { control: 'text' },
     headingLevel: {
@@ -20,8 +23,12 @@ export const TRANSFER_LIST_KNOBS: ComponentKnobs = {
     },
   },
   args: {
+    label: 'Roles',
     size: 'md',
     disabled: false,
+    readonly: false,
+    optional: false,
+    triggerError: false,
     sourceLabel: '',
     targetLabel: '',
     headingLevel: 'h2',
