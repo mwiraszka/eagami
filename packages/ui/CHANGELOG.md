@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.106.0] - 2026-12-11
+
+### Added
+
+- Give the tree and transfer list a field label, hint and error message like the other form controls.
+- Add a `readonly` input to the tree that keeps its nodes focusable and expandable while blocking selection.
+- Announce a read-only tree to screen readers with a localized note.
+- Add a `readonly` input to the transfer list that keeps both lists focusable while blocking moves.
+- Add an `ariaLabelledby` input to the tree and the transfer list.
+- Add an `ariaLabel` input to the transfer list.
+- Add an `id` input to the tree and the transfer list.
+
 ## [5.105.0] - 2026-12-10
 
 ### Changed
@@ -2339,6 +2351,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.106.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.105.0...ui-v5.106.0
 [5.105.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.104.0...ui-v5.105.0
 [5.104.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.103.0...ui-v5.104.0
 [5.103.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.102.0...ui-v5.103.0
