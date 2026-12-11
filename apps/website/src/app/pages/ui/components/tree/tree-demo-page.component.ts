@@ -27,9 +27,12 @@ import {
 
 interface TreeKnobState {
   [key: string]: KnobValue;
+  label: string;
   size: TreeSize;
   disabled: boolean;
-  ariaLabel: string;
+  readonly: boolean;
+  optional: boolean;
+  triggerError: boolean;
 }
 
 const SLUG = 'tree';
@@ -50,7 +53,6 @@ export class TreeDemoPageComponent {
 
   protected readonly slug = SLUG;
   private readonly knobDefaults = injectKnobDefaults(SLUG);
-  protected readonly fallbackAriaLabel = this.knobDefaults['ariaLabel'];
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['tree'], UI_API[SLUG]);
   protected readonly state = signal<TreeKnobState>(
     initialKnobState(
@@ -62,7 +64,9 @@ export class TreeDemoPageComponent {
 
   protected readonly extraAttributes = ['[nodes]="nodes"'];
 
-  protected readonly control = new FormControl<string | null>(null);
+  protected readonly control = new FormControl<string | null>(null, {
+    validators: () => (this.state().triggerError ? { required: true } : null),
+  });
 
   // File paths are universal proper nouns, so this stays untranslated
   protected readonly nodes: TreeNode[] = [
@@ -96,11 +100,19 @@ export class TreeDemoPageComponent {
   ];
 
   constructor() {
+    // The demo-only `triggerError` knob forces a validation error for as long
+    // as it stays on, so the localized message persists whichever node is picked.
     effect(() => {
       if (this.state().disabled) {
         this.control.disable({ emitEvent: false });
       } else {
         this.control.enable({ emitEvent: false });
+      }
+      this.control.updateValueAndValidity({ emitEvent: false });
+      if (this.state().triggerError) {
+        this.control.markAsTouched();
+      } else {
+        this.control.markAsUntouched();
       }
     });
   }

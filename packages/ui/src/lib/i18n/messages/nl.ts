@@ -269,6 +269,9 @@ const messages: EagamiMessages = {
     empty: 'Geen items',
     moved: (count, listLabel) => `${count} verplaatst naar ${listLabel}`,
   },
+  tree: {
+    readonly: 'Alleen-lezen',
+  },
   validation: {
     required: 'Dit veld is verplicht',
     email: 'Voer een geldig e-mailadres in',

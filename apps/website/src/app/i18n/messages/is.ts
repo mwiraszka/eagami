@@ -3133,10 +3133,24 @@ export const is: WebMessages = {
           },
           tree: {
             ariaLabel: 'Aðgengilegur merkimiði fyrir trjáfítlið.',
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
             disabled: 'Gerir alla hnúta í trénu óvirka.',
+            errorMsg:
+              'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
             expandedIds:
               'Auðkenni nú útbreiddra greinahnúta, tvíátta bindanleg með [(expandedIds)].',
+            hint: 'Hjálpartexti sýndur fyrir neðan reitinn, falinn á meðan villa er sýnd.',
+            id: 'id sett á stýringuna og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',
+            label: 'Textamerkimiði birtur fyrir ofan stýringuna.',
+            labelIcon:
+              'Valfrjáls táknmyndareining sem birtist á undan merkimiðatextanum.',
             nodes: 'Fylki trjáhnútagagnahluta sem skilgreinir stigveldið.',
+            optional:
+              'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
+            readonly:
+              'Heldur stýringunni fókusanlegri og tilkynntri en hindrar breytingar, ólíkt disabled.',
+            required: 'Merkir reitinn sem nauðsynlegan.',
             selectedId:
               'Auðkenni nú valda hnútsins, tvíátta bindanlegt með [(selectedId)].',
             size: 'Sjónræn stærð trésins, kvarðar texta og bil hlutfallslega.',
@@ -3168,10 +3182,24 @@ export const is: WebMessages = {
             selectStep: 'Virkja skrefið á gefnum stuðli ef það er aðgengilegt.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
             disabled: 'Gerir allan flutningslistann og allar færslustýringar óvirkar.',
+            errorMsg:
+              'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
             headingLevel:
               'Fyrirsagnarstig notað fyrir fyrirsagnir beggja hliða svo þær passi í umliggjandi skjalauppbyggingu.',
+            hint: 'Hjálpartexti sýndur fyrir neðan reitinn, falinn á meðan villa er sýnd.',
+            id: 'id sett á stýringuna og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',
             items: 'Fullt safn atriða tiltækra á báðum hliðum, auðkennt eftir auðkenni.',
+            label: 'Textamerkimiði birtur fyrir ofan stýringuna.',
+            labelIcon:
+              'Valfrjáls táknmyndareining sem birtist á undan merkimiðatextanum.',
+            optional:
+              'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
+            readonly:
+              'Heldur stýringunni fókusanlegri og tilkynntri en hindrar breytingar, ólíkt disabled.',
+            required: 'Merkir reitinn sem nauðsynlegan.',
             selectedIds:
               'Auðkenni atriðanna sem nú eru á markhliðinni (hægri), tvíátta bindanleg með [(selectedIds)].',
             size: 'Sjónræn stærð flutningslistans.',
@@ -3368,8 +3396,11 @@ export const is: WebMessages = {
           tooltip: {
             eaTooltip: 'Ábendingar bæta við samhengi við yfirsvif eða fókus',
           },
+          'transfer-list': {
+            label: 'Hlutverk',
+          },
           tree: {
-            ariaLabel: 'Skráatré',
+            label: 'Skráatré',
           },
         },
       },

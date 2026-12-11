@@ -16,30 +16,40 @@
   }
 }
 
-// Indent step and row padding are em-based (see tree-node), so setting only
-// font-size here scales the whole tree as one unit
-.ea-tree--2xs {
-  font-size: var(--font-size-2xs);
-}
+// Indent step and row padding are em-based (see tree-node), and the label and
+// messages read the em-valued custom properties, so setting only font-size here
+// scales the whole field as one unit
+.ea-tree-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
 
-.ea-tree--xs {
-  font-size: var(--font-size-xs);
-}
+  --ea-field-label-size: 0.875em;
+  --ea-field-messages-size: 0.8125em;
 
-.ea-tree--sm {
-  font-size: var(--font-size-sm);
-}
+  &--2xs {
+    font-size: var(--font-size-2xs);
+  }
 
-.ea-tree--md {
-  font-size: var(--font-size-md);
-}
+  &--xs {
+    font-size: var(--font-size-xs);
+  }
 
-.ea-tree--lg {
-  font-size: var(--font-size-lg);
-}
+  &--sm {
+    font-size: var(--font-size-sm);
+  }
 
-.ea-tree--xl {
-  font-size: var(--font-size-xl);
+  &--md {
+    font-size: var(--font-size-md);
+  }
+
+  &--lg {
+    font-size: var(--font-size-lg);
+  }
+
+  &--xl {
+    font-size: var(--font-size-xl);
+  }
 }
 
 .ea-tree--disabled {

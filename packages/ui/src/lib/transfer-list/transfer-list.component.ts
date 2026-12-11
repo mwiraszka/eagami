@@ -12,12 +12,17 @@ import {
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
+import { LabelledFieldControlBase } from '../field/field-base.directive';
+import { FieldLabelComponent } from '../field/field-label.component';
+import { FieldMessagesComponent } from '../field/field-messages.component';
+import { injectControlErrorState } from '../forms/control-error-state';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { ChevronLeftIconComponent } from '../icons/chevron-left.component';
 import { ChevronRightIconComponent } from '../icons/chevron-right.component';
 import { ChevronsLeftIconComponent } from '../icons/chevrons-left.component';
 import { ChevronsRightIconComponent } from '../icons/chevrons-right.component';
 import { type EaSize } from '../sizes';
+import { uniqueId } from '../unique-id';
 import type { TransferListItem } from './transfer-list.types';
 
 export type TransferListSize = EaSize;
@@ -34,18 +39,25 @@ export type TransferListHeadingLevel = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
  *
  * Each pane is a `role="listbox"` with `aria-multiselectable="true"`; rows
  * are `role="option"` with `aria-selected`. Integrates with Angular forms via
- * `ControlValueAccessor`, with the target ids as the form value.
+ * `ControlValueAccessor`, with the target ids as the form value, and takes the
+ * shared field label, hint and error inputs.
  */
 @Component({
   selector: 'ea-transfer-list',
   templateUrl: './transfer-list.component.html',
   styleUrl: './transfer-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // The name belongs on the inner element that forwards it, not on the host element
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   imports: [
     ChevronLeftIconComponent,
     ChevronRightIconComponent,
     ChevronsLeftIconComponent,
     ChevronsRightIconComponent,
+    FieldLabelComponent,
+    FieldMessagesComponent,
     NgTemplateOutlet,
   ],
   providers: [
@@ -56,11 +68,16 @@ export type TransferListHeadingLevel = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
     },
   ],
 })
-export class TransferListComponent implements ControlValueAccessor {
+export class TransferListComponent
+  extends LabelledFieldControlBase
+  implements ControlValueAccessor
+{
   private readonly i18n = inject(EagamiI18nService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly items = input.required<readonly TransferListItem[]>();
+
+  readonly id = input<string>(uniqueId('ea-transfer-list'));
 
   /** Ids currently on the target (right) side. */
   readonly selectedIds = model<readonly string[]>([]);
@@ -86,11 +103,38 @@ export class TransferListComponent implements ControlValueAccessor {
 
   readonly disabled = input<boolean>(false);
 
+  /** Keeps both lists focusable and announced while blocking moves, unlike `disabled`. */
+  readonly readonly = input<boolean>(false);
+
+  /** Accessible name for the control when no visible label is rendered. */
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+
+  /** Space-separated ids of the elements whose text names the control, such as a label outside the component. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
+
   private readonly _formDisabled = signal(false);
   private onChange: (value: readonly string[]) => void = () => {};
   private onTouched: () => void = () => {};
 
   protected readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
+  protected readonly isReadonly = computed(() => this.readonly() && !this.isDisabled());
+  private readonly isLocked = computed(() => this.isDisabled() || this.readonly());
+
+  private readonly errorState = injectControlErrorState({
+    errorMsg: this.errorMsg,
+    errorMessages: this.errorMessages,
+    showErrorsOn: this.showErrorsOn,
+  });
+  protected readonly errorText = this.errorState.error;
+  protected readonly hasError = this.errorState.hasError;
+  protected readonly showHint = computed(() => !!this.hint() && !this.hasError());
+
+  protected readonly labelId = computed(() => `${this.id()}-label`);
+  protected readonly describedBy = computed(() =>
+    this.hasError() ? `${this.id()}-error` : this.showHint() ? `${this.id()}-hint` : null,
+  );
 
   protected readonly messages = this.i18n.messages;
 
@@ -129,7 +173,7 @@ export class TransferListComponent implements ControlValueAccessor {
   });
 
   protected readonly canMoveRight = computed(() => {
-    if (this.isDisabled()) {
+    if (this.isLocked()) {
       return false;
     }
     const highlighted = this.leftHighlighted();
@@ -142,14 +186,14 @@ export class TransferListComponent implements ControlValueAccessor {
   });
 
   protected readonly canMoveAllRight = computed(() => {
-    if (this.isDisabled()) {
+    if (this.isLocked()) {
       return false;
     }
     return this.sourceItems().some(i => !i.disabled);
   });
 
   protected readonly canMoveLeft = computed(() => {
-    if (this.isDisabled()) {
+    if (this.isLocked()) {
       return false;
     }
     const highlighted = this.rightHighlighted();
@@ -162,7 +206,7 @@ export class TransferListComponent implements ControlValueAccessor {
   });
 
   protected readonly canMoveAllLeft = computed(() => {
-    if (this.isDisabled()) {
+    if (this.isLocked()) {
       return false;
     }
     return this.targetItems().some(i => !i.disabled);
@@ -182,8 +226,8 @@ export class TransferListComponent implements ControlValueAccessor {
 
   protected readonly hostClasses = computed(() => [
     'ea-transfer-list',
-    `ea-transfer-list--${this.size()}`,
     this.isDisabled() ? 'ea-transfer-list--disabled' : '',
+    this.isReadonly() ? 'ea-transfer-list--readonly' : '',
   ]);
 
   writeValue(val: readonly string[] | null | undefined): void {
@@ -239,6 +283,9 @@ export class TransferListComponent implements ControlValueAccessor {
       return;
     }
     this.setActive(pane, item.id);
+    if (this.readonly()) {
+      return;
+    }
     if (event.shiftKey) {
       this.selectRangeTo(pane, item);
     } else {
@@ -253,6 +300,9 @@ export class TransferListComponent implements ControlValueAccessor {
   ): void {
     if (event.key === ' ' || event.key === 'Enter') {
       event.preventDefault();
+      if (this.readonly()) {
+        return;
+      }
       if (event.shiftKey) {
         this.selectRangeTo(pane, item);
       } else {

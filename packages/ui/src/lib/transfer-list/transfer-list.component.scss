@@ -55,7 +55,8 @@
   transition: var(--transition-colors);
   user-select: none;
 
-  &:hover:not(.ea-transfer-list__item--disabled) {
+  .ea-transfer-list:not(.ea-transfer-list--readonly)
+    &:hover:not(.ea-transfer-list__item--disabled) {
     background-color: var(--color-state-hover);
   }
 
@@ -109,33 +110,48 @@
   }
 }
 
-.ea-transfer-list--2xs {
-  font-size: var(--font-size-2xs);
-}
+// The label and messages read these em-valued custom properties, so setting only
+// font-size here scales the whole field as one unit
+.ea-transfer-list-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
 
-.ea-transfer-list--xs {
-  font-size: var(--font-size-xs);
-}
+  --ea-field-label-size: 0.875em;
+  --ea-field-messages-size: 0.8125em;
 
-.ea-transfer-list--sm {
-  font-size: var(--font-size-sm);
-}
+  &--2xs {
+    font-size: var(--font-size-2xs);
+  }
 
-.ea-transfer-list--md {
-  font-size: var(--font-size-md);
-}
+  &--xs {
+    font-size: var(--font-size-xs);
+  }
 
-.ea-transfer-list--lg {
-  font-size: var(--font-size-lg);
-}
+  &--sm {
+    font-size: var(--font-size-sm);
+  }
 
-.ea-transfer-list--xl {
-  font-size: var(--font-size-xl);
+  &--md {
+    font-size: var(--font-size-md);
+  }
+
+  &--lg {
+    font-size: var(--font-size-lg);
+  }
+
+  &--xl {
+    font-size: var(--font-size-xl);
+  }
 }
 
 .ea-transfer-list--disabled {
   pointer-events: none;
   opacity: 0.6;
+}
+
+.ea-transfer-list--readonly .ea-transfer-list__item {
+  cursor: default;
 }
 
 .ea-transfer-list__announcement {

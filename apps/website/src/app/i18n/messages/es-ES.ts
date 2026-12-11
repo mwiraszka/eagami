@@ -3220,10 +3220,24 @@ export const esES: WebMessages = {
           },
           tree: {
             ariaLabel: 'Etiqueta accesible para el widget de árbol.',
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el campo, como una etiqueta fuera del componente, reenviados al atributo nativo aria-labelledby.',
             disabled: 'Deshabilita todos los nodos del árbol.',
+            errorMsg:
+              'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',
             expandedIds:
               'Ids de los nodos rama actualmente expandidos, vinculables en dos sentidos mediante [(expandedIds)].',
+            hint: 'Texto de ayuda mostrado bajo el campo, oculto cuando hay un error.',
+            id: 'id aplicado al control y al for de la etiqueta, generado automáticamente si se omite.',
+            label: 'Etiqueta de texto mostrada encima del control.',
+            labelIcon:
+              'Componente de icono opcional que se muestra antes del texto de la etiqueta.',
             nodes: 'Array de objetos de datos de nodos de árbol que define la jerarquía.',
+            optional:
+              'Añade una nota atenuada «(opcional)» tras la etiqueta, salvo que también se establezca required.',
+            readonly:
+              'Mantiene el control enfocable y anunciado mientras bloquea los cambios, a diferencia de disabled.',
+            required: 'Marca el campo como obligatorio.',
             selectedId:
               'Id del nodo actualmente seleccionado, vinculable en dos sentidos mediante [(selectedId)].',
             size: 'Tamaño visual del árbol, que escala el texto y el espaciado proporcionalmente.',
@@ -3256,12 +3270,26 @@ export const esES: WebMessages = {
             selectStep: 'Activa el paso en el índice dado si es accesible.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el campo, como una etiqueta fuera del componente, reenviados al atributo nativo aria-labelledby.',
             disabled:
               'Deshabilita toda la lista de transferencia y todos los controles de movimiento.',
+            errorMsg:
+              'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',
             headingLevel:
               'Nivel de encabezado usado para los encabezados de ambos paneles de modo que encajen en el esquema del documento circundante.',
+            hint: 'Texto de ayuda mostrado bajo el campo, oculto cuando hay un error.',
+            id: 'id aplicado al control y al for de la etiqueta, generado automáticamente si se omite.',
             items:
               'Conjunto completo de elementos disponibles en ambos paneles, identificados por id.',
+            label: 'Etiqueta de texto mostrada encima del control.',
+            labelIcon:
+              'Componente de icono opcional que se muestra antes del texto de la etiqueta.',
+            optional:
+              'Añade una nota atenuada «(opcional)» tras la etiqueta, salvo que también se establezca required.',
+            readonly:
+              'Mantiene el control enfocable y anunciado mientras bloquea los cambios, a diferencia de disabled.',
+            required: 'Marca el campo como obligatorio.',
             selectedIds:
               'Ids de los elementos que están actualmente en el panel de destino (derecho), vinculables en dos sentidos mediante [(selectedIds)].',
             size: 'Tamaño visual de la lista de transferencia.',
@@ -3460,8 +3488,11 @@ export const esES: WebMessages = {
             eaTooltip:
               'Las descripciones emergentes añaden contexto al pasar el cursor o enfocar',
           },
+          'transfer-list': {
+            label: 'Roles',
+          },
           tree: {
-            ariaLabel: 'Árbol de archivos',
+            label: 'Árbol de archivos',
           },
         },
       },

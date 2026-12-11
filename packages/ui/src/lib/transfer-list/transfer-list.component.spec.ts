@@ -557,3 +557,165 @@ describe('TransferListComponent', () => {
     });
   });
 });
+
+@Component({
+  imports: [TransferListComponent],
+  template: `
+    <ea-transfer-list
+      [id]="'roles'"
+      [items]="items"
+      [label]="label()"
+      [hint]="hint()"
+      [errorMsg]="errorMsg()"
+      [required]="required()"
+      [readonly]="readonly()"
+      [aria-label]="ariaLabel()"
+      [aria-labelledby]="labelledby()"
+      [(selectedIds)]="selectedIds" />
+  `,
+})
+class FieldHostComponent {
+  items = ITEMS;
+  label = signal<string | undefined>('Roles');
+  hint = signal<string | undefined>(undefined);
+  errorMsg = signal<string | undefined>(undefined);
+  required = signal(false);
+  readonly = signal(false);
+  ariaLabel = signal<string | undefined>(undefined);
+  labelledby = signal<string | undefined>(undefined);
+  selectedIds = signal<readonly string[]>(['e']);
+}
+
+describe('TransferListComponent field', () => {
+  let fixture: ComponentFixture<FieldHostComponent>;
+  let host: FieldHostComponent;
+
+  function root(): HTMLElement {
+    return fixture.nativeElement;
+  }
+
+  function group(): HTMLElement {
+    return root().querySelector<HTMLElement>('[role="group"].ea-transfer-list')!;
+  }
+
+  function lists(): HTMLElement[] {
+    return Array.from(root().querySelectorAll<HTMLElement>('[role="listbox"]'));
+  }
+
+  function describedText(): string | undefined {
+    const id = group().getAttribute('aria-describedby');
+    return root().querySelector(`[id="${id}"]`)?.textContent?.trim();
+  }
+
+  function option(label: string): HTMLElement {
+    return Array.from(root().querySelectorAll<HTMLElement>('[role="option"]')).find(
+      el => el.textContent?.trim() === label,
+    )!;
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [FieldHostComponent],
+    }).compileComponents();
+    fixture = TestBed.createComponent(FieldHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('names the control with its visible label', () => {
+    const labelId = group().getAttribute('aria-labelledby');
+
+    expect(root().querySelector(`[id="${labelId}"]`)?.textContent).toContain('Roles');
+    expect(group().hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('prefers aria-labelledby over the visible label', () => {
+    host.labelledby.set('outside-label');
+
+    fixture.detectChanges();
+
+    expect(group().getAttribute('aria-labelledby')).toBe('outside-label');
+  });
+
+  it('falls back to aria-label without a visible label', () => {
+    host.label.set(undefined);
+    host.ariaLabel.set('Member roles');
+
+    fixture.detectChanges();
+
+    expect(group().getAttribute('aria-label')).toBe('Member roles');
+    expect(group().hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('describes the control with its hint', () => {
+    host.hint.set('Move the roles to grant');
+
+    fixture.detectChanges();
+
+    expect(describedText()).toBe('Move the roles to grant');
+  });
+
+  it('shows an error in place of the hint and flags the chosen list invalid', () => {
+    host.hint.set('Move the roles to grant');
+    host.errorMsg.set('Choose a role');
+
+    fixture.detectChanges();
+
+    expect(describedText()).toContain('Choose a role');
+    expect(root().textContent).not.toContain('Move the roles to grant');
+    expect(lists()[1].getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('marks the chosen list required', () => {
+    host.required.set(true);
+
+    fixture.detectChanges();
+
+    expect(lists()[1].getAttribute('aria-required')).toBe('true');
+    expect(lists()[0].hasAttribute('aria-required')).toBe(false);
+  });
+
+  describe('readonly', () => {
+    beforeEach(() => {
+      host.readonly.set(true);
+      fixture.detectChanges();
+    });
+
+    it('marks both lists read-only', () => {
+      expect(lists().map(list => list.getAttribute('aria-readonly'))).toEqual([
+        'true',
+        'true',
+      ]);
+    });
+
+    it('keeps the options focusable', () => {
+      expect(option('Alpha').getAttribute('tabindex')).toBe('0');
+      expect(option('Epsilon').getAttribute('tabindex')).toBe('0');
+    });
+
+    it('does not highlight an option when it is clicked', () => {
+      option('Alpha').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      fixture.detectChanges();
+
+      expect(option('Alpha').getAttribute('aria-selected')).toBe('false');
+    });
+
+    it('does not highlight an option on Space', () => {
+      option('Alpha').dispatchEvent(
+        new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
+      );
+      fixture.detectChanges();
+
+      expect(option('Alpha').getAttribute('aria-selected')).toBe('false');
+    });
+
+    it('disables every move button and keeps the chosen items', () => {
+      const buttons = Array.from(
+        root().querySelectorAll<HTMLButtonElement>('.ea-transfer-list__button'),
+      );
+
+      expect(buttons.every(button => button.disabled)).toBe(true);
+      expect(host.selectedIds()).toEqual(['e']);
+    });
+  });
+});

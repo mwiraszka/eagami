@@ -60,11 +60,45 @@ export const Playground: Story = {
     template: `
       <ea-tree
         class="story-medium"
-        aria-label="File tree"
         [nodes]="nodes"
         [expandedIds]="expandedIds"
+        [label]="label"
+        [optional]="optional"
         [size]="size"
-        [disabled]="disabled" />
+        [disabled]="disabled"
+        [readonly]="readonly" />
+    `,
+  }),
+};
+
+export const WithHintAndError: Story = {
+  render: args => ({
+    props: args,
+    template: `
+      <div class="story-stack story-medium">
+        <ea-tree
+          label="Entry file"
+          hint="Pick the file the build starts from."
+          [nodes]="nodes" />
+        <ea-tree
+          label="Entry file"
+          errorMsg="Choose a file to continue."
+          [required]="true"
+          [nodes]="nodes" />
+      </div>
+    `,
+  }),
+};
+
+export const LabelledByExternalLabel: Story = {
+  render: args => ({
+    props: args,
+    template: `
+      <span id="tree-label">Project files</span>
+      <ea-tree
+        class="story-medium"
+        aria-labelledby="tree-label"
+        [nodes]="nodes" />
     `,
   }),
 };

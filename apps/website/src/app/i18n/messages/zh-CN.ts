@@ -2775,9 +2775,19 @@ export const zhCN: WebMessages = {
           },
           tree: {
             ariaLabel: '树形控件的无障碍标签。',
+            ariaLabelledby:
+              '其文本为字段命名的元素的 id，例如组件外部的标签，转发到原生 aria-labelledby 属性。',
             disabled: '禁用树中所有节点。',
+            errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
             expandedIds: '当前展开的分支节点 id，可通过 [(expandedIds)] 双向绑定。',
+            hint: '显示在字段下方的辅助文本，在显示错误时隐藏。',
+            id: '应用于控件和 label for 的 id，省略时自动生成。',
+            label: '渲染在控件上方的文本标签。',
+            labelIcon: '可选的图标组件，显示在标签文本之前。',
             nodes: '定义层级结构的树节点数据对象数组。',
+            optional: '在标签后添加一个淡色的“（可选）”注释，除非同时设置了 required。',
+            readonly: '保持控件可聚焦并可被读出，同时阻止更改，这与 disabled 不同。',
+            required: '将字段标记为必填。',
             selectedId: '当前所选节点的 id，可通过 [(selectedId)] 双向绑定。',
             size: '树的视觉尺寸，按比例缩放文本和间距。',
             nodeClick: '当用户选择一个节点时，随节点数据一同触发。',
@@ -2802,9 +2812,19 @@ export const zhCN: WebMessages = {
             selectStep: '如果给定索引处的步骤可到达，则激活它。',
           },
           'transfer-list': {
+            ariaLabelledby:
+              '其文本为字段命名的元素的 id，例如组件外部的标签，转发到原生 aria-labelledby 属性。',
             disabled: '禁用整个穿梭列表及所有移动控件。',
+            errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
             headingLevel: '用于两个面板标题的标题级别，使其契合周围的文档大纲。',
+            hint: '显示在字段下方的辅助文本，在显示错误时隐藏。',
+            id: '应用于控件和 label for 的 id，省略时自动生成。',
             items: '两个面板间可用的完整项目池，按 id 标识。',
+            label: '渲染在控件上方的文本标签。',
+            labelIcon: '可选的图标组件，显示在标签文本之前。',
+            optional: '在标签后添加一个淡色的“（可选）”注释，除非同时设置了 required。',
+            readonly: '保持控件可聚焦并可被读出，同时阻止更改，这与 disabled 不同。',
+            required: '将字段标记为必填。',
             selectedIds:
               '当前位于目标（右）侧的项目 id，可通过 [(selectedIds)] 双向绑定。',
             size: '穿梭列表的视觉尺寸。',
@@ -2980,8 +3000,11 @@ export const zhCN: WebMessages = {
           tooltip: {
             eaTooltip: '工具提示在悬停或聚焦时提供额外信息',
           },
+          'transfer-list': {
+            label: '角色',
+          },
           tree: {
-            ariaLabel: '文件树',
+            label: '文件树',
           },
         },
       },

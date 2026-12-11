@@ -1,24 +1,54 @@
-<ul
-  #listEl
-  class="ea-tree__list"
-  [class]="hostClasses()"
-  role="tree"
-  [attr.aria-label]="ariaLabel()"
-  [attr.aria-disabled]="isDisabled() || null"
-  (keydown)="onKeydown($event)"
-  (focusin)="onTreeFocus($event)"
-  (focusout)="onTreeFocusOut($event)">
-  @for (root of nodes(); track root.id; let i = $index) {
-    <ea-tree-node
-      [node]="root"
-      [level]="0"
-      [posInSet]="i + 1"
-      [setSize]="nodes().length"
-      [selectedId]="selectedId()"
-      [focusedId]="focusedId()"
-      [expandedIds]="expandedSet()"
-      [disabled]="isDisabled()"
-      (toggle)="onNodeToggle($event)"
-      (select)="onNodeSelect($event)" />
+<div class="ea-tree-field ea-tree-field--{{ size() }}">
+  @if (label(); as labelText) {
+    <ea-field-label
+      [text]="labelText"
+      [icon]="labelIcon()"
+      [help]="labelHelp()"
+      [labelId]="labelId()"
+      [required]="required()"
+      [optional]="optional()" />
   }
-</ul>
+
+  @if (isReadonly()) {
+    <span
+      hidden
+      [id]="readonlyId()">
+      {{ i18n.messages().tree.readonly }}
+    </span>
+  }
+
+  <ul
+    #listEl
+    class="ea-tree__list"
+    [class]="hostClasses()"
+    role="tree"
+    [id]="id()"
+    [attr.aria-labelledby]="ariaLabelledby() || (label() ? labelId() : null)"
+    [attr.aria-label]="!label() && !ariaLabelledby() ? (ariaLabel() ?? null) : null"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="describedBy()"
+    [attr.aria-disabled]="isDisabled() || null"
+    (keydown)="onKeydown($event)"
+    (focusin)="onTreeFocus($event)"
+    (focusout)="onTreeFocusOut($event)">
+    @for (root of nodes(); track root.id; let i = $index) {
+      <ea-tree-node
+        [node]="root"
+        [level]="0"
+        [posInSet]="i + 1"
+        [setSize]="nodes().length"
+        [selectedId]="selectedId()"
+        [focusedId]="focusedId()"
+        [expandedIds]="expandedSet()"
+        [disabled]="isDisabled()"
+        (toggle)="onNodeToggle($event)"
+        (select)="onNodeSelect($event)" />
+    }
+  </ul>
+
+  <ea-field-messages
+    [id]="id()"
+    [error]="errorText()"
+    [hint]="showHint() ? hint() : null" />
+</div>

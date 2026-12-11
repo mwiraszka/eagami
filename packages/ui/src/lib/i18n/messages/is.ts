@@ -269,6 +269,9 @@ const messages: EagamiMessages = {
     empty: 'Engin atriði',
     moved: (count, listLabel) => `Flutt í ${listLabel}: ${count}`,
   },
+  tree: {
+    readonly: 'Skrifvarið',
+  },
   validation: {
     required: 'Þennan reit þarf að fylla út',
     email: 'Sláðu inn gilt netfang',

@@ -577,3 +577,143 @@ describe('TreeComponent', () => {
     });
   });
 });
+
+@Component({
+  imports: [TreeComponent],
+  template: `
+    <ea-tree
+      [id]="'files'"
+      [nodes]="nodes"
+      [label]="label()"
+      [hint]="hint()"
+      [errorMsg]="errorMsg()"
+      [required]="required()"
+      [readonly]="readonly()"
+      [aria-labelledby]="labelledby()"
+      [(selectedId)]="selectedId"
+      [(expandedIds)]="expandedIds" />
+  `,
+})
+class FieldHostComponent {
+  nodes = SAMPLE_TREE;
+  label = signal<string | undefined>('Groceries');
+  hint = signal<string | undefined>(undefined);
+  errorMsg = signal<string | undefined>(undefined);
+  required = signal(false);
+  readonly = signal(false);
+  labelledby = signal<string | undefined>(undefined);
+  selectedId = signal<string | null>(null);
+  expandedIds = signal<readonly string[]>(['fruits']);
+}
+
+describe('TreeComponent field', () => {
+  let fixture: ComponentFixture<FieldHostComponent>;
+  let host: FieldHostComponent;
+
+  function root(): HTMLElement {
+    return fixture.nativeElement;
+  }
+
+  function tree(): HTMLElement {
+    return root().querySelector<HTMLElement>('[role="tree"]')!;
+  }
+
+  function describedText(): string {
+    return (tree().getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map(id => root().querySelector(`[id="${id}"]`)?.textContent?.trim())
+      .join(' | ');
+  }
+
+  function clickRow(id: string): void {
+    root()
+      .querySelector<HTMLElement>(`[data-treeitem-id="${id}"] > .ea-tree-node__row`)!
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    fixture.detectChanges();
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [FieldHostComponent],
+    }).compileComponents();
+    fixture = TestBed.createComponent(FieldHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('names the tree with its visible label', () => {
+    const labelId = tree().getAttribute('aria-labelledby');
+
+    expect(root().querySelector(`[id="${labelId}"]`)?.textContent).toContain('Groceries');
+    expect(tree().hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('prefers aria-labelledby over the visible label', () => {
+    host.labelledby.set('outside-label');
+
+    fixture.detectChanges();
+
+    expect(tree().getAttribute('aria-labelledby')).toBe('outside-label');
+  });
+
+  it('describes the tree with its hint', () => {
+    host.hint.set('Pick one item');
+
+    fixture.detectChanges();
+
+    expect(describedText()).toBe('Pick one item');
+    expect(tree().hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('shows an error in place of the hint and flags the tree invalid', () => {
+    host.hint.set('Pick one item');
+    host.errorMsg.set('Choose an item');
+
+    fixture.detectChanges();
+
+    expect(describedText()).toContain('Choose an item');
+    expect(root().textContent).not.toContain('Pick one item');
+    expect(tree().getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('marks a required tree', () => {
+    host.required.set(true);
+
+    fixture.detectChanges();
+
+    expect(tree().getAttribute('aria-required')).toBe('true');
+  });
+
+  describe('readonly', () => {
+    beforeEach(() => {
+      host.readonly.set(true);
+      fixture.detectChanges();
+    });
+
+    it('announces the read-only state through a note rather than aria-readonly', () => {
+      expect(describedText()).toBe('Read-only');
+      expect(tree().hasAttribute('aria-readonly')).toBe(false);
+    });
+
+    it('keeps the selection when a node is clicked', () => {
+      clickRow('apple');
+
+      expect(host.selectedId()).toBeNull();
+    });
+
+    it('keeps the selection on Enter', () => {
+      clickRow('apple');
+
+      tree().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      fixture.detectChanges();
+
+      expect(host.selectedId()).toBeNull();
+    });
+
+    it('still expands and collapses branches', () => {
+      clickRow('vegetables');
+
+      expect(host.expandedIds()).toContain('vegetables');
+    });
+  });
+});

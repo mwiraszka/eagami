@@ -20,6 +20,11 @@ const ITEMS: TransferListItem[] = [
       sourceLabel="Available roles"
       targetLabel="Assigned roles"
       [items]="items"
+      [label]="label"
+      [hint]="hint"
+      [errorMsg]="errorMsg"
+      [required]="required"
+      [readonly]="readonly"
       [(selectedIds)]="selectedIds"
       [disabled]="disabled" />
   `,
@@ -28,6 +33,11 @@ class HostComponent {
   items: TransferListItem[] = ITEMS;
   selectedIds = signal<readonly string[]>([]);
   disabled = false;
+  label: string | undefined = undefined;
+  hint: string | undefined = undefined;
+  errorMsg: string | undefined = undefined;
+  required = false;
+  readonly = false;
 }
 
 describe('TransferListComponent a11y', () => {
@@ -59,6 +69,41 @@ describe('TransferListComponent a11y', () => {
 
   it('has no detectable violations when disabled', async () => {
     const el = await render(host => (host.disabled = true));
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with a label and hint', async () => {
+    const el = await render(host => {
+      host.label = 'Roles';
+      host.hint = 'Move the roles to grant';
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations in a required error state', async () => {
+    const el = await render(host => {
+      host.label = 'Roles';
+      host.required = true;
+      host.errorMsg = 'Choose a role';
+    });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations when read-only', async () => {
+    const el = await render(host => {
+      host.label = 'Roles';
+      host.readonly = true;
+      host.selectedIds.set(['a']);
+    });
 
     const results = await axe(el);
 

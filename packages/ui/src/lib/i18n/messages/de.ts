@@ -269,6 +269,9 @@ const messages: EagamiMessages = {
     empty: 'Keine Einträge',
     moved: (count, listLabel) => `${count} nach ${listLabel} verschoben`,
   },
+  tree: {
+    readonly: 'Schreibgeschützt',
+  },
   validation: {
     required: 'Dieses Feld ist erforderlich',
     email: 'Gültige E-Mail-Adresse eingeben',

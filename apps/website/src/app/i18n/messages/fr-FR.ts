@@ -3212,10 +3212,23 @@ export const frFR: WebMessages = {
           },
           tree: {
             ariaLabel: 'Libellé accessible du composant arbre.',
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
             disabled: 'Désactive tous les nœuds de l’arbre.',
+            errorMsg:
+              'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
             expandedIds:
               'Identifiants des nœuds branche actuellement développés, liables en deux sens via [(expandedIds)].',
+            hint: 'Texte d’aide affiché sous le champ, masqué en cas d’erreur.',
+            id: 'id appliqué au contrôle et au for du libellé, généré automatiquement si omis.',
+            label: 'Libellé affiché au-dessus du contrôle.',
+            labelIcon: "Composant d'icône facultatif affiché avant le texte du libellé.",
             nodes: 'Tableau d’objets de données de nœuds définissant la hiérarchie.',
+            optional:
+              'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
+            readonly:
+              'Garde le contrôle focalisable et annoncé tout en bloquant les modifications, contrairement à disabled.',
+            required: 'Marque le champ comme requis.',
             selectedId:
               'Identifiant du nœud actuellement sélectionné, liable en deux sens via [(selectedId)].',
             size: 'Taille visuelle de l’arbre, mettant à l’échelle le texte et l’espacement proportionnellement.',
@@ -3251,12 +3264,25 @@ export const frFR: WebMessages = {
             selectStep: 'Active l’étape à l’indice donné si elle est accessible.',
           },
           'transfer-list': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
             disabled:
               'Désactive l’intégralité de la liste de transfert et tous les contrôles de déplacement.',
+            errorMsg:
+              'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
             headingLevel:
               'Niveau de titre utilisé pour les en-têtes des deux volets afin qu’ils s’intègrent au plan du document environnant.',
+            hint: 'Texte d’aide affiché sous le champ, masqué en cas d’erreur.',
+            id: 'id appliqué au contrôle et au for du libellé, généré automatiquement si omis.',
             items:
               'Ensemble complet des éléments disponibles dans les deux volets, identifiés par id.',
+            label: 'Libellé affiché au-dessus du contrôle.',
+            labelIcon: "Composant d'icône facultatif affiché avant le texte du libellé.",
+            optional:
+              'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
+            readonly:
+              'Garde le contrôle focalisable et annoncé tout en bloquant les modifications, contrairement à disabled.',
+            required: 'Marque le champ comme requis.',
             selectedIds:
               'Ids des éléments actuellement dans le volet cible (droite), liables en deux sens via [(selectedIds)].',
             size: 'Taille visuelle de la liste de transfert.',
@@ -3456,8 +3482,11 @@ export const frFR: WebMessages = {
           tooltip: {
             eaTooltip: 'Les infobulles ajoutent du contexte au survol ou au focus',
           },
+          'transfer-list': {
+            label: 'Rôles',
+          },
           tree: {
-            ariaLabel: 'Arborescence de fichiers',
+            label: 'Arborescence de fichiers',
           },
         },
       },

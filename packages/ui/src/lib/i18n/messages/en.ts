@@ -268,6 +268,9 @@ const messages: EagamiMessages = {
     empty: 'No items',
     moved: (count, listLabel) => `${count} moved to ${listLabel}`,
   },
+  tree: {
+    readonly: 'Read-only',
+  },
   validation: {
     required: 'This field is required',
     email: 'Enter a valid email address',
