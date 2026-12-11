@@ -14,6 +14,20 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.108.0',
+    date: '2026-12-11',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add an `ariaLabelledby` input to the bar, line, pie, candlestick, waterfall and scatter charts.',
+          'Add an `ariaLabelledby` input to the heatmap, treemap, gauge and sparkline.',
+          'Add an `ariaLabelledby` input to the data table, tabs and file uploader.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.107.0',
     date: '2026-12-11',
     sections: [
