@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.107.0] - 2026-12-11
+
+### Added
+
+- Add a `percent` pattern to every locale's number format, used where the runtime cannot format percentages for that locale.
+
+### Fixed
+
+- Localize percentages in the pie chart, stat tile, treemap, progress bar and color picker, with each locale's own spacing and sign placement.
+- Localize the decimal mark in the file uploader's file sizes.
+
 ## [5.106.0] - 2026-12-11
 
 ### Added
@@ -2351,6 +2362,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.107.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.106.0...ui-v5.107.0
 [5.106.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.105.0...ui-v5.106.0
 [5.105.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.104.0...ui-v5.105.0
 [5.104.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.103.0...ui-v5.104.0
