@@ -401,6 +401,15 @@ describe('CandlestickChartComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Share price');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      set('aria-label', 'Share price');
+
+      set('aria-labelledby', 'price-title');
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('price-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('carries every price in the data table, with a dash for a gap', () => {
       const headers = queryAll('.ea-candlestick-chart__table thead th').map(h =>
         h.textContent?.trim(),

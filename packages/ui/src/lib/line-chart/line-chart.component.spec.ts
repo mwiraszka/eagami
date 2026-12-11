@@ -251,6 +251,16 @@ describe('LineChartComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Monthly traffic');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      fixture.componentRef.setInput('aria-label', 'Monthly traffic');
+      fixture.componentRef.setInput('aria-labelledby', 'traffic-title');
+
+      fixture.detectChanges();
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('traffic-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('hides the drawing and carries the data in a table', () => {
       expect(query('.ea-line-chart__svg')!.getAttribute('aria-hidden')).toBe('true');
       const rows = queryAll('.ea-line-chart__table tbody tr');
