@@ -9,7 +9,8 @@
       role="group"
       tabindex="0"
       [attr.aria-roledescription]="i18n.messages().chart.roleDescription"
-      [attr.aria-label]="label()"
+      [attr.aria-label]="ariaLabelledby() ? null : label()"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       (focus)="onFocus()"
       (blur)="onBlur()"
       (keydown)="onKeydown($event)">
@@ -211,7 +212,8 @@
     <div
       class="ea-line-chart__empty"
       role="img"
-      [attr.aria-label]="label()">
+      [attr.aria-label]="ariaLabelledby() ? null : label()"
+      [attr.aria-labelledby]="ariaLabelledby() || null">
       <svg
         aria-hidden="true"
         [attr.width]="layout().width"

@@ -1626,6 +1626,7 @@ export const zhCN: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             labels: '沿类别轴排列的类别标签，每个值对应一个。',
             series: '要绘制的系列，每个系列包含名称、每个标签对应的一个值以及可选颜色。',
             orientation: '柱条从基线延伸的方向。',
@@ -1651,6 +1652,7 @@ export const zhCN: WebMessages = {
               '在指定数值处横贯绘图区的虚线，如目标或平均值，每条可带可选的标签和颜色；数值轴会扩展以容纳它们。',
           },
           'candlestick-chart': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             data: '要绘制的 K 线，按时间从早到晚，每根都带有标签以及开盘价、最高价、最低价和收盘价；缺少任一价格的 K 线会留出空位。可选的成交量会在 K 线下方的成交量面板中绘制一根柱形。',
             visibleXSpan:
               '一次显示的 K 线数量；更长的数据会从最新的 K 线打开，并可通过触控板、Shift + 滚轮、拖动或方向键平移，价格轴和成交量轴随可见的 K 线自动调整。在触控板上捏合或按住 Ctrl 滚动滚轮可放宽或收窄窗口。',
@@ -1680,6 +1682,7 @@ export const zhCN: WebMessages = {
               '带窗口的图表每次平移时触发，携带以 K 线计数的可见范围的起点和终点。缩放窗口时也会触发。',
           },
           'waterfall-chart': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             data: '按顺序绘制的步骤，每个步骤带有标签以及它给累计带来的增加或减少；合计步骤以截至此处的累计立在基线上，或将累计重置为自身的值，例如期初余额。缺少数值的变化会留下空缺。',
             risingColor: '用于增加的任意 CSS 颜色；默认为成功色。',
             fallingColor: '用于减少的任意 CSS 颜色；默认为错误色。',
@@ -1702,6 +1705,7 @@ export const zhCN: WebMessages = {
             activeStepChange: '通过指针或键盘更改高亮柱子时触发，清除后为 null。',
           },
           heatmap: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             rows: '行标签，从上到下；每个标签对应一组数值。',
             columns: '列标签，从左到右；每个标签对应每行中的一个数值。',
             values: '每行一个数组，每列一个数值；null 或缺失的数值会使该单元格留空。',
@@ -1729,6 +1733,7 @@ export const zhCN: WebMessages = {
             activeCellChange: '通过指针或键盘更改高亮单元格时触发，清除后为 null。',
           },
           treemap: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             data: '要绘制的项目，每项包含标签和决定其方块大小的数值，以及可选的变化和颜色；数值不为正的项目不绘制方块。',
             color: '所有方块的任意 CSS 颜色；默认为图表调色板的第一种颜色。',
             colorByChange:
@@ -1748,6 +1753,7 @@ export const zhCN: WebMessages = {
             activeTileChange: '通过指针或键盘更改高亮方块时触发，清除后为 null。',
           },
           'scatter-chart': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             series:
               '要绘制的系列，每个系列包含名称、可选颜色及其数据点：一个 x 值和一个 y 值、可选标签（如持仓），以及可将该点变为气泡的可选大小。缺少有限 x 或 y 值的点会被略去。',
             xTitle: '横轴名称，如“风险”；显示在横轴下方，并随每个点一起朗读。',
@@ -1773,6 +1779,7 @@ export const zhCN: WebMessages = {
               '当通过指针或键盘改变高亮数据点时触发，清除高亮后传出 null。',
           },
           'line-chart': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             labels:
               '每个点的名称，每个值一个，用作其提示框和数据表行的标题；未设置 xTicks 时也用作 x 轴标签。',
             series:
@@ -1812,6 +1819,7 @@ export const zhCN: WebMessages = {
               '在指定数值处横贯绘图区的虚线，如目标或平均值，每条可带可选的标签和颜色；y 轴会扩展以容纳它们，除非被 yMin 或 yMax 截断。',
           },
           'pie-chart': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             data: '从十二点钟方向顺时针绘制的扇区，每个扇区包含标签、数值以及可选颜色。',
             variant: '实心饼图，或中心留空的环形图。',
             showLegend: '在图表下方显示包含所有扇区的图例。',
@@ -1829,6 +1837,7 @@ export const zhCN: WebMessages = {
             totalLabel: '环形图总计下方的说明文字；默认为本地化的“总计”。',
           },
           sparkline: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             data: '要绘制的数值，按时间从早到晚排列；null 会留下空缺。',
             variant: '将数值绘制为折线、带填充区域的折线或柱形。',
             curve: '折线或区域在数值之间的弯曲方式：直线、平滑或阶梯。',
@@ -1860,6 +1869,7 @@ export const zhCN: WebMessages = {
             formatValue: '格式化数值、绝对变化和迷你图的数值；默认按当前语言分组。',
           },
           gauge: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             value: '要显示的数值；超出刻度的数值会将弧线填充到较近的一端。',
             min: '刻度起点，位于弧线左端。',
             max: '刻度终点，位于弧线右端。',
@@ -2453,6 +2463,7 @@ export const zhCN: WebMessages = {
             showActiveHighlight: '返回给定扁平索引处的活动行是否应渲染其高亮背景。',
           },
           tabs: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             activeTab: '当前活动标签页的值，可通过 [(activeTab)] 双向绑定。',
             size: '标签页的视觉尺寸。',
             variant: '标签栏的视觉样式：underline 或 filled。',
@@ -2590,6 +2601,7 @@ export const zhCN: WebMessages = {
             toggle: '在打开和关闭之间切换下拉列表。',
           },
           'file-uploader': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             accept:
               "拖放区接受的以逗号分隔的 MIME 类型和文件扩展名，例如 'image/*,.pdf'。",
             ariaLabel:
@@ -2699,6 +2711,7 @@ export const zhCN: WebMessages = {
             opened: '当抽屉显示后触发一次。',
           },
           'data-table': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             selectable:
               '在最前面添加一列复选框用于选择行，表头的复选框可选中或取消选中所有显示的行。需要 trackBy，其值作为选择的键。',
             selection:

@@ -274,6 +274,15 @@ describe('WaterfallChartComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Cash flow');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      set('aria-label', 'Cash flow');
+
+      set('aria-labelledby', 'cash-flow-title');
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('cash-flow-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('carries every change and running total in the data table, with a dash for a gap', () => {
       const headers = queryAll('.ea-waterfall-chart__table thead th').map(h =>
         h.textContent?.trim(),

@@ -143,6 +143,9 @@ function squarify(areas: readonly number[], box: Box): Box[] {
   templateUrl: './treemap.component.html',
   styleUrl: './treemap.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class TreemapComponent {
@@ -180,6 +183,10 @@ export class TreemapComponent {
   readonly formatChange = input<((change: number) => string) | null>(null);
   /** Accessible name for the treemap; defaults to a localized "Treemap". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the treemap, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   /** Fires when a tile is clicked, or chosen with Enter or Space. */
   readonly tileClick = output<TreemapTileEvent>();

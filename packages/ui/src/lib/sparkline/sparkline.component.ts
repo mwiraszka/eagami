@@ -64,8 +64,8 @@ const MIN_BAR_PX = 1;
 /**
  * A small, axis-free trend of one run of values, as a line, an area, or bars,
  * sized to sit in a stat tile, a table cell, or a line of text. It is a single
- * image to assistive technology, named by `aria-label` and described by its
- * first, last, lowest, and highest values.
+ * image to assistive technology, named by `aria-label` or `aria-labelledby` and
+ * described by its first, last, lowest, and highest values.
  */
 @Component({
   selector: 'ea-sparkline',
@@ -73,6 +73,9 @@ const MIN_BAR_PX = 1;
   templateUrl: './sparkline.component.html',
   styleUrl: './sparkline.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class SparklineComponent {
@@ -106,6 +109,10 @@ export class SparklineComponent {
   readonly formatValue = input<((value: number) => string) | null>(null);
   /** Accessible name for the sparkline; defaults to a localized "Trend". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the sparkline, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   private readonly viewport = injectChartViewport(this.height);
   private readonly format = injectChartFormatter(this.formatValue);

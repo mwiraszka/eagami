@@ -1727,6 +1727,8 @@ export const frFR: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             labels:
               'Libellés de catégorie le long de l’axe des catégories, un par valeur.',
             series:
@@ -1761,6 +1763,8 @@ export const frFR: WebMessages = {
               'Lignes pointillées qui traversent la zone de tracé à des valeurs fixées, comme un objectif ou une moyenne, chacune avec un libellé et une couleur facultatifs ; l’axe des valeurs s’élargit pour les inclure.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             data: 'Les chandeliers à dessiner, du plus ancien au plus récent, chacun avec un libellé et ses cours d’ouverture, plus haut, plus bas et de clôture ; un chandelier auquel il manque un cours laisse un vide. Un volume facultatif dessine une barre dans le panneau de volume sous les chandeliers.',
             visibleXSpan:
               'Nombre de chandeliers affichés à la fois ; des données plus longues s’ouvrent sur leurs chandeliers les plus récents et se déplacent au pavé tactile, avec Maj + molette, par glisser ou aux flèches, l’axe des cours et l’axe des volumes s’ajustant aux chandeliers visibles. Un pincement sur le trackpad ou Ctrl + molette élargit ou resserre la fenêtre.',
@@ -1796,6 +1800,8 @@ export const frFR: WebMessages = {
               'Émis avec le début et la fin de la plage visible, comptés en chandeliers, chaque fois qu’un graphique fenêtré se déplace. Se déclenche aussi lors d’un zoom sur la fenêtre.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             data: 'Les étapes à dessiner, dans l’ordre, chacune avec un libellé et la hausse ou la baisse qu’elle apporte au total cumulé ; une étape de total repose sur la ligne de base avec le total cumulé jusque-là, ou le remet à sa propre valeur, comme un solde d’ouverture. Une variation sans valeur laisse un vide.',
             risingColor:
               'Toute couleur CSS pour les hausses ; la couleur de succès par défaut.',
@@ -1827,6 +1833,8 @@ export const frFR: WebMessages = {
               'Émis lorsque la barre mise en évidence change via le pointeur ou le clavier, avec null une fois effacée.',
           },
           heatmap: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             rows: 'Libellés des lignes, de haut en bas ; chacun nomme un tableau de valeurs.',
             columns:
               'Libellés des colonnes, de gauche à droite ; chacun nomme une valeur de chaque ligne.',
@@ -1863,6 +1871,8 @@ export const frFR: WebMessages = {
               'Émis lorsque la cellule mise en évidence change via le pointeur ou le clavier, avec null une fois effacée.',
           },
           treemap: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             data: 'Les éléments à dessiner, chacun avec un libellé et une valeur qui dimensionne sa tuile, ainsi qu’une variation et une couleur facultatives ; un élément sans valeur positive ne dessine aucune tuile.',
             color:
               'Toute couleur CSS pour toutes les tuiles ; la première couleur de la palette des graphiques par défaut.',
@@ -1892,6 +1902,8 @@ export const frFR: WebMessages = {
               'Émis lorsque la tuile mise en évidence change via le pointeur ou le clavier, avec null une fois effacée.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             series:
               'Les séries à tracer, chacune avec un nom, une couleur facultative et ses points : une valeur x et une valeur y, un libellé facultatif comme une position, et une taille facultative qui transforme le point en bulle. Un point sans x ou y fini est ignoré.',
             xTitle:
@@ -1927,6 +1939,8 @@ export const frFR: WebMessages = {
               'Émis lorsque le point mis en évidence change via le pointeur ou le clavier, avec null une fois effacé.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             labels:
               'Nom de chaque point, un par valeur, qui titre son infobulle et sa ligne du tableau de données ; libelle aussi l’axe des x sauf si xTicks est défini.',
             series:
@@ -1972,6 +1986,8 @@ export const frFR: WebMessages = {
               'Lignes pointillées qui traversent la zone de tracé à des valeurs fixées, comme un objectif ou une moyenne, chacune avec un libellé et une couleur facultatifs ; l’axe des y s’élargit pour les inclure, sauf si yMin ou yMax les coupe.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             data: 'Les parts à dessiner dans le sens horaire à partir de midi, chacune avec un libellé, une valeur et une couleur facultative.',
             variant: 'Un disque plein, ou un anneau au centre vide.',
             showLegend: 'Affiche sous le graphique une légende de toutes les parts.',
@@ -1994,6 +2010,8 @@ export const frFR: WebMessages = {
               'Légende sous le total d’un anneau ; par défaut, « Total » dans la langue active.',
           },
           sparkline: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             data: 'Les valeurs à tracer, de la plus ancienne à la plus récente ; null laisse un vide.',
             variant:
               'Dessine les valeurs sous forme de ligne, de ligne au-dessus d’une aire remplie, ou de barres.',
@@ -2036,6 +2054,8 @@ export const frFR: WebMessages = {
               'Formate la valeur, une variation absolue et les valeurs de la sparkline ; groupées selon la langue active par défaut.',
           },
           gauge: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             value:
               'La valeur à afficher ; une valeur hors de l’échelle remplit l’arc jusqu’à l’extrémité la plus proche.',
             min: 'Début de l’échelle, à l’extrémité gauche de l’arc.',
@@ -2789,6 +2809,8 @@ export const frFR: WebMessages = {
               'Indique si la ligne active doit afficher son arrière-plan mis en évidence pour l’index plat donné.',
           },
           tabs: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             activeTab:
               'Valeur de l’onglet actuellement actif, liable en deux sens via [(activeTab)].',
             size: 'Taille visuelle des onglets.',
@@ -2973,6 +2995,8 @@ export const frFR: WebMessages = {
             toggle: 'Bascule la liste déroulante entre ouverte et fermée.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             accept:
               'Types MIME et extensions de fichier acceptés par la zone de dépôt, séparés par des virgules, ex. ’image/*,.pdf’.',
             ariaLabel:
@@ -3110,6 +3134,8 @@ export const frFR: WebMessages = {
             opened: 'Émis une fois le tiroir affiché.',
           },
           'data-table': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             selectable:
               'Ajoute en tête une colonne de cases à cocher pour sélectionner des lignes, coiffée d’une case qui sélectionne ou désélectionne toutes les lignes affichées. Nécessite trackBy, dont les valeurs identifient la sélection.',
             selection:

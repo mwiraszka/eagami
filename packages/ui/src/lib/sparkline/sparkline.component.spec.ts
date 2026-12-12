@@ -312,6 +312,15 @@ describe('SparklineComponent', () => {
       expect(root().getAttribute('aria-label')).toBe('Weekly revenue');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      set({ 'aria-label': 'Weekly revenue' });
+
+      set({ 'aria-labelledby': 'revenue-title' });
+
+      expect(root().getAttribute('aria-labelledby')).toBe('revenue-title');
+      expect(root().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('describes the first, last, lowest, and highest values', () => {
       set({ data: [20, 10, 40, 30] });
 

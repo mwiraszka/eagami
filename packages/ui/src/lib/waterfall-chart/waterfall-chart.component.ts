@@ -101,6 +101,9 @@ const MAX_BAR_RATIO = 0.6;
   templateUrl: './waterfall-chart.component.html',
   styleUrl: './waterfall-chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class WaterfallChartComponent {
@@ -139,6 +142,10 @@ export class WaterfallChartComponent {
   readonly formatValue = input<((value: number) => string) | null>(null);
   /** Accessible name for the chart; defaults to a localized "Waterfall chart". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the chart, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   /** Fires when a bar is clicked, or chosen with Enter or Space. */
   readonly stepClick = output<WaterfallChartStepEvent>();
