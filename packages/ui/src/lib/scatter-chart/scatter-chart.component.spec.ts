@@ -287,6 +287,15 @@ describe('ScatterChartComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Risk and return');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      set('aria-label', 'Risk and return');
+
+      set('aria-labelledby', 'risk-title');
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('risk-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('carries every point in the data table, with a dash for a missing value', () => {
       expect(tableColumns()).toEqual(['Series', 'Category', 'X', 'Y']);
       expect(tableRows()).toEqual([

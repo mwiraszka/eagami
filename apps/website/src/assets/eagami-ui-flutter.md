@@ -1,7 +1,7 @@
 ---
 title: 'Eagami UI: Flutter Integration'
-version: 5.107.0
-source: '@eagami/ui@5.107.0 (https://github.com/mwiraszka/eagami)'
+version: 5.108.0
+source: '@eagami/ui@5.108.0 (https://github.com/mwiraszka/eagami)'
 last-synced: 2026-12-11
 audience: human developers and AI coding agents
 purpose: >
@@ -541,7 +541,7 @@ import 'package:flutter/material.dart';
 
 // =============================================================================
 // EagamiTheme: design-token theme extension
-// Generated from @eagami/ui@5.107.0 (packages/ui/src/styles/tokens/*.scss)
+// Generated from @eagami/ui@5.108.0 (packages/ui/src/styles/tokens/*.scss)
 // by scripts/sync-integration-guides.mjs. Do not edit by hand.
 // =============================================================================
 

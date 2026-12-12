@@ -227,6 +227,15 @@ describe('TreemapComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Allocation');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      set('aria-label', 'Allocation');
+
+      set('aria-labelledby', 'allocation-title');
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('allocation-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('carries every item in the data table, with a dash where it has no value', () => {
       const headers = texts('.ea-treemap__table thead th');
       const rows = queryAll('.ea-treemap__table tbody tr').map(row =>

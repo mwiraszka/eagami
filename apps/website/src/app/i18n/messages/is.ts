@@ -1702,6 +1702,8 @@ export const is: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             labels: 'Flokkamerki meðfram flokkaásnum, eitt fyrir hvert gildi.',
             series:
               'Raðirnar sem á að teikna, hver með nafni, einu gildi fyrir hvert merki og valfrjálsum lit.',
@@ -1732,6 +1734,8 @@ export const is: WebMessages = {
               'Strikalínur þvert yfir teiknisvæðið við ákveðin gildi, svo sem markmið eða meðaltal, hver með valfrjálsri merkingu og lit; gildisásinn víkkar til að ná yfir þær.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             data: 'Kertin sem á að teikna, elsta fyrst, hvert með merki og opnunar-, hæsta, lægsta og lokaverð; kerti sem vantar verð skilur eftir bil. Valfrjáls velta teiknar súlu í veltusvæðinu undir kertunum.',
             visibleXSpan:
               'Fjöldi kerta sem sjást í einu; lengri gögn opnast á nýjustu kertunum og má færa með snertifleti, Shift + skruni, drætti eða örvalyklum, og verðásinn og veltuásinn laga sig að sýnilegum kertum. Klemmubending á snertifleti eða Ctrl + hjól víkkar eða þrengir gluggann.',
@@ -1766,6 +1770,8 @@ export const is: WebMessages = {
               'Sendir upphaf og enda sýnilega bilsins, talið í kertum, í hvert sinn sem gluggarit er fært til. Kemur líka af stað þegar glugginn er aðdreginn.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             data: 'Skrefin sem á að teikna, í röð, hvert með merki og hækkunina eða lækkunina sem það veldur í uppsafnaðri samtölu; samtöluskref stendur á grunnlínunni með uppsafnaðri samtölu fram að því, eða endurstillir hana á eigið gildi, svo sem upphafsstöðu. Breyting sem vantar gildi skilur eftir bil.',
             risingColor:
               'Hvaða CSS-litur sem er fyrir hækkanir; sjálfgefið árangurslitur.',
@@ -1794,6 +1800,8 @@ export const is: WebMessages = {
               'Kviknar þegar auðkennda súlan breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
           },
           heatmap: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             rows: 'Línumerki að ofan og niður; hvert nefnir eitt fylki gilda.',
             columns:
               'Dálkamerki frá vinstri til hægri; hvert nefnir eitt gildi í hverri línu.',
@@ -1828,6 +1836,8 @@ export const is: WebMessages = {
               'Kviknar þegar auðkenndi reiturinn breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
           },
           treemap: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             data: 'Atriðin sem á að teikna, hvert með merki og gildi sem ræður stærð flísarinnar, auk valfrjálsrar breytingar og litar; atriði án jákvæðs gildis teiknar enga flís.',
             color:
               'Hvaða CSS-litur sem er fyrir allar flísar; sjálfgefið fyrsti litur litaspjalds grafa.',
@@ -1855,6 +1865,8 @@ export const is: WebMessages = {
               'Kviknar þegar auðkennda flísin breytist með bendli eða lyklaborði, með null þegar auðkenningin hverfur.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             series:
               'Raðirnar sem á að teikna, hver með nafni, valfrjálsum lit og punktum sínum: x-gildi og y-gildi, valfrjálsri merkingu eins og eign og valfrjálsri stærð sem gerir punktinn að bólu. Punktur án endanlegs x- eða y-gildis er skilinn út undan.',
             xTitle:
@@ -1889,6 +1901,8 @@ export const is: WebMessages = {
               'Kviknar þegar auðkenndi punkturinn breytist með bendli eða lyklaborði, með null þegar auðkenning er hreinsuð.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             labels:
               'Heiti hvers punkts, eitt fyrir hvert gildi, sem titill á vísbendingu hans og línu í gagnatöflunni; merkir einnig x-ásinn nema xTicks sé stillt.',
             series:
@@ -1931,6 +1945,8 @@ export const is: WebMessages = {
               'Strikalínur þvert yfir teiknisvæðið við ákveðin gildi, svo sem markmið eða meðaltal, hver með valfrjálsri merkingu og lit; y-ásinn víkkar til að ná yfir þær nema yMin eða yMax skeri þær af.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             data: 'Sneiðarnar sem teiknaðar eru réttsælis frá klukkan tólf, hver með merki, gildi og valfrjálsum lit.',
             variant: 'Heil kaka, eða hringur með tómri miðju.',
             showLegend: 'Sýnir skýringar fyrir allar sneiðar fyrir neðan ritið.',
@@ -1953,6 +1969,8 @@ export const is: WebMessages = {
               'Skýringartexti undir samtölu hringsins; sjálfgefið staðfært „Samtals“.',
           },
           sparkline: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             data: 'Gildin sem á að teikna, elstu fyrst; null skilur eftir bil.',
             variant: 'Teiknar gildin sem línu, línu yfir fylltum fleti eða súlur.',
             curve:
@@ -1992,6 +2010,8 @@ export const is: WebMessages = {
               'Sníður gildið, algilda breytingu og gildi sparkline; sjálfgefið flokkað fyrir virkt tungumál.',
           },
           gauge: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             value:
               'Gildið sem á að sýna; gildi utan kvarðans fyllir bogann að nær endanum.',
             min: 'Upphaf kvarðans, við vinstri enda bogans.',
@@ -2721,6 +2741,8 @@ export const is: WebMessages = {
               'Skilar því hvort virka röðin á að birta auðkenndan bakgrunn sinn fyrir gefinn flatan vísi.',
           },
           tabs: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             activeTab:
               'Gildi flipans sem nú er virkur, tvíátta bindanlegt með [(activeTab)].',
             size: 'Sjónræn stærð flipanna.',
@@ -2901,6 +2923,8 @@ export const is: WebMessages = {
             toggle: 'Víxlar fellilistanum milli opins og lokaðs.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             accept:
               "Kommuaðskildar MIME tegundir og skráarendingar sem sleppisvæðið samþykkir, t.d. 'image/*,.pdf'.",
             ariaLabel:
@@ -3034,6 +3058,8 @@ export const is: WebMessages = {
             opened: 'Kviknar þegar skúffan hefur verið sýnd.',
           },
           'data-table': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             selectable:
               'Bætir við gátreitadálki fremst til að velja línur, með gátreit í hausnum sem velur eða afvelur allar línur sem birtast. Krefst trackBy, en gildi þess auðkenna valið.',
             selection:

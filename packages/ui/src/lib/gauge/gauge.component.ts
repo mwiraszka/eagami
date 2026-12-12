@@ -71,6 +71,9 @@ function arcPath(cx: number, cy: number, r: number, start: number, end: number):
   templateUrl: './gauge.component.html',
   styleUrl: './gauge.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class GaugeComponent {
@@ -108,6 +111,10 @@ export class GaugeComponent {
   readonly formatValue = input<((value: number) => string) | null>(null);
   /** Accessible name for the gauge; defaults to the caption, then a localized "Gauge". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the gauge, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   private readonly viewport = injectChartViewport(this.size);
   private readonly format = injectChartFormatter(this.formatValue);

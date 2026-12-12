@@ -1029,6 +1029,16 @@ describe('DataTableComponent', () => {
       );
       expect(getTable().hasAttribute('aria-label')).toBe(false);
     });
+
+    it('prefers aria-labelledby over aria-label', () => {
+      fixture.componentRef.setInput('aria-label', 'Team members');
+      fixture.componentRef.setInput('aria-labelledby', 'team-title');
+
+      fixture.detectChanges();
+
+      expect(getTable().getAttribute('aria-labelledby')).toBe('team-title');
+      expect(getTable().hasAttribute('aria-label')).toBe(false);
+    });
   });
 
   /**

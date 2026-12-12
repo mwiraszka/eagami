@@ -10,7 +10,8 @@ import { TabsComponent, type TabsOrientation } from './tabs.component';
     <ea-tabs
       [(activeTab)]="activeTab"
       [orientation]="orientation()"
-      [ariaLabel]="ariaLabel()">
+      [ariaLabel]="ariaLabel()"
+      [aria-labelledby]="labelledby()">
       <ea-tab
         value="one"
         label="Tab One"
@@ -36,6 +37,7 @@ class TestHostComponent {
   oneDisabled = signal(false);
   orientation = signal<TabsOrientation>('horizontal');
   ariaLabel = signal<string | undefined>(undefined);
+  labelledby = signal<string | undefined>(undefined);
 }
 
 @Component({
@@ -121,6 +123,16 @@ describe('TabsComponent', () => {
       fixture.detectChanges();
 
       expect(getTabList().getAttribute('aria-label')).toBe('Account sections');
+    });
+
+    it('prefers aria-labelledby over ariaLabel on the tablist', () => {
+      fixture.componentInstance.ariaLabel.set('Account sections');
+      fixture.componentInstance.labelledby.set('account-title');
+
+      fixture.detectChanges();
+
+      expect(getTabList().getAttribute('aria-labelledby')).toBe('account-title');
+      expect(getTabList().hasAttribute('aria-label')).toBe(false);
     });
 
     it('shows the active tab panel', () => {

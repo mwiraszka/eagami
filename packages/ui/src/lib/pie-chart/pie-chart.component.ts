@@ -102,6 +102,9 @@ function slicePath(
   templateUrl: './pie-chart.component.html',
   styleUrl: './pie-chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class PieChartComponent {
@@ -131,6 +134,10 @@ export class PieChartComponent {
   readonly formatValue = input<((value: number) => string) | null>(null);
   /** Accessible name for the chart; defaults to a localized "Pie chart". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the chart, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   /** Fires when a slice is clicked, or chosen with Enter or Space. */
   readonly sliceClick = output<PieChartSliceEvent>();

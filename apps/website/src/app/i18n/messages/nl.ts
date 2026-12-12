@@ -1691,6 +1691,8 @@ export const nl: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             labels: 'Categorielabels langs de categorie-as, één per waarde.',
             series:
               'De reeksen die worden getekend, elk met een naam, één waarde per label en een optionele kleur.',
@@ -1721,6 +1723,8 @@ export const nl: WebMessages = {
               'Gestippelde lijnen dwars over het tekengebied bij vaste waarden, zoals een doel of een gemiddelde, elk met een optioneel label en een optionele kleur; de waardeas wordt breder om ze op te nemen.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             data: 'De te tekenen kaarsen, oudste eerst, elk met een label en de open-, hoog-, laag- en slotkoers; een kaars waarvan een koers ontbreekt laat een gat. Een optioneel volume tekent een staaf in het volumepaneel onder de kaarsen.',
             visibleXSpan:
               'Aantal kaarsen dat tegelijk zichtbaar is; langere gegevens openen op de nieuwste kaarsen en schuiven met trackpad, Shift + scrollwiel, slepen of de pijltoetsen, waarbij de koersas en de volumeas zich aan de zichtbare kaarsen aanpassen. Knijpen op het trackpad of Ctrl + scrollwiel verbreedt of versmalt het venster.',
@@ -1754,6 +1758,8 @@ export const nl: WebMessages = {
               'Wordt uitgezonden met het begin en einde van het zichtbare bereik, geteld in kaarsen, wanneer een grafiek met venster verschuift. Wordt ook geactiveerd wanneer het venster wordt gezoomd.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             data: 'De te tekenen stappen, op volgorde, elk met een label en de stijging of daling die ze in het lopend totaal brengen; een totaalstap staat op de basislijn met het lopend totaal tot dan toe, of zet het terug op zijn eigen waarde, zoals een beginsaldo. Een wijziging zonder waarde laat een gat.',
             risingColor: 'Elke CSS-kleur voor stijgingen; standaard de succeskleur.',
             fallingColor: 'Elke CSS-kleur voor dalingen; standaard de foutkleur.',
@@ -1781,6 +1787,8 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer de gemarkeerde staaf verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
           },
           heatmap: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             rows: 'Rijlabels van boven naar beneden; elk benoemt één array met waarden.',
             columns:
               'Kolomlabels van links naar rechts; elk benoemt één waarde in elke rij.',
@@ -1815,6 +1823,8 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer de gemarkeerde cel verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
           },
           treemap: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             data: 'De te tekenen items, elk met een label en een waarde die de tegel bepaalt, plus een optionele wijziging en kleur; een item zonder positieve waarde tekent geen tegel.',
             color:
               'Elke CSS-kleur voor alle tegels; standaard de eerste kleur van het grafiekpalet.',
@@ -1841,6 +1851,8 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer de gemarkeerde tegel verandert via aanwijzer of toetsenbord, met null zodra de markering is gewist.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             series:
               'De reeksen om te tekenen, elk met een naam, een optionele kleur en de bijbehorende punten: een x- en een y-waarde, een optioneel label zoals een positie en een optionele grootte die het punt tot een bel maakt. Een punt zonder eindige x of y wordt weggelaten.',
             xTitle:
@@ -1875,6 +1887,8 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer het gemarkeerde punt via aanwijzer of toetsenbord verandert, met null zodra de markering is gewist.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             labels:
               'Naam van elk punt, één per waarde, als titel van de tooltip en de rij in de gegevenstabel; labelt ook de x-as tenzij xTicks is ingesteld.',
             series:
@@ -1919,6 +1933,8 @@ export const nl: WebMessages = {
               'Gestippelde lijnen dwars over het tekengebied bij vaste waarden, zoals een doel of een gemiddelde, elk met een optioneel label en een optionele kleur; de y-as wordt breder om ze op te nemen, tenzij yMin of yMax ze afsnijdt.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             data: 'De segmenten die met de klok mee vanaf twaalf uur worden getekend, elk met een label, een waarde en een optionele kleur.',
             variant: 'Een volle cirkel, of een ring met een lege binnenkant.',
             showLegend: 'Toont onder de grafiek een legenda met alle segmenten.',
@@ -1941,6 +1957,8 @@ export const nl: WebMessages = {
               'Bijschrift onder het totaal van een ring; standaard een gelokaliseerd „Totaal”.',
           },
           sparkline: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             data: 'De waarden om te tekenen, oudste eerst; null laat een gat.',
             variant:
               'Tekent de waarden als een lijn, een lijn boven een gevuld vlak, of staven.',
@@ -1981,6 +1999,8 @@ export const nl: WebMessages = {
               'Maakt de waarde, een absolute verandering en de waarden van de sparkline op; standaard gegroepeerd voor de actieve taal.',
           },
           gauge: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             value:
               'De te tonen waarde; een waarde buiten de schaal vult de boog tot het dichtstbijzijnde uiteinde.',
             min: 'Begin van de schaal, aan het linkeruiteinde van de boog.',
@@ -2752,6 +2772,8 @@ export const nl: WebMessages = {
               'Geeft terug of de actieve rij zijn gemarkeerde achtergrond moet weergeven voor de gegeven platte index.',
           },
           tabs: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             activeTab:
               'Waarde van het momenteel actieve tabblad, in twee richtingen te binden via [(activeTab)].',
             size: 'Visuele grootte van de tabbladen.',
@@ -2941,6 +2963,8 @@ export const nl: WebMessages = {
             toggle: 'Wisselt de dropdownlijst tussen open en gesloten.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             accept:
               "Door komma's gescheiden MIME-types en bestandsextensies die de dropzone accepteert, bijv. 'image/*,.pdf'.",
             ariaLabel:
@@ -3079,6 +3103,8 @@ export const nl: WebMessages = {
             opened: 'Wordt geactiveerd zodra de lade is getoond.',
           },
           'data-table': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             selectable:
               'Voegt vooraan een kolom met selectievakjes toe om rijen te selecteren, met bovenaan een vakje dat alle getoonde rijen selecteert of deselecteert. Vereist trackBy, waarvan de waarden de selectie identificeren.',
             selection:

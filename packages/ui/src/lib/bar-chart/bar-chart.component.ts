@@ -116,6 +116,9 @@ function truncate(text: string, maxWidth: number, fontPx: number): string {
   templateUrl: './bar-chart.component.html',
   styleUrl: './bar-chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class BarChartComponent {
@@ -159,6 +162,10 @@ export class BarChartComponent {
   readonly formatValue = input<((value: number) => string) | null>(null);
   /** Accessible name for the chart; defaults to a localized "Bar chart". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the chart, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   /** Fires when a bar is clicked, or chosen with Enter or Space. */
   readonly pointClick = output<ChartPointEvent>();

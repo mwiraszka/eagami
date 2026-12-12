@@ -366,6 +366,16 @@ describe('PieChartComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Traffic by device');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      fixture.componentRef.setInput('aria-label', 'Traffic by device');
+      fixture.componentRef.setInput('aria-labelledby', 'devices-title');
+
+      fixture.detectChanges();
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('devices-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('formats tooltip values with formatValue', () => {
       fixture.componentRef.setInput('formatValue', (v: number) => `${v} visits`);
       fixture.detectChanges();

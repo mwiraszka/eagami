@@ -80,6 +80,9 @@ export interface FileUploaderRejection {
   templateUrl: './file-uploader.component.html',
   styleUrl: './file-uploader.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   imports: [
     ArchiveIconComponent,
     ButtonComponent,
@@ -128,6 +131,10 @@ export class FileUploaderComponent
    * the `button` variant no button text either.
    */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the control, such as a heading; wins over `label` and `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
   readonly disabled = input<boolean>(false);
   /**
    * Keeps the picker focusable and the file list readable while blocking picking,
@@ -272,16 +279,15 @@ export class FileUploaderComponent
   // The field label and the button text together name the button, so the name
   // always contains the text a speech user sees on it
   protected readonly buttonLabelledBy = computed(() => {
-    if (!this.label()) {
+    const labelledBy = this.ariaLabelledby() || (this.label() ? this.labelId() : null);
+    if (!labelledBy) {
       return undefined;
     }
-    return this.buttonText()
-      ? `${this.labelId()} ${this.buttonTextId()}`
-      : this.labelId();
+    return this.buttonText() ? `${labelledBy} ${this.buttonTextId()}` : labelledBy;
   });
 
   protected readonly buttonAriaLabel = computed(() =>
-    !this.label() && !this.buttonText()
+    !this.label() && !this.ariaLabelledby() && !this.buttonText()
       ? (this.ariaLabel() ?? this.i18n.messages().fileUploader.browse)
       : undefined,
   );

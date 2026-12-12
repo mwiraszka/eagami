@@ -1662,6 +1662,8 @@ export const en: WebMessages = {
 
         descriptions: {
           'bar-chart': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             labels: 'Category labels along the category axis, one per value.',
             series:
               'The series to plot, each with a name, one value per label, and an optional color.',
@@ -1691,6 +1693,8 @@ export const en: WebMessages = {
               'Dashed rules across the plot at set values, such as a target or an average, each with an optional label and color; the value axis widens to take them in.',
           },
           'candlestick-chart': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             data: 'The candles to draw, oldest first, each with a label and its open, high, low and close prices; a candle missing a price leaves a gap. An optional volume draws a bar in the volume pane beneath the candles.',
             visibleXSpan:
               'Number of candles shown at once; a longer run opens on its latest candles and pans by trackpad, Shift + wheel, drag, or the arrow keys, refitting the price and volume axes to the candles in view. A trackpad pinch or Ctrl + wheel widens or narrows the window.',
@@ -1723,6 +1727,8 @@ export const en: WebMessages = {
               'Fires with the start and end of the visible range, counted in candles, whenever a windowed chart pans. It also fires when the window is zoomed.',
           },
           'waterfall-chart': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             data: 'The steps to draw, in order, each with a label and the rise or fall it makes in the running total; a total step stands on the baseline with the running total so far, or resets it to its own value, such as an opening balance. A change missing a value leaves a gap.',
             risingColor: 'Any CSS color for rises; the success color by default.',
             fallingColor: 'Any CSS color for falls; the error color by default.',
@@ -1749,6 +1755,8 @@ export const en: WebMessages = {
               'Fires when the highlighted bar changes by pointer or keyboard, with null once cleared.',
           },
           heatmap: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             rows: 'Row labels, top to bottom; each names one array of values.',
             columns: 'Column labels, left to right; each names one value in every row.',
             values:
@@ -1781,6 +1789,8 @@ export const en: WebMessages = {
               'Fires when the highlighted cell changes by pointer or keyboard, with null once cleared.',
           },
           treemap: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             data: 'The items to draw, each with a label and a value that sizes its tile, plus an optional change and color; an item without a positive value draws no tile.',
             color:
               'Any CSS color for every tile; the first chart palette color by default.',
@@ -1806,6 +1816,8 @@ export const en: WebMessages = {
               'Fires when the highlighted tile changes by pointer or keyboard, with null once cleared.',
           },
           'scatter-chart': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             series:
               'The series to plot, each with a name, an optional color, and its points: an x and y value, an optional label such as a holding, and an optional size that turns the point into a bubble. A point missing a finite x or y is left out.',
             xTitle:
@@ -1839,6 +1851,8 @@ export const en: WebMessages = {
               'Fires when the highlighted point changes by pointer or keyboard, with null once cleared.',
           },
           'line-chart': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             labels:
               "Each point's name, one per value, titling its tooltip and its row in the data table; also labels the x-axis unless xTicks is set.",
             series:
@@ -1881,6 +1895,8 @@ export const en: WebMessages = {
               'Dashed rules across the plot at set values, such as a target or an average, each with an optional label and color; the y-axis widens to take them in unless yMin or yMax cuts them off.',
           },
           'pie-chart': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             data: "The slices to draw clockwise from twelve o'clock, each with a label, a value, and an optional color.",
             variant: 'A solid pie, or a donut ring with an empty center.',
             showLegend: 'Shows a legend of every slice beneath the chart.',
@@ -1900,6 +1916,8 @@ export const en: WebMessages = {
             totalLabel: "Caption beneath a donut's total; a localized Total by default.",
           },
           sparkline: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             data: 'The values to plot, oldest first; null leaves a gap.',
             variant: 'Draws the values as a line, a line over a filled area, or bars.',
             curve:
@@ -1939,6 +1957,8 @@ export const en: WebMessages = {
               'Formats the value, an absolute change, and the sparkline values; grouped for the active locale by default.',
           },
           gauge: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             value:
               'The value to show; one outside the scale fills the arc to the nearer end.',
             min: 'Start of the scale, at the left end of the arc.',
@@ -2651,6 +2671,8 @@ export const en: WebMessages = {
               'Returns whether the active row should render its highlighted background for the given flat index.',
           },
           tabs: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             activeTab:
               'Value of the currently active tab, two-way bindable via [(activeTab)].',
             size: 'Visual size of the tabs.',
@@ -2822,6 +2844,8 @@ export const en: WebMessages = {
             toggle: 'Toggles the dropdown list between open and closed.',
           },
           'file-uploader': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             accept:
               "Comma-separated MIME types and file extensions the dropzone accepts, e.g. 'image/*,.pdf'.",
             ariaLabel:
@@ -2950,6 +2974,8 @@ export const en: WebMessages = {
             opened: 'Fires once the drawer has been shown.',
           },
           'data-table': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             selectable:
               'Adds a leading checkbox column for selecting rows, headed by a checkbox that selects or clears every row shown. Needs trackBy, whose values key the selection.',
             selection:

@@ -283,6 +283,15 @@ describe('HeatmapComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Quarterly returns');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      set('aria-label', 'Quarterly returns');
+
+      set('aria-labelledby', 'returns-title');
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('returns-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('carries every value in the data table, with a dash for an empty cell', () => {
       const headers = queryAll('.ea-heatmap__table thead tr > *').map(cell =>
         cell.textContent?.trim(),

@@ -154,6 +154,9 @@ let nextId = 0;
   templateUrl: './line-chart.component.html',
   styleUrl: './line-chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class LineChartComponent {
@@ -229,6 +232,10 @@ export class LineChartComponent {
   readonly formatValue = input<((value: number) => string) | null>(null);
   /** Accessible name for the chart; defaults to a localized "Line chart". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the chart, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   /** Fires when a point is clicked, or chosen with Enter or Space. */
   readonly pointClick = output<ChartPointEvent>();

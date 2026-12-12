@@ -32,6 +32,9 @@ export type TabsOrientation = 'horizontal' | 'vertical';
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   providers: [{ provide: EA_TABS, useExisting: forwardRef(() => TabsComponent) }],
 })
 export class TabsComponent {
@@ -47,6 +50,10 @@ export class TabsComponent {
   readonly orientation = input<TabsOrientation>('horizontal');
   /** Accessible name for the tablist, announced by screen readers. */
   readonly ariaLabel = input<string | undefined>(undefined);
+  /** Space-separated ids of the elements whose text names the tab list, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   readonly activeTab = model<string>('');
 

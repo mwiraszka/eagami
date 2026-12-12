@@ -147,6 +147,16 @@ describe('BarChartComponent', () => {
       expect(plot().getAttribute('aria-label')).toBe('Bar chart');
     });
 
+    it('prefers aria-labelledby over aria-label', () => {
+      fixture.componentRef.setInput('aria-label', 'Revenue');
+      fixture.componentRef.setInput('aria-labelledby', 'revenue-title');
+
+      fixture.detectChanges();
+
+      expect(plot().getAttribute('aria-labelledby')).toBe('revenue-title');
+      expect(plot().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('carries every value in the data table', () => {
       const cells = queryAll('.ea-bar-chart__table td').map(c => c.textContent?.trim());
 

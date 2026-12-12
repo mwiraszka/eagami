@@ -83,6 +83,9 @@ interface PlotCell {
   templateUrl: './heatmap.component.html',
   styleUrl: './heatmap.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class HeatmapComponent {
@@ -132,6 +135,10 @@ export class HeatmapComponent {
   readonly formatValue = input<((value: number) => string) | null>(null);
   /** Accessible name for the heatmap; defaults to a localized "Heatmap". */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the heatmap, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   /** Fires when a cell is clicked, or chosen with Enter or Space. */
   readonly cellClick = output<HeatmapCellEvent>();

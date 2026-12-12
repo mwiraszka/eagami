@@ -137,6 +137,9 @@ export interface DataTableSortState {
   templateUrl: './data-table.component.html',
   styleUrl: './data-table.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-labelledby]': 'null',
+  },
   encapsulation: ViewEncapsulation.None,
 })
 export class DataTableComponent<T = Record<string, unknown>> {
@@ -166,6 +169,10 @@ export class DataTableComponent<T = Record<string, unknown>> {
   readonly sizingRows = input<T[]>([]);
   /** Accessible name for the table, announced when it takes focus as a grid. */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Space-separated ids of the elements whose text names the table, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabelledby = input<string | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
   /** Visible caption rendered above the table; also names it for assistive technology. */
   readonly caption = input<string | undefined>(undefined);
   readonly trackBy = input<keyof T | undefined>(undefined);

@@ -485,6 +485,17 @@ describe('FileUploaderComponent', () => {
 
       expect(getDropzone().getAttribute('aria-label')).toBe('Attachments');
     });
+
+    it('prefers aria-labelledby over the visible label and aria-label', () => {
+      fixture.componentRef.setInput('label', 'Attachments');
+      fixture.componentRef.setInput('aria-label', 'Receipts');
+      fixture.componentRef.setInput('aria-labelledby', 'expenses-title');
+
+      fixture.detectChanges();
+
+      expect(getDropzone().getAttribute('aria-labelledby')).toBe('expenses-title');
+      expect(getDropzone().hasAttribute('aria-label')).toBe(false);
+    });
   });
 
   describe('Button variant', () => {
@@ -568,6 +579,31 @@ describe('FileUploaderComponent', () => {
       expect(document.getElementById(labelledBy ?? '')?.textContent?.trim()).toBe(
         'Ratings file',
       );
+      expect(getPickerButton().hasAttribute('aria-label')).toBe(false);
+    });
+
+    it('names the button from aria-labelledby and its own text, over the field label', () => {
+      fixture.componentRef.setInput('label', 'Ratings file');
+      fixture.componentRef.setInput('aria-labelledby', 'ratings-title');
+
+      fixture.detectChanges();
+
+      const ids = getPickerButton().getAttribute('aria-labelledby')?.split(' ') ?? [];
+
+      expect(ids[0]).toBe('ratings-title');
+      expect(document.getElementById(ids[1])?.textContent?.trim()).toBe('Browse files');
+      expect(getPickerButton().hasAttribute('aria-label')).toBe(false);
+    });
+
+    it('names an icon-only button from aria-labelledby over aria-label', () => {
+      fixture.componentRef.setInput('buttonLabel', '');
+      fixture.componentRef.setInput('buttonIcon', UploadIconComponent);
+      fixture.componentRef.setInput('aria-label', 'Update ratings from CSV');
+      fixture.componentRef.setInput('aria-labelledby', 'ratings-title');
+
+      fixture.detectChanges();
+
+      expect(getPickerButton().getAttribute('aria-labelledby')).toBe('ratings-title');
       expect(getPickerButton().hasAttribute('aria-label')).toBe(false);
     });
 

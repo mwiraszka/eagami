@@ -226,6 +226,15 @@ describe('GaugeComponent', () => {
       expect(meter().getAttribute('aria-label')).toBe('Portfolio risk');
     });
 
+    it('prefers aria-labelledby over its caption and aria-label', () => {
+      set({ caption: 'Risk score', 'aria-label': 'Portfolio risk' });
+
+      set({ 'aria-labelledby': 'risk-title' });
+
+      expect(meter().getAttribute('aria-labelledby')).toBe('risk-title');
+      expect(meter().hasAttribute('aria-label')).toBe(false);
+    });
+
     it('reads out the band with the value', () => {
       set({ bands: RISK_BANDS, value: 74 });
 
