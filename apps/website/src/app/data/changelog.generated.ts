@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.109.1',
+    date: '2026-12-13',
+    sections: [
+      {
+        heading: 'Fixed',
+        entries: [
+          'Load a page whose code failed to download while offline once the connection returns, where `provideStaleBuildReload()` left it unopened.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.109.0',
     date: '2026-12-13',
     sections: [
