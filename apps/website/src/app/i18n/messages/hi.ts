@@ -4,6 +4,7 @@ export const hi: WebMessages = {
   common: {
     skipToContent: 'मुख्य सामग्री पर जाएं',
     brandHome: 'Eagami होम',
+    primaryNavLabel: 'प्राथमिक',
     themeToggleTooltip: 'थीम बदलें',
     themeToggleLabel: next => `${next === 'light' ? 'लाइट' : 'डार्क'} मोड पर स्विच करें`,
     localeMenuLabel: 'भाषा',
@@ -26,8 +27,6 @@ export const hi: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'क्लिपबोर्ड पर कॉपी करें',
-      copySuccess: 'क्लिपबोर्ड पर कॉपी किया गया',
-      copyError: 'क्लिपबोर्ड पर कॉपी नहीं किया जा सका',
       label: 'कोड उदाहरण',
     },
     copyLinkLabel: 'इस सेक्शन का URL लिंक प्राप्त करें',
@@ -496,12 +495,31 @@ export const hi: WebMessages = {
       countAll: count => `${count} आइकन`,
       countFiltered: (shown, total) => `${total} में से ${shown} आइकन`,
       noResults: 'आपकी खोज से कोई आइकन मेल नहीं खाता',
-      copiedToast: selector => `"${selector}" क्लिपबोर्ड पर कॉपी किया गया`,
-      copyFailedToast: selector => `"${selector}" क्लिपबोर्ड पर कॉपी नहीं किया जा सका`,
       brandTitle: 'ब्रांड आइकन',
       brandIntro:
         'नीचे दी गई सूची में ब्रांड आइकन तृतीय-पक्ष ट्रेडमार्क को दर्शाते हैं और केवल नाममात्र उपयोग के लिए प्रदान किए जाते हैं, अर्थात UI में उस ब्रांड की पहचान के लिए जिसका वे प्रतिनिधित्व करते हैं ("Google से साइन इन करें" बटन, "Facebook पर शेयर करें" लिंक, इत्यादि)। वे सामान्य सजावटी उपयोग के लिए लाइसेंस प्राप्त नहीं हैं। उपभोक्ता प्रत्येक ब्रांड के दिशानिर्देशों का पालन करने के लिए जिम्मेदार हैं:',
-      brandLinkLabel: 'ब्रांड संसाधन',
+      brandLinks: {
+        brandAssets: 'ब्रांड एसेट',
+        brandCenter: 'ब्रांड सेंटर',
+        brandGuidelines: 'ब्रांड दिशानिर्देश',
+        brandResources: 'ब्रांड संसाधन',
+        brandToolkit: 'ब्रांड टूलकिट',
+        brandingGuidelines: 'ब्रांडिंग दिशानिर्देश',
+        cncfBrandGuidelines: 'CNCF ब्रांड दिशानिर्देश',
+        designGuidelines: 'डिज़ाइन दिशानिर्देश',
+        logoAndBrandAssets: 'लोगो और ब्रांड एसेट',
+        logoAndUsage: 'लोगो और उपयोग',
+        logoCenter: 'लोगो सेंटर',
+        logosAndGraphics: 'लोगो और ग्राफ़िक्स',
+        logosAndUsage: 'लोगो और उपयोग',
+        logosAndUsagePolicy: 'लोगो और उपयोग नीति',
+        mediaKit: 'मीडिया किट',
+        mediaResources: 'मीडिया संसाधन',
+        pressKit: 'प्रेस किट',
+        signInBrandingGuidelines: 'लॉग इन ब्रांडिंग दिशानिर्देश',
+        trademarkAndBrandGuidelines: 'ट्रेडमार्क और ब्रांड दिशानिर्देश',
+        website: 'वेबसाइट',
+      },
     },
     i18n: {
       metaTitle: 'अंतर्राष्ट्रीयकरण | Eagami UI',
@@ -1510,6 +1528,11 @@ export const hi: WebMessages = {
             required: 'आवश्यक',
             optional: 'वैकल्पिक',
           },
+          'copy-button': {
+            value: 'मान',
+            size: 'आकार',
+            ariaLabel: 'सुलभ नाम',
+          },
           divider: {
             orientation: 'अभिविन्यास',
             label: 'लेबल',
@@ -2226,6 +2249,11 @@ export const hi: WebMessages = {
               'जैसे ही उपयोगकर्ता संपादित करता है, टाइप किए गए hex टेक्स्ट को वर्तमान रंग पर लागू करता है।',
             onPopoverCloseRequested:
               'जब उपयोगकर्ता पिकर के बाहर क्लिक करता है तो पॉपओवर बंद करता है।',
+          },
+          'copy-button': {
+            ariaLabel: 'बटन का सुलभ नाम, अनसेट होने पर सक्रिय लोकेल के अनुवाद पर फ़ॉलबैक करता है।',
+            size: 'बटन का दृश्य आकार।',
+            value: 'बटन दबाने पर क्लिपबोर्ड में लिखा जाने वाला टेक्स्ट।',
           },
           divider: {
             label: 'विभाजक रूल के भीतर रेंडर किया गया वैकल्पिक केंद्रित लेबल।',

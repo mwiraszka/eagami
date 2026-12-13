@@ -8,6 +8,7 @@ export const frFR: WebMessages = {
   common: {
     skipToContent: 'Aller au contenu principal',
     brandHome: 'Accueil Eagami',
+    primaryNavLabel: 'Principale',
     themeToggleTooltip: 'Changer de thème',
     themeToggleLabel: next => `Passer en mode ${next === 'light' ? 'clair' : 'sombre'}`,
     localeMenuLabel: 'Langue',
@@ -30,8 +31,6 @@ export const frFR: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'Copier dans le presse-papiers',
-      copySuccess: 'Copié dans le presse-papiers',
-      copyError: 'Impossible de copier dans le presse-papiers',
       label: 'Exemple de code',
     },
     copyLinkLabel: 'Obtenir le lien URL vers cette section',
@@ -553,13 +552,31 @@ export const frFR: WebMessages = {
       countAll: count => `${count} icônes`,
       countFiltered: (shown, total) => `${shown} icônes sur ${total}`,
       noResults: 'Aucune icône ne correspond à votre recherche',
-      copiedToast: selector => `« ${selector} » copié dans le presse-papiers`,
-      copyFailedToast: selector =>
-        `Impossible de copier « ${selector} » dans le presse-papiers`,
       brandTitle: 'Icônes de marques',
       brandIntro:
         'Les icônes de marques ci-dessous représentent des marques tierces et sont fournies uniquement pour un usage nominatif, c’est-à-dire pour identifier la marque qu’elles représentent dans une interface (un bouton « Se connecter avec Google », un lien « Partager sur Facebook », etc.). Elles ne sont pas concédées sous licence pour un usage décoratif général. Les consommateurs sont responsables du respect des directives de chaque marque :',
-      brandLinkLabel: 'Ressources de marque',
+      brandLinks: {
+        brandAssets: 'Éléments de marque',
+        brandCenter: 'Centre de marque',
+        brandGuidelines: 'Charte de marque',
+        brandResources: 'Ressources de marque',
+        brandToolkit: 'Boîte à outils de marque',
+        brandingGuidelines: 'Charte graphique',
+        cncfBrandGuidelines: 'Charte de marque de la CNCF',
+        designGuidelines: 'Directives de design',
+        logoAndBrandAssets: 'Logo et éléments de marque',
+        logoAndUsage: 'Logo et utilisation',
+        logoCenter: 'Centre des logos',
+        logosAndGraphics: 'Logos et graphismes',
+        logosAndUsage: 'Logos et utilisation',
+        logosAndUsagePolicy: "Politique d'utilisation des logos",
+        mediaKit: 'Kit média',
+        mediaResources: 'Ressources médias',
+        pressKit: 'Kit presse',
+        signInBrandingGuidelines: 'Charte graphique de connexion',
+        trademarkAndBrandGuidelines: 'Directives relatives aux marques',
+        website: 'Site web',
+      },
     },
     i18n: {
       metaTitle: 'Internationalisation | Eagami UI',
@@ -1583,6 +1600,11 @@ export const frFR: WebMessages = {
             required: 'Requis',
             optional: 'Facultatif',
           },
+          'copy-button': {
+            value: 'Valeur',
+            size: 'Taille',
+            ariaLabel: 'Nom accessible',
+          },
           divider: {
             orientation: 'Orientation',
             label: 'Libellé',
@@ -2352,6 +2374,12 @@ export const frFR: WebMessages = {
               'Applique le texte hex saisi à la couleur actuelle au fur et à mesure de l’édition.',
             onPopoverCloseRequested:
               'Ferme la popover lorsque l’utilisateur clique en dehors du sélecteur.',
+          },
+          'copy-button': {
+            ariaLabel:
+              'Nom accessible du bouton, revenant à la traduction de la locale active si non défini.',
+            size: 'Taille visuelle du bouton.',
+            value: 'Texte écrit dans le presse-papiers quand le bouton est activé.',
           },
           divider: {
             label: 'Libellé centré facultatif rendu au sein du trait de séparation.',

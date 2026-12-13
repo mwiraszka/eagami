@@ -1,5 +1,6 @@
 import {
   CheckboxComponent,
+  CopyButtonComponent,
   DividerComponent,
   type IconCategory,
   type IconComponentType,
@@ -26,9 +27,9 @@ import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 
 import { SectionHeadingComponent } from '@app/components/section-heading/section-heading.component';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
-import { ClipboardService } from '@app/services/clipboard.service';
 import { MetaAndTitleService } from '@app/services/meta-and-title.service';
 
+import { BRAND_LINKS } from './brand-links.data';
 import { ICONS } from './icons.data';
 
 /**
@@ -43,6 +44,7 @@ type CategoryTab = IconCategory | 'brand';
   styleUrl: './ui-icons-page.component.scss',
   imports: [
     CheckboxComponent,
+    CopyButtonComponent,
     DividerComponent,
     FormsModule,
     NgComponentOutlet,
@@ -55,7 +57,6 @@ type CategoryTab = IconCategory | 'brand';
 })
 export class UiIconsPageComponent {
   private readonly metaAndTitleService = inject(MetaAndTitleService);
-  private readonly clipboard = inject(ClipboardService);
   private readonly i18n = inject(WebI18nService);
   private readonly sanitizer = inject(DomSanitizer);
 
@@ -67,6 +68,8 @@ export class UiIconsPageComponent {
   protected readonly enabledCategories = signal<ReadonlySet<CategoryTab>>(
     new Set(['feather', 'eagami', 'brand']),
   );
+
+  protected readonly brandLinks = BRAND_LINKS;
 
   protected readonly categories: ReadonlyArray<CategoryTab> = [
     'feather',
@@ -159,15 +162,6 @@ export class UiIconsPageComponent {
 
   protected clearQuery(): void {
     this.query.set('');
-  }
-
-  protected copySelector(slug: string): void {
-    const selector = `ea-icon-${slug}`;
-    const m = this.messages().ui.icons;
-    this.clipboard.copy(selector, {
-      success: m.copiedToast(selector),
-      error: m.copyFailedToast(selector),
-    });
   }
 }
 

@@ -179,37 +179,15 @@
   display: flex;
 }
 
-/* A real `<button>` so click-to-copy is keyboard accessible and announced. It
-   sits one shade off the page bg (`bg-subtle` over `bg-base`) so the tooltip
-   surface still lifts off it on hover. */
+/* The copy button fills the tile, one shade off the page bg (`bg-subtle` over
+   `bg-base`) so the tooltip surface still lifts off it on hover. */
 .icons-grid__card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  --ea-icon-button-size: 100%;
   width: 100%;
-  padding: 8px;
-  font: inherit;
-  text-align: inherit;
+  height: 42px;
   border: 1px solid var(--color-border-default);
   border-radius: 8px;
   background-color: var(--color-bg-subtle);
-  color: inherit;
-  cursor: pointer;
-  appearance: none;
-  transition: background-color 0.15s ease;
-
-  &:hover {
-    background-color: color-mix(
-      in oklch,
-      var(--color-bg-subtle),
-      var(--color-text-primary) 8%
-    );
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-border-focus);
-    outline-offset: 2px;
-  }
 }
 
 .icons-grid__glyph {

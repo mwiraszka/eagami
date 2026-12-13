@@ -4,6 +4,7 @@ export const is: WebMessages = {
   common: {
     skipToContent: 'Fara í meginefni',
     brandHome: 'Eagami heim',
+    primaryNavLabel: 'Aðalvalmynd',
     themeToggleTooltip: 'Skipta um þema',
     themeToggleLabel: next =>
       `Skipta yfir í ${next === 'light' ? 'ljósan' : 'dökkan'} ham`,
@@ -27,8 +28,6 @@ export const is: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'Afrita á klippiborð',
-      copySuccess: 'Afritað á klippiborð',
-      copyError: 'Ekki tókst að afrita á klippiborð',
       label: 'Kóðadæmi',
     },
     copyLinkLabel: 'Fá URL-tengil á þennan hluta',
@@ -530,12 +529,31 @@ export const is: WebMessages = {
       countAll: count => `${count} táknmyndir`,
       countFiltered: (shown, total) => `${shown} af ${total} táknmyndum`,
       noResults: 'Engar táknmyndir passa við leitina þína',
-      copiedToast: selector => `Afritaði "${selector}" á klippiborð`,
-      copyFailedToast: selector => `Ekki tókst að afrita "${selector}" á klippiborð`,
       brandTitle: 'Vörumerkjatáknmyndir',
       brandIntro:
         'Vörumerkjatáknmyndirnar í listanum hér að neðan sýna vörumerki þriðju aðila og eru aðeins veittar til nafnnota, þ.e. til að bera kennsl á vörumerkið sem þær tákna í viðmóti (hnappur fyrir "Skrá inn með Google", tengill fyrir "Deila á Facebook" o.s.frv.). Þær eru ekki með leyfi til almennra skreytingarnota. Notendur bera ábyrgð á að fylgja leiðbeiningum hvers vörumerkis:',
-      brandLinkLabel: 'Vörumerkjaúrræði',
+      brandLinks: {
+        brandAssets: 'Vörumerkjaefni',
+        brandCenter: 'Vörumerkjamiðstöð',
+        brandGuidelines: 'Vörumerkjaleiðbeiningar',
+        brandResources: 'Vörumerkjaúrræði',
+        brandToolkit: 'Vörumerkjaverkfæri',
+        brandingGuidelines: 'Leiðbeiningar um ásýnd',
+        cncfBrandGuidelines: 'Vörumerkjaleiðbeiningar CNCF',
+        designGuidelines: 'Hönnunarleiðbeiningar',
+        logoAndBrandAssets: 'Merki og vörumerkjaefni',
+        logoAndUsage: 'Merki og notkun',
+        logoCenter: 'Merkjamiðstöð',
+        logosAndGraphics: 'Merki og grafík',
+        logosAndUsage: 'Merki og notkun',
+        logosAndUsagePolicy: 'Stefna um merki og notkun',
+        mediaKit: 'Fjölmiðlapakki',
+        mediaResources: 'Efni fyrir fjölmiðla',
+        pressKit: 'Fréttapakki',
+        signInBrandingGuidelines: 'Leiðbeiningar um ásýnd innskráningar',
+        trademarkAndBrandGuidelines: 'Leiðbeiningar um vörumerki og auðkenni',
+        website: 'Vefsíða',
+      },
     },
     i18n: {
       metaTitle: 'Alþjóðavæðing | Eagami UI',
@@ -1558,6 +1576,11 @@ export const is: WebMessages = {
             required: 'Krafist',
             optional: 'Valfrjálst',
           },
+          'copy-button': {
+            value: 'Gildi',
+            size: 'Stærð',
+            ariaLabel: 'Aðgengilegt nafn',
+          },
           divider: {
             orientation: 'Stefna',
             label: 'Merkimiði',
@@ -2304,6 +2327,12 @@ export const is: WebMessages = {
               'Beitir innslegnum hex texta á núverandi lit á meðan notandinn breytir honum.',
             onPopoverCloseRequested:
               'Lokar sprettiglugganum þegar notandinn smellir utan veljunnar.',
+          },
+          'copy-button': {
+            ariaLabel:
+              'Aðgengilegt nafn hnappsins, fellur aftur á þýðingu virka svæðisins þegar óstillt.',
+            size: 'Sjónræn stærð hnappsins.',
+            value: 'Texti sem er afritaður á klippiborðið þegar ýtt er á hnappinn.',
           },
           divider: {
             label: 'Valfrjáls miðjaður merkimiði birtur innan skilrúmsstriksins.',
