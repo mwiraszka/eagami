@@ -212,6 +212,14 @@ export interface EagamiMessages {
     presets: string;
     toggleFormat: string;
   };
+  copyButton: {
+    /** Default accessible name of a copy button. */
+    copy: string;
+    /** Announced once the value is on the clipboard. */
+    copied: string;
+    /** Announced when the clipboard refuses the value. */
+    failed: string;
+  };
   dataTable: {
     noData: string;
     selectAllRows: string;

@@ -101,6 +101,11 @@ const messages: EagamiMessages = {
     presets: 'प्रीसेट',
     toggleFormat: 'इनपुट प्रारूप बदलें',
   },
+  copyButton: {
+    copy: 'कॉपी करें',
+    copied: 'कॉपी हो गया',
+    failed: 'कॉपी नहीं हो सका',
+  },
   dataTable: {
     noData: 'कोई डेटा उपलब्ध नहीं',
     selectAllRows: 'दिखाई देने वाली सभी पंक्तियाँ चुनें',

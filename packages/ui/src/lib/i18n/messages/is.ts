@@ -102,6 +102,11 @@ const messages: EagamiMessages = {
     presets: 'Forstillingar',
     toggleFormat: 'Skipta um innsláttarsnið',
   },
+  copyButton: {
+    copy: 'Afrita',
+    copied: 'Afritað',
+    failed: 'Ekki tókst að afrita',
+  },
   dataTable: {
     noData: 'Engin gögn til staðar',
     selectAllRows: 'Velja allar sýnilegar línur',

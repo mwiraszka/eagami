@@ -102,6 +102,11 @@ const messages: EagamiMessages = {
     presets: 'Προεπιλογές',
     toggleFormat: 'Αλλαγή μορφής εισαγωγής',
   },
+  copyButton: {
+    copy: 'Αντιγραφή',
+    copied: 'Αντιγράφηκε',
+    failed: 'Δεν ήταν δυνατή η αντιγραφή',
+  },
   dataTable: {
     noData: 'Δεν υπάρχουν διαθέσιμα δεδομένα',
     selectAllRows: 'Επιλογή όλων των ορατών γραμμών',

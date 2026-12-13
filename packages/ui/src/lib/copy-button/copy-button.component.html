@@ -1,0 +1,25 @@
+<button
+  type="button"
+  class="ea-copy-button"
+  [class]="'ea-copy-button--' + size()"
+  [attr.aria-label]="label()"
+  (click)="copy()">
+  <span
+    class="ea-copy-button__glyph"
+    aria-hidden="true"
+    [class.ea-copy-button__glyph--hidden]="copied()">
+    <ng-content>
+      <ea-icon-copy />
+    </ng-content>
+  </span>
+  @if (copied()) {
+    <ea-icon-check />
+  }
+</button>
+<span
+  class="ea-copy-button__status"
+  aria-live="polite">
+  @for (announcement of announcements(); track announcement.id) {
+    <span>{{ announcement.text }}</span>
+  }
+</span>

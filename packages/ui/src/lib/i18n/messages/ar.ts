@@ -101,6 +101,11 @@ const messages: EagamiMessages = {
     presets: 'الإعدادات المسبقة',
     toggleFormat: 'تبديل تنسيق الإدخال',
   },
+  copyButton: {
+    copy: 'نسخ',
+    copied: 'تم النسخ',
+    failed: 'تعذّر النسخ',
+  },
   dataTable: {
     noData: 'لا توجد بيانات متاحة',
     selectAllRows: 'تحديد كل الصفوف المعروضة',

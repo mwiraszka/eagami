@@ -102,6 +102,11 @@ const messages: EagamiMessages = {
     presets: 'Шаблони',
     toggleFormat: 'Змінити формат вводу',
   },
+  copyButton: {
+    copy: 'Копіювати',
+    copied: 'Скопійовано',
+    failed: 'Не вдалося скопіювати',
+  },
   dataTable: {
     noData: 'Дані відсутні',
     selectAllRows: 'Вибрати всі видимі рядки',

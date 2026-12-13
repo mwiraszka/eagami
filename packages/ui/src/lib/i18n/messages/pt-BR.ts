@@ -102,6 +102,11 @@ const messages: EagamiMessages = {
     presets: 'Predefinições',
     toggleFormat: 'Alternar formato de entrada',
   },
+  copyButton: {
+    copy: 'Copiar',
+    copied: 'Copiado',
+    failed: 'Não foi possível copiar',
+  },
   dataTable: {
     noData: 'Nenhum dado disponível',
     selectAllRows: 'Selecionar todas as linhas visíveis',
