@@ -158,20 +158,85 @@ describe('provideStaleBuildReload', () => {
     });
   });
 
-  describe('when the page does not load the current build', () => {
-    it('does not for any other navigation error', async () => {
-      importError = new TypeError("Cannot read properties of undefined (reading 'id')");
+  describe('when the page fails to load while offline', () => {
+    beforeEach(() => {
+      vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    });
+
+    it('waits for the connection to return before loading it', async () => {
+      start();
+      await router.navigateByUrl('/');
+      await expect(router.navigateByUrl('/events')).rejects.toBe(importError);
+
+      expect(loadPage).not.toHaveBeenCalled();
+      expect(pendingReload()).toBeNull();
+
+      window.dispatchEvent(new Event('online'));
+
+      expect(loadPage).toHaveBeenCalledExactlyOnceWith('/events', false);
+      expect(pendingReload()).toEqual({
+        pageId: expect.any(String),
+        route: '/events',
+        version: VERSION,
+      });
+    });
+
+    it('replaces the history entry when it was the first navigation', async () => {
+      start();
+      await expect(router.navigateByUrl('/events')).rejects.toBe(importError);
+
+      window.dispatchEvent(new Event('online'));
+
+      expect(loadPage).toHaveBeenCalledExactlyOnceWith('/events', true);
+    });
+
+    it('loads it once however often the connection returns', async () => {
+      start();
+      await router.navigateByUrl('/');
+      await expect(router.navigateByUrl('/events')).rejects.toBe(importError);
+
+      window.dispatchEvent(new Event('online'));
+      window.dispatchEvent(new Event('online'));
+
+      expect(loadPage).toHaveBeenCalledOnce();
+    });
+
+    it('marks the error as answered by the reload', async () => {
       start();
       await router.navigateByUrl('/');
 
       await expect(router.navigateByUrl('/events')).rejects.toBe(importError);
 
-      expect(loadPage).not.toHaveBeenCalled();
-      expect(isStaleBuildReloadError(importError)).toBe(false);
+      expect(isStaleBuildReloadError(importError)).toBe(true);
     });
 
-    it('does not while offline', async () => {
-      vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    it('stops waiting once the visitor opens another page', async () => {
+      start();
+      await router.navigateByUrl('/');
+      await expect(router.navigateByUrl('/events')).rejects.toBe(importError);
+      await router.navigateByUrl('/about');
+
+      window.dispatchEvent(new Event('online'));
+
+      expect(loadPage).not.toHaveBeenCalled();
+      expect(onReport).not.toHaveBeenCalled();
+    });
+
+    it('stops waiting once the app is destroyed', async () => {
+      start();
+      await router.navigateByUrl('/');
+      await expect(router.navigateByUrl('/events')).rejects.toBe(importError);
+      TestBed.resetTestingModule();
+
+      window.dispatchEvent(new Event('online'));
+
+      expect(loadPage).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('when the page does not load the current build', () => {
+    it('does not for any other navigation error', async () => {
+      importError = new TypeError("Cannot read properties of undefined (reading 'id')");
       start();
       await router.navigateByUrl('/');
 
