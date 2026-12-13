@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.109.0',
+    date: '2026-12-13',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a copy button that copies a value, swaps to a check icon and announces the result.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.108.0',
     date: '2026-12-12',
     sections: [

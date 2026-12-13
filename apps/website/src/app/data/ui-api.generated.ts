@@ -1781,6 +1781,34 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
     outputs: [],
     methods: [],
   },
+  'copy-button': {
+    selector: 'ea-copy-button',
+    inputs: [
+      {
+        name: 'ariaLabel',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'size',
+        type: 'CopyButtonSize',
+        default: "'md'",
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'value',
+        type: 'string',
+        default: '',
+        required: true,
+        twoWay: false,
+      },
+    ],
+    outputs: [],
+    methods: [],
+  },
   'data-table': {
     selector: 'ea-data-table',
     inputs: [
