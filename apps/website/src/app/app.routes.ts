@@ -194,6 +194,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/copy-button',
+        loadComponent: () =>
+          import('./pages/ui/components/copy-button/copy-button-demo-page.component').then(
+            c => c.CopyButtonDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/data-table',
         loadComponent: () =>
           import('./pages/ui/components/data-table/data-table-demo-page.component').then(
