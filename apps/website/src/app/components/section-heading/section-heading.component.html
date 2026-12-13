@@ -1,9 +1,9 @@
 <ng-content />
-<button
-  type="button"
+<ea-copy-button
   class="section-heading__copy-link"
-  [attr.aria-label]="messages().common.copyLinkLabel"
-  [eaTooltip]="messages().common.copyLinkLabel"
-  (click)="copyLink()">
+  size="sm"
+  [value]="sectionUrl()"
+  [aria-label]="messages().common.copyLinkLabel"
+  [eaTooltip]="messages().common.copyLinkLabel">
   <ea-icon-link />
-</button>
+</ea-copy-button>
