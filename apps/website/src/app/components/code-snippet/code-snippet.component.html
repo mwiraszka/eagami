@@ -6,13 +6,11 @@
     [attr.aria-label]="
       messages().common.codeSnippet.label
     "><code>{{ code() }}</code></pre>
-  <button
-    type="button"
+  <ea-copy-button
     class="code-snippet__copy"
-    [attr.aria-label]="messages().common.codeSnippet.copyLabel"
-    [eaTooltip]="messages().common.codeSnippet.copyLabel"
+    size="sm"
     tooltipPosition="left"
-    (click)="copy()">
-    <ea-icon-copy />
-  </button>
+    [value]="code()"
+    [aria-label]="messages().common.codeSnippet.copyLabel"
+    [eaTooltip]="messages().common.codeSnippet.copyLabel" />
 </div>

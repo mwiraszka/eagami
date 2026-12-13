@@ -13,6 +13,7 @@ import { CHECKBOX_KNOBS } from './lib/checkbox/checkbox.component.knobs';
 import { CODE_INPUT_KNOBS } from './lib/code-input/code-input.component.knobs';
 import { COLOR_PICKER_KNOBS } from './lib/color-picker/color-picker.component.knobs';
 import { COMMAND_PALETTE_KNOBS } from './lib/command-palette/command-palette.component.knobs';
+import { COPY_BUTTON_KNOBS } from './lib/copy-button/copy-button.component.knobs';
 import { DATA_TABLE_KNOBS } from './lib/data-table/data-table.component.knobs';
 import { DATE_PICKER_KNOBS } from './lib/date-picker/date-picker.component.knobs';
 import { DIALOG_KNOBS } from './lib/dialog/dialog.component.knobs';
@@ -89,6 +90,7 @@ export const PLAYGROUND_KNOBS = {
   'code-input': CODE_INPUT_KNOBS,
   'color-picker': COLOR_PICKER_KNOBS,
   'command-palette': COMMAND_PALETTE_KNOBS,
+  'copy-button': COPY_BUTTON_KNOBS,
   'data-table': DATA_TABLE_KNOBS,
   'date-picker': DATE_PICKER_KNOBS,
   dialog: DIALOG_KNOBS,

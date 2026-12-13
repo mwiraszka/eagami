@@ -29,6 +29,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
     name: 'Command Palette',
     selector: 'ea-command-palette',
   },
+  { slug: 'copy-button', name: 'Copy Button', selector: 'ea-copy-button' },
   { slug: 'data-table', name: 'Data Table', selector: 'ea-data-table' },
   { slug: 'date-picker', name: 'Date Picker', selector: 'ea-date-picker' },
   { slug: 'dialog', name: 'Dialog', selector: 'ea-dialog' },

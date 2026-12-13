@@ -4,6 +4,7 @@ export const esES: WebMessages = {
   common: {
     skipToContent: 'Saltar al contenido principal',
     brandHome: 'Inicio de Eagami',
+    primaryNavLabel: 'Principal',
     themeToggleTooltip: 'Cambiar tema',
     themeToggleLabel: next => `Cambiar al modo ${next === 'light' ? 'claro' : 'oscuro'}`,
     localeMenuLabel: 'Idioma',
@@ -26,8 +27,6 @@ export const esES: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'Copiar al portapapeles',
-      copySuccess: 'Copiado al portapapeles',
-      copyError: 'No se pudo copiar al portapapeles',
       label: 'Ejemplo de código',
     },
     copyLinkLabel: 'Obtener enlace URL a esta sección',
@@ -536,12 +535,31 @@ export const esES: WebMessages = {
       countAll: count => `${count} iconos`,
       countFiltered: (shown, total) => `${shown} de ${total} iconos`,
       noResults: 'Ningún icono coincide con tu búsqueda',
-      copiedToast: selector => `"${selector}" copiado al portapapeles`,
-      copyFailedToast: selector => `No se pudo copiar "${selector}" al portapapeles`,
       brandTitle: 'Iconos de marca',
       brandIntro:
         'Los iconos de marca de la lista siguiente representan marcas registradas de terceros y se proporcionan únicamente para uso nominativo, es decir, para identificar la marca que representan en una interfaz (un botón "Iniciar sesión con Google", un enlace "Compartir en Facebook", etc.). No están licenciados para uso decorativo general. Los consumidores son responsables de seguir las directrices de cada marca:',
-      brandLinkLabel: 'Recursos de marca',
+      brandLinks: {
+        brandAssets: 'Activos de marca',
+        brandCenter: 'Centro de marca',
+        brandGuidelines: 'Directrices de marca',
+        brandResources: 'Recursos de marca',
+        brandToolkit: 'Kit de herramientas de marca',
+        brandingGuidelines: 'Directrices de branding',
+        cncfBrandGuidelines: 'Directrices de marca de la CNCF',
+        designGuidelines: 'Directrices de diseño',
+        logoAndBrandAssets: 'Logotipo y activos de marca',
+        logoAndUsage: 'Logotipo y uso',
+        logoCenter: 'Centro de logotipos',
+        logosAndGraphics: 'Logotipos y gráficos',
+        logosAndUsage: 'Logotipos y uso',
+        logosAndUsagePolicy: 'Política de logotipos y uso',
+        mediaKit: 'Kit de medios',
+        mediaResources: 'Recursos para medios',
+        pressKit: 'Kit de prensa',
+        signInBrandingGuidelines: 'Directrices de marca para el inicio de sesión',
+        trademarkAndBrandGuidelines: 'Directrices de marcas comerciales y de marca',
+        website: 'Sitio web',
+      },
     },
     i18n: {
       metaTitle: 'Internacionalización | Eagami UI',
@@ -1562,6 +1580,11 @@ export const esES: WebMessages = {
             required: 'Obligatorio',
             optional: 'Opcional',
           },
+          'copy-button': {
+            value: 'Valor',
+            size: 'Tamaño',
+            ariaLabel: 'Nombre accesible',
+          },
           divider: {
             orientation: 'Orientación',
             label: 'Etiqueta',
@@ -2336,6 +2359,12 @@ export const esES: WebMessages = {
               'Aplica el texto hex introducido al color actual a medida que el usuario lo edita.',
             onPopoverCloseRequested:
               'Cierra el popover cuando el usuario hace clic fuera del selector.',
+          },
+          'copy-button': {
+            ariaLabel:
+              'Nombre accesible del botón, que recurre a la traducción del idioma activo si no se establece.',
+            size: 'Tamaño visual del botón.',
+            value: 'Texto que se copia al portapapeles al pulsar el botón.',
           },
           divider: {
             label:

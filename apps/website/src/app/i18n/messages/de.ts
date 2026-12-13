@@ -4,6 +4,7 @@ export const de: WebMessages = {
   common: {
     skipToContent: 'Zum Hauptinhalt springen',
     brandHome: 'Eagami Startseite',
+    primaryNavLabel: 'Hauptmenü',
     themeToggleTooltip: 'Design umschalten',
     themeToggleLabel: next =>
       `In den ${next === 'light' ? 'hellen' : 'dunklen'} Modus wechseln`,
@@ -27,8 +28,6 @@ export const de: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'In die Zwischenablage kopieren',
-      copySuccess: 'In die Zwischenablage kopiert',
-      copyError: 'Kopieren in die Zwischenablage nicht möglich',
       label: 'Codebeispiel',
     },
     copyLinkLabel: 'URL-Link zu diesem Abschnitt abrufen',
@@ -531,13 +530,31 @@ export const de: WebMessages = {
       countAll: count => `${count} Symbole`,
       countFiltered: (shown, total) => `${shown} von ${total} Symbolen`,
       noResults: 'Keine Symbole entsprechen Ihrer Suche',
-      copiedToast: selector => `"${selector}" in die Zwischenablage kopiert`,
-      copyFailedToast: selector =>
-        `"${selector}" konnte nicht in die Zwischenablage kopiert werden`,
       brandTitle: 'Markensymbole',
       brandIntro:
         'Die Markensymbole in der Liste unten zeigen Marken Dritter und werden nur zur nominativen Verwendung bereitgestellt, d.h. zur Kennzeichnung der Marke, die sie in einer UI repräsentieren (ein "Mit Google anmelden"-Button, ein "Auf Facebook teilen"-Link usw.). Sie sind nicht für allgemeine dekorative Verwendung lizenziert. Die Nutzer sind dafür verantwortlich, die Richtlinien jeder Marke zu befolgen:',
-      brandLinkLabel: 'Markenressourcen',
+      brandLinks: {
+        brandAssets: 'Marken-Assets',
+        brandCenter: 'Markencenter',
+        brandGuidelines: 'Markenrichtlinien',
+        brandResources: 'Markenressourcen',
+        brandToolkit: 'Marken-Toolkit',
+        brandingGuidelines: 'Branding-Richtlinien',
+        cncfBrandGuidelines: 'CNCF-Markenrichtlinien',
+        designGuidelines: 'Designrichtlinien',
+        logoAndBrandAssets: 'Logo und Marken-Assets',
+        logoAndUsage: 'Logo und Verwendung',
+        logoCenter: 'Logo-Center',
+        logosAndGraphics: 'Logos und Grafiken',
+        logosAndUsage: 'Logos und Verwendung',
+        logosAndUsagePolicy: 'Richtlinie zu Logos und Verwendung',
+        mediaKit: 'Mediakit',
+        mediaResources: 'Medienressourcen',
+        pressKit: 'Pressemappe',
+        signInBrandingGuidelines: 'Branding-Richtlinien für die Anmeldung',
+        trademarkAndBrandGuidelines: 'Warenzeichen- und Markenrichtlinien',
+        website: 'Website',
+      },
     },
     i18n: {
       metaTitle: 'Internationalisierung | Eagami UI',
@@ -1559,6 +1576,11 @@ export const de: WebMessages = {
             required: 'Erforderlich',
             optional: 'Optional',
           },
+          'copy-button': {
+            value: 'Wert',
+            size: 'Größe',
+            ariaLabel: 'Barrierefreier Name',
+          },
           divider: {
             orientation: 'Ausrichtung',
             label: 'Beschriftung',
@@ -2333,6 +2355,13 @@ export const de: WebMessages = {
               'Wendet den eingegebenen Hex-Text auf die aktuelle Farbe an, während der Nutzer ihn bearbeitet.',
             onPopoverCloseRequested:
               'Schließt das Popover, wenn der Nutzer außerhalb des Pickers klickt.',
+          },
+          'copy-button': {
+            ariaLabel:
+              'Barrierefreier Name der Schaltfläche, mit der Übersetzung der aktiven Sprache als Standard, wenn nicht gesetzt.',
+            size: 'Visuelle Größe der Schaltfläche.',
+            value:
+              'Text, der beim Drücken der Schaltfläche in die Zwischenablage geschrieben wird.',
           },
           divider: {
             label:

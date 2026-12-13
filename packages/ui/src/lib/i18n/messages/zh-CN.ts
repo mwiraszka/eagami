@@ -100,6 +100,11 @@ const messages: EagamiMessages = {
     presets: '预设',
     toggleFormat: '切换输入格式',
   },
+  copyButton: {
+    copy: '复制',
+    copied: '已复制',
+    failed: '无法复制',
+  },
   dataTable: {
     noData: '暂无数据',
     selectAllRows: '选择所有可见行',

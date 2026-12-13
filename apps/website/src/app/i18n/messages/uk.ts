@@ -4,6 +4,7 @@ export const uk: WebMessages = {
   common: {
     skipToContent: 'Перейти до основного вмісту',
     brandHome: 'Головна Eagami',
+    primaryNavLabel: 'Основна',
     themeToggleTooltip: 'Перемкнути тему',
     themeToggleLabel: next =>
       `Перемкнути на ${next === 'light' ? 'світлий' : 'темний'} режим`,
@@ -27,8 +28,6 @@ export const uk: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'Скопіювати до буфера обміну',
-      copySuccess: 'Скопійовано до буфера обміну',
-      copyError: 'Не вдалося скопіювати до буфера обміну',
       label: 'Приклад коду',
     },
     copyLinkLabel: 'Отримати URL-посилання на цей розділ',
@@ -522,12 +521,31 @@ export const uk: WebMessages = {
       countAll: count => `${count} іконок`,
       countFiltered: (shown, total) => `${shown} з ${total} іконок`,
       noResults: 'Жодна іконка не відповідає вашому пошуку',
-      copiedToast: selector => `«${selector}» скопійовано до буфера обміну`,
-      copyFailedToast: selector => `Не вдалося скопіювати «${selector}» до буфера обміну`,
       brandTitle: 'Іконки брендів',
       brandIntro:
         'Іконки брендів у списку нижче зображують торговельні марки третіх сторін і надаються лише для номінативного використання, тобто для позначення бренду, який вони представляють в інтерфейсі (кнопка «Увійти через Google», посилання «Поділитися у Facebook» тощо). Вони не ліцензовані для загального декоративного використання. Споживачі відповідають за дотримання настанов кожного бренду:',
-      brandLinkLabel: 'Ресурси брендів',
+      brandLinks: {
+        brandAssets: 'Матеріали бренду',
+        brandCenter: 'Центр бренду',
+        brandGuidelines: 'Настанови щодо бренду',
+        brandResources: 'Ресурси бренду',
+        brandToolkit: 'Набір матеріалів бренду',
+        brandingGuidelines: 'Настанови щодо брендингу',
+        cncfBrandGuidelines: 'Настанови щодо бренду CNCF',
+        designGuidelines: 'Настанови з дизайну',
+        logoAndBrandAssets: 'Логотип і матеріали бренду',
+        logoAndUsage: 'Логотип і його використання',
+        logoCenter: 'Центр логотипів',
+        logosAndGraphics: 'Логотипи та графіка',
+        logosAndUsage: 'Логотипи та їх використання',
+        logosAndUsagePolicy: 'Правила використання логотипів',
+        mediaKit: 'Медіакіт',
+        mediaResources: 'Медіаресурси',
+        pressKit: 'Матеріали для преси',
+        signInBrandingGuidelines: 'Настанови щодо оформлення кнопки входу',
+        trademarkAndBrandGuidelines: 'Правила використання торговельних марок і бренду',
+        website: 'Вебсайт',
+      },
     },
     i18n: {
       metaTitle: 'Інтернаціоналізація | Eagami UI',
@@ -1542,6 +1560,11 @@ export const uk: WebMessages = {
             required: 'Обов’язковий',
             optional: 'Необов’язковий',
           },
+          'copy-button': {
+            value: 'Значення',
+            size: 'Розмір',
+            ariaLabel: 'Доступне ім’я',
+          },
           divider: {
             orientation: 'Орієнтація',
             label: 'Мітка',
@@ -2286,6 +2309,12 @@ export const uk: WebMessages = {
               'Застосовує введений hex-текст до поточного кольору, поки користувач його редагує.',
             onPopoverCloseRequested:
               'Закриває поповер, коли користувач клацає поза вибором.',
+          },
+          'copy-button': {
+            ariaLabel:
+              'Доступне ім’я кнопки, повертається до перекладу активної мови, якщо не встановлено.',
+            size: 'Візуальний розмір кнопки.',
+            value: 'Текст, що записується в буфер обміну після натискання кнопки.',
           },
           divider: {
             label:

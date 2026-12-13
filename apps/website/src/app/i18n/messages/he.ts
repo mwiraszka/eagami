@@ -4,6 +4,7 @@ export const he: WebMessages = {
   common: {
     skipToContent: 'דלג לתוכן הראשי',
     brandHome: 'דף הבית של Eagami',
+    primaryNavLabel: 'ראשי',
     themeToggleTooltip: 'החלף ערכת נושא',
     themeToggleLabel: next => `עבור למצב ${next === 'light' ? 'בהיר' : 'כהה'}`,
     localeMenuLabel: 'שפה',
@@ -26,8 +27,6 @@ export const he: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'העתק ללוח',
-      copySuccess: 'הועתק ללוח',
-      copyError: 'לא ניתן היה להעתיק ללוח',
       label: 'דוגמת קוד',
     },
     copyLinkLabel: 'קבלת קישור URL למקטע זה',
@@ -486,12 +485,31 @@ export const he: WebMessages = {
       countAll: count => `${count} אייקונים`,
       countFiltered: (shown, total) => `${shown} מתוך ${total} אייקונים`,
       noResults: 'אין אייקונים התואמים לחיפוש שלכם',
-      copiedToast: selector => `"${selector}" הועתק ללוח`,
-      copyFailedToast: selector => `לא ניתן היה להעתיק את "${selector}" ללוח`,
       brandTitle: 'אייקוני מותגים',
       brandIntro:
         'אייקוני המותגים ברשימה שלהלן מציגים סימני מסחר של צד שלישי ומסופקים לשימוש נומינטיבי בלבד, כלומר לזיהוי המותג שהם מייצגים בממשק (כפתור "התחבר באמצעות Google", קישור "שתף בפייסבוק" וכדומה). הם אינם מורשים לשימוש דקורטיבי כללי. הצרכנים אחראים לפעול לפי ההנחיות של כל מותג:',
-      brandLinkLabel: 'משאבי מותגים',
+      brandLinks: {
+        brandAssets: 'נכסי המותג',
+        brandCenter: 'מרכז המותג',
+        brandGuidelines: 'הנחיות המותג',
+        brandResources: 'משאבי המותג',
+        brandToolkit: 'ערכת הכלים של המותג',
+        brandingGuidelines: 'הנחיות מיתוג',
+        cncfBrandGuidelines: 'הנחיות המותג של CNCF',
+        designGuidelines: 'הנחיות עיצוב',
+        logoAndBrandAssets: 'לוגו ונכסי המותג',
+        logoAndUsage: 'לוגו ושימוש',
+        logoCenter: 'מרכז הלוגואים',
+        logosAndGraphics: 'לוגואים וגרפיקה',
+        logosAndUsage: 'לוגואים ושימוש',
+        logosAndUsagePolicy: 'מדיניות לוגואים ושימוש',
+        mediaKit: 'ערכת מדיה',
+        mediaResources: 'משאבים לתקשורת',
+        pressKit: 'ערכת עיתונות',
+        signInBrandingGuidelines: 'הנחיות מיתוג לכפתור ההתחברות',
+        trademarkAndBrandGuidelines: 'הנחיות לסימני מסחר ולמותג',
+        website: 'אתר',
+      },
     },
     i18n: {
       metaTitle: 'בינאום | Eagami UI',
@@ -1500,6 +1518,11 @@ export const he: WebMessages = {
             required: 'חובה',
             optional: 'אופציונלי',
           },
+          'copy-button': {
+            value: 'ערך',
+            size: 'גודל',
+            ariaLabel: 'שם נגיש',
+          },
           divider: {
             orientation: 'כיוון',
             label: 'תווית',
@@ -2184,6 +2207,11 @@ export const he: WebMessages = {
             onHexInput:
               'מחיל את טקסט ה-hex המוקלד על הצבע הנוכחי תוך כדי עריכה של המשתמש.',
             onPopoverCloseRequested: 'סוגר את הפופאובר כשהמשתמש לוחץ מחוץ לבורר הצבעים.',
+          },
+          'copy-button': {
+            ariaLabel: 'שם נגיש של הכפתור, נסוג לתרגום של השפה הפעילה כשלא הוגדר.',
+            size: 'גודל ויזואלי של הכפתור.',
+            value: 'טקסט שנכתב ללוח ההעתקה כשלוחצים על הכפתור.',
           },
           divider: {
             label: 'תווית ממורכזת אופציונלית המוצגת בתוך קו המפריד.',

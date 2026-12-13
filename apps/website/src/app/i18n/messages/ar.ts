@@ -4,6 +4,7 @@ export const ar: WebMessages = {
   common: {
     skipToContent: 'تخطَّ إلى المحتوى الرئيسي',
     brandHome: 'الصفحة الرئيسية لـ Eagami',
+    primaryNavLabel: 'الرئيسي',
     themeToggleTooltip: 'تبديل السمة',
     themeToggleLabel: next =>
       `التبديل إلى الوضع ${next === 'light' ? 'الفاتح' : 'الداكن'}`,
@@ -27,8 +28,6 @@ export const ar: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'النسخ إلى الحافظة',
-      copySuccess: 'تم النسخ إلى الحافظة',
-      copyError: 'تعذّر النسخ إلى الحافظة',
       label: 'نموذج شيفرة',
     },
     copyLinkLabel: 'الحصول على رابط URL لهذا القسم',
@@ -500,12 +499,31 @@ export const ar: WebMessages = {
       countAll: count => `${count} أيقونة`,
       countFiltered: (shown, total) => `${shown} من ${total} أيقونة`,
       noResults: 'لا توجد أيقونات تطابق بحثك',
-      copiedToast: selector => `تم نسخ «${selector}» إلى الحافظة`,
-      copyFailedToast: selector => `تعذّر نسخ «${selector}» إلى الحافظة`,
       brandTitle: 'أيقونات العلامات',
       brandIntro:
         'تصوّر أيقونات العلامات في القائمة أدناه علامات تجارية تابعة لأطراف ثالثة، وهي مقدّمة للاستخدام الإسمي فقط، أي لتحديد العلامة التي تمثّلها في الواجهة (زر «تسجيل الدخول عبر Google»، رابط «المشاركة على Facebook»، وما إلى ذلك). وهي غير مرخّصة للاستخدام الزخرفي العام. ويتحمّل المستخدمون مسؤولية اتّباع إرشادات كل علامة:',
-      brandLinkLabel: 'موارد العلامات',
+      brandLinks: {
+        brandAssets: 'أصول العلامة التجارية',
+        brandCenter: 'مركز العلامة التجارية',
+        brandGuidelines: 'إرشادات العلامة التجارية',
+        brandResources: 'موارد العلامة التجارية',
+        brandToolkit: 'مجموعة أدوات العلامة التجارية',
+        brandingGuidelines: 'إرشادات الهوية البصرية',
+        cncfBrandGuidelines: 'إرشادات العلامة التجارية لـ CNCF',
+        designGuidelines: 'إرشادات التصميم',
+        logoAndBrandAssets: 'الشعار وأصول العلامة التجارية',
+        logoAndUsage: 'الشعار واستخدامه',
+        logoCenter: 'مركز الشعارات',
+        logosAndGraphics: 'الشعارات والرسومات',
+        logosAndUsage: 'الشعارات واستخدامها',
+        logosAndUsagePolicy: 'سياسة الشعارات واستخدامها',
+        mediaKit: 'الحزمة الإعلامية',
+        mediaResources: 'موارد إعلامية',
+        pressKit: 'الحزمة الصحفية',
+        signInBrandingGuidelines: 'إرشادات الهوية البصرية لتسجيل الدخول',
+        trademarkAndBrandGuidelines: 'إرشادات العلامات التجارية والهوية',
+        website: 'الموقع الإلكتروني',
+      },
     },
     i18n: {
       metaTitle: 'التدويل | Eagami UI',
@@ -1516,6 +1534,11 @@ export const ar: WebMessages = {
             required: 'مطلوب',
             optional: 'اختياري',
           },
+          'copy-button': {
+            value: 'القيمة',
+            size: 'الحجم',
+            ariaLabel: 'الاسم الميسّر',
+          },
           divider: {
             orientation: 'الاتجاه',
             label: 'التسمية',
@@ -2202,6 +2225,11 @@ export const ar: WebMessages = {
             onHexInput: 'يطبّق نص hex المُدخَل على اللون الحالي مع تحرير المستخدم له.',
             onPopoverCloseRequested:
               'يغلق المنبثقة عندما ينقر المستخدم خارج منتقي الألوان.',
+          },
+          'copy-button': {
+            ariaLabel: 'الاسم الميسّر للزر، يعود إلى ترجمة اللغة النشطة عند عدم تعيينه.',
+            size: 'الحجم البصري للزر.',
+            value: 'النص الذي يُكتب في الحافظة عند الضغط على الزر.',
           },
           divider: {
             label: 'تسمية اختيارية موسّطة تُعرَض داخل خط الفاصل.',

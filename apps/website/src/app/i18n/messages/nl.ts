@@ -4,6 +4,7 @@ export const nl: WebMessages = {
   common: {
     skipToContent: 'Ga naar hoofdinhoud',
     brandHome: 'Eagami startpagina',
+    primaryNavLabel: 'Hoofdmenu',
     themeToggleTooltip: 'Thema wisselen',
     themeToggleLabel: next =>
       `Schakel naar de ${next === 'light' ? 'lichte' : 'donkere'} modus`,
@@ -27,8 +28,6 @@ export const nl: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'Kopiëren naar klembord',
-      copySuccess: 'Gekopieerd naar klembord',
-      copyError: 'Kon niet naar klembord kopiëren',
       label: 'Codevoorbeeld',
     },
     copyLinkLabel: 'URL-link naar deze sectie ophalen',
@@ -527,12 +526,31 @@ export const nl: WebMessages = {
       countAll: count => `${count} iconen`,
       countFiltered: (shown, total) => `${shown} van ${total} iconen`,
       noResults: 'Geen iconen komen overeen met je zoekopdracht',
-      copiedToast: selector => `"${selector}" gekopieerd naar klembord`,
-      copyFailedToast: selector => `Kon "${selector}" niet naar klembord kopiëren`,
       brandTitle: 'Merkiconen',
       brandIntro:
         'De merkiconen in de onderstaande lijst tonen handelsmerken van derden en worden alleen verstrekt voor nominatief gebruik, dat wil zeggen het identificeren van het merk dat ze vertegenwoordigen in een UI (een knop "Inloggen met Google", een link "Delen op Facebook", enzovoort). Ze zijn niet gelicentieerd voor algemeen decoratief gebruik. Gebruikers zijn verantwoordelijk voor het volgen van de richtlijnen van elk merk:',
-      brandLinkLabel: 'Merkbronnen',
+      brandLinks: {
+        brandAssets: 'Merkmateriaal',
+        brandCenter: 'Merkcentrum',
+        brandGuidelines: 'Merkrichtlijnen',
+        brandResources: 'Merkbronnen',
+        brandToolkit: 'Merktoolkit',
+        brandingGuidelines: 'Brandingrichtlijnen',
+        cncfBrandGuidelines: 'Merkrichtlijnen van de CNCF',
+        designGuidelines: 'Ontwerprichtlijnen',
+        logoAndBrandAssets: 'Logo en merkmateriaal',
+        logoAndUsage: 'Logo en gebruik',
+        logoCenter: 'Logocentrum',
+        logosAndGraphics: "Logo's en afbeeldingen",
+        logosAndUsage: "Logo's en gebruik",
+        logosAndUsagePolicy: "Beleid voor logo's en gebruik",
+        mediaKit: 'Mediakit',
+        mediaResources: 'Mediamateriaal',
+        pressKit: 'Perskit',
+        signInBrandingGuidelines: 'Brandingrichtlijnen voor inloggen',
+        trademarkAndBrandGuidelines: 'Richtlijnen voor handelsmerken en merken',
+        website: 'Website',
+      },
     },
     i18n: {
       metaTitle: 'Internationalisatie | Eagami UI',
@@ -1547,6 +1565,11 @@ export const nl: WebMessages = {
             required: 'Verplicht',
             optional: 'Optioneel',
           },
+          'copy-button': {
+            value: 'Waarde',
+            size: 'Grootte',
+            ariaLabel: 'Toegankelijke naam',
+          },
           divider: {
             orientation: 'Oriëntatie',
             label: 'Label',
@@ -2305,6 +2328,13 @@ export const nl: WebMessages = {
               'Past de getypte hex-tekst toe op de huidige kleur terwijl de gebruiker bewerkt.',
             onPopoverCloseRequested:
               'Sluit de popover wanneer de gebruiker buiten de kiezer klikt.',
+          },
+          'copy-button': {
+            ariaLabel:
+              'Toegankelijke naam van de knop, die terugvalt op de vertaling van de actieve taal indien niet ingesteld.',
+            size: 'Visuele grootte van de knop.',
+            value:
+              'Tekst die naar het klembord wordt geschreven wanneer de knop wordt ingedrukt.',
           },
           divider: {
             label: 'Optioneel gecentreerd label weergegeven binnen de scheidingslijn.',

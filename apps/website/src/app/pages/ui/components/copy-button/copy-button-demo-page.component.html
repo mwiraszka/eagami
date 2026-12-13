@@ -1,0 +1,16 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-copy-button
+      [value]="state().value"
+      [size]="state().size"
+      [aria-label]="state().ariaLabel || undefined" />
+  </web-component-playground>
+</web-ui-component-demo-layout>

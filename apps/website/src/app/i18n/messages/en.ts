@@ -4,6 +4,7 @@ export const en: WebMessages = {
   common: {
     skipToContent: 'Skip to main content',
     brandHome: 'Eagami home',
+    primaryNavLabel: 'Primary',
     themeToggleTooltip: 'Toggle theme',
     themeToggleLabel: next => `Switch to ${next} mode`,
     localeMenuLabel: 'Language',
@@ -26,8 +27,6 @@ export const en: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'Copy to clipboard',
-      copySuccess: 'Copied to clipboard',
-      copyError: 'Could not copy to clipboard',
       label: 'Code example',
     },
     copyLinkLabel: 'Get URL link to this section',
@@ -501,12 +500,31 @@ export const en: WebMessages = {
       countAll: count => `${count} icons`,
       countFiltered: (shown, total) => `${shown} of ${total} icons`,
       noResults: 'No icons match your search',
-      copiedToast: selector => `Copied "${selector}" to clipboard`,
-      copyFailedToast: selector => `Could not copy "${selector}" to clipboard`,
       brandTitle: 'Brand icons',
       brandIntro:
         'The brand icons in the list below depict third-party trademarks and are provided only for nominative use, i.e. identifying the brand they represent in a UI (a "Sign in with Google" button, a "Share to Facebook" link, etc.). They are not licensed for general decorative use. Consumers are responsible for following each brand\'s guidelines:',
-      brandLinkLabel: 'Brand resources',
+      brandLinks: {
+        brandAssets: 'Brand assets',
+        brandCenter: 'Brand center',
+        brandGuidelines: 'Brand guidelines',
+        brandResources: 'Brand resources',
+        brandToolkit: 'Brand toolkit',
+        brandingGuidelines: 'Branding guidelines',
+        cncfBrandGuidelines: 'CNCF brand guidelines',
+        designGuidelines: 'Design guidelines',
+        logoAndBrandAssets: 'Logo and brand assets',
+        logoAndUsage: 'Logo and usage',
+        logoCenter: 'Logo center',
+        logosAndGraphics: 'Logos and graphics',
+        logosAndUsage: 'Logos and usage',
+        logosAndUsagePolicy: 'Logos and usage policy',
+        mediaKit: 'Media kit',
+        mediaResources: 'Media resources',
+        pressKit: 'Press kit',
+        signInBrandingGuidelines: 'Sign-in branding guidelines',
+        trademarkAndBrandGuidelines: 'Trademark and brand guidelines',
+        website: 'Website',
+      },
     },
     i18n: {
       metaTitle: 'Internationalization | Eagami UI',
@@ -1518,6 +1536,11 @@ export const en: WebMessages = {
             required: 'Required',
             optional: 'Optional',
           },
+          'copy-button': {
+            value: 'Value',
+            size: 'Size',
+            ariaLabel: 'Accessible name',
+          },
           divider: {
             orientation: 'Orientation',
             label: 'Label',
@@ -2243,6 +2266,12 @@ export const en: WebMessages = {
               'Applies the typed hex text to the current color as the user edits it.',
             onPopoverCloseRequested:
               'Closes the popover when the user clicks outside the picker.',
+          },
+          'copy-button': {
+            ariaLabel:
+              "Accessible name of the button, falling back to the active locale's translation when unset.",
+            size: 'Visual size of the button.',
+            value: 'Text written to the clipboard when the button is pressed.',
           },
           divider: {
             label: 'Optional centered label rendered within the divider rule.',

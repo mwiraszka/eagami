@@ -15,6 +15,28 @@ export type HomeFeatureId =
   | 'maps'
   | 'pwa';
 
+export type BrandLinkType =
+  | 'brandAssets'
+  | 'brandCenter'
+  | 'brandGuidelines'
+  | 'brandResources'
+  | 'brandToolkit'
+  | 'brandingGuidelines'
+  | 'cncfBrandGuidelines'
+  | 'designGuidelines'
+  | 'logoAndBrandAssets'
+  | 'logoAndUsage'
+  | 'logoCenter'
+  | 'logosAndGraphics'
+  | 'logosAndUsage'
+  | 'logosAndUsagePolicy'
+  | 'mediaKit'
+  | 'mediaResources'
+  | 'pressKit'
+  | 'signInBrandingGuidelines'
+  | 'trademarkAndBrandGuidelines'
+  | 'website';
+
 export type HomeProjectId =
   'wawasocial' | 'chordbomb' | 'londonchess' | 'brewskibets' | 'circaesthetics';
 
@@ -55,6 +77,7 @@ export interface WebMessages {
   common: {
     skipToContent: string;
     brandHome: string;
+    primaryNavLabel: string;
     themeToggleTooltip: string;
     themeToggleLabel: (next: 'light' | 'dark') => string;
     localeMenuLabel: string;
@@ -77,8 +100,6 @@ export interface WebMessages {
     };
     codeSnippet: {
       copyLabel: string;
-      copySuccess: string;
-      copyError: string;
       label: string;
     };
     copyLinkLabel: string;
@@ -394,11 +415,9 @@ export interface WebMessages {
       countAll: (count: number) => string;
       countFiltered: (shown: number, total: number) => string;
       noResults: string;
-      copiedToast: (selector: string) => string;
-      copyFailedToast: (selector: string) => string;
       brandTitle: string;
       brandIntro: string;
-      brandLinkLabel: string;
+      brandLinks: Record<BrandLinkType, string>;
     };
     i18n: {
       metaTitle: string;

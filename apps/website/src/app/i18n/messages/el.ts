@@ -4,6 +4,7 @@ export const el: WebMessages = {
   common: {
     skipToContent: 'Μετάβαση στο κύριο περιεχόμενο',
     brandHome: 'Αρχική Eagami',
+    primaryNavLabel: 'Κύρια',
     themeToggleTooltip: 'Εναλλαγή θέματος',
     themeToggleLabel: next =>
       `Εναλλαγή σε ${next === 'light' ? 'φωτεινό' : 'σκοτεινό'} θέμα`,
@@ -27,8 +28,6 @@ export const el: WebMessages = {
     },
     codeSnippet: {
       copyLabel: 'Αντιγραφή στο πρόχειρο',
-      copySuccess: 'Αντιγράφηκε στο πρόχειρο',
-      copyError: 'Αποτυχία αντιγραφής στο πρόχειρο',
       label: 'Δείγμα κώδικα',
     },
     copyLinkLabel: 'Λήψη συνδέσμου URL για αυτήν την ενότητα',
@@ -549,13 +548,31 @@ export const el: WebMessages = {
       countAll: count => `${count} εικονίδια`,
       countFiltered: (shown, total) => `${shown} από ${total} εικονίδια`,
       noResults: 'Κανένα εικονίδιο δεν ταιριάζει με την αναζήτησή σας',
-      copiedToast: selector => `Αντιγράφηκε «${selector}» στο πρόχειρο`,
-      copyFailedToast: selector =>
-        `Δεν ήταν δυνατή η αντιγραφή του «${selector}» στο πρόχειρο`,
       brandTitle: 'Εικονίδια μαρκών',
       brandIntro:
         'Τα εικονίδια μαρκών στον παρακάτω κατάλογο απεικονίζουν εμπορικά σήματα τρίτων και παρέχονται μόνο για ονομαστική χρήση, δηλαδή για την αναγνώριση της μάρκας που εκπροσωπούν σε μια διεπαφή (ένα κουμπί «Σύνδεση με Google», ένας σύνδεσμος «Κοινοποίηση στο Facebook» κ.ο.κ.). Δεν παραχωρούνται για γενική διακοσμητική χρήση. Οι καταναλωτές είναι υπεύθυνοι για την τήρηση των οδηγιών κάθε μάρκας:',
-      brandLinkLabel: 'Πόροι μάρκας',
+      brandLinks: {
+        brandAssets: 'Στοιχεία μάρκας',
+        brandCenter: 'Κέντρο μάρκας',
+        brandGuidelines: 'Οδηγίες μάρκας',
+        brandResources: 'Πόροι μάρκας',
+        brandToolkit: 'Εργαλειοθήκη μάρκας',
+        brandingGuidelines: 'Οδηγίες εταιρικής ταυτότητας',
+        cncfBrandGuidelines: 'Οδηγίες μάρκας του CNCF',
+        designGuidelines: 'Οδηγίες σχεδίασης',
+        logoAndBrandAssets: 'Λογότυπο και στοιχεία μάρκας',
+        logoAndUsage: 'Λογότυπο και χρήση',
+        logoCenter: 'Κέντρο λογοτύπων',
+        logosAndGraphics: 'Λογότυπα και γραφικά',
+        logosAndUsage: 'Λογότυπα και χρήση',
+        logosAndUsagePolicy: 'Πολιτική λογοτύπων και χρήσης',
+        mediaKit: 'Πακέτο για τα μέσα',
+        mediaResources: 'Υλικό για τα μέσα',
+        pressKit: 'Πακέτο τύπου',
+        signInBrandingGuidelines: 'Οδηγίες μάρκας για τη σύνδεση',
+        trademarkAndBrandGuidelines: 'Οδηγίες εμπορικών σημάτων και μάρκας',
+        website: 'Ιστότοπος',
+      },
     },
     i18n: {
       metaTitle: 'Διεθνοποίηση | Eagami UI',
@@ -1584,6 +1601,11 @@ export const el: WebMessages = {
             required: 'Υποχρεωτικό',
             optional: 'Προαιρετικό',
           },
+          'copy-button': {
+            value: 'Τιμή',
+            size: 'Μέγεθος',
+            ariaLabel: 'Προσβάσιμο όνομα',
+          },
           divider: {
             orientation: 'Προσανατολισμός',
             label: 'Ετικέτα',
@@ -2374,6 +2396,12 @@ export const el: WebMessages = {
               'Εφαρμόζει το πληκτρολογημένο κείμενο hex στο τρέχον χρώμα καθώς ο χρήστης επεξεργάζεται.',
             onPopoverCloseRequested:
               'Κλείνει το αναδυόμενο παράθυρο όταν ο χρήστης κάνει κλικ εκτός του επιλογέα.',
+          },
+          'copy-button': {
+            ariaLabel:
+              'Προσβάσιμο όνομα του κουμπιού, με εφεδρική τιμή τη μετάφραση της ενεργής γλώσσας όταν δεν ορίζεται.',
+            size: 'Οπτικό μέγεθος του κουμπιού.',
+            value: 'Κείμενο που γράφεται στο πρόχειρο όταν πατηθεί το κουμπί.',
           },
           divider: {
             label:
