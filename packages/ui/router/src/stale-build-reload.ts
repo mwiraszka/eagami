@@ -1,5 +1,6 @@
 import { DOCUMENT, Location, isPlatformBrowser } from '@angular/common';
 import {
+  DestroyRef,
   type EnvironmentProviders,
   Injectable,
   InjectionToken,
@@ -8,7 +9,7 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
-import { NavigationEnd, NavigationError, Router } from '@angular/router';
+import { NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 
 /**
  * How a reload into the current build turned out:
@@ -72,8 +73,9 @@ const reloadedErrors = new WeakSet<Error>();
 
 /**
  * Whether `error` is a failed page load that `provideStaleBuildReload()` has
- * already answered by reloading. Error reporters can drop it, since the
- * reload's outcome reaches `onReport` instead:
+ * answered by reloading, at once or, while offline, once the connection
+ * returns. Error reporters can drop it, since the reload's outcome reaches
+ * `onReport` instead:
  *
  * ```ts
  * Sentry.init({
@@ -118,14 +120,21 @@ class StaleBuildReloader {
   private readonly canTrackReloads = isSessionStorageAvailable();
   private readonly pageId = Math.random().toString(36).slice(2);
 
+  private stopWaitingForConnection: (() => void) | null = null;
+
   constructor() {
     this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
+      if (event instanceof NavigationStart) {
+        // A newer navigation takes over from the one waiting for the connection
+        this.stopWaitingForConnection?.();
+      } else if (event instanceof NavigationEnd) {
         this.settlePendingReload();
       } else if (event instanceof NavigationError && isChunkLoadFailure(event.error)) {
         this.reloadIntoCurrentBuild(event.url, event.error);
       }
     });
+
+    inject(DestroyRef).onDestroy(() => this.stopWaitingForConnection?.());
   }
 
   private settlePendingReload(): void {
@@ -148,8 +157,8 @@ class StaleBuildReloader {
       }
     }
 
-    // Untracked, a failing reload could repeat forever, and offline it would only leave the app
-    if (!this.canTrackReloads || !navigator.onLine) {
+    // Untracked, a failing reload could repeat forever
+    if (!this.canTrackReloads) {
       return;
     }
 
@@ -160,13 +169,36 @@ class StaleBuildReloader {
       navigation?.trigger !== 'imperative' ||
       !!navigation.extras.replaceUrl;
 
+    reloadedErrors.add(error);
+
+    if (navigator.onLine) {
+      this.reload(url, replace);
+    } else {
+      // Offline, a reload would only leave the app for the browser's offline page
+      this.reloadOnceOnline(url, replace);
+    }
+  }
+
+  private reloadOnceOnline(url: string, replace: boolean): void {
+    const onOnline = () => {
+      this.stopWaitingForConnection = null;
+      this.reload(url, replace);
+    };
+
+    window.addEventListener('online', onOnline, { once: true });
+    this.stopWaitingForConnection = () => {
+      window.removeEventListener('online', onOnline);
+      this.stopWaitingForConnection = null;
+    };
+  }
+
+  private reload(url: string, replace: boolean): void {
     const reload: PendingReload = {
       pageId: this.pageId,
       route: url.replace(/[?#].*/, ''),
       version: this.config.version,
     };
     sessionStorage.setItem(PENDING_RELOAD_KEY, JSON.stringify(reload));
-    reloadedErrors.add(error);
 
     this.loadPage(this.location.prepareExternalUrl(url), replace);
   }
@@ -198,7 +230,8 @@ class StaleBuildReloader {
  * Loads the current build in full when the code of a page being opened fails
  * to load, which is what a tab still running a build that a deploy has since
  * replaced runs into. The reload opens the page the visitor asked for, and
- * stops after one attempt if the new build fails as well.
+ * stops after one attempt if the new build fails as well. Offline, it waits
+ * for the connection to return, unless the visitor opens another page first.
  *
  * ```ts
  * bootstrapApplication(AppComponent, {
