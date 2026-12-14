@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.110.1',
+    date: '2026-12-14',
+    sections: [
+      {
+        heading: 'Changed',
+        entries: [
+          "Run the unit tests without zone.js, matching Angular's zoneless default.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.110.0',
     date: '2026-12-14',
     sections: [
