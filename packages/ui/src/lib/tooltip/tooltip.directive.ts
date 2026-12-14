@@ -1,8 +1,11 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
+  DOCUMENT,
   DestroyRef,
   Directive,
   ElementRef,
   type EmbeddedViewRef,
+  PLATFORM_ID,
   Renderer2,
   RendererStyleFlags2,
   TemplateRef,
@@ -65,6 +68,9 @@ export class TooltipDirective {
   private readonly el = inject(ElementRef);
   private readonly renderer = inject(Renderer2);
   private readonly viewContainer = inject(ViewContainerRef);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly view = this.document.defaultView;
 
   readonly eaTooltip = input.required<string | TemplateRef<unknown>>();
   readonly tooltipPosition = input<TooltipPosition>('top');
@@ -125,8 +131,8 @@ export class TooltipDirective {
   // are attached/detached when the device gains or loses hover (DevTools mobile
   // mode toggling, Bluetooth peripherals connecting, etc.) without a refresh.
   private readonly hoverMql =
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(hover: hover)')
+    this.isBrowser && typeof this.view?.matchMedia === 'function'
+      ? this.view.matchMedia('(hover: hover)')
       : null;
 
   private readonly showHandler = () => {
@@ -343,7 +349,7 @@ export class TooltipDirective {
       this.renderer.addClass(this.tooltipEl, 'ea-tooltip--wrapping');
     }
 
-    this.renderer.appendChild(document.body, this.tooltipEl);
+    this.renderer.appendChild(this.document.body, this.tooltipEl);
     // Inert until the bubble turns out to be scrollable and takes the pointer
     this.tooltipEl!.addEventListener('mouseenter', this.bubbleEnterHandler);
     this.tooltipEl!.addEventListener('mouseleave', this.hideHandler);
@@ -351,7 +357,7 @@ export class TooltipDirective {
     // the top layer to be visible at all, and a promoted bubble only has layout
     // once shown.
     enterTopLayer(this.tooltipEl!, this.el.nativeElement);
-    document.addEventListener('keydown', this.keydownHandler);
+    this.document.addEventListener('keydown', this.keydownHandler);
     this.appendDescribedBy();
     this.shrinkToContent();
     this.positionTooltip();
@@ -370,7 +376,7 @@ export class TooltipDirective {
     // A width pinned earlier is the wrap point the text would be measured
     // against, so the bubble could only ever get narrower from here
     this.renderer.removeStyle(this.tooltipEl, 'width');
-    const range = document.createRange();
+    const range = this.document.createRange();
     range.selectNodeContents(this.tooltipEl);
     const textWidth = range.getBoundingClientRect().width;
     if (textWidth <= 0) {
@@ -448,7 +454,7 @@ export class TooltipDirective {
       this.rafId = null;
     }
     if (this.tooltipEl) {
-      document.removeEventListener('keydown', this.keydownHandler);
+      this.document.removeEventListener('keydown', this.keydownHandler);
       leaveTopLayer(this.tooltipEl);
       this.tooltipEl.remove();
       this.tooltipEl = null;
@@ -463,28 +469,30 @@ export class TooltipDirective {
   private attachRepositionListeners(): void {
     /* Guard against server-side rendering: teardown can fire during SSR and
        reach here even though the tooltip never actually shows. */
-    if (typeof window === 'undefined') {
+    const view = this.view;
+    if (!this.isBrowser || !view) {
       return;
     }
-    window.addEventListener('resize', this.relayoutHandler);
+    view.addEventListener('resize', this.relayoutHandler);
     /* `capture: true` so we catch scrolls on any ancestor (modal body, sidebar,
        overflow:auto wrappers), not just the window. */
-    window.addEventListener('scroll', this.repositionHandler, this.scrollListenerOptions);
+    view.addEventListener('scroll', this.repositionHandler, this.scrollListenerOptions);
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(this.relayoutHandler);
       this.resizeObserver.observe(this.el.nativeElement);
       /* Body observer catches layout shifts that don't move the trigger
          (sibling content loads pushing the viewport's bottom around). */
-      this.resizeObserver.observe(document.body);
+      this.resizeObserver.observe(this.document.body);
     }
   }
 
   private detachRepositionListeners(): void {
-    if (typeof window === 'undefined') {
+    const view = this.view;
+    if (!this.isBrowser || !view) {
       return;
     }
-    window.removeEventListener('resize', this.relayoutHandler);
-    window.removeEventListener(
+    view.removeEventListener('resize', this.relayoutHandler);
+    view.removeEventListener(
       'scroll',
       this.repositionHandler,
       this.scrollListenerOptions,
@@ -530,11 +538,11 @@ export class TooltipDirective {
        its own bubble over it, not chrome. Also covers fully off-screen triggers
        without a separate viewport check. Feature-detected so jsdom (no
        `elementFromPoint`) and SSR skip the check rather than erroring. */
-    const canHitTest = typeof document?.elementFromPoint === 'function';
+    const canHitTest = typeof this.document.elementFromPoint === 'function';
     if (canHitTest) {
       const cx = hostRect.left + hostRect.width / 2;
       const cy = hostRect.top + hostRect.height / 2;
-      const topmost = document.elementFromPoint(cx, cy);
+      const topmost = this.document.elementFromPoint(cx, cy);
       const visible =
         topmost &&
         (this.el.nativeElement.contains(topmost) || this.tooltipEl.contains(topmost));
@@ -555,8 +563,8 @@ export class TooltipDirective {
     // down is placed at the size it actually renders at
     const tooltipRect = this.tooltipEl.getBoundingClientRect();
     const viewport = {
-      width: document.documentElement.clientWidth,
-      height: document.documentElement.clientHeight,
+      width: this.document.documentElement.clientWidth,
+      height: this.document.documentElement.clientHeight,
     };
     const margin = this.viewportMargin();
     /* Defer placement math to the shared popover positioning helper. The side
@@ -593,14 +601,14 @@ export class TooltipDirective {
     if (canHitTest) {
       const tcx = left + tooltipRect.width / 2;
       const tcy = top + tooltipRect.height / 2;
-      const underBubble = document.elementFromPoint(tcx, tcy);
+      const underBubble = this.document.elementFromPoint(tcx, tcy);
       if (
         underBubble &&
         !this.el.nativeElement.contains(underBubble) &&
         !this.tooltipEl.contains(underBubble)
       ) {
         let cursor: Element | null = underBubble;
-        while (cursor && cursor !== document.body) {
+        while (cursor && cursor !== this.document.body) {
           /* A fixed / sticky container that also holds the trigger (a modal
              dialog, a popover surface) is the surface the bubble sits on, not
              chrome covering it, so stop before mistaking it for an overlay. */

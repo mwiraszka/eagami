@@ -1,4 +1,5 @@
-import { DestroyRef, Injectable, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, DestroyRef, Injectable, PLATFORM_ID, inject } from '@angular/core';
 
 /**
  * Tracks where the press behind the current `click` started and ended.
@@ -49,21 +50,22 @@ export class PointerPressTracker {
   };
 
   constructor() {
-    if (typeof document === 'undefined') {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
       return;
     }
+    const doc = inject(DOCUMENT);
     // Capture phase, so a handler that stops propagation cannot hide the press
-    document.addEventListener('pointerdown', this.onDown, true);
-    document.addEventListener('pointerup', this.onUp, true);
-    document.addEventListener('click', this.onPressEnd, true);
-    document.addEventListener('pointercancel', this.onPressEnd, true);
-    document.addEventListener('keydown', this.onKeydown, true);
+    doc.addEventListener('pointerdown', this.onDown, true);
+    doc.addEventListener('pointerup', this.onUp, true);
+    doc.addEventListener('click', this.onPressEnd, true);
+    doc.addEventListener('pointercancel', this.onPressEnd, true);
+    doc.addEventListener('keydown', this.onKeydown, true);
     inject(DestroyRef).onDestroy(() => {
-      document.removeEventListener('pointerdown', this.onDown, true);
-      document.removeEventListener('pointerup', this.onUp, true);
-      document.removeEventListener('click', this.onPressEnd, true);
-      document.removeEventListener('pointercancel', this.onPressEnd, true);
-      document.removeEventListener('keydown', this.onKeydown, true);
+      doc.removeEventListener('pointerdown', this.onDown, true);
+      doc.removeEventListener('pointerup', this.onUp, true);
+      doc.removeEventListener('click', this.onPressEnd, true);
+      doc.removeEventListener('pointercancel', this.onPressEnd, true);
+      doc.removeEventListener('keydown', this.onKeydown, true);
     });
   }
 

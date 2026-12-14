@@ -75,7 +75,10 @@ export function enterTopLayer(surface: HTMLElement, anchor: Element): void {
  * has to sit inside the dialog; promotion then keeps it clear of any ancestor
  * that would clip it and above the dialog's own content.
  */
-export function topLayerHost(anchor: Element | null | undefined): HTMLElement {
+export function topLayerHost(
+  anchor: Element | null | undefined,
+  doc: Document,
+): HTMLElement {
   // closest() throws on a selector the browser cannot parse, as Safari before 17 does on
   // `:popover-open`, so only the containers it knows are looked for
   const known =
@@ -85,7 +88,7 @@ export function topLayerHost(anchor: Element | null | undefined): HTMLElement {
           selector => CSS.supports?.(`selector(${selector})`) === true,
         );
   const container = known.length ? anchor?.closest(known.join(', ')) : null;
-  return container instanceof HTMLElement ? container : document.body;
+  return container instanceof HTMLElement ? container : doc.body;
 }
 
 /** Returns `surface` to the normal layer, undoing {@link enterTopLayer}. */

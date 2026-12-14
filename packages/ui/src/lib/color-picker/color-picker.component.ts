@@ -1,7 +1,10 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   type ElementRef,
+  PLATFORM_ID,
   afterRenderEffect,
   computed,
   effect,
@@ -124,6 +127,8 @@ export class ColorPickerComponent
   private readonly alphaTrackEl = viewChild<ElementRef<HTMLDivElement>>('alphaTrackEl');
   private readonly popover = viewChild(PopoverComponent);
   protected readonly i18n = inject(EagamiI18nService);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly placeholder = input<string | undefined>(undefined);
   readonly size = input<ColorPickerSize>('md');
@@ -220,7 +225,7 @@ export class ColorPickerComponent
     if (v === null || v === this.lastCommitted) {
       return;
     }
-    const parsed = parseColor(v);
+    const parsed = parseColor(v, this.document);
     if (parsed) {
       this.applyRgba(parsed.r, parsed.g, parsed.b, parsed.a, false);
     }
@@ -253,7 +258,7 @@ export class ColorPickerComponent
     const a = this.showAlpha() ? this.alpha() : 1;
     return new Set(
       this.presets().filter(preset => {
-        const parsed = parseColor(preset);
+        const parsed = parseColor(preset, this.document);
         return (
           !!parsed &&
           parsed.r === r &&
@@ -352,11 +357,12 @@ export class ColorPickerComponent
    * polyfill / test setup runs). A plain method re-checks on every call.
    */
   hasEyeDropper(): boolean {
-    if (typeof window === 'undefined') {
+    const view = this.document.defaultView;
+    if (!this.isBrowser || !view) {
       return false;
     }
     return (
-      typeof (window as unknown as { EyeDropper?: EyeDropperCtor }).EyeDropper ===
+      typeof (view as unknown as { EyeDropper?: EyeDropperCtor }).EyeDropper ===
       'function'
     );
   }
@@ -371,7 +377,7 @@ export class ColorPickerComponent
       this.hexInputValue.set('');
       return;
     }
-    const parsed = parseColor(val);
+    const parsed = parseColor(val, this.document);
     if (!parsed) {
       return;
     }
@@ -692,7 +698,7 @@ export class ColorPickerComponent
       input.setSelectionRange(digitCaret, digitCaret);
     }
     this.hexInputValue.set(digits);
-    const parsed = parseColor(`#${digits}`);
+    const parsed = parseColor(`#${digits}`, this.document);
     if (parsed) {
       this.applyRgba(parsed.r, parsed.g, parsed.b, parsed.a, true, false);
     }
@@ -763,11 +769,12 @@ export class ColorPickerComponent
     if (this.isDisabled() || this.readonly() || !this.hasEyeDropper()) {
       return;
     }
-    const Ctor = (window as unknown as { EyeDropper: EyeDropperCtor }).EyeDropper;
+    const Ctor = (this.document.defaultView as unknown as { EyeDropper: EyeDropperCtor })
+      .EyeDropper;
     const dropper = new Ctor();
     try {
       const result = await dropper.open();
-      const parsed = parseColor(result.sRGBHex);
+      const parsed = parseColor(result.sRGBHex, this.document);
       if (parsed) {
         this.applyRgba(parsed.r, parsed.g, parsed.b, this.alpha(), true);
       }
@@ -780,7 +787,7 @@ export class ColorPickerComponent
     if (this.isDisabled() || this.readonly()) {
       return;
     }
-    const parsed = parseColor(hex);
+    const parsed = parseColor(hex, this.document);
     if (!parsed) {
       return;
     }
@@ -993,7 +1000,7 @@ function formatColor(
   }
 }
 
-function parseColor(input: string): (Rgb & { a: number }) | null {
+function parseColor(input: string, doc: Document): (Rgb & { a: number }) | null {
   const value = input.trim();
   if (!value) {
     return null;
@@ -1010,7 +1017,7 @@ function parseColor(input: string): (Rgb & { a: number }) | null {
   if (hsl) {
     return hsl;
   }
-  return parseViaCanvas(value);
+  return parseViaCanvas(value, doc);
 }
 
 function parseHex(value: string): (Rgb & { a: number }) | null {
@@ -1074,14 +1081,12 @@ function parseHslFunc(value: string): (Rgb & { a: number }) | null {
   return { ...rgb, a };
 }
 
-function parseViaCanvas(value: string): (Rgb & { a: number }) | null {
-  if (typeof document === 'undefined') {
-    return null;
-  }
-  const canvas = document.createElement('canvas');
+function parseViaCanvas(value: string, doc: Document): (Rgb & { a: number }) | null {
+  const canvas = doc.createElement('canvas');
   canvas.width = 1;
   canvas.height = 1;
-  const ctx = canvas.getContext('2d');
+  // A server-side DOM has no canvas to resolve named colours with
+  const ctx = typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
   if (!ctx) {
     return null;
   }

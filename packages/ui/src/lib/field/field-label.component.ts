@@ -2,6 +2,7 @@ import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   type ElementRef,
   Renderer2,
   TemplateRef,
@@ -40,6 +41,7 @@ export class FieldLabelComponent {
   private readonly i18n = inject(EagamiI18nService);
   private readonly press = inject(PointerPressTracker);
   private readonly renderer = inject(Renderer2);
+  private readonly document = inject(DOCUMENT);
 
   readonly text = input.required<string>();
   /** Optional icon component rendered before the label text. */
@@ -117,14 +119,15 @@ export class FieldLabelComponent {
       }
     }
 
+    const view = this.document.defaultView;
     const place = (): void => {
       const { width, height } = bubble.getBoundingClientRect();
       const { top, left } = computePopoverPosition(
         trigger.getBoundingClientRect(),
         { width, height },
         {
-          width: document.documentElement.clientWidth,
-          height: document.documentElement.clientHeight,
+          width: this.document.documentElement.clientWidth,
+          height: this.document.documentElement.clientHeight,
         },
         { placement: 'top', offset: HELP_GAP, margin: HELP_VIEWPORT_MARGIN },
       );
@@ -150,7 +153,7 @@ export class FieldLabelComponent {
       event.preventDefault();
       event.stopPropagation();
       // A link in template help is about to be removed from under the focus
-      if (bubble.contains(document.activeElement)) {
+      if (bubble.contains(this.document.activeElement)) {
         trigger.focus();
       }
       this.helpOpen.set(false);
@@ -158,15 +161,15 @@ export class FieldLabelComponent {
     const scrollOptions: AddEventListenerOptions = { capture: true, passive: true };
 
     place();
-    document.addEventListener('click', onClick);
-    document.addEventListener('keydown', onKeydown, true);
-    window.addEventListener('scroll', place, scrollOptions);
-    window.addEventListener('resize', place);
+    this.document.addEventListener('click', onClick);
+    this.document.addEventListener('keydown', onKeydown, true);
+    view?.addEventListener('scroll', place, scrollOptions);
+    view?.addEventListener('resize', place);
     return () => {
-      document.removeEventListener('click', onClick);
-      document.removeEventListener('keydown', onKeydown, true);
-      window.removeEventListener('scroll', place, scrollOptions);
-      window.removeEventListener('resize', place);
+      this.document.removeEventListener('click', onClick);
+      this.document.removeEventListener('keydown', onKeydown, true);
+      view?.removeEventListener('scroll', place, scrollOptions);
+      view?.removeEventListener('resize', place);
     };
   }
 }

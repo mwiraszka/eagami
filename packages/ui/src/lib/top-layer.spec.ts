@@ -140,14 +140,14 @@ describe('top layer in a browser without the popover API', () => {
   });
 
   it('hosts a surface in the modal its anchor sits in', () => {
-    expect(topLayerHost(anchor)).toBe(modal);
+    expect(topLayerHost(anchor, document)).toBe(modal);
   });
 
   it('hosts a surface in the body when its anchor is outside any modal', () => {
     const outside = document.createElement('button');
     document.body.appendChild(outside);
 
-    expect(topLayerHost(outside)).toBe(document.body);
+    expect(topLayerHost(outside, document)).toBe(document.body);
 
     outside.remove();
   });

@@ -1,8 +1,11 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   type ElementRef,
   Injector,
+  PLATFORM_ID,
   afterNextRender,
   computed,
   forwardRef,
@@ -114,6 +117,8 @@ export class DatePickerComponent
     () => this.popover(),
     () => this.focusFocusedDayCell(),
   );
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly injector = inject(Injector);
   protected readonly i18n = inject(EagamiI18nService);
 
@@ -421,10 +426,10 @@ export class DatePickerComponent
     // teleports to `document.body`, so the lookup starts from the surface's own
     // id rather than the document. Two pickers open at once would otherwise
     // both match and steal each other's focus.
-    if (typeof document === 'undefined') {
+    if (!this.isBrowser) {
       return;
     }
-    const surface = document.getElementById(this.dialogId());
+    const surface = this.document.getElementById(this.dialogId());
     const focusedCell = surface?.querySelector<HTMLButtonElement>(
       '.ea-date-picker__day--focused',
     );

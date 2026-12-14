@@ -176,7 +176,7 @@ export function controlErrorStateFrom(
             holdRevealForPress();
           });
         };
-        editing.set(element.contains(document.activeElement));
+        editing.set(element.contains(element.ownerDocument.activeElement));
         element.addEventListener('focusin', onFocusIn);
         element.addEventListener('focusout', onFocusOut);
         destroyRef.onDestroy(() => {
