@@ -14,6 +14,24 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.110.2',
+    date: '2026-12-14',
+    sections: [
+      {
+        heading: 'Changed',
+        entries: [
+          "Accept `null` for the slider's and range slider's `formatValue`, as the charts do, to return to the default formatting.",
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Prevent server rendering from throwing while components that listen on the page are torn down.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.110.1',
     date: '2026-12-14',
     sections: [

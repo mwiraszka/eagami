@@ -5155,8 +5155,8 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'formatValue',
-        type: '(value: number) => string',
-        default: 'FORMAT_PLAIN',
+        type: '((value: number) => string) | null',
+        default: 'null',
         required: false,
         twoWay: false,
       },
@@ -5854,8 +5854,8 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'formatValue',
-        type: '(value: number) => string',
-        default: 'FORMAT_PLAIN',
+        type: '((value: number) => string) | null',
+        default: 'null',
         required: false,
         twoWay: false,
       },
