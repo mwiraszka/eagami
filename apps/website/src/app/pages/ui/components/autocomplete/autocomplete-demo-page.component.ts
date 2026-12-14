@@ -55,6 +55,7 @@ interface AutocompleteKnobState {
   maxLength: number;
   maxResults: number;
   clearable: boolean;
+  loading: boolean;
   disabled: boolean;
   readonly: boolean;
   required: boolean;

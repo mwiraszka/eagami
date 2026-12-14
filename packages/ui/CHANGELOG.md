@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.110.0] - 2026-12-14
+
+### Added
+
+- Add a `loading` input to the autocomplete that shows a spinner row in place of the empty message while results load.
+- Announce loading results in the autocomplete to screen readers and mark its list busy.
+- Add an `ariaBusy` input to the popover that marks its surface busy while its content updates.
+
+### Fixed
+
+- Move the autocomplete's "No results" announcement out of its list, which may only hold options.
+
 ## [5.109.1] - 2026-12-13
 
 ### Fixed
@@ -2382,6 +2394,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.110.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.109.1...ui-v5.110.0
 [5.109.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.109.0...ui-v5.109.1
 [5.109.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.108.0...ui-v5.109.0
 [5.108.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.107.0...ui-v5.108.0

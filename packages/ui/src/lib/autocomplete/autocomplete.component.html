@@ -73,6 +73,7 @@
     role="listbox"
     [aria-label]="ariaLabelledby() ? undefined : (label() ?? ariaLabel())"
     [aria-labelledby]="ariaLabelledby()"
+    [aria-busy]="loading()"
     [surfaceId]="id() + '-listbox'"
     [matchAnchorWidth]="true"
     [closeOnEscape]="false"
@@ -111,14 +112,30 @@
         </div>
       }
       @if (showEmpty()) {
-        <div
-          class="ea-autocomplete__empty"
-          role="status">
-          {{ resolvedEmptyMessage() }}
-        </div>
+        @if (loading()) {
+          <div
+            class="ea-autocomplete__loading"
+            aria-hidden="true">
+            <ea-spinner
+              [size]="size()"
+              [label]="loadingText()" />
+          </div>
+        } @else {
+          <div
+            class="ea-autocomplete__empty"
+            aria-hidden="true">
+            {{ resolvedEmptyMessage() }}
+          </div>
+        }
       }
     </div>
   </ea-popover>
+
+  <span
+    class="ea-autocomplete__status"
+    role="status">
+    {{ statusText() }}
+  </span>
 
   <ea-field-messages
     [id]="id()"

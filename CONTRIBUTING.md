@@ -105,7 +105,7 @@ Use this checklist when creating a brand-new component. Skip nothing; partial co
 
 **Website (`apps/website/`)**
 
-- [ ] Add an entry to `apps/website/src/app/data/ui-components.ts` (alphabetical by slug)
+- [ ] Add an entry to `apps/website/src/app/data/ui-components.ts` (alphabetical by slug), and the component's display name under `ui.component.names` in every locale file
 - [ ] Add the route in `apps/website/src/app/app.routes.ts` under `ui/components/<slug>` with `loadComponent` pointing at the per-component page
 - [ ] Create `apps/website/src/app/pages/ui/components/<slug>/<slug>-demo-page.component.{ts,html,scss}` (selector `web-<slug>-demo-page`) demonstrating every variant
 - [ ] All demo strings go through i18n in every locale file under `apps/website/src/app/i18n/messages/` (the set grows over time; mirror whatever `*.ts` files exist)

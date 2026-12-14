@@ -125,6 +125,9 @@ export class PopoverComponent {
     alias: 'aria-labelledby',
   });
 
+  /** Marks the surface busy while its content updates, such as a list waiting for results. */
+  readonly ariaBusy = input<boolean>(false, { alias: 'aria-busy' });
+
   /** Keep Tab and Shift+Tab cycling within the surface while open (dialog pattern). */
   readonly trapFocus = input<boolean>(false);
 

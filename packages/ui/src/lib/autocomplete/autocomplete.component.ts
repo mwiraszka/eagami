@@ -31,6 +31,7 @@ import {
   toRenderedGroups,
 } from '../select-option-list';
 import { type EaSize } from '../sizes';
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { uniqueId } from '../unique-id';
 
 /** Visual size of the autocomplete input. */
@@ -48,6 +49,7 @@ export type AutocompleteSize = EaSize;
     FieldLabelComponent,
     FieldMessagesComponent,
     PopoverComponent,
+    SpinnerComponent,
     XIconComponent,
   ],
   templateUrl: './autocomplete.component.html',
@@ -91,6 +93,8 @@ export class AutocompleteComponent
   /** Shows a clear button while the field has a value. */
   readonly clearable = input<boolean>(false);
   readonly emptyMessage = input<string | undefined>(undefined);
+  /** Shows a loading row in place of the empty message while results are fetched, such as during a server-side search. */
+  readonly loading = input<boolean>(false);
   readonly id = input<string>(uniqueId('ea-autocomplete'));
 
   readonly value = model<string>('');
@@ -178,6 +182,19 @@ export class AutocompleteComponent
   readonly resolvedEmptyMessage = computed(
     () => this.emptyMessage() ?? this.i18n.messages().autocomplete.empty,
   );
+
+  protected readonly loadingText = computed(
+    () => this.i18n.messages().autocomplete.loading,
+  );
+
+  // A listbox may only hold options and groups, so the loading and empty states
+  // are announced from a status region beside it that exists before they change
+  protected readonly statusText = computed(() => {
+    if (!this.showEmpty()) {
+      return '';
+    }
+    return this.loading() ? this.loadingText() : this.resolvedEmptyMessage();
+  });
 
   readonly wrapperClasses = computed(() => ({
     [`ea-autocomplete__wrapper--${this.size()}`]: true,

@@ -43,6 +43,7 @@ import {
       [scrollBehavior]="scrollBehavior()"
       [closeOnOutsideClick]="closeOnOutsideClick()"
       [closeOnEscape]="closeOnEscape()"
+      [aria-busy]="busy()"
       (openRequested)="requests.push($event)"
       (closeRequested)="onClose()">
       <div class="popover-body">Popover body</div>
@@ -61,6 +62,7 @@ class PopoverHostComponent {
   readonly scrollBehavior = signal<PopoverScrollBehavior>('reposition');
   readonly closeOnOutsideClick = signal<boolean>(true);
   readonly closeOnEscape = signal<boolean>(true);
+  readonly busy = signal<boolean>(false);
   readonly closeCount = signal<number>(0);
   readonly popover = viewChild.required(PopoverComponent);
 
@@ -241,6 +243,18 @@ describe('PopoverComponent', () => {
       fixture.detectChanges();
 
       expect(getSurface()?.getAttribute('role')).toBe('dialog');
+    });
+
+    it('marks an open surface busy only while aria-busy is set', () => {
+      host.open.set(true);
+      fixture.detectChanges();
+      const before = getSurface()?.hasAttribute('aria-busy');
+
+      host.busy.set(true);
+      fixture.detectChanges();
+
+      expect(before).toBe(false);
+      expect(getSurface()?.getAttribute('aria-busy')).toBe('true');
     });
   });
 

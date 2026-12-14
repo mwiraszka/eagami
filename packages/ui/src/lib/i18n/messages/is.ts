@@ -7,6 +7,7 @@ const messages: EagamiMessages = {
   },
   autocomplete: {
     empty: 'Engar niðurstöður',
+    loading: 'Hleð niðurstöðum',
   },
   avatarEditor: {
     upload: 'Hlaða upp mynd',

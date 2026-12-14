@@ -89,7 +89,7 @@
             class="ui-shell__list ui-shell__list--components"
             [id]="idPrefix + '-components'"
             role="list">
-            @for (component of components; track component.slug) {
+            @for (component of components(); track component.slug) {
               <li>
                 <a
                   class="ui-shell__link"

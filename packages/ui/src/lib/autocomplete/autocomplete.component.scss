@@ -181,6 +181,14 @@
     }
   }
 
+  &__loading {
+    padding: 0.5em 0.75em;
+  }
+
+  &__status {
+    @include ea.visually-hidden;
+  }
+
   &__empty {
     padding: 0.5em 0.75em;
     font-size: inherit;

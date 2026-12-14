@@ -85,6 +85,8 @@ export interface EagamiMessages {
   };
   autocomplete: {
     empty: string;
+    /** Shown and announced in the suggestion list while results are loading. */
+    loading: string;
   };
   avatarEditor: {
     upload: string;

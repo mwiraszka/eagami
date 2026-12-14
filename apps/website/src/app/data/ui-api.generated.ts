@@ -265,6 +265,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'maxLength',
         type: 'number | undefined',
         default: 'undefined',
@@ -4709,6 +4716,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'anchorPoint',
         type: 'PopoverAnchorPoint | null',
         default: 'null',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'ariaBusy',
+        type: 'boolean',
+        default: 'false',
         required: false,
         twoWay: false,
       },

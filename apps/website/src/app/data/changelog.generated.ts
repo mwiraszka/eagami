@@ -14,6 +14,26 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.110.0',
+    date: '2026-12-14',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a `loading` input to the autocomplete that shows a spinner row in place of the empty message while results load.',
+          'Announce loading results in the autocomplete to screen readers and mark its list busy.',
+          'Add an `ariaBusy` input to the popover that marks its surface busy while its content updates.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Move the autocomplete\'s "No results" announcement out of its list, which may only hold options.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.109.1',
     date: '2026-12-13',
     sections: [
