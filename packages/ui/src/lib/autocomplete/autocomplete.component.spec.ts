@@ -364,7 +364,11 @@ describe('AutocompleteComponent', () => {
         const status = fixture.nativeElement.querySelector('.ea-autocomplete__status');
 
         expect(status.textContent.trim()).toBe('Loading results');
-        expect(getListbox()?.querySelector('[role="status"]')).toBeNull();
+        expect(
+          getListbox()
+            ?.querySelector('.ea-autocomplete__loading')
+            ?.getAttribute('aria-hidden'),
+        ).toBe('true');
       });
 
       it('marks the listbox busy while loading', () => {
