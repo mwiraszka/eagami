@@ -325,13 +325,14 @@ describe('AutocompleteComponent', () => {
       expect(getOptions().length).toBe(0);
     });
 
-    it('announces the empty message via role="status"', () => {
+    it('announces the empty message from a status region outside the listbox', () => {
       focus();
       type('zzz');
 
-      const empty = getListbox()?.querySelector('.ea-autocomplete__empty');
+      const status = fixture.nativeElement.querySelector('.ea-autocomplete__status');
 
-      expect(empty?.getAttribute('role')).toBe('status');
+      expect(status.getAttribute('role')).toBe('status');
+      expect(status.textContent.trim()).toBe('No results');
     });
 
     describe('loading', () => {
@@ -356,15 +357,14 @@ describe('AutocompleteComponent', () => {
         expect(getListbox()?.querySelector('.ea-autocomplete__empty')).toBeNull();
       });
 
-      it('announces the loading row via role="status"', () => {
+      it('announces loading from the status region outside the listbox', () => {
         focus();
         type('zzz');
 
-        const status = getListbox()?.querySelector(
-          '.ea-autocomplete__loading [role="status"]',
-        );
+        const status = fixture.nativeElement.querySelector('.ea-autocomplete__status');
 
-        expect(status?.textContent).toContain('Loading results');
+        expect(status.textContent.trim()).toBe('Loading results');
+        expect(getListbox()?.querySelector('[role="status"]')).toBeNull();
       });
 
       it('marks the listbox busy while loading', () => {

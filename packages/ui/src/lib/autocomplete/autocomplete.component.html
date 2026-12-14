@@ -113,7 +113,9 @@
       }
       @if (showEmpty()) {
         @if (loading()) {
-          <div class="ea-autocomplete__loading">
+          <div
+            class="ea-autocomplete__loading"
+            aria-hidden="true">
             <ea-spinner
               [size]="size()"
               [label]="loadingText()" />
@@ -121,13 +123,19 @@
         } @else {
           <div
             class="ea-autocomplete__empty"
-            role="status">
+            aria-hidden="true">
             {{ resolvedEmptyMessage() }}
           </div>
         }
       }
     </div>
   </ea-popover>
+
+  <span
+    class="ea-autocomplete__status"
+    role="status">
+    {{ statusText() }}
+  </span>
 
   <ea-field-messages
     [id]="id()"

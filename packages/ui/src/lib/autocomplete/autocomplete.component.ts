@@ -187,6 +187,15 @@ export class AutocompleteComponent
     () => this.i18n.messages().autocomplete.loading,
   );
 
+  // A listbox may only hold options and groups, so the loading and empty states
+  // are announced from a status region beside it that exists before they change
+  protected readonly statusText = computed(() => {
+    if (!this.showEmpty()) {
+      return '';
+    }
+    return this.loading() ? this.loadingText() : this.resolvedEmptyMessage();
+  });
+
   readonly wrapperClasses = computed(() => ({
     [`ea-autocomplete__wrapper--${this.size()}`]: true,
     'ea-autocomplete__wrapper--error': this.hasError(),
