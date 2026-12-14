@@ -501,11 +501,11 @@ describe('MenuComponent', () => {
   });
 
   describe('Roving tabindex', () => {
-    it('renders items with tabindex -1 before any focus management', () => {
+    it('gives the first item the tab stop when opened through the open model', () => {
       host.isOpen.set(true);
       fixture.detectChanges();
 
-      expect(getItems().map(item => item.tabIndex)).toEqual([-1, -1, -1]);
+      expect(getItems().map(item => item.tabIndex)).toEqual([0, -1, -1]);
     });
 
     it('sets tabindex 0 only on the focused first item after opening', async () => {

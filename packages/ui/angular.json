@@ -30,8 +30,7 @@
         "test-build": {
           "builder": "@angular/build:application",
           "options": {
-            "tsConfig": "tsconfig.spec.json",
-            "polyfills": ["zone.js"]
+            "tsConfig": "tsconfig.spec.json"
           }
         },
         "test": {
@@ -41,6 +40,7 @@
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
             "setupFiles": ["src/test-setup.ts"],
+            "providersFile": "src/test-providers.ts",
             "coverageReporters": ["text-summary", "lcov", "json", "json-summary"],
             "coverageExclude": [
               "src/lib/**/*.stories.ts",

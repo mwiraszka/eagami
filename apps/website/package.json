@@ -1,6 +1,6 @@
 {
   "name": "eagami-website",
-  "version": "3.43.2",
+  "version": "3.43.3",
   "description": "Frontend for eagami.com, the docs and marketing site for eagami products and services",
   "author": "Michal Wiraszka <michal@eagami.com>",
   "license": "UNLICENSED",
@@ -17,7 +17,6 @@
     "build": "ng build --configuration production",
     "build:dev": "ng build",
     "build:prod": "ng build --configuration production",
-    "build:stats": "ng build --stats-json && webpack-bundle-analyzer dist/stats.json",
     "watch": "ng build --watch --configuration development",
     "serve:ssr": "node dist/server/server.mjs",
     "lint": "eslint 'src/**'",
@@ -44,7 +43,7 @@
     "zone.js": "0.16.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "22.3.0",
+    "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "22.3.0",
     "@eslint/js": "10.0.1",
