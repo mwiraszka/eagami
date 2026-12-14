@@ -1,6 +1,8 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   Injector,
   NgZone,
+  PLATFORM_ID,
   type Signal,
   afterNextRender,
   computed,
@@ -58,7 +60,10 @@ export function injectTypedPlaceholder(
   const typing = computed(() => typedLength() < hint().length);
   const animating = computed(() => started() && !reducedMotion() && list().length > 0);
 
-  afterNextRender(() => started.set(true), { injector });
+  // The server renders the first hint natively and never starts the loop
+  if (isPlatformBrowser(inject(PLATFORM_ID))) {
+    afterNextRender(() => started.set(true), { injector });
+  }
 
   effect(onCleanup => {
     const all = list();
