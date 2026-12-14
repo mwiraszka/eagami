@@ -26,9 +26,8 @@ import { uniqueId } from '../unique-id';
 /** Visual size of the slider track and thumb. */
 export type SliderSize = EaSize;
 
-// Default value formatter, identity-checked so a custom `formatValue` bypasses
-// the `groupThousands` grouping.
-const FORMAT_PLAIN = (value: number): string => `${value}`;
+/** How far the magnet reaches either side of a snap value, in pixels. */
+const SNAP_REACH_PX = 8;
 
 /**
  * Single-value range input controlled with pointer drag or full keyboard
@@ -36,8 +35,6 @@ const FORMAT_PLAIN = (value: number): string => `${value}`;
  * `min`, `max`, and `step`, optional value display, and integrates with
  * Angular forms via `ControlValueAccessor`.
  */
-/** How far the magnet reaches either side of a snap value, in pixels. */
-const SNAP_REACH_PX = 8;
 
 @Component({
   selector: 'ea-slider',
@@ -74,7 +71,8 @@ export class SliderComponent
   readonly readonly = input<boolean>(false);
   readonly showValue = input<boolean>(false);
   readonly showMinMaxLabels = input<boolean>(false);
-  readonly formatValue = input<(value: number) => string>(FORMAT_PLAIN);
+  /** Custom formatter for displayed values, replacing the locale grouping that `groupThousands` controls. */
+  readonly formatValue = input<((value: number) => string) | null>(null);
   /**
    * Values the thumb is pulled onto while dragging, each drawn as a tick on
    * the track. The pull reaches a few pixels either side, so a marked value
@@ -129,7 +127,7 @@ export class SliderComponent
   /** Formats a value for display, grouping thousands with commas unless a custom `formatValue` is set. */
   protected formatDisplay(value: number): string {
     const formatter = this.formatValue();
-    if (formatter !== FORMAT_PLAIN) {
+    if (formatter) {
       return formatter(value);
     }
     return this.groupThousands()

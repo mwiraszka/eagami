@@ -1,5 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  DOCUMENT,
   Injector,
   NgZone,
   PLATFORM_ID,
@@ -45,6 +46,7 @@ export function injectTypedPlaceholder(
 ): TypedPlaceholder {
   const zone = inject(NgZone);
   const injector = inject(Injector);
+  const view = inject(DOCUMENT).defaultView;
 
   const list = computed(() => hints(), { equal: sameHints });
   const started = signal(false);
@@ -72,8 +74,8 @@ export function injectTypedPlaceholder(
     }
 
     const motion =
-      typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      typeof view?.matchMedia === 'function'
+        ? view.matchMedia('(prefers-reduced-motion: reduce)')
         : null;
     let timer: ReturnType<typeof setTimeout> | undefined;
 

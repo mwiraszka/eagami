@@ -32,10 +32,6 @@ export type RangeSliderValue = readonly [number, number];
 /** Identifies which of the two thumbs an event affects. */
 type Thumb = 'low' | 'high';
 
-// Default value formatter, identity-checked so a custom `formatValue` bypasses
-// the `groupThousands` grouping.
-const FORMAT_PLAIN = (value: number): string => `${value}`;
-
 /**
  * Two-thumb extension of `<ea-slider>`. Drives a `[low, high]` numeric range
  * with pointer drag (the closer thumb to the pointer responds) and full
@@ -83,7 +79,8 @@ export class RangeSliderComponent
   readonly readonly = input<boolean>(false);
   readonly showValue = input<boolean>(false);
   readonly showMinMaxLabels = input<boolean>(false);
-  readonly formatValue = input<(value: number) => string>(FORMAT_PLAIN);
+  /** Custom formatter for displayed values, replacing the locale grouping that `groupThousands` controls. */
+  readonly formatValue = input<((value: number) => string) | null>(null);
   /** Group thousands with commas in displayed values (ignored when a custom `formatValue` is set). */
   readonly groupThousands = input<boolean>(true);
   /** Accessible label for the low (start) thumb. Falls back to a localized default when omitted. */
@@ -154,7 +151,7 @@ export class RangeSliderComponent
   /** Formats a value for display, grouping thousands with commas unless a custom `formatValue` is set. */
   protected formatDisplay(value: number): string {
     const formatter = this.formatValue();
-    if (formatter !== FORMAT_PLAIN) {
+    if (formatter) {
       return formatter(value);
     }
     return this.groupThousands()

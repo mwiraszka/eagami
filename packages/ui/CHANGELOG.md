@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.110.2] - 2026-12-14
+
+### Changed
+
+- Accept `null` for the slider's and range slider's `formatValue`, as the charts do, to return to the default formatting.
+
+### Fixed
+
+- Prevent server rendering from throwing while components that listen on the page are torn down.
+
 ## [5.110.1] - 2026-12-14
 
 ### Changed
@@ -2400,6 +2410,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.110.2]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.1...ui-v5.110.2
 [5.110.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.0...ui-v5.110.1
 [5.110.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.109.1...ui-v5.110.0
 [5.109.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.109.0...ui-v5.109.1

@@ -1,9 +1,10 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
+  PLATFORM_ID,
   type TemplateRef,
   ViewEncapsulation,
   computed,
@@ -328,7 +329,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
       }
     });
 
-    if (typeof window !== 'undefined') {
+    if (isPlatformBrowser(inject(PLATFORM_ID))) {
       inject(DestroyRef).onDestroy(
         watchLongPress(this.host.nativeElement, (point, target) =>
           this.onRowLongPress(point, target),

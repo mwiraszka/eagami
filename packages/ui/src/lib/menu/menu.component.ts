@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   type ElementRef,
   Injector,
   afterNextRender,
@@ -47,6 +48,7 @@ export type MenuSize = EaSize;
   },
 })
 export class MenuComponent {
+  private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly i18n = inject(EagamiI18nService);
   private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
@@ -234,7 +236,7 @@ export class MenuComponent {
       return;
     }
     const list = this.listEl()?.nativeElement;
-    const active = document.activeElement as HTMLElement | null;
+    const active = this.document.activeElement as HTMLElement | null;
     if (!list || !active || !list.contains(active)) {
       return;
     }

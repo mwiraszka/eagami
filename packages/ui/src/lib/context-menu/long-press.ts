@@ -33,6 +33,7 @@ export function watchLongPress(
   element: HTMLElement,
   onLongPress: LongPressHandler,
 ): () => void {
+  const view = element.ownerDocument.defaultView;
   let pointerId: number | null = null;
   let start: PopoverAnchorPoint | null = null;
   let startTarget: EventTarget | null = null;
@@ -60,15 +61,15 @@ export function watchLongPress(
     disarmClick();
   };
   const disarmClick = (): void => {
-    window.removeEventListener('click', swallowClick, true);
-    window.removeEventListener('pointerdown', disarmClick, true);
-    window.removeEventListener('keydown', disarmClick, true);
+    view?.removeEventListener('click', swallowClick, true);
+    view?.removeEventListener('pointerdown', disarmClick, true);
+    view?.removeEventListener('keydown', disarmClick, true);
   };
   const armClick = (): void => {
     disarmClick();
-    window.addEventListener('click', swallowClick, true);
-    window.addEventListener('pointerdown', disarmClick, true);
-    window.addEventListener('keydown', disarmClick, true);
+    view?.addEventListener('click', swallowClick, true);
+    view?.addEventListener('pointerdown', disarmClick, true);
+    view?.addEventListener('keydown', disarmClick, true);
   };
 
   const onPointerDown = (event: PointerEvent): void => {
@@ -86,7 +87,7 @@ export function watchLongPress(
         claimed = true;
         armClick();
         // iOS may already have begun selecting the text under the finger
-        window.getSelection()?.removeAllRanges();
+        view?.getSelection()?.removeAllRanges();
       }
     }, LONG_PRESS_DELAY_MS);
   };
@@ -135,7 +136,7 @@ export function watchLongPress(
   element.addEventListener('pointerup', onPointerEnd);
   element.addEventListener('pointercancel', onPointerEnd);
   element.addEventListener('selectstart', onSelectStart);
-  window.addEventListener('contextmenu', onContextMenu, true);
+  view?.addEventListener('contextmenu', onContextMenu, true);
 
   return () => {
     endPress();
@@ -145,6 +146,6 @@ export function watchLongPress(
     element.removeEventListener('pointerup', onPointerEnd);
     element.removeEventListener('pointercancel', onPointerEnd);
     element.removeEventListener('selectstart', onSelectStart);
-    window.removeEventListener('contextmenu', onContextMenu, true);
+    view?.removeEventListener('contextmenu', onContextMenu, true);
   };
 }

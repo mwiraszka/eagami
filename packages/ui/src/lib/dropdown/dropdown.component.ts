@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   type ElementRef,
   Injector,
   afterNextRender,
@@ -85,6 +86,7 @@ export class DropdownComponent
   private readonly elRef = viewChild<ElementRef<HTMLElement>>('triggerEl');
   private readonly popover = viewChild(PopoverComponent);
   private readonly searchEl = viewChild<ElementRef<HTMLInputElement>>('searchEl');
+  private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
   private readonly injector = inject(Injector);
 
@@ -283,7 +285,7 @@ export class DropdownComponent
     // The search field is hidden along with the list, so focus held there
     // moves to the trigger
     const searchEl = this.searchEl()?.nativeElement;
-    const searching = !!searchEl && document.activeElement === searchEl;
+    const searching = !!searchEl && this.document.activeElement === searchEl;
     this.isOpen.set(false);
     this.focusedIndex.set(-1);
     this.searchTerm.set('');

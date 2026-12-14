@@ -1,4 +1,4 @@
-import { afterRenderEffect, signal, untracked } from '@angular/core';
+import { DOCUMENT, afterRenderEffect, inject, signal, untracked } from '@angular/core';
 
 import { type PopoverComponent } from './popover.component';
 
@@ -20,6 +20,7 @@ export function focusOnReveal(
   popover: () => PopoverComponent | undefined,
   focus: () => void,
 ): () => void {
+  const doc = inject(DOCUMENT);
   const pending = signal(0);
   let focusedAtRequest: Element | null = null;
 
@@ -37,8 +38,8 @@ export function focusOnReveal(
     }
     untracked(() => {
       pending.set(0);
-      const active = document.activeElement;
-      if (active === focusedAtRequest || active === null || active === document.body) {
+      const active = doc.activeElement;
+      if (active === focusedAtRequest || active === null || active === doc.body) {
         focus();
       }
     });
@@ -46,7 +47,7 @@ export function focusOnReveal(
 
   return () => {
     latestRequest += 1;
-    focusedAtRequest = typeof document === 'undefined' ? null : document.activeElement;
+    focusedAtRequest = doc.activeElement;
     pending.set(latestRequest);
   };
 }

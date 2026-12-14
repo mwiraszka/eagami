@@ -116,6 +116,7 @@ class StaleBuildReloader {
   private readonly loadPage = inject(LOAD_PAGE);
   private readonly location = inject(Location);
   private readonly router = inject(Router);
+  private readonly view = inject(DOCUMENT).defaultView;
 
   private readonly canTrackReloads = isSessionStorageAvailable();
   private readonly pageId = Math.random().toString(36).slice(2);
@@ -185,9 +186,9 @@ class StaleBuildReloader {
       this.reload(url, replace);
     };
 
-    window.addEventListener('online', onOnline, { once: true });
+    this.view?.addEventListener('online', onOnline, { once: true });
     this.stopWaitingForConnection = () => {
-      window.removeEventListener('online', onOnline);
+      this.view?.removeEventListener('online', onOnline);
       this.stopWaitingForConnection = null;
     };
   }

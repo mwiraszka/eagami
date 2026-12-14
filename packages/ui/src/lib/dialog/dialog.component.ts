@@ -3,6 +3,7 @@ import {
   type AfterContentChecked,
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   DestroyRef,
   type ElementRef,
   PLATFORM_ID,
@@ -78,6 +79,7 @@ export class DialogComponent implements AfterContentChecked {
   private readonly dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl');
   private readonly headerEl = viewChild<ElementRef<HTMLElement>>('headerEl');
   private previouslyFocused: HTMLElement | null = null;
+  private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly press = inject(PointerPressTracker);
@@ -157,7 +159,7 @@ export class DialogComponent implements AfterContentChecked {
 
       if (open) {
         if (!dialogRef.open) {
-          this.previouslyFocused = document.activeElement as HTMLElement | null;
+          this.previouslyFocused = this.document.activeElement as HTMLElement | null;
           if (this.modal()) {
             dialogRef.showModal();
             this.holdScroll();

@@ -1,8 +1,11 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   DestroyRef,
   ElementRef,
+  PLATFORM_ID,
   afterRenderEffect,
   computed,
   effect,
@@ -94,6 +97,9 @@ export type PopoverMaxWidth = string;
 })
 export class PopoverComponent {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly view = this.document.defaultView;
   private readonly press = inject(PointerPressTracker);
 
   private readonly surfaceEl = viewChild<ElementRef<HTMLElement>>('surfaceEl');
@@ -270,10 +276,10 @@ export class PopoverComponent {
       const surface = this.surfaceEl()?.nativeElement;
       const anchor = this.resolveAnchor();
       const isOpen = this.open();
-      if (!surface || typeof document === 'undefined') {
+      if (!surface || !this.isBrowser) {
         return;
       }
-      const host = topLayerHost(anchor);
+      const host = topLayerHost(anchor, this.document);
       if (surface.parentNode === host) {
         return;
       }
@@ -365,7 +371,8 @@ export class PopoverComponent {
     // Listen for scroll / resize while open. The `scrollBehavior` input picks
     // the response. SSR guard is required because the website prerenders pages
     // that mount popovers.
-    if (typeof window !== 'undefined') {
+    const view = this.view;
+    if (this.isBrowser && view) {
       const onViewportChange = (event?: Event): void => {
         if (!this.open()) {
           return;
@@ -390,18 +397,18 @@ export class PopoverComponent {
           this.reposition();
         }
       };
-      window.addEventListener('scroll', onViewportChange, {
+      view.addEventListener('scroll', onViewportChange, {
         capture: true,
         passive: true,
       });
-      window.addEventListener('resize', onViewportChange);
+      view.addEventListener('resize', onViewportChange);
       this.destroyRef.onDestroy(() => {
-        window.removeEventListener('scroll', onViewportChange, { capture: true });
-        window.removeEventListener('resize', onViewportChange);
+        view.removeEventListener('scroll', onViewportChange, { capture: true });
+        view.removeEventListener('resize', onViewportChange);
       });
     }
 
-    if (typeof document !== 'undefined') {
+    if (this.isBrowser) {
       effect(() => {
         const isOpen = this.open();
         const asContextMenu = this.contextMenu();
@@ -428,9 +435,9 @@ export class PopoverComponent {
         }
         this.closeRequested.emit();
       };
-      document.addEventListener('contextmenu', onContextMenu, true);
+      this.document.addEventListener('contextmenu', onContextMenu, true);
       this.destroyRef.onDestroy(() =>
-        document.removeEventListener('contextmenu', onContextMenu, true),
+        this.document.removeEventListener('contextmenu', onContextMenu, true),
       );
     }
 
@@ -462,7 +469,8 @@ export class PopoverComponent {
   }
 
   private reposition(): void {
-    if (typeof window === 'undefined') {
+    const view = this.view;
+    if (!this.isBrowser || !view) {
       return;
     }
     const anchor = this.resolveAnchor();
@@ -476,7 +484,7 @@ export class PopoverComponent {
     // For the same reason, mirror the anchor's resolved font-family custom
     // properties so panel content honours a consumer's font override set on the
     // trigger's ancestor instead of falling back to the root font.
-    const anchorStyle = window.getComputedStyle(anchor);
+    const anchorStyle = view.getComputedStyle(anchor);
     for (const name of [
       '--font-family-sans',
       '--font-family-mono',
@@ -511,7 +519,7 @@ export class PopoverComponent {
     const result = computePopoverPosition(
       anchorRect,
       { width: surfaceRect.width, height: surfaceRect.height },
-      { width: window.innerWidth, height: window.innerHeight },
+      { width: view.innerWidth, height: view.innerHeight },
       {
         placement,
         offset: this.offset(),
@@ -565,7 +573,7 @@ export class PopoverComponent {
     }
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-    const active = document.activeElement;
+    const active = this.document.activeElement;
     if (event.shiftKey) {
       if (active === first || !surface.contains(active)) {
         event.preventDefault();
@@ -592,7 +600,7 @@ export class PopoverComponent {
 
   private focusFirstElement(): void {
     const surface = this.surfaceEl()?.nativeElement;
-    if (!surface || surface.contains(document.activeElement)) {
+    if (!surface || surface.contains(this.document.activeElement)) {
       return;
     }
     this.focusableElements(surface)[0]?.focus({ preventScroll: true });
@@ -602,9 +610,9 @@ export class PopoverComponent {
   // on close unless the user has already moved it somewhere else
   private trackFocusReturn(active: boolean): void {
     if (active) {
-      const focused = document.activeElement;
+      const focused = this.document.activeElement;
       this.focusReturn ??=
-        focused instanceof HTMLElement && focused !== document.body ? focused : null;
+        focused instanceof HTMLElement && focused !== this.document.body ? focused : null;
       return;
     }
     const target = this.focusReturn;
@@ -612,9 +620,9 @@ export class PopoverComponent {
     if (!target || this.open()) {
       return;
     }
-    const focused = document.activeElement;
+    const focused = this.document.activeElement;
     const surface = this.surfaceEl()?.nativeElement;
-    if (!focused || focused === document.body || surface?.contains(focused)) {
+    if (!focused || focused === this.document.body || surface?.contains(focused)) {
       target.focus({ preventScroll: true });
     }
   }

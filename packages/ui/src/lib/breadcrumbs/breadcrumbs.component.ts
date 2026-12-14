@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   type ElementRef,
   ViewEncapsulation,
   afterRenderEffect,
@@ -74,6 +75,7 @@ interface IndexedBreadcrumb {
   encapsulation: ViewEncapsulation.None,
 })
 export class BreadcrumbsComponent {
+  private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
   private readonly popover = viewChild(PopoverComponent);
   protected readonly expandEl = viewChild<ElementRef<HTMLButtonElement>>('expandEl');
@@ -242,7 +244,7 @@ export class BreadcrumbsComponent {
 
   protected handleMenuKeydown(event: KeyboardEvent): void {
     const items = this.menuItems();
-    const current = items.findIndex(item => item === document.activeElement);
+    const current = items.findIndex(item => item === this.document.activeElement);
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();

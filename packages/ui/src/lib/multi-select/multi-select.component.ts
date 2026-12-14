@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   DestroyRef,
   type ElementRef,
   Injector,
@@ -96,6 +97,7 @@ export class MultiSelectComponent
   private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
   private readonly optionLabelEls =
     viewChildren<ElementRef<HTMLElement>>('optionLabelEl');
+  private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
@@ -573,7 +575,7 @@ export class MultiSelectComponent
     this.focusedIndex.set(row);
     const activeId = this.activeOptionId();
     if (activeId) {
-      document.getElementById(activeId)?.scrollIntoView({ block: 'nearest' });
+      this.document.getElementById(activeId)?.scrollIntoView({ block: 'nearest' });
     }
   }
 

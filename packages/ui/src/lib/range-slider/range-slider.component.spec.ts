@@ -139,6 +139,19 @@ describe('RangeSliderComponent', () => {
 
       expect(getValueText()).toContain('$12345');
     });
+
+    it('groups the value again once formatValue is cleared to null', () => {
+      fixture.componentRef.setInput('showValue', true);
+      fixture.componentRef.setInput('max', 1000000);
+      fixture.componentRef.setInput('value', [1000, 12345] as RangeSliderValue);
+      fixture.componentRef.setInput('formatValue', (v: number) => `$${v}`);
+      fixture.detectChanges();
+
+      fixture.componentRef.setInput('formatValue', null);
+      fixture.detectChanges();
+
+      expect(getValueText()).toContain('12,345');
+    });
   });
 
   describe('Value invariants', () => {

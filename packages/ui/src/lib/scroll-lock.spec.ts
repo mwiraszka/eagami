@@ -1,3 +1,5 @@
+import { TestBed } from '@angular/core/testing';
+
 import { ScrollLock } from './scroll-lock';
 
 describe('ScrollLock', () => {
@@ -7,7 +9,7 @@ describe('ScrollLock', () => {
   });
 
   it('shuts off the root scroller on the first hold and restores it on the last', () => {
-    const lock = new ScrollLock();
+    const lock = TestBed.inject(ScrollLock);
 
     lock.acquire();
     lock.acquire();
@@ -22,7 +24,7 @@ describe('ScrollLock', () => {
 
   it('puts back the inline styles it found', () => {
     document.documentElement.style.overflow = 'scroll';
-    const lock = new ScrollLock();
+    const lock = TestBed.inject(ScrollLock);
 
     lock.acquire();
     lock.release();
@@ -31,7 +33,7 @@ describe('ScrollLock', () => {
   });
 
   it('ignores a release with nothing held', () => {
-    const lock = new ScrollLock();
+    const lock = TestBed.inject(ScrollLock);
 
     lock.release();
     lock.acquire();

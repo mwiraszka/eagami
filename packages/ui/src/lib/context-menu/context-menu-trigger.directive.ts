@@ -1,4 +1,13 @@
-import { DestroyRef, Directive, ElementRef, effect, inject, input } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import {
+  DestroyRef,
+  Directive,
+  ElementRef,
+  PLATFORM_ID,
+  effect,
+  inject,
+  input,
+} from '@angular/core';
 
 import { MenuComponent } from '../menu/menu.component';
 import type { PopoverAnchorPoint } from '../popover/popover-positioning';
@@ -71,7 +80,7 @@ export class ContextMenuTriggerDirective {
   readonly contextMenuData = input<unknown>(undefined);
 
   constructor() {
-    if (typeof window === 'undefined') {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
       return;
     }
     const host = this.el.nativeElement;

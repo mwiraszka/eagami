@@ -3,6 +3,7 @@ import {
   type AfterContentChecked,
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   DestroyRef,
   type ElementRef,
   PLATFORM_ID,
@@ -109,6 +110,7 @@ export class DrawerComponent implements AfterContentChecked {
   private exitSlide: CSSTransition | null = null;
   private pushRaf: number | null = null;
   private documentClickListener: ((event: MouseEvent) => void) | null = null;
+  private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly press = inject(PointerPressTracker);
@@ -179,7 +181,7 @@ export class DrawerComponent implements AfterContentChecked {
 
       if (open) {
         if (!drawerRef.open) {
-          this.previouslyFocused = document.activeElement as HTMLElement | null;
+          this.previouslyFocused = this.document.activeElement as HTMLElement | null;
           this.showDialog(drawerRef, wantModal);
           this.enter(true);
           this.opened.emit();
@@ -337,9 +339,9 @@ export class DrawerComponent implements AfterContentChecked {
       return target;
     }
     if (typeof target === 'string' && target.length > 0) {
-      return document.querySelector<HTMLElement>(target);
+      return this.document.querySelector<HTMLElement>(target);
     }
-    return document.body;
+    return this.document.body;
   }
 
   private applyPush(): void {
@@ -448,12 +450,12 @@ export class DrawerComponent implements AfterContentChecked {
       this.handleClose();
     };
     this.documentClickListener = listener;
-    document.addEventListener('click', listener);
+    this.document.addEventListener('click', listener);
   }
 
   private removePushDismiss(): void {
     if (this.documentClickListener) {
-      document.removeEventListener('click', this.documentClickListener);
+      this.document.removeEventListener('click', this.documentClickListener);
       this.documentClickListener = null;
     }
   }

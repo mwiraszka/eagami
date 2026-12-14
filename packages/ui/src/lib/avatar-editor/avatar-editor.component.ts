@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   DestroyRef,
   type ElementRef,
   Injector,
@@ -81,6 +82,7 @@ export class AvatarEditorComponent {
   readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl');
   readonly canvasEl = viewChild<ElementRef<HTMLCanvasElement>>('canvasEl');
   readonly fileInputEl = viewChild<ElementRef<HTMLInputElement>>('fileInputEl');
+  private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
 
   readonly shape = input<AvatarEditorShape>('circle');
@@ -223,10 +225,10 @@ export class AvatarEditorComponent {
       canvas?.removeEventListener('wheel', this.boundWheel);
       // A drag in flight owns document-level listeners; destroying mid-drag
       // (route change, dialog close) would otherwise leave them bound forever
-      document.removeEventListener('mousemove', this.onMouseMoveBound);
-      document.removeEventListener('mouseup', this.onMouseUpBound);
-      document.removeEventListener('touchmove', this.onTouchMoveBound);
-      document.removeEventListener('touchend', this.onTouchEndBound);
+      this.document.removeEventListener('mousemove', this.onMouseMoveBound);
+      this.document.removeEventListener('mouseup', this.onMouseUpBound);
+      this.document.removeEventListener('touchmove', this.onTouchMoveBound);
+      this.document.removeEventListener('touchend', this.onTouchEndBound);
     });
   }
 
@@ -300,8 +302,8 @@ export class AvatarEditorComponent {
     this.initialOffsetX = this.offsetX;
     this.initialOffsetY = this.offsetY;
 
-    document.addEventListener('mousemove', this.onMouseMoveBound);
-    document.addEventListener('mouseup', this.onMouseUpBound);
+    this.document.addEventListener('mousemove', this.onMouseMoveBound);
+    this.document.addEventListener('mouseup', this.onMouseUpBound);
   }
 
   onTouchStart(event: TouchEvent): void {
@@ -316,8 +318,10 @@ export class AvatarEditorComponent {
     this.initialOffsetX = this.offsetX;
     this.initialOffsetY = this.offsetY;
 
-    document.addEventListener('touchmove', this.onTouchMoveBound, { passive: false });
-    document.addEventListener('touchend', this.onTouchEndBound);
+    this.document.addEventListener('touchmove', this.onTouchMoveBound, {
+      passive: false,
+    });
+    this.document.addEventListener('touchend', this.onTouchEndBound);
   }
 
   private readonly onMouseMoveBound = (e: MouseEvent) => this.onMouseMove(e);
@@ -347,8 +351,8 @@ export class AvatarEditorComponent {
       this.openFilePicker();
     }
     this.isDragging = false;
-    document.removeEventListener('mousemove', this.onMouseMoveBound);
-    document.removeEventListener('mouseup', this.onMouseUpBound);
+    this.document.removeEventListener('mousemove', this.onMouseMoveBound);
+    this.document.removeEventListener('mouseup', this.onMouseUpBound);
   }
 
   private onTouchMove(event: TouchEvent): void {
@@ -375,8 +379,8 @@ export class AvatarEditorComponent {
       this.openFilePicker();
     }
     this.isDragging = false;
-    document.removeEventListener('touchmove', this.onTouchMoveBound);
-    document.removeEventListener('touchend', this.onTouchEndBound);
+    this.document.removeEventListener('touchmove', this.onTouchMoveBound);
+    this.document.removeEventListener('touchend', this.onTouchEndBound);
   }
 
   private onWheel(event: WheelEvent): void {
@@ -578,7 +582,7 @@ export class AvatarEditorComponent {
       const factor = width / this.canvasSize();
       const exportWidth = Math.round(width);
       const exportHeight = Math.round(this.frameHeight() * factor);
-      const offscreen = document.createElement('canvas');
+      const offscreen = this.document.createElement('canvas');
       offscreen.width = exportWidth;
       offscreen.height = exportHeight;
       const ctx = offscreen.getContext('2d')!;
