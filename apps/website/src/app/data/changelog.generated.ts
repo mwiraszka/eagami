@@ -25,6 +25,12 @@ export const UI_CHANGELOG: readonly ChangelogRelease[] = [
           'Add an `ariaBusy` input to the popover that marks its surface busy while its content updates.',
         ],
       },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Move the autocomplete\'s "No results" announcement out of its list, which may only hold options.',
+        ],
+      },
     ],
   },
   {

@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Announce loading results in the autocomplete to screen readers and mark its list busy.
 - Add an `ariaBusy` input to the popover that marks its surface busy while its content updates.
 
+### Fixed
+
+- Move the autocomplete's "No results" announcement out of its list, which may only hold options.
+
 ## [5.109.1] - 2026-12-13
 
 ### Fixed
