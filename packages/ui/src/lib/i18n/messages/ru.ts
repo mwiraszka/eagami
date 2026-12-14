@@ -7,6 +7,7 @@ const messages: EagamiMessages = {
   },
   autocomplete: {
     empty: 'Нет результатов',
+    loading: 'Загрузка результатов',
   },
   avatarEditor: {
     upload: 'Загрузить изображение',

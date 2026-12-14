@@ -7,6 +7,7 @@ const messages: EagamiMessages = {
   },
   autocomplete: {
     empty: '无结果',
+    loading: '正在加载结果',
   },
   avatarEditor: {
     upload: '上传图片',

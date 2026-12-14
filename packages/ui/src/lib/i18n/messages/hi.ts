@@ -7,6 +7,7 @@ const messages: EagamiMessages = {
   },
   autocomplete: {
     empty: 'कोई परिणाम नहीं',
+    loading: 'परिणाम लोड हो रहे हैं',
   },
   avatarEditor: {
     upload: 'छवि अपलोड करें',
