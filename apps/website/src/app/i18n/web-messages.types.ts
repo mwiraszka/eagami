@@ -458,6 +458,8 @@ export interface WebMessages {
     component: {
       metaTitle: (name: string) => string;
       metaDescription: (name: string) => string;
+      /** Display name of each component, keyed by its slug. */
+      names: { readonly [slug: string]: string };
       demoHeading: string;
       notFoundTitle: string;
       notFoundBody: string;

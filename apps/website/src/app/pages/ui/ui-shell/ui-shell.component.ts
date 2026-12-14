@@ -55,7 +55,13 @@ export class UiShellComponent {
   private readonly drawerNav = viewChild<ElementRef<HTMLElement>>('drawerNav');
 
   protected readonly messages = this.i18n.messages;
-  protected readonly components = UI_COMPONENTS;
+  protected readonly components = computed(() => {
+    const names = this.messages().ui.component.names;
+    const collator = new Intl.Collator(this.i18n.locale());
+    return UI_COMPONENTS.map(c => ({ slug: c.slug, name: names[c.slug] })).sort((a, b) =>
+      collator.compare(a.name, b.name),
+    );
+  });
   protected readonly componentsExpanded = signal(false);
   protected readonly menuOpen = signal(false);
 

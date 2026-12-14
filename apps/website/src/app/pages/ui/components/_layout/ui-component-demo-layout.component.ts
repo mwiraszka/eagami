@@ -30,9 +30,12 @@ export class UiComponentDemoLayoutComponent {
   /** Skip the built-in demo card so the page can provide its own surfaces. */
   readonly bare = input<boolean>(false);
 
-  protected readonly component = computed(() =>
-    UI_COMPONENTS.find(c => c.slug === this.slug()),
-  );
+  protected readonly component = computed(() => {
+    const component = UI_COMPONENTS.find(c => c.slug === this.slug());
+    return component
+      ? { ...component, name: this.messages().ui.component.names[component.slug] }
+      : undefined;
+  });
 
   constructor() {
     effect(() => {
