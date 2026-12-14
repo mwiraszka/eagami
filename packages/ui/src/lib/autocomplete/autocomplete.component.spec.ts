@@ -34,6 +34,7 @@ const FRUITS: SelectOption[] = [
       [maxLength]="maxLength()"
       [maxResults]="maxResults()"
       [clearable]="clearable()"
+      [loading]="loading()"
       (changed)="changes.push($event)"
       (selected)="onSelected($event)" />
   `,
@@ -55,6 +56,7 @@ class TestHostComponent {
   maxLength = signal<number | undefined>(undefined);
   maxResults = signal(10);
   clearable = signal(false);
+  loading = signal(false);
   changes: string[] = [];
   lastSelected: SelectOption | null = null;
 
@@ -330,6 +332,66 @@ describe('AutocompleteComponent', () => {
       const empty = getListbox()?.querySelector('.ea-autocomplete__empty');
 
       expect(empty?.getAttribute('role')).toBe('status');
+    });
+
+    describe('loading', () => {
+      function surface(): HTMLElement | null {
+        return document.querySelector<HTMLElement>(
+          '.ea-popover__surface:not([aria-hidden])',
+        );
+      }
+
+      beforeEach(() => {
+        host.loading.set(true);
+        fixture.detectChanges();
+      });
+
+      it('shows a loading row in place of the empty message', () => {
+        focus();
+        type('zzz');
+
+        const loading = getListbox()?.querySelector('.ea-autocomplete__loading');
+
+        expect(loading?.textContent).toContain('Loading results');
+        expect(getListbox()?.querySelector('.ea-autocomplete__empty')).toBeNull();
+      });
+
+      it('announces the loading row via role="status"', () => {
+        focus();
+        type('zzz');
+
+        const status = getListbox()?.querySelector(
+          '.ea-autocomplete__loading [role="status"]',
+        );
+
+        expect(status?.textContent).toContain('Loading results');
+      });
+
+      it('marks the listbox busy while loading', () => {
+        focus();
+        type('zzz');
+
+        expect(surface()?.getAttribute('aria-busy')).toBe('true');
+      });
+
+      it('keeps showing matching options while loading', () => {
+        focus();
+        type('ap');
+
+        expect(getOptions().length).toBe(2);
+        expect(getListbox()?.querySelector('.ea-autocomplete__loading')).toBeNull();
+      });
+
+      it('shows the empty message and clears aria-busy once loading ends', () => {
+        focus();
+        type('zzz');
+
+        host.loading.set(false);
+        fixture.detectChanges();
+
+        expect(getListbox()?.querySelector('.ea-autocomplete__empty')).toBeTruthy();
+        expect(surface()?.hasAttribute('aria-busy')).toBe(false);
+      });
     });
 
     it('respects minLength', () => {

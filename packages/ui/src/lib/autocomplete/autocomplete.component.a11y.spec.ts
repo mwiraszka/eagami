@@ -30,6 +30,7 @@ const GROUPED_FRUITS: SelectOptions = [
       [hint]="hint"
       [errorMsg]="errorMsg"
       [clearable]="clearable"
+      [loading]="loading"
       [value]="value" />
   `,
 })
@@ -42,6 +43,7 @@ class HostComponent {
   hint: string | undefined = undefined;
   errorMsg: string | undefined = undefined;
   clearable = false;
+  loading = false;
   value = '';
 }
 
@@ -153,6 +155,17 @@ describe('AutocompleteComponent a11y', () => {
 
   it('has no detectable violations with a grouped option list open', async () => {
     const el = await render(host => (host.options = GROUPED_FRUITS));
+
+    const results = await axe(openList(el));
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with the list open while loading', async () => {
+    const el = await render(host => {
+      host.options = [];
+      host.loading = true;
+    });
 
     const results = await axe(openList(el));
 
