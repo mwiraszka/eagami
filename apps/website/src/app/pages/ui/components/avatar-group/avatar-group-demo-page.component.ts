@@ -49,10 +49,22 @@ interface AvatarRow {
 }
 
 const SLUG = 'avatar-group';
-const SEED_AVATARS = [1, 2, 3, 4, 5];
 
-// Made-up initials, which read the same in every locale: AK, BL, CM and so on
-function avatarRow(id: number): AvatarRow {
+// Made-up people, whose names read the same in every locale, some with a stock photo
+const SEED_AVATARS: readonly AvatarRow[] = [
+  { initials: 'AK', alt: 'Alex Kim', src: stockPhoto(45) },
+  { initials: 'BL', alt: 'Blake Lowe', src: '' },
+  { initials: 'CM', alt: 'Casey Moss', src: stockPhoto(59) },
+  { initials: 'DN', alt: 'Dana Novak', src: stockPhoto(60) },
+  { initials: 'EO', alt: 'Ellis Okoro', src: '' },
+];
+
+function stockPhoto(image: number): string {
+  return `https://i.pravatar.cc/150?img=${image}`;
+}
+
+// Carries on from the samples' initials: FP, GQ, HR and so on
+function newAvatar(id: number): AvatarRow {
   const letter = (index: number) => String.fromCharCode(65 + (index % 26));
   return { initials: letter(id - 1) + letter(id + 9), alt: '', src: '' };
 }
@@ -77,10 +89,7 @@ export class AvatarGroupDemoPageComponent {
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
   protected readonly state = signal<AvatarGroupKnobState>(this.initialState());
 
-  protected readonly avatars = new DemoRows<AvatarRow>(
-    () => SEED_AVATARS.map(avatarRow),
-    avatarRow,
-  );
+  protected readonly avatars = new DemoRows<AvatarRow>(() => SEED_AVATARS, newAvatar);
 
   protected readonly avatarFields = computed<readonly DemoRowField<AvatarRow>[]>(() => {
     const common = this.messages().ui.component.common;
