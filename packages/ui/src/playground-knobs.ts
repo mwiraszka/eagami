@@ -2,6 +2,7 @@ import { ACCORDION_KNOBS } from './lib/accordion/accordion.component.knobs';
 import { ALERT_KNOBS } from './lib/alert/alert.component.knobs';
 import { AUTOCOMPLETE_KNOBS } from './lib/autocomplete/autocomplete.component.knobs';
 import { AVATAR_EDITOR_KNOBS } from './lib/avatar-editor/avatar-editor.component.knobs';
+import { AVATAR_GROUP_KNOBS } from './lib/avatar-group/avatar-group.component.knobs';
 import { AVATAR_KNOBS } from './lib/avatar/avatar.component.knobs';
 import { BADGE_KNOBS } from './lib/badge/badge.component.knobs';
 import { BAR_CHART_KNOBS } from './lib/bar-chart/bar-chart.component.knobs';
@@ -80,6 +81,7 @@ export const PLAYGROUND_KNOBS = {
   autocomplete: AUTOCOMPLETE_KNOBS,
   avatar: AVATAR_KNOBS,
   'avatar-editor': AVATAR_EDITOR_KNOBS,
+  'avatar-group': AVATAR_GROUP_KNOBS,
   badge: BADGE_KNOBS,
   'bar-chart': BAR_CHART_KNOBS,
   breadcrumbs: BREADCRUMBS_KNOBS,

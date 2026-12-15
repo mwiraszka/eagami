@@ -3,9 +3,11 @@ import {
   Component,
   ViewEncapsulation,
   computed,
+  inject,
   input,
 } from '@angular/core';
 
+import { EA_AVATAR_GROUP } from '../avatar-group/avatar-group.token';
 import { UserIconComponent } from '../icons/user.component';
 import { type EaSize } from '../sizes';
 
@@ -17,7 +19,8 @@ export type AvatarShape = 'circle' | 'square';
 /**
  * Compact image used to represent a user or entity. Falls back to initials
  * when no `src` is provided, then to a generic user icon when neither image
- * nor initials are available.
+ * nor initials are available. Inside an `ea-avatar-group` it takes the group's
+ * size and shape.
  */
 @Component({
   selector: 'ea-avatar',
@@ -26,7 +29,10 @@ export type AvatarShape = 'circle' | 'square';
   styleUrl: './avatar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { style: 'display: inline-block; line-height: 0;' },
+  host: {
+    style: 'line-height: 0;',
+    '[style.display]': 'isHidden() ? "none" : "inline-block"',
+  },
 })
 export class AvatarComponent {
   readonly src = input<string | undefined>(undefined);
@@ -35,9 +41,15 @@ export class AvatarComponent {
   readonly size = input<AvatarSize>('md');
   readonly shape = input<AvatarShape>('circle');
 
+  private readonly group = inject(EA_AVATAR_GROUP, { optional: true });
+
+  readonly isHidden = computed(() => !!this.group?.isHidden(this));
+
   readonly hostClasses = computed(() => ({
-    [`ea-avatar--${this.size()}`]: true,
-    [`ea-avatar--${this.shape()}`]: true,
+    [`ea-avatar--${this.group?.size() ?? this.size()}`]: true,
+    [`ea-avatar--${this.group?.shape() ?? this.shape()}`]: true,
+    'ea-avatar--grouped': !!this.group,
+    'ea-avatar--overlapped': !!this.group?.isOverlapped(this),
   }));
 
   readonly accessibleName = computed(() => this.alt() || this.initials() || null);

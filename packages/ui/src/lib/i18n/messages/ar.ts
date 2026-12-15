@@ -26,6 +26,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'قد تظهر هذه الصورة بدقة منخفضة بهذا الحجم. استخدم صورة أكبر أو صغّر العرض.',
   },
+  avatarGroup: {
+    more: count => `عدد إضافي: ${count}`,
+  },
   breadcrumbs: {
     label: 'مسار التنقل',
     showHidden: 'إظهار المستويات المخفية',

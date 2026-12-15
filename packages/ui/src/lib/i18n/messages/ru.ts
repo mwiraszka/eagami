@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'В этом размере изображение может выглядеть пикселизированным. Используйте изображение побольше или уменьшите масштаб.',
   },
+  avatarGroup: {
+    more: count => `ещё ${count}`,
+  },
   breadcrumbs: {
     label: 'Навигационная цепочка',
     showHidden: 'Показать скрытые уровни',

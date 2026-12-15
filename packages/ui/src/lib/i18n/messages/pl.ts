@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'Ten obraz może wyglądać na rozpikselowany w tym rozmiarze. Użyj większego obrazu lub pomniejsz.',
   },
+  avatarGroup: {
+    more: count => `${count} więcej`,
+  },
   breadcrumbs: {
     label: 'Ścieżka nawigacji',
     showHidden: 'Pokaż ukryte poziomy',
