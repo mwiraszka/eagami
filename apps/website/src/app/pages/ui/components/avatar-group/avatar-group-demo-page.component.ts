@@ -52,10 +52,10 @@ const SLUG = 'avatar-group';
 
 // Made-up people, whose names read the same in every locale, some with a stock photo
 const SEED_AVATARS: readonly AvatarRow[] = [
-  { initials: 'AK', alt: 'Alex Kim', src: stockPhoto(45) },
+  { initials: 'AK', alt: 'Alex Kim', src: stockPhoto(25) },
   { initials: 'BL', alt: 'Blake Lowe', src: '' },
-  { initials: 'CM', alt: 'Casey Moss', src: stockPhoto(59) },
-  { initials: 'DN', alt: 'Dana Novak', src: stockPhoto(60) },
+  { initials: 'CM', alt: 'Casey Moss', src: stockPhoto(35) },
+  { initials: 'DN', alt: 'Dana Novak', src: stockPhoto(45) },
   { initials: 'EO', alt: 'Ellis Okoro', src: '' },
 ];
 
