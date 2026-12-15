@@ -10,11 +10,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add a demo page for the new avatar group.
+- Add an input for every value in the heatmap, data table, bar chart and line chart demos.
+- Add editable rows to the breadcrumbs, dropdown, menu, multi-select, radio, segmented, stepper, tabs, transfer list and tree demos.
+- Add controls for the text in the alert, dialog, drawer, form field, popover, tooltip and virtual list demos.
+- Add controls for the scatter chart demo's series and axis titles.
+- Add editable typed placeholder hints to the input and textarea demos.
 
 ### Changed
 
 - Pick up @eagami/ui v5.111.0.
 - Document every new input in the API reference in every locale.
+
+### Fixed
+
+- Show `aria-label` instead of `ariaLabel` in the code the demos generate.
 
 ## [3.43.4] - 2026-12-14
 

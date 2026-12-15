@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Draw the button's loading indicator with the spinner.
+- Set each heatmap value in one flat gray that contrasts with its cell.
+- Set the treemap's labels in one flat gray that contrasts with their tile.
+- Shift the treemap's default tile color slightly, so its labels meet AA contrast.
 
 ## [5.110.2] - 2026-12-14
 
