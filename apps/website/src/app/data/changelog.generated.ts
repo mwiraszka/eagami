@@ -14,6 +14,24 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.111.0',
+    date: '2026-12-15',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add an avatar group that overlaps its avatars with a ring in the surface colour and collapses those past `max` into a "+N" avatar.',
+          "Add a `--ea-spinner-color` custom property that sets the spinner's colour.",
+          "Show the spinner's circle alone when its `label` is an empty string.",
+        ],
+      },
+      {
+        heading: 'Changed',
+        entries: ["Draw the button's loading indicator with the spinner."],
+      },
+    ],
+  },
+  {
     version: '5.110.2',
     date: '2026-12-14',
     sections: [

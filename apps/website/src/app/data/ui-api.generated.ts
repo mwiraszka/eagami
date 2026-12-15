@@ -611,6 +611,48 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
   },
+  'avatar-group': {
+    selector: 'ea-avatar-group',
+    inputs: [
+      {
+        name: 'ariaLabel',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'ariaLabelledby',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'max',
+        type: 'number | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'shape',
+        type: 'AvatarShape',
+        default: "'circle'",
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'size',
+        type: 'AvatarSize',
+        default: "'md'",
+        required: false,
+        twoWay: false,
+      },
+    ],
+    outputs: [],
+    methods: [],
+  },
   badge: {
     selector: 'ea-badge',
     inputs: [
