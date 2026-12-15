@@ -16,6 +16,7 @@ import { AngularIconComponent } from './angular.component';
 import { AnthropicIconComponent } from './anthropic.component';
 import { ApertureIconComponent } from './aperture.component';
 import { ArchiveIconComponent } from './archive.component';
+import { AreaChartIconComponent } from './area-chart.component';
 import { ArrayIconComponent } from './array.component';
 import { ArrowDownCircleIconComponent } from './arrow-down-circle.component';
 import { ArrowDownLeftIconComponent } from './arrow-down-left.component';
@@ -76,6 +77,7 @@ import { CalendarIconComponent } from './calendar.component';
 import { CameraOffIconComponent } from './camera-off.component';
 import { CameraIconComponent } from './camera.component';
 import { CandleIconComponent } from './candle.component';
+import { CandlestickChartIconComponent } from './candlestick-chart.component';
 import { CarIconComponent } from './car.component';
 import { CassetteTapeIconComponent } from './cassette-tape.component';
 import { CastIconComponent } from './cast.component';
@@ -230,6 +232,7 @@ import { HeadphonesIconComponent } from './headphones.component';
 import { HeadsetIconComponent } from './headset.component';
 import { HeartPulseIconComponent } from './heart-pulse.component';
 import { HeartIconComponent } from './heart.component';
+import { HeatmapIconComponent } from './heatmap.component';
 import { HelpCircleIconComponent } from './help-circle.component';
 import { HeptagonIconComponent } from './heptagon.component';
 import { HexagonIconComponent } from './hexagon.component';
@@ -245,9 +248,12 @@ import { ImageIconComponent } from './image.component';
 import { ImagesIconComponent } from './images.component';
 import { InboxIconComponent } from './inbox.component';
 import { IndentIconComponent } from './indent.component';
+import { IndianRupeeIconComponent } from './indian-rupee.component';
 import { InfoIconComponent } from './info.component';
 import { InstagramIconComponent } from './instagram.component';
+import { IsraeliShekelIconComponent } from './israeli-shekel.component';
 import { ItalicIconComponent } from './italic.component';
+import { JapaneseYenIconComponent } from './japanese-yen.component';
 import { KanbanIconComponent } from './kanban.component';
 import { KeyIconComponent } from './key.component';
 import { KeyboardIconComponent } from './keyboard.component';
@@ -361,6 +367,7 @@ import { PlusSquareIconComponent } from './plus-square.component';
 import { PlusIconComponent } from './plus.component';
 import { PocketIconComponent } from './pocket.component';
 import { PodcastIconComponent } from './podcast.component';
+import { PoundSterlingIconComponent } from './pound-sterling.component';
 import { PowerIconComponent } from './power.component';
 import { PrinterIconComponent } from './printer.component';
 import { ProjectorIconComponent } from './projector.component';
@@ -395,9 +402,11 @@ import { RouteIconComponent } from './route.component';
 import { RowsIconComponent } from './rows.component';
 import { RssIconComponent } from './rss.component';
 import { RulerIconComponent } from './ruler.component';
+import { RussianRubleIconComponent } from './russian-ruble.component';
 import { SaveIconComponent } from './save.component';
 import { ScaleIconComponent } from './scale.component';
 import { ScanIconComponent } from './scan.component';
+import { ScatterChartIconComponent } from './scatter-chart.component';
 import { SchoolIconComponent } from './school.component';
 import { ScissorsIconComponent } from './scissors.component';
 import { ScreenShareIconComponent } from './screen-share.component';
@@ -481,6 +490,7 @@ import { TrainIconComponent } from './train.component';
 import { TranscodeIconComponent } from './transcode.component';
 import { Trash2IconComponent } from './trash-2.component';
 import { TrashIconComponent } from './trash.component';
+import { TreemapIconComponent } from './treemap.component';
 import { TrelloIconComponent } from './trello.component';
 import { TrendingDownIconComponent } from './trending-down.component';
 import { TrendingUpIconComponent } from './trending-up.component';
@@ -493,6 +503,7 @@ import { Twitch2IconComponent } from './twitch-2.component';
 import { TwitchIconComponent } from './twitch.component';
 import { TwitterIconComponent } from './twitter.component';
 import { TypeIconComponent } from './type.component';
+import { UkrainianHryvniaIconComponent } from './ukrainian-hryvnia.component';
 import { UmbrellaIconComponent } from './umbrella.component';
 import { UnderlineIconComponent } from './underline.component';
 import { UndoIconComponent } from './undo.component';
@@ -520,6 +531,7 @@ import { VueIconComponent } from './vue.component';
 import { WalletIconComponent } from './wallet.component';
 import { WandIconComponent } from './wand.component';
 import { WatchIconComponent } from './watch.component';
+import { WaterfallChartIconComponent } from './waterfall-chart.component';
 import { WaveformIconComponent } from './waveform.component';
 import { WebcamIconComponent } from './webcam.component';
 import { WhatsappIconComponent } from './whatsapp.component';
@@ -576,6 +588,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     AnthropicIconComponent,
     ApertureIconComponent,
     ArchiveIconComponent,
+    AreaChartIconComponent,
     ArrayIconComponent,
     ArrowDownCircleIconComponent,
     ArrowDownIconComponent,
@@ -636,6 +649,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     CameraIconComponent,
     CameraOffIconComponent,
     CandleIconComponent,
+    CandlestickChartIconComponent,
     CarIconComponent,
     CassetteTapeIconComponent,
     CastIconComponent,
@@ -790,6 +804,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     HeadsetIconComponent,
     HeartIconComponent,
     HeartPulseIconComponent,
+    HeatmapIconComponent,
     HelpCircleIconComponent,
     HeptagonIconComponent,
     HexagonIconComponent,
@@ -804,9 +819,12 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     ImagesIconComponent,
     InboxIconComponent,
     IndentIconComponent,
+    IndianRupeeIconComponent,
     InfoIconComponent,
     InstagramIconComponent,
+    IsraeliShekelIconComponent,
     ItalicIconComponent,
+    JapaneseYenIconComponent,
     KanbanIconComponent,
     KeyIconComponent,
     KeyboardIconComponent,
@@ -920,6 +938,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     PlusSquareIconComponent,
     PocketIconComponent,
     PodcastIconComponent,
+    PoundSterlingIconComponent,
     PowerIconComponent,
     PrinterIconComponent,
     ProjectorIconComponent,
@@ -954,9 +973,11 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     RowsIconComponent,
     RssIconComponent,
     RulerIconComponent,
+    RussianRubleIconComponent,
     SaveIconComponent,
     ScaleIconComponent,
     ScanIconComponent,
+    ScatterChartIconComponent,
     SchoolIconComponent,
     ScissorsIconComponent,
     ScreenShareIconComponent,
@@ -1040,6 +1061,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     TranscodeIconComponent,
     Trash2IconComponent,
     TrashIconComponent,
+    TreemapIconComponent,
     TrelloIconComponent,
     TrendingDownIconComponent,
     TrendingUpIconComponent,
@@ -1052,6 +1074,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     TwitchIconComponent,
     TwitterIconComponent,
     TypeIconComponent,
+    UkrainianHryvniaIconComponent,
     UmbrellaIconComponent,
     UnderlineIconComponent,
     UndoIconComponent,
@@ -1079,6 +1102,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     WalletIconComponent,
     WandIconComponent,
     WatchIconComponent,
+    WaterfallChartIconComponent,
     WaveformIconComponent,
     WebcamIconComponent,
     WhatsappIconComponent,
