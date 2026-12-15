@@ -7,16 +7,64 @@
     [knobs]="knobs"
     [state]="state()"
     [extraAttributes]="extraAttributes"
+    [extraSnippet]="nodesSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-tree
       class="demo-reserve-messages"
-      [nodes]="nodes"
+      [nodes]="nodes()"
       [formControl]="control"
       [label]="state().label"
       [optional]="state().optional"
       [readonly]="state().readonly"
       [size]="state().size"
-      [expandedIds]="['src']" />
+      [(expandedIds)]="expanded" />
+
+    <div
+      customControls
+      class="demo-items-editor">
+      @for (row of rows(); track row.id; let index = $index) {
+        <div
+          class="demo-item-row demo-item-row--nested"
+          [style.--demo-row-depth]="row.depth">
+          <ea-input
+            class="demo-item-row__grow"
+            autocomplete="off"
+            [aria-label]="messages().ui.component.common.label + ' ' + (index + 1)"
+            [placeholder]="messages().ui.component.common.label"
+            [value]="row.label"
+            (valueChange)="updateRow(row.id, { label: $event })" />
+          <ea-checkbox
+            [label]="messages().ui.component.common.disabled"
+            [checked]="row.disabled"
+            (changed)="updateRow(row.id, { disabled: $event })" />
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.addInside"
+            [aria-label]="messages().ui.component.common.addInside"
+            (clicked)="addInside(index)">
+            <ea-icon-plus />
+          </ea-button>
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.deleteItem"
+            [aria-label]="messages().ui.component.common.deleteItem"
+            (clicked)="removeRow(index)">
+            <ea-icon-trash class="demo-item-row__delete-icon" />
+          </ea-button>
+        </div>
+      }
+      <ea-button
+        class="demo-items-editor__add"
+        variant="secondary"
+        size="sm"
+        [eaTooltip]="messages().ui.component.common.addItem"
+        [aria-label]="messages().ui.component.common.addItem"
+        (clicked)="addRow()">
+        <ea-icon-plus />
+      </ea-button>
+    </div>
   </web-component-playground>
 </web-ui-component-demo-layout>

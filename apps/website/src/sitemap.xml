@@ -71,6 +71,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://eagami.com/ui/components/avatar-group</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://eagami.com/ui/components/badge</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

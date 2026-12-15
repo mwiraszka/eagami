@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 
 import { type EaSize } from '../sizes';
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { buttonClasses } from './button-classes';
 
 /**
@@ -50,7 +51,7 @@ export type ButtonAlign = 'start' | 'center' | 'end';
   selector: 'ea-button',
   templateUrl: './button.component.html',
   styleUrl: './button.component.scss',
-  imports: [NgComponentOutlet],
+  imports: [NgComponentOutlet, SpinnerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.ea-button--full-width]': 'fullWidth()',

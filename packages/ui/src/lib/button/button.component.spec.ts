@@ -199,6 +199,18 @@ describe('ButtonComponent', () => {
       expect(fixture.debugElement.query(By.css('.ea-button__spinner'))).toBeTruthy();
     });
 
+    it('renders the shared spinner without a visible label while loading', () => {
+      fixture.componentRef.setInput('loading', true);
+      fixture.detectChanges();
+
+      const spinner = fixture.nativeElement.querySelector(
+        '.ea-button__spinner ea-spinner',
+      );
+
+      expect(spinner).toBeTruthy();
+      expect(spinner.querySelector('.ea-spinner__label')).toBeNull();
+    });
+
     it('hides the spinner when not loading', () => {
       expect(fixture.debugElement.query(By.css('.ea-button__spinner'))).toBeNull();
     });

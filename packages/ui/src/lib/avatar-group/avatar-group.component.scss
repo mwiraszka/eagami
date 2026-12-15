@@ -1,0 +1,9 @@
+:host {
+  display: inline-block;
+}
+
+// Each avatar draws its own ring and overlap, so the row only lines them up
+.ea-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}

@@ -7,6 +7,12 @@ ea-treemap {
 
 .ea-treemap {
   --_ea-treemap-surface: var(--ea-chart-surface, var(--color-bg-base));
+  // Pulled toward the text color, so the text on a tile clears AA contrast in either theme
+  --_ea-treemap-default: color-mix(
+    in oklab,
+    var(--color-chart-1) 92%,
+    var(--color-text-primary)
+  );
   @include chart.chart-base;
 
   // A change colors a tile from a neutral gray, for no change, toward its rise
@@ -29,16 +35,16 @@ ea-treemap {
       var(--color-text-primary)
     );
 
-    .ea-treemap__rect {
-      fill: color-mix(
+    .ea-treemap__tile {
+      --_ea-treemap-fill: color-mix(
         in oklab,
         var(--_ea-treemap-rise) var(--ea-treemap-mix, 0%),
         var(--_ea-treemap-start)
       );
     }
 
-    .ea-treemap__tile--falling .ea-treemap__rect {
-      fill: color-mix(
+    .ea-treemap__tile--falling {
+      --_ea-treemap-fill: color-mix(
         in oklab,
         var(--_ea-treemap-fall) var(--ea-treemap-mix, 0%),
         var(--_ea-treemap-start)
@@ -56,6 +62,10 @@ ea-treemap {
   }
 
   &__tile {
+    --_ea-treemap-fill: var(
+      --ea-treemap-tile-color,
+      var(--ea-treemap-color, var(--_ea-treemap-default))
+    );
     transition: opacity var(--duration-fast) var(--ease-out);
     transform-box: fill-box;
     transform-origin: center;
@@ -66,21 +76,16 @@ ea-treemap {
   }
 
   &__rect {
-    fill: var(--ea-treemap-tile-color, var(--ea-treemap-color, var(--color-chart-1)));
+    fill: var(--_ea-treemap-fill);
     stroke: var(--_ea-treemap-surface);
     stroke-width: 2px;
     pointer-events: none;
   }
 
-  // Haloed in the surface color, so the text stays legible on any tile color
   &__label,
   &__detail {
-    stroke: var(--_ea-treemap-surface);
-    stroke-width: 3px;
-    stroke-linejoin: round;
-    fill: var(--color-text-primary);
+    @include chart.chart-ink(var(--_ea-treemap-fill));
     pointer-events: none;
-    paint-order: stroke;
   }
 
   &__label {

@@ -610,6 +610,7 @@ export const en: WebMessages = {
         autocomplete: 'Autocomplete',
         avatar: 'Avatar',
         'avatar-editor': 'Avatar Editor',
+        'avatar-group': 'Avatar Group',
         badge: 'Badge',
         'bar-chart': 'Bar Chart',
         breadcrumbs: 'Breadcrumbs',
@@ -805,6 +806,30 @@ export const en: WebMessages = {
         deleteSegment: 'Delete segment',
         description: 'Description',
         label: 'Label',
+        addRow: 'Add row',
+        deleteRow: 'Delete row',
+        addColumn: 'Add column',
+        deleteColumn: 'Delete column',
+        addSeries: 'Add series',
+        deleteSeries: 'Delete series',
+        columnLabel: 'Column label',
+        rowLabel: 'Row label',
+        link: 'Link',
+        completed: 'Completed',
+        sortable: 'Sortable',
+        newItem: 'New item',
+        addInside: 'Add item inside',
+        series: 'Series',
+        seriesName: 'Series name',
+        data: 'Data',
+        typedHint: 'Placeholder hint',
+        value: 'Value',
+        variant: 'Variant',
+        optional: 'Optional',
+        alignment: 'Alignment',
+        initials: 'Initials',
+        altText: 'Alt text',
+        imageSource: 'Image source',
       },
       demos: {
         accordion: {
@@ -1157,6 +1182,12 @@ export const en: WebMessages = {
           leftTooltip: 'Left tooltip',
           rightLabel: 'Right',
           rightTooltip: 'Right tooltip',
+          templateTip: 'Template tooltip',
+          name: 'Name',
+          role: 'Role',
+          company: 'Company',
+          location: 'Location',
+          status: 'Status',
         },
         transferList: {
           sourceLabel: 'Available',
@@ -1170,7 +1201,7 @@ export const en: WebMessages = {
         },
         virtualList: {
           row: 'Row',
-          detail: n => `Generated record #${n}`,
+          detail: 'Generated record #{n}',
           scrollPosition: (first, total) =>
             `Showing row ${first.toLocaleString('en-US')} of ${total.toLocaleString('en-US')}`,
         },
@@ -1344,9 +1375,35 @@ export const en: WebMessages = {
         twoWayBadge: 'two-way',
         rangeHint: { between: 'to', min: 'Min', max: 'Max' },
         knobLabels: {
-          dialog: { openWith: 'Open with' },
+          'avatar-group': {
+            ariaLabel: 'Accessible name',
+            size: 'Size',
+            shape: 'Shape',
+            max: 'Maximum',
+          },
+          'virtual-list': {
+            rowCount: 'Number of rows',
+            rowTitle: 'Row title',
+            rowDetail: 'Row detail',
+          },
+          drawer: {
+            headerText: 'Header',
+            bodyText: 'Body',
+            cancelText: 'Cancel button text',
+            saveText: 'Save button text',
+          },
+          dialog: {
+            openWith: 'Open with',
+            headerText: 'Header',
+            bodyText: 'Body',
+            cancelText: 'Cancel button text',
+            confirmText: 'Confirm button text',
+          },
           menu: { opensOn: 'Opens on' },
-          popover: { opensOn: 'Opens on' },
+          popover: {
+            opensOn: 'Opens on',
+            contentText: 'Content',
+          },
           accordion: { highlightExpanded: 'Highlight open items' },
           'bar-chart': {
             orientation: 'Orientation',
@@ -1408,6 +1465,9 @@ export const en: WebMessages = {
             maxBubbleRadius: 'Largest bubble radius',
             showGrid: 'Show grid',
             showLegend: 'Show legend',
+            xTitle: 'X-axis title',
+            yTitle: 'Y-axis title',
+            sizeTitle: 'Size title',
           },
           'line-chart': {
             curve: 'Curve',
@@ -1519,6 +1579,8 @@ export const en: WebMessages = {
             hint: 'Hint',
             required: 'Required',
             optional: 'Optional',
+            inputType: 'Input type',
+            inputPlaceholder: 'Input placeholder',
           },
           alert: {
             variant: 'Variant',
@@ -1526,6 +1588,7 @@ export const en: WebMessages = {
             size: 'Size',
             icon: 'Icon (override)',
             live: 'Announcement',
+            text: 'Content',
           },
           toast: {
             icon: 'Icon (override)',
@@ -1745,6 +1808,10 @@ export const en: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Both open the same dialog.' },
           'transfer-list': { headingLevel: '(semantic-only)' },
+          'virtual-list': {
+            rowTitle: '{n} is the row number',
+            rowDetail: '{n} is the row number',
+          },
         },
 
         descriptions: {
@@ -2513,7 +2580,7 @@ export const en: WebMessages = {
           },
           spinner: {
             label:
-              "Accessible label announced to assistive technology, falling back to the active locale's translation when unset.",
+              "Accessible label announced to assistive technology, falling back to the active locale's translation when unset. An empty string shows the circle alone.",
             size: 'Visual size of the spinner.',
           },
           switch: {
@@ -2638,6 +2705,13 @@ export const en: WebMessages = {
               'Sets the zoom level, clamped to the configured minZoom and maxZoom range.',
             updateImageDarkness:
               'Samples the visible crop region to determine whether the image is darker than mid-grey.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
+            max: 'Most avatars shown, at least 1, before the rest collapse into a "+N" avatar; unset shows them all.',
+            shape: 'Outline applied to every avatar in the group.',
+            size: 'Diameter preset applied to every avatar in the group.',
           },
           'context-menu-trigger': {
             target:
@@ -3318,6 +3392,9 @@ export const en: WebMessages = {
             placeholder: 'Start typing…',
             firstGroupLabel: 'Recently used',
             secondGroupLabel: 'Everything else',
+          },
+          'avatar-group': {
+            ariaLabel: 'Team members',
           },
           avatar: {
             alt: 'User avatar',

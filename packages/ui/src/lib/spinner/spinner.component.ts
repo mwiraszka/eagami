@@ -16,7 +16,8 @@ export type SpinnerSize = EaSize;
 /**
  * SVG loading indicator with an accessible `role="status"`. The `label` input
  * overrides the accessible name announced to assistive technology; when unset
- * it falls back to the active locale's translation.
+ * it falls back to the active locale's translation. Its colour follows
+ * `--ea-spinner-color`, the brand colour by default.
  */
 @Component({
   selector: 'ea-spinner',
@@ -29,6 +30,7 @@ export class SpinnerComponent {
   private readonly i18n = inject(EagamiI18nService);
 
   readonly size = input<SpinnerSize>('md');
+  /** Text shown and announced beside the circle; an empty string shows the circle alone, for a control that announces its own busy state. */
   readonly label = input<string | undefined>(undefined);
 
   /** Accessible label, falling back to the active locale's translation. */

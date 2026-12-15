@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'Η εικόνα ίσως φαίνεται κοκκώδης σε αυτό το μέγεθος. Χρησιμοποιήστε μεγαλύτερη εικόνα ή κάντε σμίκρυνση.',
   },
+  avatarGroup: {
+    more: count => `${count} ακόμη`,
+  },
   breadcrumbs: {
     label: 'Διαδρομή πλοήγησης',
     showHidden: 'Εμφάνιση κρυφών επιπέδων',

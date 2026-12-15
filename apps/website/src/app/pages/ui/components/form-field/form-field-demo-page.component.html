@@ -6,7 +6,7 @@
     [slug]="slug"
     [knobs]="knobs"
     [state]="state()"
-    [childMarkup]="childMarkup"
+    [childMarkup]="childMarkup()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-form-field
@@ -18,9 +18,9 @@
       [required]="state().required"
       [optional]="state().optional">
       <input
-        type="email"
+        [type]="state().inputType"
         [formControl]="control"
-        [placeholder]="messages().ui.component.demos.formField.emailPlaceholder" />
+        [placeholder]="state().inputPlaceholder" />
     </ea-form-field>
   </web-component-playground>
 </web-ui-component-demo-layout>

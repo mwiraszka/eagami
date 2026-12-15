@@ -7,6 +7,7 @@
     [knobs]="knobs"
     [state]="state()"
     [extraAttributes]="extraAttributes"
+    [extraSnippet]="itemsSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-breadcrumbs
@@ -18,5 +19,11 @@
       [overflow]="state().overflow"
       [aria-label]="state().ariaLabel || undefined"
       (clicked)="onBreadcrumbClick($event)" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="rows"
+      [fields]="fields()"
+      [minRows]="1" />
   </web-component-playground>
 </web-ui-component-demo-layout>

@@ -1,4 +1,4 @@
-import { SegmentedComponent, type SegmentedSize, type SelectOption } from '@eagami/ui';
+import { SegmentedComponent, type SegmentedSize } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
 import {
@@ -6,19 +6,18 @@ import {
   Component,
   computed,
   effect,
-  inject,
   signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
-import { WebI18nService } from '@app/i18n/web-i18n.service';
 
 import { UiComponentDemoLayoutComponent } from '../_layout/ui-component-demo-layout.component';
 import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import {
   type KnobValue,
@@ -26,6 +25,8 @@ import {
   initialKnobState,
   injectKnobDefaults,
 } from '../_playground/knob';
+import { optionsAttribute } from '../_playground/option-groups';
+import { injectOptionRows } from '../_playground/option-rows';
 
 interface SegmentedKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -53,11 +54,10 @@ const SLUG = 'segmented';
     SegmentedComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class SegmentedDemoPageComponent {
-  private readonly messages = inject(WebI18nService).messages;
-
   protected readonly slug = SLUG;
   private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
@@ -72,16 +72,11 @@ export class SegmentedDemoPageComponent {
     ) as SegmentedKnobState,
   );
 
-  protected readonly options = computed<SelectOption[]>(() =>
-    this.messages().ui.component.sharedOptions.viewOptions.map(o => ({ ...o })),
-  );
+  protected readonly optionRows = injectOptionRows(shared => shared.viewOptions);
 
-  protected readonly extraAttributes = computed(() => {
-    const literal = this.options()
-      .map(option => `{ value: '${option.value}', label: '${option.label}' }`)
-      .join(', ');
-    return [`[options]="[${literal}]"`];
-  });
+  protected readonly extraAttributes = computed(() => [
+    optionsAttribute(this.optionRows.options()),
+  ]);
 
   protected readonly control = new FormControl(null, {
     validators: () => (this.state().triggerError ? { required: true } : null),
@@ -113,6 +108,7 @@ export class SegmentedDemoPageComponent {
   }
 
   protected reset(): void {
+    this.optionRows.rows.reset();
     this.state.set(
       initialKnobState(
         this.knobs,

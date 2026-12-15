@@ -30,6 +30,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoGrid, cellNumber } from '../_playground/demo-grid';
+import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface LineChartKnobState {
@@ -52,13 +54,6 @@ interface LineChartKnobState {
 
 const SLUG = 'line-chart';
 
-interface DemoPoint {
-  id: number;
-  x: number;
-  value: number;
-  title: string;
-}
-
 interface DemoTick {
   id: number;
   value: number;
@@ -74,7 +69,7 @@ interface DemoReferenceLine {
 // Daily visitors on irregular days, placed by day of the year against a tick at the
 // start of each month
 const YEAR = 2025;
-const SEED_POINTS: Omit<DemoPoint, 'id' | 'title'>[] = [
+const SEED_POINTS = [
   { x: 5, value: 540 },
   { x: 28, value: 685 },
   { x: 50, value: 610 },
@@ -104,6 +99,7 @@ function dateOfDay(day: number): Date {
     TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoGridEditorComponent,
   ],
 })
 export class LineChartDemoPageComponent {
@@ -124,33 +120,62 @@ export class LineChartDemoPageComponent {
   ];
 
   private nextId = 1;
-  protected readonly points = signal<DemoPoint[]>(this.seedPoints());
+  // The first column places each point along the x-axis, and every other one is a series
+  protected readonly grid = new DemoGrid({
+    seed: () => {
+      const m = this.messages().ui.component.demos.lineChart;
+      return {
+        columns: [{ label: m.xPosition }, { label: m.visitors }],
+        rows: SEED_POINTS.map(({ x, value }) => ({
+          label: this.dayTitle(x),
+          cells: [String(x), String(value)],
+        })),
+      };
+    },
+    newColumn: position => ({
+      label: `${this.messages().ui.component.common.series} ${position - 1}`,
+    }),
+    newRow: (rows, columnCount) => {
+      const x = Math.max(0, ...rows.map(row => cellNumber(row.cells[0]) ?? 0));
+      const last = rows.at(-1)?.cells.slice(1) ?? Array(columnCount - 1).fill('300');
+      const next = x + DAYS_BETWEEN_POINTS;
+      return { label: this.dayTitle(next), cells: [String(next), ...last] };
+    },
+    newCell: row => row.cells.at(-1) ?? '300',
+  });
   protected readonly ticks = signal<DemoTick[]>(this.seedTicks());
   protected readonly referenceRows = signal<DemoReferenceLine[]>(
     this.seedReferenceLines(),
   );
 
-  // Points are plotted in order of their x position, whatever order they were entered in
-  private readonly sortedPoints = computed(() =>
-    [...this.points()].sort((a, b) => a.x - b.x),
+  // Plotted in order of their x position, whatever order they were entered in
+  private readonly points = computed(() =>
+    this.grid
+      .rows()
+      .flatMap(({ label, cells }) => {
+        const x = cellNumber(cells[0]);
+        return x === null ? [] : [{ x, label, values: cells.slice(1).map(cellNumber) }];
+      })
+      .sort((a, b) => a.x - b.x),
   );
 
-  protected readonly labels = computed(() =>
-    this.sortedPoints().map(point => point.title),
-  );
+  protected readonly labels = computed(() => this.points().map(point => point.label));
 
-  protected readonly series = computed<ChartSeries[]>(() => [
-    {
-      name: this.messages().ui.component.demos.lineChart.visitors,
-      data: this.sortedPoints().map(point => point.value),
-    },
-  ]);
+  protected readonly series = computed<ChartSeries[]>(() =>
+    this.grid
+      .columns()
+      .slice(1)
+      .map(({ label }, s) => ({
+        name: label,
+        data: this.points().map(point => point.values[s]),
+      })),
+  );
 
   protected readonly referenceLines = computed<ChartReferenceLine[]>(() =>
     this.referenceRows().map(({ label, value }) => ({ label, value })),
   );
 
-  protected readonly xValues = computed(() => this.sortedPoints().map(point => point.x));
+  protected readonly xValues = computed(() => this.points().map(point => point.x));
   protected readonly xTicks = computed(() =>
     this.ticks().map(({ value, label }) => ({ value, label })),
   );
@@ -164,7 +189,7 @@ export class LineChartDemoPageComponent {
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['line-chart']) as LineChartKnobState,
     );
     this.nextId = 1;
-    this.points.set(this.seedPoints());
+    this.grid.reset();
     this.ticks.set(this.seedTicks());
     this.referenceRows.set(this.seedReferenceLines());
   }
@@ -173,25 +198,6 @@ export class LineChartDemoPageComponent {
   protected toNumber(text: string, fallback: number): number {
     const value = Number(text);
     return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected updatePoint(id: number, patch: Partial<DemoPoint>): void {
-    this.points.update(points =>
-      points.map(point => (point.id === id ? { ...point, ...patch } : point)),
-    );
-  }
-
-  protected addPoint(): void {
-    const last = this.sortedPoints().at(-1);
-    const x = (last?.x ?? 0) + DAYS_BETWEEN_POINTS;
-    this.points.update(points => [
-      ...points,
-      { id: this.nextId++, x, value: last?.value ?? 300, title: this.dayTitle(x) },
-    ]);
-  }
-
-  protected removePoint(id: number): void {
-    this.points.update(points => points.filter(point => point.id !== id));
   }
 
   protected updateTick(id: number, patch: Partial<DemoTick>): void {
@@ -229,14 +235,6 @@ export class LineChartDemoPageComponent {
 
   protected removeReferenceLine(id: number): void {
     this.referenceRows.update(lines => lines.filter(line => line.id !== id));
-  }
-
-  private seedPoints(): DemoPoint[] {
-    return SEED_POINTS.map(point => ({
-      ...point,
-      id: this.nextId++,
-      title: this.dayTitle(point.x),
-    }));
   }
 
   private seedTicks(): DemoTick[] {

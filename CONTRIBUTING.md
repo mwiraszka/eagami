@@ -108,6 +108,7 @@ Use this checklist when creating a brand-new component. Skip nothing; partial co
 - [ ] Add an entry to `apps/website/src/app/data/ui-components.ts` (alphabetical by slug), and the component's display name under `ui.component.names` in every locale file
 - [ ] Add the route in `apps/website/src/app/app.routes.ts` under `ui/components/<slug>` with `loadComponent` pointing at the per-component page
 - [ ] Create `apps/website/src/app/pages/ui/components/<slug>/<slug>-demo-page.component.{ts,html,scss}` (selector `web-<slug>-demo-page`) demonstrating every variant
+- [ ] Follow [Demo pages](#demo-pages): everything the demo shows is visible and editable in its controls
 - [ ] All demo strings go through i18n in every locale file under `apps/website/src/app/i18n/messages/` (the set grows over time; mirror whatever `*.ts` files exist)
 - [ ] Run `pnpm regen-docs` and commit the regenerated `apps/website/src/app/data/*.generated.ts` files; the pre-push hook blocks the push without them
 - [ ] Run `pnpm site` (or `pnpm dev` for the site plus Storybook) and visit `http://localhost:4444/ui/components/<slug>` to verify the demo renders in light and dark mode
@@ -124,11 +125,23 @@ Three surfaces stay in sync:
 
 1. The component at `packages/ui/src/lib/<name>/`
 2. Stories at `<name>.component.stories.ts` (cover new variants and inputs)
-3. The website's per-component demo at `apps/website/src/app/pages/ui/components/<slug>/<slug>-demo-page.component.html` (add a demo per variant, with i18n strings in every locale file)
+3. The website's per-component demo at `apps/website/src/app/pages/ui/components/<slug>/<slug>-demo-page.component.html` (add a demo per variant, with i18n strings in every locale file, and keep to [Demo pages](#demo-pages))
 
 Tests live alongside as `<name>.component.spec.ts` and `<name>.component.a11y.spec.ts`. For accessibility, ARIA, and form-field plumbing patterns, follow [InputComponent](packages/ui/src/lib/input/input.component.ts) and [DropdownComponent](packages/ui/src/lib/dropdown/dropdown.component.ts).
 
 Accessibility is release-blocking: changes must keep the component conformant with WCAG 2.2 AA and its WAI-ARIA APG pattern, and the axe suites must stay green. Anything that alters roles, names, keyboard behavior, or announcements needs a matching update to the README's Accessibility section and the website's accessibility page if it affects the claims made there.
+
+## Demo pages
+
+Component demos are for people to play with, so nothing a demo shows is hard-coded. Sample content only seeds the controls: every item, option, label, piece of text and data value in the preview has a visible, editable control, and every list can gain and lose rows.
+
+- **Lists** (avatars, options, tabs, menu items, breadcrumbs): keep the items in `DemoRows` and project a `web-demo-rows-editor`, with one field per input an item takes
+- **Tables of values** (heatmap, data table, chart series): keep them in `DemoGrid` and project a `web-demo-grid-editor`, with one input per cell. A large number of values is a reason to lay the inputs out well, not to leave them out
+- **Text in a slot** (a dialog's header, an alert's message): add a `demoTextKnob` or `textKnob`
+- The generated code and the reset button follow the edited content, not the samples
+- Bounds keep to values that make sense, in the component as well as the control: an avatar group always shows at least one avatar, and the last tab cannot be removed
+
+The only exceptions are the trigger that opens an overlay, and data too long to edit row by row, such as the virtual list's, which gets controls for its length and its text instead.
 
 ## Code conventions
 

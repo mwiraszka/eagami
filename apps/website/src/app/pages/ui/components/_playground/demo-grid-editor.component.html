@@ -1,0 +1,147 @@
+@if (heading()) {
+  <h3 class="demo-items-editor__heading">{{ heading() }}</h3>
+}
+<div class="demo-grid">
+  <table
+    class="demo-grid__table"
+    [class.demo-grid__table--compact]="compact()">
+    <thead>
+      <tr>
+        @if (rowLabel()) {
+          <td></td>
+        }
+        @for (column of grid().columns(); track column.id; let c = $index) {
+          <th
+            class="demo-grid__cell"
+            scope="col">
+            @if (c < fixedColumns()) {
+              <span class="demo-grid__fixed">{{ column.label }}</span>
+            } @else {
+              <div class="demo-grid__column">
+                <ea-input
+                  autocomplete="off"
+                  size="sm"
+                  [aria-label]="
+                    messages().ui.component.common.columnLabel + ' ' + (c + 1)
+                  "
+                  [placeholder]="messages().ui.component.common.columnLabel"
+                  [value]="column.label"
+                  (valueChange)="setLabel(column.id, $event)" />
+                @for (field of columnFields(); track field.key) {
+                  @switch (field.control) {
+                    @case ('checkbox') {
+                      <ea-checkbox
+                        size="sm"
+                        [label]="field.label"
+                        [checked]="checked(column, field)"
+                        (changed)="setField(column.id, field, $event)" />
+                    }
+                    @case ('select') {
+                      <ea-dropdown
+                        size="sm"
+                        [aria-label]="field.label + ' ' + (c + 1)"
+                        [options]="field.options ?? []"
+                        [value]="text(column, field)"
+                        (changed)="setField(column.id, field, $event)" />
+                    }
+                    @default {
+                      <ea-input
+                        autocomplete="off"
+                        size="sm"
+                        [aria-label]="field.label + ' ' + (c + 1)"
+                        [placeholder]="field.label"
+                        [value]="text(column, field)"
+                        (valueChange)="setField(column.id, field, $event)" />
+                    }
+                  }
+                }
+              </div>
+            }
+          </th>
+        }
+        <td class="demo-grid__action">
+          <ea-button
+            variant="secondary"
+            size="sm"
+            [eaTooltip]="messages().ui.component.common.addColumn"
+            [aria-label]="messages().ui.component.common.addColumn"
+            (clicked)="grid().addColumn()">
+            <ea-icon-plus />
+          </ea-button>
+        </td>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of grid().rows(); track row.id; let r = $index) {
+        <tr>
+          @if (rowLabel()) {
+            <th
+              class="demo-grid__row-label"
+              scope="row">
+              <ea-input
+                autocomplete="off"
+                size="sm"
+                [aria-label]="rowLabel() + ' ' + (r + 1)"
+                [placeholder]="rowLabel()"
+                [value]="row.label"
+                (valueChange)="grid().renameRow(row.id, $event)" />
+            </th>
+          }
+          @for (column of grid().columns(); track column.id; let c = $index) {
+            <td class="demo-grid__cell">
+              <ea-input
+                autocomplete="off"
+                size="sm"
+                [aria-label]="cellLabel(row, r, column)"
+                [value]="row.cells[c]"
+                (valueChange)="grid().updateCell(row.id, c, $event)" />
+            </td>
+          }
+          <td class="demo-grid__action">
+            <ea-button
+              variant="ghost"
+              size="sm"
+              [disabled]="grid().rows().length <= 1"
+              [eaTooltip]="messages().ui.component.common.deleteRow"
+              [aria-label]="messages().ui.component.common.deleteRow"
+              (clicked)="grid().removeRow(row.id)">
+              <ea-icon-trash class="demo-item-row__delete-icon" />
+            </ea-button>
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        @if (rowLabel()) {
+          <td></td>
+        }
+        @for (column of grid().columns(); track column.id; let c = $index) {
+          <td class="demo-grid__action">
+            @if (c >= fixedColumns()) {
+              <ea-button
+                variant="ghost"
+                size="sm"
+                [disabled]="grid().columns().length <= fixedColumns() + 1"
+                [eaTooltip]="messages().ui.component.common.deleteColumn"
+                [aria-label]="messages().ui.component.common.deleteColumn"
+                (clicked)="grid().removeColumn(c)">
+                <ea-icon-trash class="demo-item-row__delete-icon" />
+              </ea-button>
+            }
+          </td>
+        }
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<ea-button
+  class="demo-items-editor__add"
+  variant="secondary"
+  size="sm"
+  [eaTooltip]="messages().ui.component.common.addRow"
+  [aria-label]="messages().ui.component.common.addRow"
+  (clicked)="grid().addRow()">
+  <ea-icon-plus />
+</ea-button>

@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'Cette image risque d’être pixélisée à cette taille. Utilisez une image plus grande ou dézoomez.',
   },
+  avatarGroup: {
+    more: count => `${count} de plus`,
+  },
   breadcrumbs: {
     label: "Fil d'Ariane",
     showHidden: 'Afficher les niveaux masqués',

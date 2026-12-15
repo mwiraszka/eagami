@@ -1,0 +1,12 @@
+<div
+  class="ea-avatar-group"
+  role="group"
+  [attr.aria-label]="ariaLabelledby() ? null : (ariaLabel() ?? null)"
+  [attr.aria-labelledby]="ariaLabelledby() || null">
+  <ng-content />
+  @if (hiddenCount() > 0) {
+    <ea-avatar
+      [initials]="moreText()"
+      [alt]="moreLabel()" />
+  }
+</div>

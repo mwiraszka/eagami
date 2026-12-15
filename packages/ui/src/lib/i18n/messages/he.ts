@@ -26,6 +26,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'התמונה עלולה להיראות מפוקסלת בגודל הזה. השתמש בתמונה גדולה יותר או הקטן את התצוגה.',
   },
+  avatarGroup: {
+    more: count => `${count} נוספים`,
+  },
   breadcrumbs: {
     label: 'נתיב ניווט',
     showHidden: 'הצגת הרמות המוסתרות',

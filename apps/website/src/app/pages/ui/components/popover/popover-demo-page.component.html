@@ -7,7 +7,7 @@
     [knobs]="knobs"
     [state]="state()"
     [extraAttributes]="extraAttributes()"
-    [childMarkup]="childMarkup"
+    [childMarkup]="childMarkup()"
     [extraSnippet]="extraSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
@@ -46,7 +46,7 @@
       (openRequested)="openAt($event)"
       (closeRequested)="close()">
       <div class="demo-popover-content">
-        {{ messages().ui.component.demos.popover.basicContent }}
+        {{ state().contentText }}
       </div>
     </ea-popover>
   </web-component-playground>

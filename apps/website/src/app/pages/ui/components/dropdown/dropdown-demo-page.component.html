@@ -22,5 +22,10 @@
       [optional]="state().optional"
       [clearable]="state().clearable"
       [searchable]="state().searchable" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="optionRows.rows"
+      [fields]="optionRows.fields()" />
   </web-component-playground>
 </web-ui-component-demo-layout>

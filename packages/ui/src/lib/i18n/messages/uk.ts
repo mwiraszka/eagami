@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'У цьому розмірі зображення може виглядати піксельованим. Використайте більше зображення або зменште масштаб.',
   },
+  avatarGroup: {
+    more: count => `ще ${count}`,
+  },
   breadcrumbs: {
     label: 'Навігаційний ланцюжок',
     showHidden: 'Показати приховані рівні',

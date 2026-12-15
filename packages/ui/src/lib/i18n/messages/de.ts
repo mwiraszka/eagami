@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'Dieses Bild kann in dieser Größe verpixelt wirken. Größeres Bild verwenden oder herauszoomen.',
   },
+  avatarGroup: {
+    more: count => `${count} weitere`,
+  },
   breadcrumbs: {
     label: 'Brotkrümelnavigation',
     showHidden: 'Ausgeblendete Ebenen anzeigen',

@@ -14,3 +14,12 @@ export function textKnob(text: string): PlaygroundKnob {
     default: text,
   };
 }
+
+/**
+ * Builds a docs-only knob for a piece of text the demo projects into one of the
+ * component's slots, such as a dialog's header. The demo writes it into the
+ * snippet's markup itself.
+ */
+export function demoTextKnob(name: string): PlaygroundKnob {
+  return { name, control: 'text', options: [], default: '', demoOnly: true };
+}

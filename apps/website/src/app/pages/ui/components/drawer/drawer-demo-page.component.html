@@ -7,7 +7,7 @@
     [knobs]="knobs"
     [state]="state()"
     [extraAttributes]="extraAttributes"
-    [childMarkup]="childMarkup"
+    [childMarkup]="childMarkup()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-button (clicked)="open.set(true)">
@@ -22,16 +22,16 @@
       [closeOnEscape]="state().closeOnEscape"
       [animation]="state().animation"
       [showClose]="state().showClose">
-      <span slot="header">{{ content().title }}</span>
-      <p>{{ content().body }}</p>
+      <span slot="header">{{ state().headerText }}</span>
+      <p>{{ state().bodyText }}</p>
       <span slot="footer">
         <ea-button
           variant="secondary"
           (clicked)="open.set(false)">
-          {{ messages().ui.component.common.cancel }}
+          {{ state().cancelText }}
         </ea-button>
         <ea-button (clicked)="open.set(false)">
-          {{ messages().ui.component.common.save }}
+          {{ state().saveText }}
         </ea-button>
       </span>
     </ea-drawer>

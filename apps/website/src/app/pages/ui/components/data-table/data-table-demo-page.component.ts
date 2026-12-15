@@ -27,7 +27,11 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoGrid, cellNumber } from '../_playground/demo-grid';
+import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
+import { type DemoRowField, valueOptions } from '../_playground/demo-rows';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { dataMember } from '../_playground/snippet';
 
 interface DataTableKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -51,12 +55,37 @@ interface DataTableKnobState {
 
 const SLUG = 'data-table';
 
-interface DemoRow {
-  id: number;
-  firstName: string;
-  lastName: string;
-  admin: string;
-  posts: number;
+type DemoRow = Record<string, string | number>;
+
+interface TableColumn {
+  label: string;
+  align: NonNullable<DataTableColumn['align']>;
+  sortable: boolean;
+}
+
+const ALIGNMENTS = valueOptions([
+  'left',
+  'center',
+  'right',
+] satisfies TableColumn['align'][]);
+
+const PEOPLE = [
+  ['1', 'Alice', 'Johnson', '', '847'],
+  ['2', 'René', 'Dupont', '✓', '12'],
+  ['3', 'Charlie', 'García', '', '503'],
+  ['4', 'Diana', 'Müller', '', '1291'],
+  ['5', 'Zoë', 'Davis', '', '68'],
+  ['6', 'Frank', 'Østergaard', '✓', '245'],
+  ['7', 'Chloé', 'Lefèvre', '', '1034'],
+  ['8', 'Søren', 'Berg', '', '4'],
+];
+
+/** `First Name` -> `firstName`; blank for a label without letters a key can take. */
+function camelCase(label: string): string {
+  const words = label.toLowerCase().match(/[a-z][a-z0-9]*/g) ?? [];
+  return words
+    .map((word, i) => (i === 0 ? word : word[0].toUpperCase() + word.slice(1)))
+    .join('');
 }
 
 @Component({
@@ -70,11 +99,13 @@ interface DemoRow {
     MenuItemComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoGridEditorComponent,
   ],
 })
 export class DataTableDemoPageComponent {
   private readonly toastService = inject(ToastService);
-  protected readonly messages = inject(WebI18nService).messages;
+  private readonly i18n = inject(WebI18nService);
+  protected readonly messages = this.i18n.messages;
 
   protected readonly slug = SLUG;
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['data-table'], UI_API[SLUG]);
@@ -89,42 +120,80 @@ export class DataTableDemoPageComponent {
     ...(this.state().selectable ? ['trackBy="id"', '[(selection)]="selection"'] : []),
   ]);
 
-  protected readonly trackBy: keyof DemoRow = 'id';
-  protected readonly selection = signal<readonly DemoRow[keyof DemoRow][]>([]);
+  protected readonly trackBy = 'id';
+  protected readonly selection = signal<readonly (string | number)[]>([]);
 
-  protected readonly tableColumns = computed<DataTableColumn<DemoRow>[]>(() => {
-    const cols = this.messages().ui.component.demos.dataTable;
+  protected readonly grid = new DemoGrid<TableColumn>({
+    seed: () => {
+      const m = this.messages().ui.component.demos.dataTable;
+      return {
+        columns: [
+          { label: m.tableColumnId, align: 'center', sortable: true },
+          { label: m.tableColumnFirstName, align: 'left', sortable: true },
+          { label: m.tableColumnLastName, align: 'left', sortable: true },
+          { label: m.tableColumnAdmin, align: 'center', sortable: true },
+          { label: m.tableColumnPosts, align: 'right', sortable: true },
+        ],
+        rows: PEOPLE.map(cells => ({ label: '', cells })),
+      };
+    },
+    newColumn: () => ({
+      label: this.messages().ui.component.common.newItem,
+      align: 'left',
+      sortable: true,
+    }),
+    newRow: (_, columnCount) => ({ label: '', cells: Array(columnCount).fill('') }),
+  });
+
+  protected readonly columnFields = computed<readonly DemoRowField<TableColumn>[]>(() => {
+    const common = this.messages().ui.component.common;
     return [
-      {
-        key: 'id',
-        label: cols.tableColumnId,
-        sortable: true,
-        width: '60px',
-        align: 'center',
-      },
-      { key: 'firstName', label: cols.tableColumnFirstName, sortable: true },
-      { key: 'lastName', label: cols.tableColumnLastName, sortable: true },
-      { key: 'admin', label: cols.tableColumnAdmin, sortable: true, align: 'center' },
-      {
-        key: 'posts',
-        label: cols.tableColumnPosts,
-        sortable: true,
-        align: 'right',
-        format: v => (v as number).toLocaleString('en-US'),
-      },
+      { key: 'align', label: common.alignment, control: 'select', options: ALIGNMENTS },
+      { key: 'sortable', label: common.sortable, control: 'checkbox' },
     ];
   });
 
-  protected readonly tableData: DemoRow[] = [
-    { id: 1, firstName: 'Alice', lastName: 'Johnson', admin: '', posts: 847 },
-    { id: 2, firstName: 'René', lastName: 'Dupont', admin: '✓', posts: 12 },
-    { id: 3, firstName: 'Charlie', lastName: 'García', admin: '', posts: 503 },
-    { id: 4, firstName: 'Diana', lastName: 'Müller', admin: '', posts: 1291 },
-    { id: 5, firstName: 'Zoë', lastName: 'Davis', admin: '', posts: 68 },
-    { id: 6, firstName: 'Frank', lastName: 'Østergaard', admin: '✓', posts: 245 },
-    { id: 7, firstName: 'Chloé', lastName: 'Lefèvre', admin: '', posts: 1034 },
-    { id: 8, firstName: 'Søren', lastName: 'Berg', admin: '', posts: 4 },
-  ];
+  // Named after the labels for the snippet's sake, unless that gives two columns one key
+  private readonly columnKeys = computed(() =>
+    this.grid.columns().reduce<string[]>((keys, { id, label }) => {
+      const key = camelCase(label);
+      return [...keys, key && !keys.includes(key) ? key : `column${id}`];
+    }, []),
+  );
+
+  private readonly plainColumns = computed<DataTableColumn<DemoRow>[]>(() =>
+    this.grid.columns().map(({ label, align, sortable }, c) => ({
+      key: this.columnKeys()[c],
+      label,
+      align,
+      sortable,
+    })),
+  );
+
+  protected readonly tableColumns = computed<DataTableColumn<DemoRow>[]>(() => {
+    const number = new Intl.NumberFormat(this.i18n.locale());
+    const format = (value: unknown) =>
+      typeof value === 'number' ? number.format(value) : String(value);
+    return this.plainColumns().map(column => ({ ...column, format }));
+  });
+
+  // Numbers stay numbers, so a column of them sorts by size rather than as text
+  protected readonly tableData = computed<DemoRow[]>(() =>
+    this.grid.rows().map(({ id, cells }) => {
+      const row: DemoRow = Object.fromEntries(
+        cells.map((cell, c) => [this.columnKeys()[c], cellNumber(cell) ?? cell]),
+      );
+      // The table tracks its rows by id, so one without an id of its own takes its number
+      return { ...row, id: row['id'] || id };
+    }),
+  );
+
+  protected readonly dataSnippet = computed(() =>
+    [
+      dataMember('columns', this.plainColumns()),
+      dataMember('data', this.tableData()),
+    ].join('\n'),
+  );
 
   // The row whose actions the menu is showing
   private readonly menuRow = signal<DemoRow | null>(null);
@@ -141,11 +210,13 @@ export class DataTableDemoPageComponent {
   protected chooseRowAction(action: string): void {
     const row = this.menuRow();
     if (row) {
+      const name = this.columnKeys()
+        .map(key => row[key])
+        .filter(value => typeof value === 'string' && value.length > 1)
+        .slice(0, 2)
+        .join(' ');
       this.toastService.info(
-        this.messages().ui.component.demos.dataTable.rowMenuToast(
-          action,
-          `${row.firstName} ${row.lastName}`,
-        ),
+        this.messages().ui.component.demos.dataTable.rowMenuToast(action, name),
       );
     }
   }
@@ -155,6 +226,7 @@ export class DataTableDemoPageComponent {
   }
 
   protected reset(): void {
+    this.grid.reset();
     this.selection.set([]);
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['data-table']) as DataTableKnobState,

@@ -1,9 +1,20 @@
-import { TreeComponent, type TreeNode, type TreeSize } from '@eagami/ui';
+import {
+  ButtonComponent,
+  CheckboxComponent,
+  InputComponent,
+  PlusIconComponent,
+  TooltipDirective,
+  TrashIconComponent,
+  TreeComponent,
+  type TreeNode,
+  type TreeSize,
+} from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   signal,
@@ -24,6 +35,7 @@ import {
   initialKnobState,
   injectKnobDefaults,
 } from '../_playground/knob';
+import { dataMember } from '../_playground/snippet';
 
 interface TreeKnobState {
   [key: string]: KnobValue;
@@ -37,13 +49,70 @@ interface TreeKnobState {
 
 const SLUG = 'tree';
 
+/** One node as a line of an outline, belonging to the nearest shallower line above it. */
+interface OutlineRow {
+  id: number;
+  depth: number;
+  label: string;
+  disabled: boolean;
+}
+
+const SEED_ROWS: readonly OutlineRow[] = [
+  { depth: 0, label: 'src' },
+  { depth: 1, label: 'app' },
+  { depth: 2, label: 'app.component.ts' },
+  { depth: 2, label: 'app.component.html' },
+  { depth: 2, label: 'app.routes.ts' },
+  { depth: 1, label: 'assets' },
+  { depth: 2, label: 'logo.svg' },
+  { depth: 2, label: 'favicon.ico' },
+  { depth: 1, label: 'main.ts' },
+  { depth: 1, label: 'index.html' },
+  { depth: 0, label: 'package.json' },
+  { depth: 0, label: 'tsconfig.json' },
+].map((row, index) => ({ ...row, id: index + 1, disabled: false }));
+const SEED_EXPANDED = [nodeId(1)];
+
+function nodeId(id: number): string {
+  return `node-${id}`;
+}
+
+/** How many lines from `start` on sit inside that line, counting itself. */
+function branchLength(rows: readonly OutlineRow[], start: number): number {
+  const next = rows.findIndex((row, i) => i > start && row.depth <= rows[start].depth);
+  return (next === -1 ? rows.length : next) - start;
+}
+
+function nest(rows: readonly OutlineRow[]): TreeNode[] {
+  const nodes: TreeNode[] = [];
+  for (let i = 0; i < rows.length;) {
+    const length = branchLength(rows, i);
+    const { id, label, disabled } = rows[i];
+    const children = nest(rows.slice(i + 1, i + length));
+    nodes.push({
+      id: nodeId(id),
+      label,
+      ...(disabled && { disabled }),
+      ...(children.length > 0 && { children }),
+    });
+    i += length;
+  }
+  return nodes;
+}
+
 @Component({
   selector: 'web-tree-demo-page',
   templateUrl: './tree-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    TreeComponent,
+    ButtonComponent,
+    CheckboxComponent,
+    InputComponent,
+    PlusIconComponent,
     ReactiveFormsModule,
+    TooltipDirective,
+    TrashIconComponent,
+    TreeComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
   ],
@@ -64,41 +133,17 @@ export class TreeDemoPageComponent {
 
   protected readonly extraAttributes = ['[nodes]="nodes"'];
 
+  private nextId = SEED_ROWS.length + 1;
+  protected readonly rows = signal<readonly OutlineRow[]>(SEED_ROWS);
+  protected readonly expanded = signal<readonly string[]>(SEED_EXPANDED);
+  protected readonly nodes = computed(() => nest(this.rows()));
+  protected readonly nodesSnippet = computed(() => dataMember('nodes', this.nodes()));
+
   protected readonly control = new FormControl<string | null>(null, {
     validators: () => (this.state().triggerError ? { required: true } : null),
   });
 
   // File paths are universal proper nouns, so this stays untranslated
-  protected readonly nodes: TreeNode[] = [
-    {
-      id: 'src',
-      label: 'src',
-      children: [
-        {
-          id: 'app',
-          label: 'app',
-          children: [
-            { id: 'app.component.ts', label: 'app.component.ts' },
-            { id: 'app.component.html', label: 'app.component.html' },
-            { id: 'app.routes.ts', label: 'app.routes.ts' },
-          ],
-        },
-        {
-          id: 'assets',
-          label: 'assets',
-          children: [
-            { id: 'logo.svg', label: 'logo.svg' },
-            { id: 'favicon.ico', label: 'favicon.ico' },
-          ],
-        },
-        { id: 'main.ts', label: 'main.ts' },
-        { id: 'index.html', label: 'index.html' },
-      ],
-    },
-    { id: 'package.json', label: 'package.json' },
-    { id: 'tsconfig.json', label: 'tsconfig.json' },
-  ];
-
   constructor() {
     // The demo-only `triggerError` knob forces a validation error for as long
     // as it stays on, so the localized message persists whichever node is picked.
@@ -122,6 +167,9 @@ export class TreeDemoPageComponent {
   }
 
   protected reset(): void {
+    this.nextId = SEED_ROWS.length + 1;
+    this.rows.set(SEED_ROWS);
+    this.expanded.set(SEED_EXPANDED);
     this.control.reset();
     this.state.set(
       initialKnobState(
@@ -130,5 +178,38 @@ export class TreeDemoPageComponent {
         this.knobDefaults,
       ) as TreeKnobState,
     );
+  }
+
+  protected updateRow(id: number, patch: Partial<OutlineRow>): void {
+    this.rows.update(rows =>
+      rows.map(row => (row.id === id ? { ...row, ...patch } : row)),
+    );
+  }
+
+  protected addRow(): void {
+    this.rows.update(rows => [...rows, this.newRow(0)]);
+  }
+
+  // Goes last inside the node, which opens to show it
+  protected addInside(index: number): void {
+    const parent = this.rows()[index];
+    const end = index + branchLength(this.rows(), index);
+    this.rows.update(rows => [
+      ...rows.slice(0, end),
+      this.newRow(parent.depth + 1),
+      ...rows.slice(end),
+    ]);
+    this.expanded.update(ids => [...new Set([...ids, nodeId(parent.id)])]);
+  }
+
+  // Takes everything inside the node with it
+  protected removeRow(index: number): void {
+    const end = index + branchLength(this.rows(), index);
+    this.rows.update(rows => [...rows.slice(0, index), ...rows.slice(end)]);
+  }
+
+  private newRow(depth: number): OutlineRow {
+    const label = this.messages().ui.component.common.newItem;
+    return { id: this.nextId++, depth, label, disabled: false };
   }
 }

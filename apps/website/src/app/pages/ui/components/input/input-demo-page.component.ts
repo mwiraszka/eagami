@@ -19,6 +19,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import {
   iconComponentForSlug,
   iconKnob,
@@ -69,10 +71,11 @@ const NO_HINTS: readonly string[] = [];
     ReactiveFormsModule,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class InputDemoPageComponent {
-  private readonly messages = inject(WebI18nService).messages;
+  protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
   private readonly knobDefaults = injectKnobDefaults(SLUG);
@@ -92,10 +95,22 @@ export class InputDemoPageComponent {
     iconComponentForSlug(this.state().icon),
   );
 
+  protected readonly hints = new DemoRows<{ hint: string }>(
+    () =>
+      this.messages().ui.component.sharedOptions.typedPlaceholderHints.map(hint => ({
+        hint,
+      })),
+    () => ({ hint: this.messages().ui.component.common.newItem }),
+  );
+
+  protected readonly hintFields = computed<readonly DemoRowField<{ hint: string }>[]>(
+    () => [
+      { key: 'hint', label: this.messages().ui.component.common.typedHint, wide: true },
+    ],
+  );
+
   protected readonly typedPlaceholder = computed(() =>
-    this.state().typedHints
-      ? this.messages().ui.component.sharedOptions.typedPlaceholderHints
-      : NO_HINTS,
+    this.state().typedHints ? this.hints.items().map(({ hint }) => hint) : NO_HINTS,
   );
 
   protected readonly extraAttributes = computed(() =>
@@ -134,6 +149,7 @@ export class InputDemoPageComponent {
   }
 
   protected reset(): void {
+    this.hints.reset();
     this.state.set(
       initialKnobState(
         this.knobs,

@@ -631,6 +631,7 @@ export const uk: WebMessages = {
         autocomplete: 'Автодоповнення',
         avatar: 'Аватар',
         'avatar-editor': 'Редактор аватара',
+        'avatar-group': 'Група аватарів',
         badge: 'Значок',
         'bar-chart': 'Стовпчикова діаграма',
         breadcrumbs: 'Хлібні крихти',
@@ -826,6 +827,30 @@ export const uk: WebMessages = {
         deleteSegment: 'Видалити сегмент',
         description: 'Опис',
         label: 'Мітка',
+        addRow: 'Додати рядок',
+        deleteRow: 'Видалити рядок',
+        addColumn: 'Додати стовпець',
+        deleteColumn: 'Видалити стовпець',
+        addSeries: 'Додати серію',
+        deleteSeries: 'Видалити серію',
+        columnLabel: 'Підпис стовпця',
+        rowLabel: 'Підпис рядка',
+        link: 'Посилання',
+        completed: 'Завершено',
+        sortable: 'Сортований',
+        newItem: 'Новий елемент',
+        addInside: 'Додати елемент усередину',
+        series: 'Серії',
+        seriesName: 'Назва серії',
+        data: 'Дані',
+        typedHint: 'Підказка в полі',
+        value: 'Значення',
+        variant: 'Варіант',
+        optional: 'Необов’язковий',
+        alignment: 'Вирівнювання',
+        initials: 'Ініціали',
+        altText: 'Альтернативний текст',
+        imageSource: 'Джерело зображення',
       },
       demos: {
         accordion: {
@@ -1181,6 +1206,12 @@ export const uk: WebMessages = {
           leftTooltip: 'Підказка ліворуч',
           rightLabel: 'Праворуч',
           rightTooltip: 'Підказка праворуч',
+          templateTip: 'Підказка із шаблоном',
+          name: 'Ім’я',
+          role: 'Роль',
+          company: 'Компанія',
+          location: 'Розташування',
+          status: 'Статус',
         },
         transferList: {
           sourceLabel: 'Доступні',
@@ -1194,7 +1225,7 @@ export const uk: WebMessages = {
         },
         virtualList: {
           row: 'Рядок',
-          detail: n => `Згенерований запис #${n}`,
+          detail: 'Згенерований запис #{n}',
           scrollPosition: (first, total) =>
             `Показано рядок ${first.toLocaleString('uk-UA')} з ${total.toLocaleString('uk-UA')}`,
         },
@@ -1368,9 +1399,35 @@ export const uk: WebMessages = {
         twoWayBadge: 'двостороннє',
         rangeHint: { between: 'до', min: 'Мін', max: 'Макс' },
         knobLabels: {
-          dialog: { openWith: 'Відкрити через' },
+          'avatar-group': {
+            ariaLabel: 'Доступне ім’я',
+            size: 'Розмір',
+            shape: 'Форма',
+            max: 'Максимум',
+          },
+          'virtual-list': {
+            rowCount: 'Кількість рядків',
+            rowTitle: 'Заголовок рядка',
+            rowDetail: 'Опис рядка',
+          },
+          drawer: {
+            headerText: 'Заголовок',
+            bodyText: 'Вміст',
+            cancelText: 'Текст кнопки скасування',
+            saveText: 'Текст кнопки збереження',
+          },
+          dialog: {
+            openWith: 'Відкрити через',
+            headerText: 'Заголовок',
+            bodyText: 'Вміст',
+            cancelText: 'Текст кнопки скасування',
+            confirmText: 'Текст кнопки підтвердження',
+          },
           menu: { opensOn: 'Відкривається за' },
-          popover: { opensOn: 'Відкривається за' },
+          popover: {
+            opensOn: 'Відкривається за',
+            contentText: 'Вміст',
+          },
           accordion: { highlightExpanded: 'Виділяти відкриті елементи' },
           'bar-chart': {
             orientation: 'Орієнтація',
@@ -1432,6 +1489,9 @@ export const uk: WebMessages = {
             maxBubbleRadius: 'Радіус найбільшої бульбашки',
             showGrid: 'Показати сітку',
             showLegend: 'Показати легенду',
+            xTitle: 'Заголовок осі X',
+            yTitle: 'Заголовок осі Y',
+            sizeTitle: 'Заголовок розміру',
           },
           'line-chart': {
             curve: 'Крива',
@@ -1543,6 +1603,8 @@ export const uk: WebMessages = {
             hint: 'Підказка',
             required: 'Обов’язковий',
             optional: 'Необов’язковий',
+            inputType: 'Тип поля',
+            inputPlaceholder: 'Заповнювач поля',
           },
           alert: {
             variant: 'Варіант',
@@ -1550,6 +1612,7 @@ export const uk: WebMessages = {
             size: 'Розмір',
             icon: 'Іконка (перевизначення)',
             live: 'Оголошення',
+            text: 'Вміст',
           },
           toast: {
             icon: 'Іконка (перевизначення)',
@@ -1769,6 +1832,10 @@ export const uk: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Обидва відкривають той самий діалог.' },
           'transfer-list': { headingLevel: '(лише семантично)' },
+          'virtual-list': {
+            rowTitle: '{n} — номер рядка',
+            rowDetail: '{n} — номер рядка',
+          },
         },
 
         descriptions: {
@@ -2570,7 +2637,7 @@ export const uk: WebMessages = {
           },
           spinner: {
             label:
-              'Доступна мітка, що оголошується допоміжним технологіям, повертається до перекладу активної мови, якщо не встановлено.',
+              'Доступна мітка, що оголошується допоміжним технологіям, повертається до перекладу активної мови, якщо не встановлено. Порожній рядок показує лише коло.',
             size: 'Візуальний розмір спінера.',
           },
           switch: {
@@ -2705,6 +2772,13 @@ export const uk: WebMessages = {
               'Встановлює рівень масштабу, обмежений налаштованим діапазоном minZoom і maxZoom.',
             updateImageDarkness:
               'Зчитує видиму область обрізки, щоб визначити, чи зображення темніше за середньо-сіре.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Ідентифікатори елементів, текст яких називає компонент, наприклад заголовка, використовуються замість ariaLabel.',
+            max: 'Найбільша кількість показаних аватарів, не менше 1, після якої решта згортаються в аватар «+N»; без значення показуються всі.',
+            shape: 'Форма кожного аватара в групі.',
+            size: 'Попередньо заданий діаметр кожного аватара в групі.',
           },
           'context-menu-trigger': {
             target:
@@ -3416,6 +3490,9 @@ export const uk: WebMessages = {
             placeholder: 'Почніть вводити…',
             firstGroupLabel: 'Нещодавно використані',
             secondGroupLabel: 'Усе інше',
+          },
+          'avatar-group': {
+            ariaLabel: 'Учасники команди',
           },
           avatar: {
             alt: 'Аватар користувача',

@@ -609,6 +609,7 @@ export const ar: WebMessages = {
         autocomplete: 'إكمال تلقائي',
         avatar: 'صورة رمزية',
         'avatar-editor': 'محرر الصورة الرمزية',
+        'avatar-group': 'مجموعة الصور الرمزية',
         badge: 'شارة',
         'bar-chart': 'مخطط أعمدة',
         breadcrumbs: 'مسار التنقل',
@@ -804,6 +805,30 @@ export const ar: WebMessages = {
         deleteSegment: 'حذف المقطع',
         description: 'الوصف',
         label: 'التسمية',
+        addRow: 'إضافة صف',
+        deleteRow: 'حذف الصف',
+        addColumn: 'إضافة عمود',
+        deleteColumn: 'حذف العمود',
+        addSeries: 'إضافة سلسلة',
+        deleteSeries: 'حذف السلسلة',
+        columnLabel: 'تسمية العمود',
+        rowLabel: 'تسمية الصف',
+        link: 'الرابط',
+        completed: 'مكتمل',
+        sortable: 'قابل للفرز',
+        newItem: 'عنصر جديد',
+        addInside: 'إضافة عنصر بالداخل',
+        series: 'السلاسل',
+        seriesName: 'اسم السلسلة',
+        data: 'البيانات',
+        typedHint: 'تلميح النص البديل',
+        value: 'القيمة',
+        variant: 'النمط',
+        optional: 'اختياري',
+        alignment: 'المحاذاة',
+        initials: 'الأحرف الأولى',
+        altText: 'النص البديل',
+        imageSource: 'مصدر الصورة',
       },
       demos: {
         accordion: {
@@ -1155,6 +1180,12 @@ export const ar: WebMessages = {
           leftTooltip: 'تلميح أيسر',
           rightLabel: 'يمين',
           rightTooltip: 'تلميح أيمن',
+          templateTip: 'تلميح بقالب',
+          name: 'الاسم',
+          role: 'الدور',
+          company: 'الشركة',
+          location: 'الموقع',
+          status: 'الحالة',
         },
         transferList: {
           sourceLabel: 'متاح',
@@ -1168,7 +1199,7 @@ export const ar: WebMessages = {
         },
         virtualList: {
           row: 'صف',
-          detail: n => `سجل مولّد رقم ${n}`,
+          detail: 'سجل مولّد رقم {n}',
           scrollPosition: (first, total) =>
             `عرض الصف ${first.toLocaleString('ar-EG')} من ${total.toLocaleString('ar-EG')}`,
         },
@@ -1342,9 +1373,35 @@ export const ar: WebMessages = {
         twoWayBadge: 'ثنائي الاتجاه',
         rangeHint: { between: 'إلى', min: 'الأدنى', max: 'الأقصى' },
         knobLabels: {
-          dialog: { openWith: 'الفتح عبر' },
+          'avatar-group': {
+            ariaLabel: 'الاسم الميسّر',
+            size: 'الحجم',
+            shape: 'الشكل',
+            max: 'الحد الأقصى',
+          },
+          'virtual-list': {
+            rowCount: 'عدد الصفوف',
+            rowTitle: 'عنوان الصف',
+            rowDetail: 'تفاصيل الصف',
+          },
+          drawer: {
+            headerText: 'الرأس',
+            bodyText: 'المتن',
+            cancelText: 'نص زر الإلغاء',
+            saveText: 'نص زر الحفظ',
+          },
+          dialog: {
+            openWith: 'الفتح عبر',
+            headerText: 'الرأس',
+            bodyText: 'المتن',
+            cancelText: 'نص زر الإلغاء',
+            confirmText: 'نص زر التأكيد',
+          },
           menu: { opensOn: 'يفتح عند' },
-          popover: { opensOn: 'يفتح عند' },
+          popover: {
+            opensOn: 'يفتح عند',
+            contentText: 'المحتوى',
+          },
           accordion: { highlightExpanded: 'تمييز العناصر المفتوحة' },
           'bar-chart': {
             orientation: 'الاتجاه',
@@ -1406,6 +1463,9 @@ export const ar: WebMessages = {
             maxBubbleRadius: 'نصف قطر أكبر فقاعة',
             showGrid: 'إظهار الشبكة',
             showLegend: 'إظهار وسيلة الإيضاح',
+            xTitle: 'عنوان المحور السيني',
+            yTitle: 'عنوان المحور الصادي',
+            sizeTitle: 'عنوان الحجم',
           },
           'line-chart': {
             curve: 'المنحنى',
@@ -1517,6 +1577,8 @@ export const ar: WebMessages = {
             hint: 'تلميح',
             required: 'مطلوب',
             optional: 'اختياري',
+            inputType: 'نوع الحقل',
+            inputPlaceholder: 'النص البديل للحقل',
           },
           alert: {
             variant: 'النمط',
@@ -1524,6 +1586,7 @@ export const ar: WebMessages = {
             size: 'الحجم',
             icon: 'الأيقونة (تجاوز)',
             live: 'الإعلان',
+            text: 'المحتوى',
           },
           toast: {
             icon: 'الأيقونة (تجاوز)',
@@ -1743,6 +1806,7 @@ export const ar: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'كلاهما يفتح مربّع الحوار نفسه.' },
           'transfer-list': { headingLevel: '(دلالي فقط)' },
+          'virtual-list': { rowTitle: '{n} هو رقم الصف', rowDetail: '{n} هو رقم الصف' },
         },
 
         descriptions: {
@@ -2459,7 +2523,7 @@ export const ar: WebMessages = {
           },
           spinner: {
             label:
-              'تسمية يسهل الوصول إليها تُعلَن للتقنيات المساعِدة، تعود إلى ترجمة اللغة النشطة عند عدم تعيينها.',
+              'تسمية يسهل الوصول إليها تُعلَن للتقنيات المساعِدة، تعود إلى ترجمة اللغة النشطة عند عدم تعيينها. تعرض السلسلة الفارغة الدائرة وحدها.',
             size: 'الحجم البصري للمؤشّر الدوّار.',
           },
           switch: {
@@ -2572,6 +2636,13 @@ export const ar: WebMessages = {
             setZoom: 'يضبط مستوى التكبير، مقيّدًا بنطاق minZoom وmaxZoom المُعدّ.',
             updateImageDarkness:
               'يأخذ عيّنات من منطقة القص المرئية لتحديد ما إذا كانت الصورة أدكن من الرمادي المتوسط.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
+            max: 'أقصى عدد من الصور الرمزية المعروضة، واحدة على الأقل، قبل جمع البقية في صورة رمزية "+N"؛ وبدون قيمة تُعرض جميعها.',
+            shape: 'الشكل المطبَّق على كل صورة رمزية في المجموعة.',
+            size: 'قطر محدد مسبقًا يُطبَّق على كل صورة رمزية في المجموعة.',
           },
           'context-menu-trigger': {
             target:
@@ -3204,6 +3275,9 @@ export const ar: WebMessages = {
             placeholder: 'ابدأ الكتابة…',
             firstGroupLabel: 'المستخدمة مؤخرًا',
             secondGroupLabel: 'كل ما عدا ذلك',
+          },
+          'avatar-group': {
+            ariaLabel: 'أعضاء الفريق',
           },
           avatar: {
             alt: 'صورة المستخدم',

@@ -4,9 +4,10 @@ import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
-  signal,
+  linkedSignal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -21,15 +22,20 @@ import {
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import {
   type KnobValue,
+  type PlaygroundKnob,
   buildKnobs,
   initialKnobState,
   injectKnobDefaults,
 } from '../_playground/knob';
+import { childElement } from '../_playground/snippet';
+import { demoTextKnob } from '../_playground/text-knob';
 
 interface FormFieldKnobState {
   // Index signature lets this typed state satisfy the playground's generic
   // KnobState input; the explicit fields below still drive checked bindings.
   [key: string]: KnobValue;
+  inputType: string;
+  inputPlaceholder: string;
   label: string;
   labelIcon: string;
   hint: string;
@@ -40,6 +46,15 @@ interface FormFieldKnobState {
 }
 
 const SLUG = 'form-field';
+
+// The projected control is the visitor's own element, so these sit outside the field's API
+const INPUT_TYPE_KNOB: PlaygroundKnob = {
+  name: 'inputType',
+  control: 'select',
+  options: ['text', 'email', 'password', 'search', 'tel', 'url'],
+  default: 'email',
+  demoOnly: true,
+};
 
 @Component({
   selector: 'web-form-field-demo-page',
@@ -60,15 +75,18 @@ export class FormFieldDemoPageComponent {
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
     labelIconKnob(),
+    INPUT_TYPE_KNOB,
+    demoTextKnob('inputPlaceholder'),
   ];
-  protected readonly state = signal<FormFieldKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS[SLUG],
-      this.knobDefaults,
-    ) as FormFieldKnobState,
-  );
-  protected readonly childMarkup = '<input type="email" />';
+  protected readonly state = linkedSignal(() => this.initialState());
+
+  protected readonly childMarkup = computed(() => {
+    const { inputType, inputPlaceholder } = this.state();
+    return childElement('input', [
+      `type="${inputType}"`,
+      inputPlaceholder && `placeholder="${inputPlaceholder}"`,
+    ]);
+  });
 
   protected readonly control = new FormControl('', {
     validators: () => (this.state().triggerError ? { required: true } : null),
@@ -97,12 +115,13 @@ export class FormFieldDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS[SLUG],
-        this.knobDefaults,
-      ) as FormFieldKnobState,
-    );
+    this.state.set(this.initialState());
+  }
+
+  private initialState(): FormFieldKnobState {
+    return initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG], {
+      ...this.knobDefaults,
+      inputPlaceholder: this.messages().ui.component.demos.formField.emailPlaceholder,
+    }) as FormFieldKnobState;
   }
 }

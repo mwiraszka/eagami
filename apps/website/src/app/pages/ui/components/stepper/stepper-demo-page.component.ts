@@ -22,7 +22,10 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { childElement } from '../_playground/snippet';
 
 interface StepperKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -35,10 +38,15 @@ interface StepperKnobState {
 
 const SLUG = 'stepper';
 
-interface StepItem {
+interface StepRow {
   label: string;
   content: string;
+  completed: boolean;
+  optional: boolean;
+  disabled: boolean;
 }
+
+const UNSET = { completed: false, optional: false, disabled: false };
 
 @Component({
   selector: 'web-stepper-demo-page',
@@ -49,6 +57,7 @@ interface StepItem {
     StepperComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class StepperDemoPageComponent {
@@ -59,21 +68,47 @@ export class StepperDemoPageComponent {
     initialKnobState(this.knobs, PLAYGROUND_KNOBS.stepper) as StepperKnobState,
   );
 
-  protected readonly steps = computed<readonly StepItem[]>(() => {
-    const m = this.messages().ui.component.demos.stepper;
+  protected readonly steps = new DemoRows<StepRow>(
+    () => {
+      const m = this.messages().ui.component.demos.stepper;
+      return [
+        { label: m.accountLabel, content: m.accountContent, ...UNSET },
+        { label: m.profileLabel, content: m.profileContent, ...UNSET },
+        { label: m.reviewLabel, content: m.reviewContent, ...UNSET },
+      ];
+    },
+    () => {
+      const common = this.messages().ui.component.common;
+      return { label: common.newItem, content: common.content, ...UNSET };
+    },
+  );
+
+  protected readonly fields = computed<readonly DemoRowField<StepRow>[]>(() => {
+    const common = this.messages().ui.component.common;
     return [
-      { label: m.accountLabel, content: m.accountContent },
-      { label: m.profileLabel, content: m.profileContent },
-      { label: m.reviewLabel, content: m.reviewContent },
+      { key: 'label', label: common.label },
+      { key: 'content', label: common.content, wide: true },
+      { key: 'completed', label: common.completed, control: 'checkbox' },
+      { key: 'optional', label: common.optional, control: 'checkbox' },
+      { key: 'disabled', label: common.disabled, control: 'checkbox' },
     ];
   });
 
   protected readonly childMarkup = computed(() =>
-    this.steps()
-      .map(step => {
-        const attrBlock = `  label="${step.label}">`;
-        return `<ea-step\n${attrBlock}\n  ${step.content}\n</ea-step>`;
-      })
+    this.steps
+      .items()
+      .map(({ label, content, completed, optional, disabled }) =>
+        childElement(
+          'ea-step',
+          [
+            `label="${label}"`,
+            completed && '[completed]="true"',
+            optional && '[optional]="true"',
+            disabled && '[disabled]="true"',
+          ],
+          content,
+        ),
+      )
       .join('\n'),
   );
 
@@ -82,6 +117,7 @@ export class StepperDemoPageComponent {
   }
 
   protected reset(): void {
+    this.steps.reset();
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS.stepper) as StepperKnobState,
     );

@@ -9,7 +9,7 @@
       class="ea-avatar__image"
       [src]="src()"
       [alt]="alt()"
-      (error)="handleImageError($event)" />
+      (error)="handleImageError()" />
   }
   @if (showInitials()) {
     <span class="ea-avatar__initials">{{ initials() }}</span>

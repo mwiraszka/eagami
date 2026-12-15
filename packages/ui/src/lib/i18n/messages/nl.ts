@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'Deze afbeelding kan er op dit formaat gepixeld uitzien. Gebruik een grotere afbeelding of zoom uit.',
   },
+  avatarGroup: {
+    more: count => `${count} meer`,
+  },
   breadcrumbs: {
     label: 'Broodkruimelnavigatie',
     showHidden: 'Verborgen niveaus tonen',

@@ -1,13 +1,21 @@
 import {
   BadgeCheckIconComponent,
   BuildingIconComponent,
+  InputComponent,
   MapPinIconComponent,
   TooltipDirective,
   type TooltipPosition,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -40,6 +48,16 @@ interface TooltipKnobState {
 const SLUG = 'tooltip';
 const DEMO_AVATAR_SRC = 'assets/demo-avatar.png';
 
+/** The parts of the tooltip made from a template; a blank one is left out of it. */
+interface TipContent {
+  image: string;
+  name: string;
+  role: string;
+  company: string;
+  location: string;
+  status: string;
+}
+
 @Component({
   selector: 'web-tooltip-demo-page',
   templateUrl: './tooltip-demo-page.component.html',
@@ -48,6 +66,7 @@ const DEMO_AVATAR_SRC = 'assets/demo-avatar.png';
   imports: [
     BadgeCheckIconComponent,
     BuildingIconComponent,
+    InputComponent,
     MapPinIconComponent,
     TooltipDirective,
     UiComponentDemoLayoutComponent,
@@ -58,7 +77,6 @@ export class TooltipDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  protected readonly avatarSrc = DEMO_AVATAR_SRC;
   private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS.tooltip, UI_API[SLUG]);
   protected readonly state = signal<TooltipKnobState>(
@@ -69,11 +87,32 @@ export class TooltipDemoPageComponent {
     ) as TooltipKnobState,
   );
 
+  protected readonly tip = linkedSignal<TipContent>(() => this.sampleTip());
+
+  protected readonly tipFields = computed<{ key: keyof TipContent; label: string }[]>(
+    () => {
+      const m = this.messages().ui.component.demos.tooltip;
+      return [
+        { key: 'name', label: m.name },
+        { key: 'role', label: m.role },
+        { key: 'company', label: m.company },
+        { key: 'location', label: m.location },
+        { key: 'status', label: m.status },
+        { key: 'image', label: this.messages().ui.component.common.imageSource },
+      ];
+    },
+  );
+
+  protected updateTip(key: keyof TipContent, value: string): void {
+    this.tip.update(tip => ({ ...tip, [key]: value }));
+  }
+
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }) as TooltipKnobState);
   }
 
   protected reset(): void {
+    this.tip.set(this.sampleTip());
     this.state.set(
       initialKnobState(
         this.knobs,
@@ -81,5 +120,16 @@ export class TooltipDemoPageComponent {
         this.knobDefaults,
       ) as TooltipKnobState,
     );
+  }
+
+  private sampleTip(): TipContent {
+    return {
+      image: DEMO_AVATAR_SRC,
+      name: 'Bob Vance',
+      role: 'Vance Refrigeration',
+      company: 'Dunder Mifflin',
+      location: 'Scranton, PA',
+      status: this.messages().ui.component.demos.tooltip.templateTipStatus,
+    };
   }
 }

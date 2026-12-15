@@ -14,6 +14,33 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.111.0',
+    date: '2026-12-15',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add an avatar group that overlaps its avatars with a ring in the surface colour and collapses those past `max` into a "+N" avatar.',
+          "Add a `--ea-spinner-color` custom property that sets the spinner's colour.",
+          "Show the spinner's circle alone when its `label` is an empty string.",
+        ],
+      },
+      {
+        heading: 'Changed',
+        entries: [
+          "Draw the button's loading indicator with the spinner.",
+          'Set each heatmap value in one flat gray that contrasts with its cell.',
+          "Set the treemap's labels in one flat gray that contrasts with their tile.",
+          "Shift the treemap's default tile color slightly, so its labels meet AA contrast.",
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: ["Show an avatar's initials when its image fails to load."],
+      },
+    ],
+  },
+  {
     version: '5.110.2',
     date: '2026-12-14',
     sections: [

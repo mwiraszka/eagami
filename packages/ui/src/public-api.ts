@@ -8,6 +8,7 @@ export * from './lib/accordion/accordion-item.component';
 export * from './lib/alert/alert.component';
 export * from './lib/autocomplete/autocomplete.component';
 export * from './lib/avatar-editor/avatar-editor.component';
+export * from './lib/avatar-group/avatar-group.component';
 export * from './lib/avatar/avatar.component';
 export * from './lib/badge/badge.component';
 export * from './lib/bar-chart/bar-chart.component';

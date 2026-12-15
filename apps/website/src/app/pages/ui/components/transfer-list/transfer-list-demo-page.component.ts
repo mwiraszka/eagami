@@ -24,12 +24,15 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import {
   type KnobValue,
   buildKnobs,
   initialKnobState,
   injectKnobDefaults,
 } from '../_playground/knob';
+import { dataMember } from '../_playground/snippet';
 
 interface TransferListKnobState {
   [key: string]: KnobValue;
@@ -44,6 +47,11 @@ interface TransferListKnobState {
   headingLevel: TransferListHeadingLevel;
 }
 
+interface ItemRow {
+  label: string;
+  disabled: boolean;
+}
+
 const SLUG = 'transfer-list';
 
 @Component({
@@ -55,6 +63,7 @@ const SLUG = 'transfer-list';
     ReactiveFormsModule,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class TransferListDemoPageComponent {
@@ -72,17 +81,38 @@ export class TransferListDemoPageComponent {
     validators: () => (this.state().triggerError ? { required: true } : null),
   });
 
-  protected readonly items = computed<TransferListItem[]>(() => {
-    const m = this.messages().ui.component.demos.transferList;
+  protected readonly rows = new DemoRows<ItemRow>(
+    () => {
+      const m = this.messages().ui.component.demos.transferList;
+      return [
+        { label: m.roleAdmin, disabled: false },
+        { label: m.roleEditor, disabled: false },
+        { label: m.roleViewer, disabled: false },
+        { label: m.roleGuest, disabled: false },
+        { label: m.roleBilling, disabled: false },
+        { label: m.roleOwner, disabled: true },
+      ];
+    },
+    () => ({ label: this.messages().ui.component.common.newItem, disabled: false }),
+  );
+
+  protected readonly fields = computed<readonly DemoRowField<ItemRow>[]>(() => {
+    const common = this.messages().ui.component.common;
     return [
-      { id: 'admin', label: m.roleAdmin },
-      { id: 'editor', label: m.roleEditor },
-      { id: 'viewer', label: m.roleViewer },
-      { id: 'guest', label: m.roleGuest },
-      { id: 'billing', label: m.roleBilling },
-      { id: 'owner', label: m.roleOwner, disabled: true },
+      { key: 'label', label: common.label, wide: true },
+      { key: 'disabled', label: common.disabled, control: 'checkbox' },
     ];
   });
+
+  protected readonly items = computed<TransferListItem[]>(() =>
+    this.rows.items().map(({ id, label, disabled }) => ({
+      id: `item-${id}`,
+      label,
+      ...(disabled && { disabled }),
+    })),
+  );
+
+  protected readonly itemsSnippet = computed(() => dataMember('items', this.items()));
 
   constructor() {
     // The demo-only `triggerError` knob forces a validation error for as long
@@ -110,6 +140,7 @@ export class TransferListDemoPageComponent {
   }
 
   protected reset(): void {
+    this.rows.reset();
     this.control.reset();
     this.state.set(this.initialState());
   }

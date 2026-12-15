@@ -332,28 +332,13 @@
     align-items: center;
     justify-content: center;
 
-    svg {
-      width: 1.1em;
-      height: 1.1em;
-      animation: ea-spin 0.75s linear infinite;
-
-      @media (prefers-reduced-motion: reduce) {
-        animation-duration: 2.5s;
-      }
-    }
+    // The spinner takes the label's colour and sits at the label's text size
+    --ea-spinner-color: currentColor;
+    --icon-inline-size: 1.1em;
   }
 }
 
 :host(.ea-button--full-width) {
   display: block;
   width: 100%;
-}
-
-@keyframes ea-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }

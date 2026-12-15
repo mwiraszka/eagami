@@ -26,6 +26,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'इस आकार में यह छवि पिक्सेलेटेड दिख सकती है। बड़ी छवि का उपयोग करें या ज़ूम आउट करें।',
   },
+  avatarGroup: {
+    more: count => `${count} और`,
+  },
   breadcrumbs: {
     label: 'ब्रेडक्रंब',
     showHidden: 'छिपे हुए स्तर दिखाएँ',

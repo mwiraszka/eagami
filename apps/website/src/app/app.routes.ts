@@ -124,6 +124,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/avatar-group',
+        loadComponent: () =>
+          import('./pages/ui/components/avatar-group/avatar-group-demo-page.component').then(
+            c => c.AvatarGroupDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/badge',
         loadComponent: () =>
           import('./pages/ui/components/badge/badge-demo-page.component').then(

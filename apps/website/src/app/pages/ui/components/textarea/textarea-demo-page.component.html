@@ -25,5 +25,13 @@
       [readonly]="state().readonly"
       [required]="state().required"
       [optional]="state().optional" />
+
+    @if (state().typedHints) {
+      <web-demo-rows-editor
+        customControls
+        [rows]="hints"
+        [fields]="hintFields()"
+        [minRows]="1" />
+    }
   </web-component-playground>
 </web-ui-component-demo-layout>

@@ -12,9 +12,9 @@
     <ea-scatter-chart
       class="playground-fill"
       [series]="series()"
-      [xTitle]="messages().ui.component.demos.scatterChart.risk"
-      [yTitle]="messages().ui.component.demos.scatterChart.annualReturn"
-      [sizeTitle]="messages().ui.component.demos.scatterChart.value"
+      [xTitle]="state().xTitle"
+      [yTitle]="state().yTitle"
+      [sizeTitle]="state().sizeTitle"
       [formatX]="formatPercent()"
       [formatY]="formatPercent()"
       [formatSize]="formatSize()"
@@ -31,10 +31,30 @@
     <div
       customControls
       class="demo-items-editor">
-      @for (name of seriesNames(); track $index; let s = $index) {
-        <h3 class="demo-items-editor__heading">{{ name }}</h3>
-        @for (point of pointsIn(s); track point.id) {
-          <div class="demo-item-row">
+      <h3 class="demo-items-editor__heading">
+        {{ messages().ui.component.common.series }}
+      </h3>
+      @for (series of seriesRows.items(); track series.id) {
+        <div class="demo-item-row">
+          <ea-input
+            class="demo-item-row__grow"
+            autocomplete="off"
+            [placeholder]="messages().ui.component.common.seriesName"
+            [aria-label]="messages().ui.component.common.seriesName"
+            [value]="series.name"
+            (valueChange)="seriesRows.update(series.id, { name: $event })" />
+          <ea-button
+            variant="ghost"
+            size="sm"
+            [disabled]="seriesRows.items().length === 1"
+            [eaTooltip]="messages().ui.component.common.deleteSeries"
+            [aria-label]="messages().ui.component.common.deleteSeries"
+            (clicked)="removeSeries(series.id)">
+            <ea-icon-trash class="demo-item-row__delete-icon" />
+          </ea-button>
+        </div>
+        @for (point of pointsIn(series.id); track point.id) {
+          <div class="demo-item-row demo-item-row--child">
             <ea-input
               class="demo-item-row__grow"
               [placeholder]="messages().ui.component.common.label"
@@ -66,15 +86,24 @@
           </div>
         }
         <ea-button
-          class="demo-items-editor__add"
+          class="demo-items-editor__add demo-items-editor__add--child"
           variant="secondary"
           size="sm"
           [eaTooltip]="messages().ui.component.common.addItem"
           [aria-label]="messages().ui.component.common.addItem"
-          (clicked)="addPoint(s)">
+          (clicked)="addPoint(series.id)">
           <ea-icon-plus />
         </ea-button>
       }
+      <ea-button
+        class="demo-items-editor__add"
+        variant="secondary"
+        size="sm"
+        [eaTooltip]="messages().ui.component.common.addSeries"
+        [aria-label]="messages().ui.component.common.addSeries"
+        (clicked)="addSeries()">
+        <ea-icon-plus />
+      </ea-button>
 
       <h3 class="demo-items-editor__heading">
         {{ messages().ui.component.demos.scatterChart.returnLines }}

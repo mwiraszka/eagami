@@ -27,6 +27,9 @@ const messages: EagamiMessages = {
     lowResolution:
       'Myndin gæti virst kornótt í þessari stærð. Notaðu stærri mynd eða minnkaðu aðdráttinn.',
   },
+  avatarGroup: {
+    more: count => `${count} í viðbót`,
+  },
   breadcrumbs: {
     label: 'Brauðmolaslóð',
     showHidden: 'Sýna falin stig',

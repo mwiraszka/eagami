@@ -13,11 +13,21 @@
       [linear]="state().linear"
       [orientation]="state().orientation"
       [size]="state().size">
-      @for (step of steps(); track step.label) {
-        <ea-step [label]="step.label">
+      @for (step of steps.items(); track step.id) {
+        <ea-step
+          [label]="step.label"
+          [completed]="step.completed"
+          [optional]="step.optional"
+          [disabled]="step.disabled">
           {{ step.content }}
         </ea-step>
       }
     </ea-stepper>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="steps"
+      [fields]="fields()"
+      [minRows]="1" />
   </web-component-playground>
 </web-ui-component-demo-layout>

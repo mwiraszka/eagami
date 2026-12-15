@@ -13,13 +13,20 @@
       [size]="state().size"
       [variant]="state().variant"
       [orientation]="state().orientation">
-      @for (tab of tabs(); track tab.value) {
+      @for (tab of tabs.items(); track tab.id) {
         <ea-tab
-          [value]="tab.value"
-          [label]="tab.label">
+          [value]="valueFor(tab.id)"
+          [label]="tab.label"
+          [disabled]="tab.disabled">
           {{ tab.content }}
         </ea-tab>
       }
     </ea-tabs>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="tabs"
+      [fields]="fields()"
+      [minRows]="1" />
   </web-component-playground>
 </web-ui-component-demo-layout>

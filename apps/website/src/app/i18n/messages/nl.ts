@@ -636,6 +636,7 @@ export const nl: WebMessages = {
         autocomplete: 'Automatisch aanvullen',
         avatar: 'Avatar',
         'avatar-editor': 'Avatar-editor',
+        'avatar-group': 'Avatargroep',
         badge: 'Badge',
         'bar-chart': 'Staafdiagram',
         breadcrumbs: 'Kruimelpad',
@@ -831,6 +832,30 @@ export const nl: WebMessages = {
         deleteSegment: 'Segment verwijderen',
         description: 'Beschrijving',
         label: 'Label',
+        addRow: 'Rij toevoegen',
+        deleteRow: 'Rij verwijderen',
+        addColumn: 'Kolom toevoegen',
+        deleteColumn: 'Kolom verwijderen',
+        addSeries: 'Reeks toevoegen',
+        deleteSeries: 'Reeks verwijderen',
+        columnLabel: 'Kolomlabel',
+        rowLabel: 'Rijlabel',
+        link: 'Link',
+        completed: 'Voltooid',
+        sortable: 'Sorteerbaar',
+        newItem: 'Nieuw item',
+        addInside: 'Item erin toevoegen',
+        series: 'Reeksen',
+        seriesName: 'Naam van de reeks',
+        data: 'Gegevens',
+        typedHint: 'Hint in het veld',
+        value: 'Waarde',
+        variant: 'Variant',
+        optional: 'Optioneel',
+        alignment: 'Uitlijning',
+        initials: 'Initialen',
+        altText: 'Alternatieve tekst',
+        imageSource: 'Afbeeldingsbron',
       },
       demos: {
         accordion: {
@@ -1186,6 +1211,12 @@ export const nl: WebMessages = {
           leftTooltip: 'Tooltip links',
           rightLabel: 'Rechts',
           rightTooltip: 'Tooltip rechts',
+          templateTip: 'Tooltip met sjabloon',
+          name: 'Naam',
+          role: 'Rol',
+          company: 'Bedrijf',
+          location: 'Locatie',
+          status: 'Status',
         },
         transferList: {
           sourceLabel: 'Beschikbaar',
@@ -1199,7 +1230,7 @@ export const nl: WebMessages = {
         },
         virtualList: {
           row: 'Rij',
-          detail: n => `Gegenereerd record #${n}`,
+          detail: 'Gegenereerd record #{n}',
           scrollPosition: (first, total) =>
             `Rij ${first.toLocaleString('nl-NL')} van ${total.toLocaleString('nl-NL')} wordt getoond`,
         },
@@ -1373,9 +1404,35 @@ export const nl: WebMessages = {
         twoWayBadge: 'tweerichtings',
         rangeHint: { between: 'tot', min: 'Min', max: 'Max' },
         knobLabels: {
-          dialog: { openWith: 'Openen met' },
+          'avatar-group': {
+            ariaLabel: 'Toegankelijke naam',
+            size: 'Grootte',
+            shape: 'Vorm',
+            max: 'Maximum',
+          },
+          'virtual-list': {
+            rowCount: 'Aantal rijen',
+            rowTitle: 'Rijtitel',
+            rowDetail: 'Rijdetail',
+          },
+          drawer: {
+            headerText: 'Koptekst',
+            bodyText: 'Inhoud',
+            cancelText: 'Tekst van de annuleerknop',
+            saveText: 'Tekst van de opslaanknop',
+          },
+          dialog: {
+            openWith: 'Openen met',
+            headerText: 'Koptekst',
+            bodyText: 'Inhoud',
+            cancelText: 'Tekst van de annuleerknop',
+            confirmText: 'Tekst van de bevestigknop',
+          },
           menu: { opensOn: 'Opent bij' },
-          popover: { opensOn: 'Opent bij' },
+          popover: {
+            opensOn: 'Opent bij',
+            contentText: 'Inhoud',
+          },
           accordion: { highlightExpanded: 'Open items markeren' },
           'bar-chart': {
             orientation: 'Oriëntatie',
@@ -1437,6 +1494,9 @@ export const nl: WebMessages = {
             maxBubbleRadius: 'Straal van de grootste bel',
             showGrid: 'Raster tonen',
             showLegend: 'Legenda tonen',
+            xTitle: 'Titel van de X-as',
+            yTitle: 'Titel van de Y-as',
+            sizeTitle: 'Titel van de grootte',
           },
           'line-chart': {
             curve: 'Curve',
@@ -1548,6 +1608,8 @@ export const nl: WebMessages = {
             hint: 'Hint',
             required: 'Verplicht',
             optional: 'Optioneel',
+            inputType: 'Invoertype',
+            inputPlaceholder: 'Placeholder van het veld',
           },
           alert: {
             variant: 'Variant',
@@ -1555,6 +1617,7 @@ export const nl: WebMessages = {
             size: 'Grootte',
             icon: 'Icoon (overschrijven)',
             live: 'Aankondiging',
+            text: 'Inhoud',
           },
           toast: {
             icon: 'Icoon (overschrijven)',
@@ -1774,6 +1837,10 @@ export const nl: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Beide openen hetzelfde dialoogvenster.' },
           'transfer-list': { headingLevel: '(alleen semantisch)' },
+          'virtual-list': {
+            rowTitle: '{n} is het rijnummer',
+            rowDetail: '{n} is het rijnummer',
+          },
         },
 
         descriptions: {
@@ -2592,7 +2659,7 @@ export const nl: WebMessages = {
           },
           spinner: {
             label:
-              'Toegankelijk label aangekondigd aan hulptechnologie, dat terugvalt op de vertaling van de actieve taal indien niet ingesteld.',
+              'Toegankelijk label aangekondigd aan hulptechnologie, dat terugvalt op de vertaling van de actieve taal indien niet ingesteld. Een lege tekenreeks toont alleen de cirkel.',
             size: 'Visuele grootte van de spinner.',
           },
           switch: {
@@ -2730,6 +2797,13 @@ export const nl: WebMessages = {
               'Stelt het zoomniveau in, afgekapt binnen het ingestelde minZoom- en maxZoom-bereik.',
             updateImageDarkness:
               'Bemonstert het zichtbare bijsnijdgebied om te bepalen of de afbeelding donkerder is dan middengrijs.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
+            max: 'Maximaal aantal getoonde avatars, minstens 1, voordat de rest samenvalt in een "+N"-avatar; zonder waarde worden ze allemaal getoond.',
+            shape: 'Omtrek voor elke avatar in de groep.',
+            size: 'Vooraf ingestelde diameter voor elke avatar in de groep.',
           },
           'context-menu-trigger': {
             target:
@@ -3468,6 +3542,9 @@ export const nl: WebMessages = {
             placeholder: 'Begin met typen…',
             firstGroupLabel: 'Recent gebruikt',
             secondGroupLabel: 'Al het overige',
+          },
+          'avatar-group': {
+            ariaLabel: 'Teamleden',
           },
           avatar: {
             alt: 'Gebruikersavatar',

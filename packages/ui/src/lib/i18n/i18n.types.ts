@@ -103,6 +103,10 @@ export interface EagamiMessages {
     tooLarge: (maxMb: number) => string;
     lowResolution: string;
   };
+  avatarGroup: {
+    /** Accessible name of the avatar standing in for the ones a group hides. */
+    more: (count: number) => string;
+  };
   breadcrumbs: {
     label: string;
     showHidden: string;

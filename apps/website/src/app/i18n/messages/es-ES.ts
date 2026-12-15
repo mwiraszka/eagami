@@ -645,6 +645,7 @@ export const esES: WebMessages = {
         autocomplete: 'Autocompletado',
         avatar: 'Avatar',
         'avatar-editor': 'Editor de avatar',
+        'avatar-group': 'Grupo de avatares',
         badge: 'Insignia',
         'bar-chart': 'Gráfico de barras',
         breadcrumbs: 'Migas de pan',
@@ -840,6 +841,30 @@ export const esES: WebMessages = {
         deleteSegment: 'Eliminar segmento',
         description: 'Descripción',
         label: 'Etiqueta',
+        addRow: 'Añadir fila',
+        deleteRow: 'Eliminar fila',
+        addColumn: 'Añadir columna',
+        deleteColumn: 'Eliminar columna',
+        addSeries: 'Añadir serie',
+        deleteSeries: 'Eliminar serie',
+        columnLabel: 'Etiqueta de columna',
+        rowLabel: 'Etiqueta de fila',
+        link: 'Enlace',
+        completed: 'Completado',
+        sortable: 'Ordenable',
+        newItem: 'Nuevo elemento',
+        addInside: 'Añadir elemento dentro',
+        series: 'Series',
+        seriesName: 'Nombre de la serie',
+        data: 'Datos',
+        typedHint: 'Pista del marcador',
+        value: 'Valor',
+        variant: 'Variante',
+        optional: 'Opcional',
+        alignment: 'Alineación',
+        initials: 'Iniciales',
+        altText: 'Texto alternativo',
+        imageSource: 'Origen de la imagen',
       },
       demos: {
         accordion: {
@@ -1201,6 +1226,12 @@ export const esES: WebMessages = {
           leftTooltip: 'Tooltip a la izquierda',
           rightLabel: 'Derecha',
           rightTooltip: 'Tooltip a la derecha',
+          templateTip: 'Tooltip con plantilla',
+          name: 'Nombre',
+          role: 'Cargo',
+          company: 'Empresa',
+          location: 'Ubicación',
+          status: 'Estado',
         },
         transferList: {
           sourceLabel: 'Disponibles',
@@ -1214,7 +1245,7 @@ export const esES: WebMessages = {
         },
         virtualList: {
           row: 'Fila',
-          detail: n => `Registro generado n.º${n}`,
+          detail: 'Registro generado n.º{n}',
           scrollPosition: (first, total) =>
             `Mostrando fila ${first.toLocaleString('es-ES')} de ${total.toLocaleString('es-ES')}`,
         },
@@ -1388,9 +1419,35 @@ export const esES: WebMessages = {
         twoWayBadge: 'bidireccional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
-          dialog: { openWith: 'Abrir con' },
+          'avatar-group': {
+            ariaLabel: 'Nombre accesible',
+            size: 'Tamaño',
+            shape: 'Forma',
+            max: 'Máximo',
+          },
+          'virtual-list': {
+            rowCount: 'Número de filas',
+            rowTitle: 'Título de la fila',
+            rowDetail: 'Detalle de la fila',
+          },
+          drawer: {
+            headerText: 'Cabecera',
+            bodyText: 'Cuerpo',
+            cancelText: 'Texto del botón Cancelar',
+            saveText: 'Texto del botón Guardar',
+          },
+          dialog: {
+            openWith: 'Abrir con',
+            headerText: 'Cabecera',
+            bodyText: 'Cuerpo',
+            cancelText: 'Texto del botón Cancelar',
+            confirmText: 'Texto del botón Confirmar',
+          },
           menu: { opensOn: 'Se abre con' },
-          popover: { opensOn: 'Se abre con' },
+          popover: {
+            opensOn: 'Se abre con',
+            contentText: 'Contenido',
+          },
           accordion: { highlightExpanded: 'Resaltar elementos abiertos' },
           'bar-chart': {
             orientation: 'Orientación',
@@ -1452,6 +1509,9 @@ export const esES: WebMessages = {
             maxBubbleRadius: 'Radio de la burbuja mayor',
             showGrid: 'Mostrar cuadrícula',
             showLegend: 'Mostrar leyenda',
+            xTitle: 'Título del eje X',
+            yTitle: 'Título del eje Y',
+            sizeTitle: 'Título del tamaño',
           },
           'line-chart': {
             curve: 'Curva',
@@ -1563,6 +1623,8 @@ export const esES: WebMessages = {
             hint: 'Ayuda',
             required: 'Obligatorio',
             optional: 'Opcional',
+            inputType: 'Tipo de campo',
+            inputPlaceholder: 'Marcador del campo',
           },
           alert: {
             variant: 'Variante',
@@ -1570,6 +1632,7 @@ export const esES: WebMessages = {
             size: 'Tamaño',
             icon: 'Icono (sustituir)',
             live: 'Anuncio',
+            text: 'Contenido',
           },
           toast: {
             icon: 'Icono (sustituir)',
@@ -1789,6 +1852,10 @@ export const esES: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Ambos abren el mismo diálogo.' },
           'transfer-list': { headingLevel: '(solo semántico)' },
+          'virtual-list': {
+            rowTitle: '{n} es el número de fila',
+            rowDetail: '{n} es el número de fila',
+          },
         },
 
         descriptions: {
@@ -2624,7 +2691,7 @@ export const esES: WebMessages = {
           },
           spinner: {
             label:
-              'Etiqueta accesible anunciada a la tecnología de asistencia, que recurre a la traducción del idioma activo si no se establece.',
+              'Etiqueta accesible anunciada a la tecnología de asistencia, que recurre a la traducción del idioma activo si no se establece. Una cadena vacía muestra solo el círculo.',
             size: 'Tamaño visual del indicador de carga.',
           },
           switch: {
@@ -2762,6 +2829,13 @@ export const esES: WebMessages = {
               'Establece el nivel de zoom, limitado al rango configurado entre minZoom y maxZoom.',
             updateImageDarkness:
               'Muestrea la región de recorte visible para determinar si la imagen es más oscura que el gris medio.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
+            max: 'Número máximo de avatares mostrados, al menos 1, antes de agrupar el resto en un avatar «+N»; sin valor se muestran todos.',
+            shape: 'Contorno aplicado a cada avatar del grupo.',
+            size: 'Diámetro predefinido aplicado a cada avatar del grupo.',
           },
           'context-menu-trigger': {
             target:
@@ -3501,6 +3575,9 @@ export const esES: WebMessages = {
             placeholder: 'Empieza a escribir…',
             firstGroupLabel: 'Usados recientemente',
             secondGroupLabel: 'Todo lo demás',
+          },
+          'avatar-group': {
+            ariaLabel: 'Miembros del equipo',
           },
           avatar: {
             alt: 'Avatar del usuario',

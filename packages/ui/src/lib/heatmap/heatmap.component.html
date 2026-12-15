@@ -81,6 +81,8 @@
                 class="ea-heatmap__value"
                 text-anchor="middle"
                 dominant-baseline="central"
+                [class.ea-heatmap__value--below]="cell.below"
+                [style.--ea-heatmap-mix]="cell.mix"
                 [style.--ea-chart-delay]="cell.delay + 'ms'"
                 [attr.x]="cell.x + layout().cellWidth / 2"
                 [attr.y]="cell.y + layout().cellHeight / 2">

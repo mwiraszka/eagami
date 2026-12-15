@@ -48,6 +48,13 @@ describe('SpinnerComponent', () => {
     expect(label.textContent.trim()).toBe('Saving…');
   });
 
+  it('shows the circle alone when the label is an empty string', () => {
+    fixture.componentRef.setInput('label', '');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.ea-spinner__label')).toBeNull();
+  });
+
   it('hides the SVG from assistive tech', () => {
     const svg = fixture.nativeElement.querySelector('svg');
 

@@ -10,12 +10,59 @@ export function quoted(text: string): string {
   return `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
+/**
+ * Writes a demo's data as the TypeScript literal a consumer would, one object
+ * or nested array per line; members left `undefined` are dropped.
+ */
+export function literal(value: unknown, indent = ''): string {
+  if (Array.isArray(value)) {
+    if (!value.some(item => typeof item === 'object' && item !== null)) {
+      return `[${value.map(item => literal(item)).join(', ')}]`;
+    }
+    const inner = `${indent}  `;
+    const lines = value.map(item => `${inner}${literal(item, inner)},`);
+    return ['[', ...lines, `${indent}]`].join('\n');
+  }
+  if (typeof value === 'object' && value !== null) {
+    const members = Object.entries(value)
+      .filter(([, member]) => member !== undefined)
+      .map(([key, member]) => `${key}: ${literal(member, indent)}`);
+    return `{ ${members.join(', ')} }`;
+  }
+  return typeof value === 'string' ? quoted(value) : String(value);
+}
+
+/** The class member behind a data binding in the generated snippet. */
+export function dataMember(name: string, value: unknown): string {
+  return `${name} = ${literal(value)};`;
+}
+
 /** The `[typedPlaceholder]` binding for the generated snippet, mirroring the live one. */
 export function typedPlaceholderAttribute(hints: readonly string[]): string {
   return `[typedPlaceholder]="[${hints.map(quoted).join(', ')}]"`;
 }
 
-function attribute(name: string, value: KnobValue): string {
+/**
+ * Markup for one child of the component, its attributes one per line once there
+ * is more than one. Attributes a row leaves unset can be passed as `false` or `''`.
+ */
+export function childElement(
+  tag: string,
+  attributes: readonly (string | false)[],
+  content = '',
+): string {
+  const set = attributes.filter(Boolean);
+  if (set.length > 1) {
+    const open = `<${tag}\n  ${set.join('\n  ')}`;
+    return content ? `${open}>\n  ${content}\n</${tag}>` : `${open} />`;
+  }
+  const open = [`<${tag}`, ...set].join(' ');
+  return content ? `${open}>${content}</${tag}>` : `${open} />`;
+}
+
+function attribute(input: string, value: KnobValue): string {
+  // The one input templates write under an alias
+  const name = input === 'ariaLabel' ? 'aria-label' : input;
   // Booleans and numbers are property bindings; strings render as plain
   // attributes, matching how the templates are authored across the library.
   return typeof value === 'string' ? `${name}="${value}"` : `[${name}]="${value}"`;
