@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.112.0',
+    date: '2026-12-15',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add icons for the pound, yen and yuan, rupee, ruble, hryvnia and shekel.',
+          'Add icons for area, candlestick, scatter and waterfall charts, treemaps and heatmaps.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.111.0',
     date: '2026-12-15',
     sections: [
