@@ -49,6 +49,7 @@ const messages: EagamiMessages = {
     high: 'हाई',
     low: 'लो',
     close: 'क्लोज़',
+    price: 'भाव',
     volume: 'वॉल्यूम',
     change: 'बदलाव',
     runningTotal: 'चालू योग',

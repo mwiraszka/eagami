@@ -49,6 +49,7 @@ const messages: EagamiMessages = {
     high: 'الأعلى',
     low: 'الأدنى',
     close: 'الإغلاق',
+    price: 'السعر',
     volume: 'حجم التداول',
     change: 'التغيّر',
     runningTotal: 'الإجمالي التراكمي',

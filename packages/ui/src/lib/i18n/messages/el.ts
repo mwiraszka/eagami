@@ -50,6 +50,7 @@ const messages: EagamiMessages = {
     high: 'Υψηλό',
     low: 'Χαμηλό',
     close: 'Κλείσιμο',
+    price: 'Τιμή',
     volume: 'Όγκος',
     change: 'Μεταβολή',
     runningTotal: 'Τρέχον σύνολο',

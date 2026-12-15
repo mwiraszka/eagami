@@ -35,6 +35,13 @@ ea-candlestick-chart {
     @include chart.chart-axis;
   }
 
+  &__pane-title {
+    @include chart.chart-axis;
+    font-weight: var(--font-weight-semibold);
+    fill: var(--color-text-primary);
+    pointer-events: none;
+  }
+
   &__divider {
     @include chart.chart-baseline;
     pointer-events: none;

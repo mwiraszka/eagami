@@ -50,6 +50,7 @@ const messages: EagamiMessages = {
     high: 'Максимум',
     low: 'Мінімум',
     close: 'Закриття',
+    price: 'Ціна',
     volume: 'Обсяг',
     change: 'Зміна',
     runningTotal: 'Наростаючий підсумок',

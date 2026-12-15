@@ -133,6 +133,18 @@
               [attr.x2]="layout().left + layout().plotWidth"
               [attr.y1]="layout().priceBottom"
               [attr.y2]="layout().priceBottom" />
+            <text
+              class="ea-candlestick-chart__pane-title"
+              [attr.x]="layout().left"
+              [attr.y]="layout().priceTitleY">
+              {{ i18n.messages().chart.price }}
+            </text>
+            <text
+              class="ea-candlestick-chart__pane-title"
+              [attr.x]="layout().left"
+              [attr.y]="layout().volumeTitleY">
+              {{ i18n.messages().chart.volume }}
+            </text>
           }
           <g [attr.clip-path]="layout().windowed ? 'url(#' + clipId + ')' : null">
             @if (layout().showsVolume) {
@@ -189,7 +201,8 @@
               @if (line.label) {
                 <text
                   class="ea-candlestick-chart__reference-label"
-                  text-anchor="end"
+                  [attr.text-anchor]="layout().labelsBeside ? 'start' : 'end'"
+                  [attr.dominant-baseline]="layout().labelsBeside ? 'middle' : null"
                   [attr.x]="line.labelX"
                   [attr.y]="line.labelY">
                   {{ line.label }}

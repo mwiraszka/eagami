@@ -50,6 +50,7 @@ const messages: EagamiMessages = {
     high: 'Hæst',
     low: 'Lægst',
     close: 'Lokun',
+    price: 'Verð',
     volume: 'Velta',
     change: 'Breyting',
     runningTotal: 'Uppsöfnuð samtala',

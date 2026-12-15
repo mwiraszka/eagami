@@ -127,6 +127,9 @@ const MIN_OUTLINED_PX = 3;
 /** Share of the plot's height, below the gap between them, given to the volume pane. */
 const VOLUME_SHARE = 0.25;
 
+/** Widest share of the chart the reference labels may take beside the plot. */
+const REFERENCE_LABEL_SHARE = 0.25;
+
 /** Fewest candles a window narrows to. */
 const MIN_SPAN = 2;
 
@@ -199,7 +202,7 @@ let nextId = 0;
  * candles take the positive tone and falling ones the negative, and rising ones
  * are drawn hollow by default so the direction never rests on color alone.
  * Periods that carry a volume add a pane of volume bars beneath the candles,
- * with an axis of its own. A `visibleXSpan` window makes a long run of candles
+ * with an axis of its own, and a title over each pane says what it measures. A `visibleXSpan` window makes a long run of candles
  * pannable. Hovering or arrowing through the chart reveals each period's prices
  * in a tooltip, and a visually hidden table carries the full data for screen
  * readers.
@@ -438,8 +441,18 @@ export class CandlestickChartComponent {
         : []),
     );
     const left = widestTick + axisPx;
-    const right = axisPx / 2;
-    const top = axisPx;
+    // Reference labels sit beside the plot, clear of the candles, unless one is so long
+    // that it would squeeze them
+    const widestReference = Math.max(
+      0,
+      ...references.map(line => estimateTextWidth(line.label ?? '', axisPx)),
+    );
+    const labelsBeside =
+      widestReference > 0 && widestReference <= width * REFERENCE_LABEL_SHARE;
+    const right = labelsBeside ? widestReference + axisPx : axisPx / 2;
+    // With two panes to tell apart, each is headed by a row holding its title
+    const titleRow = showsVolume ? axisPx * 1.5 : 0;
+    const top = axisPx + titleRow;
     const plotWidth = Math.max(1, width - left - right);
     const band = plotWidth / (domain.end - domain.start);
     const at = (index: number) => left + (index + 0.5 - domain.start) * band;
@@ -460,9 +473,8 @@ export class CandlestickChartComponent {
     const plotHeight = Math.max(1, height - top - bottom);
     const axisY = top + plotHeight;
 
-    // The volume pane takes the foot of the plot, below a gap that keeps the lowest
-    // price label clear of the highest volume label
-    const gap = showsVolume ? axisPx * 1.5 : 0;
+    // The volume pane takes the foot of the plot, below a gap that holds its title
+    const gap = showsVolume ? axisPx * 1.5 + titleRow : 0;
     const volumeHeight = showsVolume
       ? Math.max(1, Math.round((plotHeight - gap) * VOLUME_SHARE))
       : 0;
@@ -474,10 +486,9 @@ export class CandlestickChartComponent {
     );
     const volumePos = (value: number) =>
       axisY - (clamp(value, 0, volumeScale.max) / (volumeScale.max || 1)) * volumeHeight;
-    // Zero sits on the axis beneath the bars, so only the ticks above it are labelled
     const volumeTicks = showsVolume
       ? volumeScale.ticks
-          .filter(value => value > 0 && value <= volumeScale.max)
+          .filter(value => value <= volumeScale.max)
           .map(value => ({
             value,
             text: formatVolume(value),
@@ -554,10 +565,18 @@ export class CandlestickChartComponent {
       });
     }
 
+    // The lowest a label beside the plot may start without touching the one above it
+    let clearY = -Infinity;
     const referenceLines = references
       .map((line, key) => ({ ...line, key, pos: valuePos(line.value) }))
       .filter(line => line.value >= min && line.value <= max)
+      .sort((a, b) => a.pos - b.pos)
       .map(line => {
+        if (labelsBeside) {
+          const labelY = Math.max(line.pos, clearY);
+          clearY = line.label ? labelY + axisPx * 1.2 : clearY;
+          return { ...line, labelX: left + plotWidth + axisPx / 2, labelY };
+        }
         // Above the line, unless that would run it off the top of the plot
         const above = line.pos - axisPx * 1.4 >= top;
         return {
@@ -600,6 +619,9 @@ export class CandlestickChartComponent {
       ticks: ticks.map(value => ({ value, text: format(value), pos: valuePos(value) })),
       showsVolume,
       priceBottom: top + priceHeight,
+      priceTitleY: top - axisPx * 0.75,
+      volumeTitleY: axisY - volumeHeight - axisPx * 0.75,
+      labelsBeside,
       volumeTicks,
       volumeBars,
       periods,

@@ -132,7 +132,9 @@ export interface EagamiMessages {
     high: string;
     low: string;
     close: string;
-    /** Header of a candlestick chart's volume column, and its volume tooltip row. */
+    /** Title of a candlestick chart's price pane, shown once it has a volume pane too. */
+    price: string;
+    /** Header of a candlestick chart's volume column, its volume tooltip row, and the title of its volume pane. */
     volume: string;
     /** Headers of a waterfall chart's change and running total columns. */
     change: string;

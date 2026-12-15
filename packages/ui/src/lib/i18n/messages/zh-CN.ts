@@ -48,6 +48,7 @@ const messages: EagamiMessages = {
     high: '最高',
     low: '最低',
     close: '收盘',
+    price: '价格',
     volume: '成交量',
     change: '变化',
     runningTotal: '累计',
