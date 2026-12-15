@@ -15,9 +15,9 @@
       [xTitle]="state().xTitle"
       [yTitle]="state().yTitle"
       [sizeTitle]="state().sizeTitle"
-      [formatX]="formatPercent()"
-      [formatY]="formatPercent()"
-      [formatSize]="formatSize()"
+      [formatX]="formatDistance()"
+      [formatY]="formatClimb()"
+      [formatSize]="formatDuration()"
       [referenceLines]="referenceLines()"
       [xReferenceLines]="xReferenceLines()"
       [size]="state().size"
@@ -61,18 +61,18 @@
               [value]="point.label"
               (valueChange)="updatePoint(point.id, { label: $event })" />
             <ea-input
-              [placeholder]="messages().ui.component.demos.scatterChart.risk"
-              [aria-label]="messages().ui.component.demos.scatterChart.risk"
+              [placeholder]="messages().ui.component.demos.scatterChart.distance"
+              [aria-label]="messages().ui.component.demos.scatterChart.distance"
               [value]="'' + point.x"
               (valueChange)="updatePoint(point.id, { x: toNumber($event, point.x) })" />
             <ea-input
-              [placeholder]="messages().ui.component.demos.scatterChart.annualReturn"
-              [aria-label]="messages().ui.component.demos.scatterChart.annualReturn"
+              [placeholder]="messages().ui.component.demos.scatterChart.climb"
+              [aria-label]="messages().ui.component.demos.scatterChart.climb"
               [value]="'' + point.y"
               (valueChange)="updatePoint(point.id, { y: toNumber($event, point.y) })" />
             <ea-input
-              [placeholder]="messages().ui.component.demos.scatterChart.value"
-              [aria-label]="messages().ui.component.demos.scatterChart.value"
+              [placeholder]="messages().ui.component.demos.scatterChart.duration"
+              [aria-label]="messages().ui.component.demos.scatterChart.duration"
               [value]="point.size === null ? '' : '' + point.size"
               (valueChange)="updateSize(point.id, $event)" />
             <ea-button
@@ -106,28 +106,28 @@
       </ea-button>
 
       <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.scatterChart.returnLines }}
+        {{ messages().ui.component.demos.scatterChart.climbLines }}
       </h3>
-      @for (line of returnLines(); track line.id) {
+      @for (line of climbLines(); track line.id) {
         <div class="demo-item-row">
           <ea-input
-            [placeholder]="messages().ui.component.demos.scatterChart.annualReturn"
-            [aria-label]="messages().ui.component.demos.scatterChart.annualReturn"
+            [placeholder]="messages().ui.component.demos.scatterChart.climb"
+            [aria-label]="messages().ui.component.demos.scatterChart.climb"
             [value]="'' + line.value"
             (valueChange)="
-              updateReturnLine(line.id, { value: toNumber($event, line.value) })
+              updateClimbLine(line.id, { value: toNumber($event, line.value) })
             " />
           <ea-input
             class="demo-item-row__grow"
             [placeholder]="messages().ui.component.common.label"
             [value]="line.label"
-            (valueChange)="updateReturnLine(line.id, { label: $event })" />
+            (valueChange)="updateClimbLine(line.id, { label: $event })" />
           <ea-button
             variant="ghost"
             size="sm"
             [eaTooltip]="messages().ui.component.common.deleteItem"
             [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeReturnLine(line.id)">
+            (clicked)="removeClimbLine(line.id)">
             <ea-icon-trash class="demo-item-row__delete-icon" />
           </ea-button>
         </div>
@@ -138,33 +138,33 @@
         size="sm"
         [eaTooltip]="messages().ui.component.common.addItem"
         [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addReturnLine()">
+        (clicked)="addClimbLine()">
         <ea-icon-plus />
       </ea-button>
 
       <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.scatterChart.riskLines }}
+        {{ messages().ui.component.demos.scatterChart.distanceLines }}
       </h3>
-      @for (line of riskLines(); track line.id) {
+      @for (line of distanceLines(); track line.id) {
         <div class="demo-item-row">
           <ea-input
-            [placeholder]="messages().ui.component.demos.scatterChart.risk"
-            [aria-label]="messages().ui.component.demos.scatterChart.risk"
+            [placeholder]="messages().ui.component.demos.scatterChart.distance"
+            [aria-label]="messages().ui.component.demos.scatterChart.distance"
             [value]="'' + line.value"
             (valueChange)="
-              updateRiskLine(line.id, { value: toNumber($event, line.value) })
+              updateDistanceLine(line.id, { value: toNumber($event, line.value) })
             " />
           <ea-input
             class="demo-item-row__grow"
             [placeholder]="messages().ui.component.common.label"
             [value]="line.label"
-            (valueChange)="updateRiskLine(line.id, { label: $event })" />
+            (valueChange)="updateDistanceLine(line.id, { label: $event })" />
           <ea-button
             variant="ghost"
             size="sm"
             [eaTooltip]="messages().ui.component.common.deleteItem"
             [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeRiskLine(line.id)">
+            (clicked)="removeDistanceLine(line.id)">
             <ea-icon-trash class="demo-item-row__delete-icon" />
           </ea-button>
         </div>
@@ -175,7 +175,7 @@
         size="sm"
         [eaTooltip]="messages().ui.component.common.addItem"
         [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addRiskLine()">
+        (clicked)="addDistanceLine()">
         <ea-icon-plus />
       </ea-button>
     </div>

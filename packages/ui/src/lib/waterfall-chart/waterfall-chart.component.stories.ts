@@ -6,17 +6,16 @@ import {
 } from './waterfall-chart.component';
 import { WATERFALL_CHART_KNOBS } from './waterfall-chart.component.knobs';
 
-// A quarter's cash flow, from the opening balance to the closing one
+// A newsletter's subscribers over a year, with the count at the half-year
 const DATA: WaterfallChartStep[] = [
-  { label: 'Opening', value: 42000, total: true },
-  { label: 'Sales', value: 38500 },
-  { label: 'Services', value: 12200 },
-  { label: 'Payroll', value: -27400 },
-  { label: 'Rent', value: -8600 },
-  { label: 'Operating', total: true },
-  { label: 'Equipment', value: -14800 },
-  { label: 'Tax', value: -6300 },
-  { label: 'Closing', total: true },
+  { label: 'January', value: 1200, total: true },
+  { label: 'Sign-ups', value: 860 },
+  { label: 'Referrals', value: 340 },
+  { label: 'Unsubscribed', value: -410 },
+  { label: 'July', total: true },
+  { label: 'Live event', value: 220 },
+  { label: 'Inactive', value: -130 },
+  { label: 'December', total: true },
 ];
 
 const meta: Meta<WaterfallChartComponent> = {
@@ -40,7 +39,7 @@ export const Values: Story = { args: { showValues: true } };
 
 export const ReferenceLines: Story = {
   args: {
-    referenceLines: [{ value: 50000, label: 'Target' }],
+    referenceLines: [{ value: 2000, label: 'Goal' }],
   },
 };
 
@@ -52,15 +51,11 @@ export const CustomColors: Story = {
   },
 };
 
-export const Currency: Story = {
+export const CustomFormat: Story = {
   args: {
     showValues: true,
     formatValue: (value: number) =>
-      new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        notation: 'compact',
-      }).format(value),
+      new Intl.NumberFormat('en-US', { notation: 'compact' }).format(value),
   },
 };
 
@@ -69,10 +64,10 @@ export const BelowZero: Story = {
     props: {
       ...args,
       data: [
-        { label: 'Opening', value: 6000, total: true },
-        { label: 'Revenue', value: 9500 },
-        { label: 'Costs', value: -21000 },
-        { label: 'Closing', total: true },
+        { label: 'Morning', value: 4, total: true },
+        { label: 'Afternoon', value: 6 },
+        { label: 'Cold front', value: -17 },
+        { label: 'Night', total: true },
       ],
     },
     template: `<ea-waterfall-chart ${argsToTemplate(args)} [data]="data" />`,

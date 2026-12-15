@@ -34,7 +34,7 @@ export interface ScatterChartPoint {
    * one. A point without a positive size keeps the plain point size.
    */
   size?: number | null;
-  /** Name of the point, such as a holding; titles its tooltip and data table row. */
+  /** Name of the point, such as a trail; titles its tooltip and data table row. */
   label?: string;
 }
 
@@ -105,7 +105,7 @@ const MIN_BUBBLE_RADIUS = 3;
 const HIT_SLOP = 8;
 
 /**
- * Plots points on two numeric axes, such as risk against return per holding,
+ * Plots points on two numeric axes, such as the distance and climb of trails,
  * in one or more colored series. A third value can size each point as a
  * bubble. Hovering, tapping, or arrowing through the chart reveals each point
  * in a tooltip, and a visually hidden table carries the full data for screen
@@ -127,11 +127,11 @@ export class ScatterChartComponent {
 
   /** The series to plot, each with its own color. */
   readonly series = input<ScatterChartSeries[]>([]);
-  /** Name of the horizontal axis, such as "Risk"; printed beneath it and read out with each point. */
+  /** Name of the horizontal axis, such as "Distance"; printed beneath it and read out with each point. */
   readonly xTitle = input<string>('');
-  /** Name of the vertical axis, such as "Return"; printed beside it and read out with each point. */
+  /** Name of the vertical axis, such as "Climb"; printed beside it and read out with each point. */
   readonly yTitle = input<string>('');
-  /** Name of the bubble size, such as "Value"; shown in the tooltip and read out with each point. */
+  /** Name of the bubble size, such as "Duration"; shown in the tooltip and read out with each point. */
   readonly sizeTitle = input<string>('');
   /** Radius in pixels of the largest bubble; the others scale down by area. */
   readonly maxBubbleRadius = input<number>(24);
@@ -140,12 +140,12 @@ export class ScatterChartComponent {
   /** Shows a legend beneath the plot when there is more than one series. */
   readonly showLegend = input<boolean>(true);
   /**
-   * Dashed rules across the plot at set `y` values, such as a target return.
+   * Dashed rules across the plot at set `y` values, such as a target climb.
    * The vertical axis widens to take them in.
    */
   readonly referenceLines = input<readonly ChartReferenceLine[]>([]);
   /**
-   * Dashed rules up the plot at set `x` values, such as a risk limit. The
+   * Dashed rules up the plot at set `x` values, such as a distance limit. The
    * horizontal axis widens to take them in.
    */
   readonly xReferenceLines = input<readonly ChartReferenceLine[]>([]);

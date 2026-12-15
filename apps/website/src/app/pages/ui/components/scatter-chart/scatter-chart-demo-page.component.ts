@@ -15,6 +15,7 @@ import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 import {
   ChangeDetectionStrategy,
   Component,
+  type Signal,
   computed,
   inject,
   linkedSignal,
@@ -71,34 +72,34 @@ interface DemoReferenceLine {
   value: number;
 }
 
-type HoldingKey =
-  | 'usLargeCap'
-  | 'usSmallCap'
-  | 'international'
-  | 'emergingMarkets'
-  | 'government'
-  | 'corporate'
-  | 'highYield';
+type TrailKey =
+  | 'lakeLoop'
+  | 'forestPath'
+  | 'ridgeWalk'
+  | 'summitClimb'
+  | 'coastalPath'
+  | 'valleyTrail'
+  | 'glacierHut';
 
-// Annual volatility (x) and annual return (y) of each holding in percent, sized by
-// the value held in it
+// Distance in kilometres (x) and climb in metres (y) of each trail, sized by the hours
+// it takes
 const SEED: readonly {
   series: number;
-  key: HoldingKey;
+  key: TrailKey;
   x: number;
   y: number;
   size: number;
 }[] = [
-  { series: 1, key: 'usLargeCap', x: 15.8, y: 10.2, size: 42000 },
-  { series: 1, key: 'usSmallCap', x: 21.4, y: 11.6, size: 14000 },
-  { series: 1, key: 'international', x: 16.9, y: 7.4, size: 22000 },
-  { series: 1, key: 'emergingMarkets', x: 22.8, y: 8.9, size: 9000 },
-  { series: 2, key: 'government', x: 4.6, y: 3.2, size: 26000 },
-  { series: 2, key: 'corporate', x: 6.9, y: 4.8, size: 18000 },
-  { series: 2, key: 'highYield', x: 10.4, y: 6.5, size: 7000 },
+  { series: 1, key: 'lakeLoop', x: 6, y: 340, size: 2 },
+  { series: 1, key: 'forestPath', x: 9.5, y: 480, size: 3 },
+  { series: 1, key: 'ridgeWalk', x: 13, y: 760, size: 5 },
+  { series: 1, key: 'summitClimb', x: 15.5, y: 1150, size: 7 },
+  { series: 2, key: 'coastalPath', x: 28, y: 540, size: 10 },
+  { series: 2, key: 'valleyTrail', x: 34, y: 900, size: 12 },
+  { series: 2, key: 'glacierHut', x: 24, y: 1420, size: 11 },
 ];
-const SEED_TARGET_RETURN = 6;
-const SEED_RISK_LIMIT = 18;
+const SEED_STEEP_CLIMB = 1000;
+const SEED_DAY_DISTANCE = 20;
 
 const TITLE_KNOBS = ['xTitle', 'yTitle', 'sizeTitle'].map((name): PlaygroundKnob => ({
   name,
@@ -134,9 +135,9 @@ export class ScatterChartDemoPageComponent {
 
   protected readonly extraAttributes = [
     '[series]="series"',
-    '[formatX]="formatPercent"',
-    '[formatY]="formatPercent"',
-    '[formatSize]="formatSize"',
+    '[formatX]="formatDistance"',
+    '[formatY]="formatClimb"',
+    '[formatSize]="formatDuration"',
     '[referenceLines]="referenceLines"',
     '[xReferenceLines]="xReferenceLines"',
   ];
@@ -145,13 +146,15 @@ export class ScatterChartDemoPageComponent {
   protected readonly seriesRows = new DemoRows<{ name: string }>(
     () => {
       const m = this.messages().ui.component.demos.scatterChart;
-      return [{ name: m.equities }, { name: m.bonds }];
+      return [{ name: m.dayHikes }, { name: m.overnightHikes }];
     },
     id => ({ name: `${this.messages().ui.component.common.series} ${id}` }),
   );
   protected readonly points = signal<DemoPoint[]>(this.seedPoints());
-  protected readonly returnLines = signal<DemoReferenceLine[]>(this.seedReturnLines());
-  protected readonly riskLines = signal<DemoReferenceLine[]>(this.seedRiskLines());
+  protected readonly climbLines = signal<DemoReferenceLine[]>(this.seedClimbLines());
+  protected readonly distanceLines = signal<DemoReferenceLine[]>(
+    this.seedDistanceLines(),
+  );
 
   protected readonly series = computed<ScatterChartSeries[]>(() =>
     this.seriesRows.items().map(({ id, name }) => ({
@@ -161,28 +164,16 @@ export class ScatterChartDemoPageComponent {
   );
 
   protected readonly referenceLines = computed<ChartReferenceLine[]>(() =>
-    this.returnLines().map(({ label, value }) => ({ label, value })),
+    this.climbLines().map(({ label, value }) => ({ label, value })),
   );
 
   protected readonly xReferenceLines = computed<ChartReferenceLine[]>(() =>
-    this.riskLines().map(({ label, value }) => ({ label, value })),
+    this.distanceLines().map(({ label, value }) => ({ label, value })),
   );
 
-  protected readonly formatPercent = computed(() => {
-    const percent = new Intl.NumberFormat(this.i18n.locale(), {
-      style: 'percent',
-      maximumFractionDigits: 1,
-    });
-    return (value: number) => percent.format(value / 100);
-  });
-
-  protected readonly formatSize = computed(() => {
-    const compact = new Intl.NumberFormat(this.i18n.locale(), {
-      notation: 'compact',
-      maximumFractionDigits: 1,
-    });
-    return (value: number) => compact.format(value);
-  });
+  protected readonly formatDistance = this.unitFormat('kilometer');
+  protected readonly formatClimb = this.unitFormat('meter');
+  protected readonly formatDuration = this.unitFormat('hour');
 
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(
@@ -195,8 +186,8 @@ export class ScatterChartDemoPageComponent {
     this.seriesRows.reset();
     this.nextId = 1;
     this.points.set(this.seedPoints());
-    this.returnLines.set(this.seedReturnLines());
-    this.riskLines.set(this.seedRiskLines());
+    this.climbLines.set(this.seedClimbLines());
+    this.distanceLines.set(this.seedDistanceLines());
   }
 
   protected pointsIn(series: number): DemoPoint[] {
@@ -242,9 +233,9 @@ export class ScatterChartDemoPageComponent {
       {
         id: this.nextId++,
         series,
-        label: `${this.messages().ui.component.demos.scatterChart.holding} ${points.length + 1}`,
+        label: `${this.messages().ui.component.demos.scatterChart.trail} ${points.length + 1}`,
         x: last ? last.x + 2 : 10,
-        y: last ? last.y + 1 : 5,
+        y: last ? last.y + 100 : 500,
         size: last?.size ?? null,
       },
     ]);
@@ -254,48 +245,48 @@ export class ScatterChartDemoPageComponent {
     this.points.update(points => points.filter(p => p.id !== id));
   }
 
-  protected updateReturnLine(id: number, patch: Partial<DemoReferenceLine>): void {
-    this.returnLines.update(lines =>
+  protected updateClimbLine(id: number, patch: Partial<DemoReferenceLine>): void {
+    this.climbLines.update(lines =>
       lines.map(line => (line.id === id ? { ...line, ...patch } : line)),
     );
   }
 
-  protected addReturnLine(): void {
-    const last = this.returnLines().at(-1);
-    this.returnLines.update(lines => [
+  protected addClimbLine(): void {
+    const last = this.climbLines().at(-1);
+    this.climbLines.update(lines => [
       ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? SEED_TARGET_RETURN },
+      { id: this.nextId++, label: '', value: last?.value ?? SEED_STEEP_CLIMB },
     ]);
   }
 
-  protected removeReturnLine(id: number): void {
-    this.returnLines.update(lines => lines.filter(line => line.id !== id));
+  protected removeClimbLine(id: number): void {
+    this.climbLines.update(lines => lines.filter(line => line.id !== id));
   }
 
-  protected updateRiskLine(id: number, patch: Partial<DemoReferenceLine>): void {
-    this.riskLines.update(lines =>
+  protected updateDistanceLine(id: number, patch: Partial<DemoReferenceLine>): void {
+    this.distanceLines.update(lines =>
       lines.map(line => (line.id === id ? { ...line, ...patch } : line)),
     );
   }
 
-  protected addRiskLine(): void {
-    const last = this.riskLines().at(-1);
-    this.riskLines.update(lines => [
+  protected addDistanceLine(): void {
+    const last = this.distanceLines().at(-1);
+    this.distanceLines.update(lines => [
       ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? SEED_RISK_LIMIT },
+      { id: this.nextId++, label: '', value: last?.value ?? SEED_DAY_DISTANCE },
     ]);
   }
 
-  protected removeRiskLine(id: number): void {
-    this.riskLines.update(lines => lines.filter(line => line.id !== id));
+  protected removeDistanceLine(id: number): void {
+    this.distanceLines.update(lines => lines.filter(line => line.id !== id));
   }
 
   private initialState(): ScatterChartKnobState {
     const m = this.messages().ui.component.demos.scatterChart;
     return initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG], {
-      xTitle: m.risk,
-      yTitle: m.annualReturn,
-      sizeTitle: m.value,
+      xTitle: m.distance,
+      yTitle: m.climb,
+      sizeTitle: m.duration,
     }) as ScatterChartKnobState;
   }
 
@@ -311,23 +302,34 @@ export class ScatterChartDemoPageComponent {
     }));
   }
 
-  private seedReturnLines(): DemoReferenceLine[] {
+  private seedClimbLines(): DemoReferenceLine[] {
     return [
       {
         id: this.nextId++,
-        label: this.messages().ui.component.demos.scatterChart.target,
-        value: SEED_TARGET_RETURN,
+        label: this.messages().ui.component.demos.scatterChart.steep,
+        value: SEED_STEEP_CLIMB,
       },
     ];
   }
 
-  private seedRiskLines(): DemoReferenceLine[] {
+  private seedDistanceLines(): DemoReferenceLine[] {
     return [
       {
         id: this.nextId++,
-        label: this.messages().ui.component.demos.scatterChart.riskLimit,
-        value: SEED_RISK_LIMIT,
+        label: this.messages().ui.component.demos.scatterChart.dayLimit,
+        value: SEED_DAY_DISTANCE,
       },
     ];
+  }
+
+  private unitFormat(unit: string): Signal<(value: number) => string> {
+    return computed(() => {
+      const number = new Intl.NumberFormat(this.i18n.locale(), {
+        style: 'unit',
+        unit,
+        maximumFractionDigits: 1,
+      });
+      return (value: number) => number.format(value);
+    });
   }
 }

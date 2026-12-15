@@ -1008,14 +1008,13 @@ export interface WebMessages {
           newEventDescription: string;
         };
         barChart: {
-          hardware: string;
-          software: string;
-          services: string;
-          quarters: readonly string[];
-          categories: string;
+          fiction: string;
+          nonFiction: string;
+          comics: string;
+          seasons: readonly string[];
           category: string;
           referenceLines: string;
-          target: string;
+          goal: string;
           value: string;
         };
         lineChart: {
@@ -1048,9 +1047,14 @@ export interface WebMessages {
           value: string;
           total: string;
           referenceLines: string;
-          target: string;
           opening: string;
           closing: string;
+          signUps: string;
+          referrals: string;
+          unsubscribed: string;
+          event: string;
+          inactive: string;
+          goal: string;
         };
         pieChart: {
           desktop: string;
@@ -1070,6 +1074,7 @@ export interface WebMessages {
           sparklineHint: string;
         };
         gauge: {
+          unit: string;
           bands: string;
           from: string;
           to: string;
@@ -1078,37 +1083,37 @@ export interface WebMessages {
           high: string;
         };
         treemap: {
-          holdings: string;
-          holding: string;
+          folders: string;
+          folder: string;
           value: string;
           change: string;
-          usEquities: string;
-          internationalEquities: string;
-          bonds: string;
-          realEstate: string;
-          emergingMarkets: string;
-          gold: string;
-          cash: string;
-          commodities: string;
+          videos: string;
+          photos: string;
+          backups: string;
+          games: string;
+          apps: string;
+          music: string;
+          documents: string;
+          downloads: string;
         };
         scatterChart: {
-          equities: string;
-          bonds: string;
-          holding: string;
-          risk: string;
-          annualReturn: string;
-          value: string;
-          returnLines: string;
-          riskLines: string;
-          target: string;
-          riskLimit: string;
-          usLargeCap: string;
-          usSmallCap: string;
-          international: string;
-          emergingMarkets: string;
-          government: string;
-          corporate: string;
-          highYield: string;
+          dayHikes: string;
+          overnightHikes: string;
+          trail: string;
+          distance: string;
+          climb: string;
+          duration: string;
+          climbLines: string;
+          distanceLines: string;
+          steep: string;
+          dayLimit: string;
+          lakeLoop: string;
+          forestPath: string;
+          ridgeWalk: string;
+          summitClimb: string;
+          coastalPath: string;
+          valleyTrail: string;
+          glacierHut: string;
         };
         commandPalette: {
           hint: string;

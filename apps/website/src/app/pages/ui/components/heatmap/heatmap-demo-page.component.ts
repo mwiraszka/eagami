@@ -33,6 +33,8 @@ interface HeatmapKnobState {
   // KnobState input; the explicit fields below still drive the checked bindings.
   [key: string]: KnobValue;
   scale: HeatmapScale;
+  lowColor: string;
+  highColor: string;
   size: ChartSize;
   animation: HeatmapAnimation;
   animationDuration: number;
@@ -44,14 +46,15 @@ interface HeatmapKnobState {
 
 const SLUG = 'heatmap';
 
-// Monthly returns of a portfolio, in percent, with the last months of 2025 still to come
+// How far each month's temperature strayed from its long-term average, in degrees, with
+// the last months of 2025 still to come
 const FIRST_YEAR = 2021;
-const RETURNS: (number | null)[][] = [
-  [-0.8, 2.9, 3.4, 4.1, 0.6, 1.9, 2.1, 2.6, -4.6, 6.4, -0.9, 4.2],
-  [-5.6, -3.1, 3.2, -8.8, 0.1, -8.4, 8.9, -4.2, -9.3, 7.8, 5.4, -5.9],
-  [6.2, -2.6, 3.5, 1.5, 0.3, 6.5, 3.1, -1.8, -4.9, -2.2, 8.9, 4.4],
-  [1.6, 5.2, 3.1, -4.2, 4.8, 3.5, 1.1, 2.3, 2.0, -1.0, 5.7, -2.5],
-  [2.7, -1.4, -5.8, -0.8, 6.2, 5.0, 2.2, 1.9, 3.5, null, null, null],
+const DEPARTURES: (number | null)[][] = [
+  [-0.4, 0.9, -0.6, -1.8, -1.9, 1.4, 0.2, -0.9, 0.7, 0.1, -0.3, 0.6],
+  [1.2, 2.1, 0.5, -0.4, 1.6, 2.2, 1.5, 2.4, -0.6, 2.7, 1.3, 0.4],
+  [2.4, 0.8, 1.1, -0.7, 0.3, 2.0, 1.2, 1.1, 3.1, 2.3, 0.9, 1.8],
+  [0.5, 3.6, 2.5, 1.0, 0.9, 0.6, 1.4, 2.3, 0.8, 1.2, -0.2, 0.7],
+  [1.3, -0.5, 1.9, 1.5, -0.8, 1.9, 0.4, 0.9, 1.0, null, null, null],
 ];
 
 @Component({
@@ -84,9 +87,9 @@ export class HeatmapDemoPageComponent {
   protected readonly grid = new DemoGrid({
     seed: () => ({
       columns: Array.from({ length: 12 }, (_, i) => ({ label: this.monthLabel(i) })),
-      rows: RETURNS.map((returns, i) => ({
+      rows: DEPARTURES.map((departures, i) => ({
         label: this.yearLabel(i),
-        cells: returns.map(value => (value === null ? '' : String(value))),
+        cells: departures.map(value => (value === null ? '' : String(value))),
       })),
     }),
     newColumn: position => ({ label: this.monthLabel(position - 1) }),
@@ -115,13 +118,12 @@ export class HeatmapDemoPageComponent {
   );
 
   protected readonly formatValue = computed(() => {
-    const percent = new Intl.NumberFormat(this.i18n.locale(), {
-      style: 'percent',
+    const number = new Intl.NumberFormat(this.i18n.locale(), {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
       signDisplay: 'exceptZero',
     });
-    return (value: number) => percent.format(value / 100);
+    return (value: number) => `${number.format(value)}°`;
   });
 
   protected onKnob({ name, value }: KnobChange): void {

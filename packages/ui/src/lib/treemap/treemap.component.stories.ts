@@ -3,24 +3,19 @@ import { type Meta, type StoryObj, argsToTemplate } from '@storybook/angular';
 import { TreemapComponent, type TreemapItem } from './treemap.component';
 import { TREEMAP_KNOBS } from './treemap.component.knobs';
 
-// A portfolio's holdings by market value, with each one's change over the day in percent
+// Disk space by folder in gigabytes, with each one's change over the month in percent
 const DATA: TreemapItem[] = [
-  { label: 'US equities', value: 48200, change: 1.4 },
-  { label: 'International equities', value: 21600, change: -0.6 },
-  { label: 'Bonds', value: 18900, change: 0.2 },
-  { label: 'Real estate', value: 8400, change: -1.9 },
-  { label: 'Emerging markets', value: 6100, change: 2.7 },
-  { label: 'Gold', value: 3800, change: 0.9 },
-  { label: 'Cash', value: 2500, change: 0 },
-  { label: 'Commodities', value: 1400, change: -3.2 },
+  { label: 'Videos', value: 142, change: 7.5 },
+  { label: 'Photos', value: 96, change: 4.2 },
+  { label: 'Backups', value: 74, change: 6 },
+  { label: 'Games', value: 58, change: -2.1 },
+  { label: 'Apps', value: 41, change: 1.3 },
+  { label: 'Music', value: 27, change: 0 },
+  { label: 'Documents', value: 12, change: 0.8 },
+  { label: 'Downloads', value: 9, change: -8.4 },
 ];
 
-const currency = (value: number) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
+const gigabytes = (value: number) => `${value} GB`;
 
 const percent = (change: number) => `${change.toFixed(1)}%`;
 
@@ -29,7 +24,7 @@ const meta: Meta<TreemapComponent> = {
   component: TreemapComponent,
   tags: ['autodocs'],
   render: args => ({
-    props: { ...args, data: DATA, formatValue: currency, formatChange: percent },
+    props: { ...args, data: DATA, formatValue: gigabytes, formatChange: percent },
     template: `<ea-treemap ${argsToTemplate(args)} [data]="data" [formatValue]="formatValue" [formatChange]="formatChange" />`,
   }),
   argTypes: TREEMAP_KNOBS.argTypes,
@@ -58,7 +53,7 @@ export const ItemColors: Story = {
     props: {
       ...args,
       data: DATA.map((item, i) => ({ ...item, color: `var(--color-chart-${i + 1})` })),
-      formatValue: currency,
+      formatValue: gigabytes,
     },
     template: `<ea-treemap ${argsToTemplate(args)} [data]="data" [formatValue]="formatValue" />`,
   }),

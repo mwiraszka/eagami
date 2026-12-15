@@ -17,7 +17,7 @@ import {
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { uniqueId } from '../unique-id';
 
-/** One stretch of an `<ea-gauge>`'s scale, such as a low, medium, or high risk band. */
+/** One stretch of an `<ea-gauge>`'s scale, such as a quiet, moderate, or loud band. */
 export interface GaugeBand {
   /** Where the band starts, on the gauge's scale. */
   from: number;
@@ -62,7 +62,7 @@ function arcPath(cx: number, cy: number, r: number, start: number, end: number):
 /**
  * Shows one value between a minimum and a maximum as a filled semicircular arc,
  * with the formatted value and a caption in the middle. Optional bands mark
- * stretches of the scale, such as low, medium, and high risk, in a ring around
+ * stretches of the scale, such as quiet, moderate, and loud, in a ring around
  * the arc, and the arc takes the color of the band the value falls in. It is a
  * meter to assistive technology, read out with its value and band.
  */

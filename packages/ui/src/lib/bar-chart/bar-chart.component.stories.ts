@@ -4,12 +4,13 @@ import { type ChartSeries } from '../chart/chart';
 import { BarChartComponent } from './bar-chart.component';
 import { BAR_CHART_KNOBS } from './bar-chart.component.knobs';
 
-const LABELS = ['Q1', 'Q2', 'Q3', 'Q4'];
+// Books read in each season
+const LABELS = ['Spring', 'Summer', 'Autumn', 'Winter'];
 
 const SERIES: ChartSeries[] = [
-  { name: 'Hardware', data: [42, 58, 51, 67] },
-  { name: 'Software', data: [28, 35, 47, 52] },
-  { name: 'Services', data: [15, 19, 22, 30] },
+  { name: 'Fiction', data: [4, 7, 5, 9] },
+  { name: 'Non-fiction', data: [2, 3, 4, 6] },
+  { name: 'Comics', data: [3, 5, 2, 4] },
 ];
 
 const meta: Meta<BarChartComponent> = {
@@ -36,8 +37,8 @@ export const Horizontal: Story = { args: { orientation: 'horizontal' } };
 export const ReferenceLines: Story = {
   args: {
     referenceLines: [
-      { value: 60, label: 'Target' },
-      { value: 37, label: 'Average', color: 'var(--color-chart-4)' },
+      { value: 8, label: 'Goal' },
+      { value: 4.5, label: 'Average', color: 'var(--color-chart-4)' },
     ],
   },
 };

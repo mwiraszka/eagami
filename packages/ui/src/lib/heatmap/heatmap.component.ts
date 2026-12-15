@@ -72,8 +72,8 @@ interface PlotCell {
 }
 
 /**
- * Colours a grid of rows and columns by value, such as monthly returns by
- * year, on a sequential or diverging scale with a legend beneath. Hovering or
+ * Colours a grid of rows and columns by value, such as temperatures by
+ * month and year, on a sequential or diverging scale with a legend beneath. Hovering or
  * arrowing through the grid reveals each cell in a tooltip, and a visually
  * hidden table carries the full data for screen readers.
  */

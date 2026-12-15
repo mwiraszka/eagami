@@ -75,7 +75,7 @@ export class StatComponent {
   readonly changeFormat = input<StatChangeFormat>('percent');
   /** Treats a rise as bad and a fall as good, as for costs, swapping the positive and negative tones. */
   readonly invertTone = input<boolean>(false);
-  /** Text after the change, such as "vs last month". */
+  /** Text after the change, such as "vs yesterday". */
   readonly caption = input<string | undefined>(undefined);
   /** Values for a sparkline under the figure, oldest first; `null` leaves a gap. */
   readonly sparkline = input<(number | null)[]>([]);

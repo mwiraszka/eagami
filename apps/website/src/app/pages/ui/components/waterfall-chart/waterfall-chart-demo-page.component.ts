@@ -61,10 +61,9 @@ interface DemoReferenceLine {
   value: number;
 }
 
-const SEED_OPENING = 42000;
-// Net cash flow for each month from January to June 2026
-const SEED_CHANGES = [8400, -3200, 12600, -6900, 4100, -9800];
-const SEED_TARGET = 50000;
+// A newsletter's subscribers over a year, with what each kind of change added or took away
+const SEED_OPENING = 1200;
+const SEED_GOAL = 2000;
 
 @Component({
   selector: 'web-waterfall-chart-demo-page',
@@ -83,8 +82,7 @@ const SEED_TARGET = 50000;
   ],
 })
 export class WaterfallChartDemoPageComponent {
-  private readonly i18n = inject(WebI18nService);
-  protected readonly messages = this.i18n.messages;
+  protected readonly messages = inject(WebI18nService).messages;
   protected readonly slug = SLUG;
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
   protected readonly state = signal<WaterfallChartKnobState>(
@@ -152,7 +150,7 @@ export class WaterfallChartDemoPageComponent {
       {
         id: this.nextId++,
         label: `${this.messages().ui.component.demos.waterfallChart.step} ${steps.length + 1}`,
-        value: 1000,
+        value: 100,
         total: false,
       },
     ]);
@@ -172,7 +170,7 @@ export class WaterfallChartDemoPageComponent {
     const last = this.referenceRows().at(-1);
     this.referenceRows.update(lines => [
       ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? SEED_TARGET },
+      { id: this.nextId++, label: '', value: last?.value ?? SEED_GOAL },
     ]);
   }
 
@@ -184,23 +182,24 @@ export class WaterfallChartDemoPageComponent {
     return [
       {
         id: this.nextId++,
-        label: this.messages().ui.component.demos.waterfallChart.target,
-        value: SEED_TARGET,
+        label: this.messages().ui.component.demos.waterfallChart.goal,
+        value: SEED_GOAL,
       },
     ];
   }
 
   private seedSteps(): DemoStep[] {
     const messages = this.messages().ui.component.demos.waterfallChart;
-    const month = new Intl.DateTimeFormat(this.i18n.locale(), { month: 'short' });
+    const changes = [
+      { label: messages.signUps, value: 860 },
+      { label: messages.referrals, value: 340 },
+      { label: messages.unsubscribed, value: -410 },
+      { label: messages.event, value: 220 },
+      { label: messages.inactive, value: -130 },
+    ];
     return [
       { id: this.nextId++, label: messages.opening, value: SEED_OPENING, total: true },
-      ...SEED_CHANGES.map((value, i) => ({
-        id: this.nextId++,
-        label: month.format(new Date(2026, i, 1)),
-        value,
-        total: false,
-      })),
+      ...changes.map(change => ({ ...change, id: this.nextId++, total: false })),
       { id: this.nextId++, label: messages.closing, value: null, total: true },
     ];
   }
