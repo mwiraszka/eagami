@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.112.0] - 2026-12-15
+
+### Added
+
+- Add icons for the pound, yen and yuan, rupee, ruble, hryvnia and shekel.
+- Add icons for area, candlestick, scatter and waterfall charts, treemaps and heatmaps.
+
 ## [5.111.0] - 2026-12-15
 
 ### Added
@@ -2429,6 +2436,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.112.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.111.0...ui-v5.112.0
 [5.111.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.2...ui-v5.111.0
 [5.110.2]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.1...ui-v5.110.2
 [5.110.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.0...ui-v5.110.1
