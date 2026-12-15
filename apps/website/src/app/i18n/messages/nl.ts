@@ -636,6 +636,7 @@ export const nl: WebMessages = {
         autocomplete: 'Automatisch aanvullen',
         avatar: 'Avatar',
         'avatar-editor': 'Avatar-editor',
+        'avatar-group': 'Avatargroep',
         badge: 'Badge',
         'bar-chart': 'Staafdiagram',
         breadcrumbs: 'Kruimelpad',
@@ -2592,7 +2593,7 @@ export const nl: WebMessages = {
           },
           spinner: {
             label:
-              'Toegankelijk label aangekondigd aan hulptechnologie, dat terugvalt op de vertaling van de actieve taal indien niet ingesteld.',
+              'Toegankelijk label aangekondigd aan hulptechnologie, dat terugvalt op de vertaling van de actieve taal indien niet ingesteld. Een lege tekenreeks toont alleen de cirkel.',
             size: 'Visuele grootte van de spinner.',
           },
           switch: {
@@ -2730,6 +2731,13 @@ export const nl: WebMessages = {
               'Stelt het zoomniveau in, afgekapt binnen het ingestelde minZoom- en maxZoom-bereik.',
             updateImageDarkness:
               'Bemonstert het zichtbare bijsnijdgebied om te bepalen of de afbeelding donkerder is dan middengrijs.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
+            max: 'Maximaal aantal getoonde avatars voordat de rest samenvalt in een "+N"-avatar; zonder waarde worden ze allemaal getoond.',
+            shape: 'Omtrek voor elke avatar in de groep.',
+            size: 'Vooraf ingestelde diameter voor elke avatar in de groep.',
           },
           'context-menu-trigger': {
             target:
@@ -3468,6 +3476,9 @@ export const nl: WebMessages = {
             placeholder: 'Begin met typen…',
             firstGroupLabel: 'Recent gebruikt',
             secondGroupLabel: 'Al het overige',
+          },
+          'avatar-group': {
+            ariaLabel: 'Teamleden',
           },
           avatar: {
             alt: 'Gebruikersavatar',

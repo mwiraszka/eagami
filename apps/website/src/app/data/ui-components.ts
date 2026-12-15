@@ -10,6 +10,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'autocomplete', selector: 'ea-autocomplete' },
   { slug: 'avatar', selector: 'ea-avatar' },
   { slug: 'avatar-editor', selector: 'ea-avatar-editor' },
+  { slug: 'avatar-group', selector: 'ea-avatar-group' },
   { slug: 'badge', selector: 'ea-badge' },
   { slug: 'bar-chart', selector: 'ea-bar-chart' },
   { slug: 'breadcrumbs', selector: 'ea-breadcrumbs' },

@@ -640,6 +640,7 @@ export const de: WebMessages = {
         autocomplete: 'Autovervollständigung',
         avatar: 'Avatar',
         'avatar-editor': 'Avatar-Editor',
+        'avatar-group': 'Avatar-Gruppe',
         badge: 'Badge',
         'bar-chart': 'Balkendiagramm',
         breadcrumbs: 'Brotkrümelnavigation',
@@ -2621,7 +2622,7 @@ export const de: WebMessages = {
           },
           spinner: {
             label:
-              'Barrierefreies Label, das an assistive Technologien angekündigt wird, mit der Übersetzung des aktiven Sprachraums als Standard, wenn nicht gesetzt.',
+              'Barrierefreies Label, das an assistive Technologien angekündigt wird, mit der Übersetzung des aktiven Sprachraums als Standard, wenn nicht gesetzt. Eine leere Zeichenfolge zeigt nur den Kreis.',
             size: 'Visuelle Größe des Spinners.',
           },
           switch: {
@@ -2758,6 +2759,13 @@ export const de: WebMessages = {
               'Setzt die Zoomstufe, begrenzt auf den konfigurierten minZoom- und maxZoom-Bereich.',
             updateImageDarkness:
               'Tastet den sichtbaren Zuschnittbereich ab, um zu bestimmen, ob das Bild dunkler als Mittelgrau ist.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
+            max: 'Höchstzahl angezeigter Avatare, bevor die übrigen zu einem „+N“-Avatar zusammengefasst werden; ohne Wert werden alle angezeigt.',
+            shape: 'Umriss für jeden Avatar der Gruppe.',
+            size: 'Durchmesser-Voreinstellung für jeden Avatar der Gruppe.',
           },
           'context-menu-trigger': {
             target:
@@ -3497,6 +3505,9 @@ export const de: WebMessages = {
             placeholder: 'Beginnen Sie zu tippen…',
             firstGroupLabel: 'Zuletzt verwendet',
             secondGroupLabel: 'Alles andere',
+          },
+          'avatar-group': {
+            ariaLabel: 'Teammitglieder',
           },
           avatar: {
             alt: 'Benutzer-Avatar',

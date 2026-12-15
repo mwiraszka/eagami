@@ -610,6 +610,7 @@ export const en: WebMessages = {
         autocomplete: 'Autocomplete',
         avatar: 'Avatar',
         'avatar-editor': 'Avatar Editor',
+        'avatar-group': 'Avatar Group',
         badge: 'Badge',
         'bar-chart': 'Bar Chart',
         breadcrumbs: 'Breadcrumbs',
@@ -2513,7 +2514,7 @@ export const en: WebMessages = {
           },
           spinner: {
             label:
-              "Accessible label announced to assistive technology, falling back to the active locale's translation when unset.",
+              "Accessible label announced to assistive technology, falling back to the active locale's translation when unset. An empty string shows the circle alone.",
             size: 'Visual size of the spinner.',
           },
           switch: {
@@ -2638,6 +2639,13 @@ export const en: WebMessages = {
               'Sets the zoom level, clamped to the configured minZoom and maxZoom range.',
             updateImageDarkness:
               'Samples the visible crop region to determine whether the image is darker than mid-grey.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
+            max: 'Most avatars shown before the rest collapse into a "+N" avatar; unset shows them all.',
+            shape: 'Outline applied to every avatar in the group.',
+            size: 'Diameter preset applied to every avatar in the group.',
           },
           'context-menu-trigger': {
             target:
@@ -3318,6 +3326,9 @@ export const en: WebMessages = {
             placeholder: 'Start typing…',
             firstGroupLabel: 'Recently used',
             secondGroupLabel: 'Everything else',
+          },
+          'avatar-group': {
+            ariaLabel: 'Team members',
           },
           avatar: {
             alt: 'User avatar',

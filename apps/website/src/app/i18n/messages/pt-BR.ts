@@ -634,6 +634,7 @@ export const ptBR: WebMessages = {
         autocomplete: 'Preenchimento automático',
         avatar: 'Avatar',
         'avatar-editor': 'Editor de avatar',
+        'avatar-group': 'Grupo de avatares',
         badge: 'Selo',
         'bar-chart': 'Gráfico de barras',
         breadcrumbs: 'Trilha de navegação',
@@ -2583,7 +2584,7 @@ export const ptBR: WebMessages = {
           },
           spinner: {
             label:
-              'Rótulo acessível anunciado à tecnologia assistiva, recorrendo à tradução do idioma ativo quando não definido.',
+              'Rótulo acessível anunciado à tecnologia assistiva, recorrendo à tradução do idioma ativo quando não definido. Uma string vazia mostra apenas o círculo.',
             size: 'Tamanho visual do spinner.',
           },
           switch: {
@@ -2717,6 +2718,13 @@ export const ptBR: WebMessages = {
               'Define o nível de zoom, limitado ao intervalo de minZoom e maxZoom configurado.',
             updateImageDarkness:
               'Amostra a região de recorte visível para determinar se a imagem é mais escura que o cinza médio.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
+            max: 'Máximo de avatares exibidos antes que os demais se agrupem em um avatar "+N"; sem valor, todos são exibidos.',
+            shape: 'Contorno aplicado a cada avatar do grupo.',
+            size: 'Diâmetro predefinido aplicado a cada avatar do grupo.',
           },
           'context-menu-trigger': {
             target:
@@ -3436,6 +3444,9 @@ export const ptBR: WebMessages = {
             placeholder: 'Comece a digitar…',
             firstGroupLabel: 'Usados recentemente',
             secondGroupLabel: 'Todo o restante',
+          },
+          'avatar-group': {
+            ariaLabel: 'Membros da equipe',
           },
           avatar: {
             alt: 'Avatar do usuário',

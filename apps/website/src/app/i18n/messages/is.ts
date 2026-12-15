@@ -639,6 +639,7 @@ export const is: WebMessages = {
         autocomplete: 'Sjálfvirk útfylling',
         avatar: 'Notandamynd',
         'avatar-editor': 'Notandamyndaritill',
+        'avatar-group': 'Notandamyndahópur',
         badge: 'Merki',
         'bar-chart': 'Súlurit',
         breadcrumbs: 'Brauðmolaslóð',
@@ -2576,7 +2577,7 @@ export const is: WebMessages = {
           },
           spinner: {
             label:
-              'Aðgengilegur merkimiði tilkynntur hjálpartækni, fellur aftur á þýðingu virka svæðisins þegar óstilltur.',
+              'Aðgengilegur merkimiði tilkynntur hjálpartækni, fellur aftur á þýðingu virka svæðisins þegar óstilltur. Tómur strengur sýnir hringinn einan.',
             size: 'Sjónræn stærð snúningsins.',
           },
           switch: {
@@ -2705,6 +2706,13 @@ export const is: WebMessages = {
               'Stillir aðdráttarstigið, fest við stillta minZoom og maxZoom bilið.',
             updateImageDarkness:
               'Sýnatekur sýnilega skurðsvæðið til að ákvarða hvort myndin er dekkri en miðgrá.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
+            max: 'Mesti fjöldi notandamynda sem birtist áður en hinar falla saman í „+N“ notandamynd; án gildis birtast allar.',
+            shape: 'Útlínur hverrar notandamyndar í hópnum.',
+            size: 'Fyrirfram stillt þvermál hverrar notandamyndar í hópnum.',
           },
           'context-menu-trigger': {
             target:
@@ -3410,6 +3418,9 @@ export const is: WebMessages = {
             placeholder: 'Byrjaðu að skrifa…',
             firstGroupLabel: 'Nýlega notað',
             secondGroupLabel: 'Allt annað',
+          },
+          'avatar-group': {
+            ariaLabel: 'Liðsmenn',
           },
           avatar: {
             alt: 'Notandamynd',

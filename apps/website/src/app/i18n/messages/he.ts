@@ -595,6 +595,7 @@ export const he: WebMessages = {
         autocomplete: 'השלמה אוטומטית',
         avatar: 'אווטאר',
         'avatar-editor': 'עורך אווטאר',
+        'avatar-group': 'קבוצת אווטארים',
         badge: 'תג',
         'bar-chart': 'תרשים עמודות',
         breadcrumbs: 'פירורי לחם',
@@ -2441,7 +2442,7 @@ export const he: WebMessages = {
           },
           spinner: {
             label:
-              'תווית נגישה המוכרזת לטכנולוגיה מסייעת, נסוגה לתרגום של השפה הפעילה כשלא הוגדרה.',
+              'תווית נגישה המוכרזת לטכנולוגיה מסייעת, נסוגה לתרגום של השפה הפעילה כשלא הוגדרה. מחרוזת ריקה מציגה את העיגול בלבד.',
             size: 'גודל ויזואלי של הספינר.',
           },
           switch: {
@@ -2554,6 +2555,13 @@ export const he: WebMessages = {
             setZoom: 'מגדיר את רמת הזום, מוגבל לטווח minZoom ו-maxZoom שהוגדר.',
             updateImageDarkness:
               'דוגם את אזור החיתוך הנראה כדי לקבוע אם התמונה כהה יותר מאפור בינוני.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
+            max: 'המספר המרבי של אווטארים המוצגים לפני שהשאר מתכווצים לאווטאר "+N"; ללא ערך כולם מוצגים.',
+            shape: 'צורת המתאר של כל אווטאר בקבוצה.',
+            size: 'קוטר מוגדר מראש לכל אווטאר בקבוצה.',
           },
           'context-menu-trigger': {
             target:
@@ -3185,6 +3193,9 @@ export const he: WebMessages = {
             placeholder: 'התחילו להקליד…',
             firstGroupLabel: 'בשימוש לאחרונה',
             secondGroupLabel: 'כל השאר',
+          },
+          'avatar-group': {
+            ariaLabel: 'חברי הצוות',
           },
           avatar: {
             alt: 'תמונת משתמש',

@@ -581,6 +581,7 @@ export const zhCN: WebMessages = {
         autocomplete: '自动完成',
         avatar: '头像',
         'avatar-editor': '头像编辑器',
+        'avatar-group': '头像组',
         badge: '徽标',
         'bar-chart': '柱状图',
         breadcrumbs: '面包屑',
@@ -2349,7 +2350,8 @@ export const zhCN: WebMessages = {
               '格式化一个值以供显示，除非设置了自定义 formatValue 函数，否则应用千位分组。',
           },
           spinner: {
-            label: '向辅助技术播报的无障碍标签，未设置时回退到当前语言的翻译。',
+            label:
+              '向辅助技术播报的无障碍标签，未设置时回退到当前语言的翻译。空字符串只显示圆圈。',
             size: '加载指示器的视觉尺寸。',
           },
           switch: {
@@ -2449,6 +2451,12 @@ export const zhCN: WebMessages = {
             revertImage: '恢复最近一次 captureOriginal 调用所捕获的图片和裁剪状态。',
             setZoom: '设置缩放级别，钳制到配置的 minZoom 和 maxZoom 范围内。',
             updateImageDarkness: '对可见裁剪区域进行采样，以判断图片是否比中灰更暗。',
+          },
+          'avatar-group': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
+            max: '在其余头像收拢为“+N”头像之前最多显示的头像数；未设置时全部显示。',
+            shape: '应用于组内每个头像的轮廓。',
+            size: '应用于组内每个头像的直径预设。',
           },
           'context-menu-trigger': {
             target:
@@ -3000,6 +3008,9 @@ export const zhCN: WebMessages = {
             placeholder: '开始输入…',
             firstGroupLabel: '最近使用',
             secondGroupLabel: '其他全部',
+          },
+          'avatar-group': {
+            ariaLabel: '团队成员',
           },
           avatar: {
             alt: '用户头像',

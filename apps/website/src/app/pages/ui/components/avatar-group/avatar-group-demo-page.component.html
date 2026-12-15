@@ -1,0 +1,22 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [childMarkup]="childMarkup"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-avatar-group
+      [aria-label]="state().ariaLabel"
+      [size]="state().size"
+      [shape]="state().shape"
+      [max]="state().max">
+      @for (initial of initials; track initial) {
+        <ea-avatar [initials]="initial" />
+      }
+    </ea-avatar-group>
+  </web-component-playground>
+</web-ui-component-demo-layout>

@@ -645,6 +645,7 @@ export const esES: WebMessages = {
         autocomplete: 'Autocompletado',
         avatar: 'Avatar',
         'avatar-editor': 'Editor de avatar',
+        'avatar-group': 'Grupo de avatares',
         badge: 'Insignia',
         'bar-chart': 'Gráfico de barras',
         breadcrumbs: 'Migas de pan',
@@ -2624,7 +2625,7 @@ export const esES: WebMessages = {
           },
           spinner: {
             label:
-              'Etiqueta accesible anunciada a la tecnología de asistencia, que recurre a la traducción del idioma activo si no se establece.',
+              'Etiqueta accesible anunciada a la tecnología de asistencia, que recurre a la traducción del idioma activo si no se establece. Una cadena vacía muestra solo el círculo.',
             size: 'Tamaño visual del indicador de carga.',
           },
           switch: {
@@ -2762,6 +2763,13 @@ export const esES: WebMessages = {
               'Establece el nivel de zoom, limitado al rango configurado entre minZoom y maxZoom.',
             updateImageDarkness:
               'Muestrea la región de recorte visible para determinar si la imagen es más oscura que el gris medio.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
+            max: 'Número máximo de avatares mostrados antes de agrupar el resto en un avatar «+N»; sin valor se muestran todos.',
+            shape: 'Contorno aplicado a cada avatar del grupo.',
+            size: 'Diámetro predefinido aplicado a cada avatar del grupo.',
           },
           'context-menu-trigger': {
             target:
@@ -3501,6 +3509,9 @@ export const esES: WebMessages = {
             placeholder: 'Empieza a escribir…',
             firstGroupLabel: 'Usados recientemente',
             secondGroupLabel: 'Todo lo demás',
+          },
+          'avatar-group': {
+            ariaLabel: 'Miembros del equipo',
           },
           avatar: {
             alt: 'Avatar del usuario',

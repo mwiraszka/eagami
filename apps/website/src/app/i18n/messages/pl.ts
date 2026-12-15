@@ -636,6 +636,7 @@ export const pl: WebMessages = {
         autocomplete: 'Autouzupełnianie',
         avatar: 'Awatar',
         'avatar-editor': 'Edytor awatara',
+        'avatar-group': 'Grupa awatarów',
         badge: 'Plakietka',
         'bar-chart': 'Wykres słupkowy',
         breadcrumbs: 'Okruszki',
@@ -2572,7 +2573,7 @@ export const pl: WebMessages = {
           },
           spinner: {
             label:
-              'Dostępna etykieta odczytywana przez technologie wspomagające, w razie braku używa tłumaczenia z aktywnej lokalizacji.',
+              'Dostępna etykieta odczytywana przez technologie wspomagające, w razie braku używa tłumaczenia z aktywnej lokalizacji. Pusty ciąg wyświetla sam okrąg.',
             size: 'Wizualny rozmiar spinnera.',
           },
           switch: {
@@ -2707,6 +2708,13 @@ export const pl: WebMessages = {
               'Ustawia poziom zoomu, ograniczony do skonfigurowanego zakresu minZoom/maxZoom.',
             updateImageDarkness:
               'Próbkuje widoczny obszar kadrowania, aby określić czy obraz jest ciemniejszy niż średnia szarość.',
+          },
+          'avatar-group': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
+            max: 'Największa liczba wyświetlanych awatarów, zanim pozostałe zostaną zwinięte w awatar „+N”; bez wartości wyświetlane są wszystkie.',
+            shape: 'Kształt każdego awatara w grupie.',
+            size: 'Predefiniowana średnica każdego awatara w grupie.',
           },
           'context-menu-trigger': {
             target:
@@ -3414,6 +3422,9 @@ export const pl: WebMessages = {
             placeholder: 'Zacznij wpisywać…',
             firstGroupLabel: 'Ostatnio używane',
             secondGroupLabel: 'Pozostałe',
+          },
+          'avatar-group': {
+            ariaLabel: 'Członkowie zespołu',
           },
           avatar: {
             alt: 'Awatar użytkownika',
