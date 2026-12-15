@@ -20,5 +20,7 @@
       stroke-width="3"
       stroke-linecap="round" />
   </svg>
-  <span class="ea-spinner__label">{{ resolvedLabel() }}</span>
+  @if (resolvedLabel()) {
+    <span class="ea-spinner__label">{{ resolvedLabel() }}</span>
+  }
 </div>
