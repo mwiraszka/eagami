@@ -5,6 +5,19 @@ All notable changes to eagami.com are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.45.0] - 2026-12-15
+
+### Added
+
+- Add low and high color controls to the heatmap demo.
+
+### Changed
+
+- Pick up @eagami/ui v5.113.0.
+- Show the candlestick chart demo's candles in a table with a heading for each price and the volume.
+- Replace the finance samples in the bar chart, gauge, heatmap, scatter chart, stat, treemap and waterfall chart demos with everyday ones.
+- Group the switches below the other controls in every component demo.
+
 ## [3.44.1] - 2026-12-15
 
 ### Changed
@@ -2206,6 +2219,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Animated gradient backdrop on home and `/ui` using muted brand-palette colors, with automatic light / dark mode and `prefers-reduced-motion` opt-out.
 - Theme-aware `theme-color` meta tag so the browser chrome matches the active color scheme.
 
+[3.45.0]: https://github.com/mwiraszka/eagami/compare/website-v3.44.1...website-v3.45.0
 [3.44.1]: https://github.com/mwiraszka/eagami/compare/website-v3.44.0...website-v3.44.1
 [3.44.0]: https://github.com/mwiraszka/eagami/compare/website-v3.43.4...website-v3.44.0
 [3.43.4]: https://github.com/mwiraszka/eagami/compare/website-v3.43.3...website-v3.43.4

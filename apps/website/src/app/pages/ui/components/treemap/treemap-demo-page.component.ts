@@ -50,26 +50,26 @@ interface DemoItem {
   change: number | null;
 }
 
-type HoldingKey =
-  | 'usEquities'
-  | 'internationalEquities'
-  | 'bonds'
-  | 'realEstate'
-  | 'emergingMarkets'
-  | 'gold'
-  | 'cash'
-  | 'commodities';
+type FolderKey =
+  | 'videos'
+  | 'photos'
+  | 'backups'
+  | 'games'
+  | 'apps'
+  | 'music'
+  | 'documents'
+  | 'downloads';
 
-// Market value of each holding, with its change over the day in percent
-const SEED: readonly { key: HoldingKey; value: number; change: number }[] = [
-  { key: 'usEquities', value: 48200, change: 1.4 },
-  { key: 'internationalEquities', value: 21600, change: -0.6 },
-  { key: 'bonds', value: 18900, change: 0.2 },
-  { key: 'realEstate', value: 8400, change: -1.9 },
-  { key: 'emergingMarkets', value: 6100, change: 2.7 },
-  { key: 'gold', value: 3800, change: 0.9 },
-  { key: 'cash', value: 2500, change: 0 },
-  { key: 'commodities', value: 1400, change: -3.2 },
+// Disk space each folder takes in gigabytes, with its change over the month in percent
+const SEED: readonly { key: FolderKey; value: number; change: number }[] = [
+  { key: 'videos', value: 142, change: 7.5 },
+  { key: 'photos', value: 96, change: 4.2 },
+  { key: 'backups', value: 74, change: 6 },
+  { key: 'games', value: 58, change: -2.1 },
+  { key: 'apps', value: 41, change: 1.3 },
+  { key: 'music', value: 27, change: 0 },
+  { key: 'documents', value: 12, change: 0.8 },
+  { key: 'downloads', value: 9, change: -8.4 },
 ];
 
 @Component({
@@ -96,7 +96,11 @@ export class TreemapDemoPageComponent {
     initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as TreemapKnobState,
   );
 
-  protected readonly extraAttributes = ['[data]="data"', '[formatChange]="formatChange"'];
+  protected readonly extraAttributes = [
+    '[data]="data"',
+    '[formatValue]="formatValue"',
+    '[formatChange]="formatChange"',
+  ];
 
   private nextId = 1;
   protected readonly items = signal<DemoItem[]>(this.seedItems());
@@ -104,6 +108,14 @@ export class TreemapDemoPageComponent {
   protected readonly data = computed<TreemapItem[]>(() =>
     this.items().map(({ label, value, change }) => ({ label, value, change })),
   );
+
+  protected readonly formatValue = computed(() => {
+    const size = new Intl.NumberFormat(this.i18n.locale(), {
+      style: 'unit',
+      unit: 'gigabyte',
+    });
+    return (value: number) => size.format(value);
+  });
 
   // The treemap signs a rise itself, so the formatter prints only the size of the change
   protected readonly formatChange = computed(() => {
@@ -155,8 +167,8 @@ export class TreemapDemoPageComponent {
       ...items,
       {
         id: this.nextId++,
-        label: `${this.messages().ui.component.demos.treemap.holding} ${items.length + 1}`,
-        value: 1000,
+        label: `${this.messages().ui.component.demos.treemap.folder} ${items.length + 1}`,
+        value: 20,
         change: null,
       },
     ]);

@@ -71,14 +71,22 @@ interface DemoBand {
   ],
 })
 export class GaugeDemoPageComponent {
-  protected readonly messages = inject(WebI18nService).messages;
+  private readonly i18n = inject(WebI18nService);
+  protected readonly messages = this.i18n.messages;
   protected readonly slug = SLUG;
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
   protected readonly state = signal<GaugeKnobState>(
     initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as GaugeKnobState,
   );
 
-  protected readonly extraAttributes = ['[bands]="bands"'];
+  protected readonly extraAttributes = ['[bands]="bands"', '[formatValue]="formatValue"'];
+
+  // The bands sort everyday noise by how loud it is, in decibels
+  protected readonly formatValue = computed(() => {
+    const number = new Intl.NumberFormat(this.i18n.locale());
+    const { unit } = this.messages().ui.component.demos.gauge;
+    return (value: number) => `${number.format(value)} ${unit}`;
+  });
 
   private nextId = 1;
   protected readonly bandRows = signal<DemoBand[]>(this.seedBands());

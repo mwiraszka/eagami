@@ -12,6 +12,7 @@
     <ea-treemap
       class="playground-fill"
       [data]="data()"
+      [formatValue]="formatValue()"
       [formatChange]="formatChange()"
       [size]="state().size"
       [animation]="state().animation"
@@ -24,7 +25,7 @@
       customControls
       class="demo-items-editor">
       <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.treemap.holdings }}
+        {{ messages().ui.component.demos.treemap.folders }}
       </h3>
       @for (item of items(); track item.id) {
         <div class="demo-item-row">

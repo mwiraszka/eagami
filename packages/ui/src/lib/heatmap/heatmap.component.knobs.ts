@@ -11,6 +11,8 @@ export const HEATMAP_KNOBS: ComponentKnobs = {
       control: 'select',
       options: ['sequential', 'diverging'],
     },
+    lowColor: { control: 'color', if: { arg: 'scale', eq: 'diverging' } },
+    highColor: { control: 'color', if: { arg: 'scale', eq: 'diverging' } },
     size: {
       control: 'select',
       options: ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'],
@@ -37,6 +39,8 @@ export const HEATMAP_KNOBS: ComponentKnobs = {
   },
   args: {
     scale: 'diverging',
+    lowColor: '#2563eb',
+    highColor: '#dc2626',
     size: 'md',
     animation: 'fade',
     animationDuration: 600,

@@ -26,7 +26,7 @@ export interface TreemapItem {
   label: string;
   /** Size of the tile; an item without a positive, finite value draws none. */
   value: number;
-  /** A second value, such as a gain or loss, that colors the tile when `colorByChange` is set. */
+  /** A second value, such as growth or decline, that colors the tile when `colorByChange` is set. */
   change?: number | null;
   /** Any CSS color for the tile; defaults to the treemap's `color`. Unused when colored by change. */
   color?: string;
@@ -130,10 +130,10 @@ function squarify(areas: readonly number[], box: Box): Box[] {
 }
 
 /**
- * Shows how a total divides into parts, such as a portfolio's allocation by
- * holding, as tiles sized by value in a squarified layout, largest first.
+ * Shows how a total divides into parts, such as a disk's space by folder,
+ * as tiles sized by value in a squarified layout, largest first.
  * Each tile carries its label and value where they fit, and tiles can instead
- * be colored by a second value such as a gain or loss. Hovering or arrowing
+ * be colored by a second value such as growth or decline. Hovering or arrowing
  * through the tiles reveals each one in a tooltip, and a visually hidden table
  * carries the full data for screen readers.
  */

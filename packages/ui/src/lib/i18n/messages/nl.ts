@@ -50,6 +50,7 @@ const messages: EagamiMessages = {
     high: 'Hoog',
     low: 'Laag',
     close: 'Slot',
+    price: 'Koers',
     volume: 'Volume',
     change: 'Wijziging',
     runningTotal: 'Lopend totaal',

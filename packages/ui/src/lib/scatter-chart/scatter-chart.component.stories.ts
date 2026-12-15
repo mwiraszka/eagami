@@ -6,37 +6,37 @@ import {
 } from './scatter-chart.component';
 import { SCATTER_CHART_KNOBS } from './scatter-chart.component.knobs';
 
-// Annual volatility against annual return per holding, in percent
+// Distance in kilometres against climb in metres per trail
 const SERIES: ScatterChartSeries[] = [
   {
-    name: 'Equities',
+    name: 'Day hikes',
     points: [
-      { x: 16.2, y: 9.4, label: 'Global equity' },
-      { x: 19.8, y: 11.2, label: 'Emerging markets' },
-      { x: 14.1, y: 8.1, label: 'Dividend income' },
-      { x: 22.5, y: 12.6, label: 'Small cap' },
-      { x: 17.4, y: 7.2, label: 'Value' },
+      { x: 6, y: 340, label: 'Lake loop' },
+      { x: 9.5, y: 480, label: 'Forest path' },
+      { x: 13, y: 760, label: 'Ridge walk' },
+      { x: 15.5, y: 1150, label: 'Summit climb' },
+      { x: 11, y: 390, label: 'Meadow trail' },
     ],
   },
   {
-    name: 'Bonds',
+    name: 'Overnight hikes',
     points: [
-      { x: 4.2, y: 3.1, label: 'Government' },
-      { x: 6.8, y: 4.6, label: 'Corporate' },
-      { x: 9.5, y: 6.3, label: 'High yield' },
+      { x: 28, y: 540, label: 'Coastal path' },
+      { x: 34, y: 900, label: 'Valley trail' },
+      { x: 24, y: 1420, label: 'Glacier hut' },
     ],
   },
   {
-    name: 'Alternatives',
+    name: 'Trail runs',
     points: [
-      { x: 12.3, y: 6.8, label: 'Real estate' },
-      { x: 15.6, y: 5.2, label: 'Commodities' },
+      { x: 8, y: 360, label: 'River run' },
+      { x: 21, y: 640, label: 'Half marathon' },
     ],
   },
 ];
 
-// The same holdings, sized by the value held in each
-const SIZES = [42000, 18000, 26000, 9000, 15000, 30000, 22000, 8000, 12000, 6000];
+// The same trails, sized by the hours each takes
+const SIZES = [2, 3, 5, 7, 3.5, 10, 12, 11, 1, 3];
 
 const BUBBLES: ScatterChartSeries[] = (() => {
   let next = 0;
@@ -52,7 +52,8 @@ const CUSTOM_COLORS = [
   'var(--color-chart-8)',
 ];
 
-const percent = (value: number) => `${value}%`;
+const kilometres = (value: number) => `${value} km`;
+const metres = (value: number) => `${value} m`;
 
 const meta: Meta<ScatterChartComponent> = {
   title: 'Components/Scatter Chart',
@@ -65,10 +66,10 @@ const meta: Meta<ScatterChartComponent> = {
   argTypes: SCATTER_CHART_KNOBS.argTypes,
   args: {
     ...SCATTER_CHART_KNOBS.args,
-    xTitle: 'Risk',
-    yTitle: 'Return',
-    formatX: percent,
-    formatY: percent,
+    xTitle: 'Distance',
+    yTitle: 'Climb',
+    formatX: kilometres,
+    formatY: metres,
   },
 };
 
@@ -83,20 +84,15 @@ export const Bubbles: Story = {
     template: `<ea-scatter-chart ${argsToTemplate(args)} [series]="series" />`,
   }),
   args: {
-    sizeTitle: 'Value',
-    formatSize: (value: number) =>
-      new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        notation: 'compact',
-      }).format(value),
+    sizeTitle: 'Duration',
+    formatSize: (value: number) => `${value} h`,
   },
 };
 
 export const ReferenceLines: Story = {
   args: {
-    referenceLines: [{ value: 7, label: 'Target return' }],
-    xReferenceLines: [{ value: 18, label: 'Risk limit' }],
+    referenceLines: [{ value: 1000, label: 'Steep' }],
+    xReferenceLines: [{ value: 20, label: 'Day limit' }],
   },
 };
 

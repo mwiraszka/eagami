@@ -63,6 +63,11 @@
   gap: 16px;
 }
 
+// Keeps empty columns, so even one or two switches line up with the fields above
+.playground__grid--switches {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
 .playground__control {
   min-width: 0;
 }

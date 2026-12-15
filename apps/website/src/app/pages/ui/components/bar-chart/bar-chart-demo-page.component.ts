@@ -60,13 +60,14 @@ interface DemoReferenceLine {
 }
 
 // One row of values per quarter, in the order of the series below
+// Books read in each season, against a goal for the season
 const SEED_VALUES = [
-  [42, 28, 15],
-  [58, 35, 19],
-  [51, 47, 22],
-  [67, 52, 30],
+  [4, 2, 3],
+  [7, 3, 5],
+  [5, 4, 2],
+  [9, 6, 4],
 ];
-const SEED_TARGET = 60;
+const SEED_GOAL = 8;
 
 @Component({
   selector: 'web-bar-chart-demo-page',
@@ -103,9 +104,9 @@ export class BarChartDemoPageComponent {
     seed: () => {
       const m = this.messages().ui.component.demos.barChart;
       return {
-        columns: [m.hardware, m.software, m.services].map(label => ({ label })),
+        columns: [m.fiction, m.nonFiction, m.comics].map(label => ({ label })),
         rows: SEED_VALUES.map((values, i) => ({
-          label: m.quarters[i],
+          label: m.seasons[i],
           cells: values.map(String),
         })),
       };
@@ -115,9 +116,9 @@ export class BarChartDemoPageComponent {
     }),
     newRow: (rows, columnCount) => ({
       label: `${this.messages().ui.component.demos.barChart.category} ${rows.length + 1}`,
-      cells: rows.at(-1)?.cells ?? Array(columnCount).fill('50'),
+      cells: rows.at(-1)?.cells ?? Array(columnCount).fill('5'),
     }),
-    newCell: row => row.cells.at(-1) ?? '50',
+    newCell: row => row.cells.at(-1) ?? '5',
   });
   protected readonly referenceRows = signal<DemoReferenceLine[]>(
     this.seedReferenceLines(),
@@ -165,7 +166,7 @@ export class BarChartDemoPageComponent {
     const last = this.referenceRows().at(-1);
     this.referenceRows.update(lines => [
       ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? 50 },
+      { id: this.nextId++, label: '', value: last?.value ?? SEED_GOAL },
     ]);
   }
 
@@ -177,8 +178,8 @@ export class BarChartDemoPageComponent {
     return [
       {
         id: this.nextId++,
-        label: this.messages().ui.component.demos.barChart.target,
-        value: SEED_TARGET,
+        label: this.messages().ui.component.demos.barChart.goal,
+        value: SEED_GOAL,
       },
     ];
   }

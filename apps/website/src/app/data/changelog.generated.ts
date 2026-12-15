@@ -14,6 +14,26 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.113.0',
+    date: '2026-12-15',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          "Add a title to the candlestick chart's price and volume panes.",
+          "Add a zero to the candlestick chart's volume axis.",
+        ],
+      },
+      {
+        heading: 'Changed',
+        entries: [
+          "Separate the candlestick chart's price and volume panes with a wider gap.",
+          "Move the candlestick chart's reference labels beside the plot, clear of the candles.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.112.0',
     date: '2026-12-15',
     sections: [

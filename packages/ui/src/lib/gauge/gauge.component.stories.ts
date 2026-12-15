@@ -3,10 +3,10 @@ import { type Meta, type StoryObj, argsToTemplate } from '@storybook/angular';
 import { type GaugeBand, GaugeComponent } from './gauge.component';
 import { GAUGE_KNOBS } from './gauge.component.knobs';
 
-const RISK_BANDS: GaugeBand[] = [
-  { from: 0, to: 40, label: 'Low risk', color: 'var(--color-success-default)' },
-  { from: 40, to: 70, label: 'Medium risk', color: 'var(--color-warning-default)' },
-  { from: 70, to: 100, label: 'High risk', color: 'var(--color-error-default)' },
+const NOISE_BANDS: GaugeBand[] = [
+  { from: 0, to: 40, label: 'Quiet', color: 'var(--color-success-default)' },
+  { from: 40, to: 70, label: 'Conversation', color: 'var(--color-warning-default)' },
+  { from: 70, to: 100, label: 'Loud', color: 'var(--color-error-default)' },
 ];
 
 const meta: Meta<GaugeComponent> = {
@@ -28,7 +28,7 @@ export const Playground: Story = {};
 
 export const WithBands: Story = {
   render: args => ({
-    props: { ...args, bands: RISK_BANDS },
+    props: { ...args, bands: NOISE_BANDS },
     template: `<ea-gauge ${argsToTemplate(args)} [bands]="bands" />`,
   }),
   args: { value: 74 },
@@ -50,7 +50,7 @@ export const PaletteBands: Story = {
 };
 
 export const WithCaption: Story = {
-  args: { value: 1840, min: 0, max: 2500, caption: 'Daily active users' },
+  args: { value: 1840, min: 0, max: 2500, caption: 'Calories today' },
 };
 
 export const CustomFormat: Story = {
@@ -58,7 +58,7 @@ export const CustomFormat: Story = {
     props: { ...args, format: (value: number) => `${value}%` },
     template: `<ea-gauge ${argsToTemplate(args)} [formatValue]="format" />`,
   }),
-  args: { value: 87, caption: 'Uptime' },
+  args: { value: 87, caption: 'Battery' },
 };
 
 export const OutOfRange: Story = {
@@ -71,12 +71,12 @@ export const WithoutLimits: Story = {
 
 export const Sizes: Story = {
   render: () => ({
-    props: { bands: RISK_BANDS },
+    props: { bands: NOISE_BANDS },
     template: `
       <div class="sb-gauge-row">
         @for (size of ['xs', 'md', 'xl']; track size) {
           <ea-gauge
-            caption="Risk score"
+            caption="Noise level (dB)"
             [value]="74"
             [bands]="bands"
             [size]="size" />

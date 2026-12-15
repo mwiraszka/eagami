@@ -48,8 +48,8 @@ interface StatKnobState {
 
 const SLUG = 'stat';
 
-// Monthly revenue, ending on the figure the tile shows
-const SEED_SPARKLINE = '31200, 33800, 32900, 36400, 38100, 37500, 40200, 42900, 48200';
+// Steps walked each day, ending on the figure the tile shows
+const SEED_SPARKLINE = '6200, 7100, 5400, 8900, 9700, 6800, 7300, 7650, 8420';
 
 @Component({
   selector: 'web-stat-demo-page',

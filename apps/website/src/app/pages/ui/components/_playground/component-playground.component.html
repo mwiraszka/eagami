@@ -26,16 +26,9 @@
       </div>
 
       <div class="playground__grid">
-        @for (knob of knobs(); track knob.name) {
+        @for (knob of fields(); track knob.name) {
           <div class="playground__control">
             @switch (knob.control) {
-              @case ('boolean') {
-                <ea-switch
-                  [label]="knobLabel(knob)"
-                  [checked]="boolValue(knob.name)"
-                  [disabled]="!isEnabled(knob)"
-                  (changed)="emit(knob.name, $event)" />
-              }
               @case ('select') {
                 @if (knob.options.length <= 4) {
                   <ea-segmented
@@ -113,6 +106,23 @@
           </div>
         }
       </div>
+
+      @if (switches().length) {
+        <div class="playground__grid playground__grid--switches">
+          @for (knob of switches(); track knob.name) {
+            <div class="playground__control">
+              <ea-switch
+                [label]="knobLabel(knob)"
+                [checked]="boolValue(knob.name)"
+                [disabled]="!isEnabled(knob)"
+                (changed)="emit(knob.name, $event)" />
+              @if (knobNote(knob.name); as note) {
+                <p class="playground__control-note">{{ note }}</p>
+              }
+            </div>
+          }
+        </div>
+      }
 
       <ng-content select="[customControls]" />
     </section>

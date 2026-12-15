@@ -35,7 +35,7 @@ export interface WaterfallChartStep {
   /**
    * How much the step raises (positive) or lowers (negative) the running total;
    * a change missing a finite value leaves a gap. On a total step, a value resets
-   * the running total to it, such as an opening balance, and no value shows the
+   * the running total to it, such as an opening count, and no value shows the
    * running total so far.
    */
   value?: number | null;
@@ -88,8 +88,8 @@ interface PlotBar {
 const MAX_BAR_RATIO = 0.6;
 
 /**
- * Shows how a run of rises and falls builds a total, such as cash flow over a
- * period: each change floats from the running total before it, rises and
+ * Shows how a run of rises and falls builds a total, such as a newsletter's
+ * subscribers over a year: each change floats from the running total before it, rises and
  * falls take the positive and negative tones, and total steps stand on the
  * baseline. Thin connectors carry the running total from each bar to the next.
  * Hovering or arrowing through the chart reveals each step in a tooltip, and a
@@ -126,7 +126,7 @@ export class WaterfallChartComponent {
   /** How the step labels are set; `auto` turns them as they run out of room. */
   readonly xLabelOrientation = input<ChartLabelOrientation>('horizontal');
   /**
-   * Dashed rules across the plot at set values, such as a budget or a target.
+   * Dashed rules across the plot at set values, such as a goal.
    * The value axis widens to take them in.
    */
   readonly referenceLines = input<readonly ChartReferenceLine[]>([]);

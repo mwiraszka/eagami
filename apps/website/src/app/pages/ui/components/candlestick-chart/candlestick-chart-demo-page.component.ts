@@ -1,15 +1,10 @@
 import {
-  ButtonComponent,
   type CandlestickChartAnimation,
   type CandlestickChartCandle,
   CandlestickChartComponent,
   type ChartLabelOrientation,
   type ChartReferenceLine,
   type ChartSize,
-  InputComponent,
-  PlusIconComponent,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -29,7 +24,10 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoGrid, cellNumber } from '../_playground/demo-grid';
+import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { dataMember } from '../_playground/snippet';
 
 interface CandlestickChartKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -48,24 +46,6 @@ interface CandlestickChartKnobState {
 
 const SLUG = 'candlestick-chart';
 
-type Price = 'open' | 'high' | 'low' | 'close';
-
-interface DemoCandle {
-  id: number;
-  label: string;
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  volume: number | null;
-}
-
-interface DemoReferenceLine {
-  id: number;
-  label: string;
-  value: number;
-}
-
 // Two weeks of trading, as [open, high, low, close, volume]
 const SEED_PRICES: [number, number, number, number, number][] = [
   [142.1, 144.8, 141.2, 144.2, 3_840_000],
@@ -79,8 +59,6 @@ const SEED_PRICES: [number, number, number, number, number][] = [
   [143.0, 145.1, 142.6, 144.7, 2_980_000],
   [144.7, 149.3, 144.5, 148.9, 6_120_000],
 ];
-// The weekdays of two weeks from Monday 2 March 2026, labelled in the active locale
-const SEED_DAYS = [2, 3, 4, 5, 6, 9, 10, 11, 12, 13];
 const SEED_BUY_PRICE = 143.5;
 
 @Component({
@@ -88,14 +66,10 @@ const SEED_BUY_PRICE = 143.5;
   templateUrl: './candlestick-chart-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ButtonComponent,
     CandlestickChartComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoGridEditorComponent,
   ],
 })
 export class CandlestickChartDemoPageComponent {
@@ -112,27 +86,66 @@ export class CandlestickChartDemoPageComponent {
     '[referenceLines]="referenceLines"',
   ];
 
-  protected readonly prices: readonly Price[] = ['open', 'high', 'low', 'close'];
+  protected readonly candles = new DemoGrid({
+    seed: () => {
+      const m = this.messages().ui.component.demos.candlestickChart;
+      return {
+        columns: [m.open, m.high, m.low, m.close, m.volume].map(label => ({ label })),
+        rows: SEED_PRICES.map((values, index) => ({
+          label: this.dayLabel(index),
+          cells: values.map(String),
+        })),
+      };
+    },
+    newColumn: () => ({ label: '' }),
+    // A new candle opens where the last one closed
+    newRow: rows => {
+      const last = rows.at(-1);
+      const open = cellNumber(last?.cells[3]) ?? 100;
+      return {
+        label: this.dayLabel(rows.length),
+        cells: [open, open + 2, open - 1, open + 1]
+          .map(String)
+          .concat(last?.cells[4] ?? ''),
+      };
+    },
+  });
 
-  private nextId = 1;
-  protected readonly candles = signal<DemoCandle[]>(this.seedCandles());
-  protected readonly referenceRows = signal<DemoReferenceLine[]>(
-    this.seedReferenceLines(),
-  );
+  protected readonly lines = new DemoGrid({
+    seed: () => {
+      const m = this.messages().ui.component.demos.candlestickChart;
+      return {
+        columns: [{ label: m.price }],
+        rows: [{ label: m.buyPrice, cells: [String(SEED_BUY_PRICE)] }],
+      };
+    },
+    newColumn: () => ({ label: '' }),
+    newRow: rows => ({
+      label: '',
+      cells: rows.at(-1)?.cells ?? [String(SEED_BUY_PRICE)],
+    }),
+  });
 
+  // A blank price leaves a gap for its candle, and a blank volume leaves out its bar
   protected readonly data = computed<CandlestickChartCandle[]>(() =>
-    this.candles().map(({ label, open, high, low, close, volume }) => ({
-      label,
-      open,
-      high,
-      low,
-      close,
-      volume,
-    })),
+    this.candles.rows().map(({ label, cells }) => {
+      const [open, high, low, close] = cells.map(cell => cellNumber(cell) ?? NaN);
+      return { label, open, high, low, close, volume: cellNumber(cells[4]) };
+    }),
   );
 
   protected readonly referenceLines = computed<ChartReferenceLine[]>(() =>
-    this.referenceRows().map(({ label, value }) => ({ label, value })),
+    this.lines.rows().flatMap(({ label, cells }) => {
+      const value = cellNumber(cells[0]);
+      return value === null ? [] : [{ label, value }];
+    }),
+  );
+
+  protected readonly dataSnippet = computed(() =>
+    [
+      dataMember('data', this.data()),
+      dataMember('referenceLines', this.referenceLines()),
+    ].join('\n'),
   );
 
   protected onKnob({ name, value }: KnobChange): void {
@@ -145,110 +158,16 @@ export class CandlestickChartDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as CandlestickChartKnobState,
     );
-    this.nextId = 1;
-    this.candles.set(this.seedCandles());
-    this.referenceRows.set(this.seedReferenceLines());
+    this.candles.reset();
+    this.lines.reset();
   }
 
-  // Blank or partly typed numbers keep the last valid value until the input reads as one
-  protected toNumber(text: string, fallback: number): number {
-    const value = Number(text);
-    return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected priceName(price: Price): string {
-    return this.messages().ui.component.demos.candlestickChart[price];
-  }
-
-  protected updateLabel(id: number, label: string): void {
-    this.candles.update(candles => candles.map(c => (c.id === id ? { ...c, label } : c)));
-  }
-
-  protected updatePrice(id: number, price: Price, text: string): void {
-    this.candles.update(candles =>
-      candles.map(c =>
-        c.id === id ? { ...c, [price]: this.toNumber(text, c[price]) } : c,
-      ),
-    );
-  }
-
-  // A blank volume leaves the period without a bar in the volume pane
-  protected updateVolume(id: number, text: string): void {
-    this.candles.update(candles =>
-      candles.map(c =>
-        c.id === id
-          ? {
-              ...c,
-              volume: text.trim() === '' ? null : this.toNumber(text, c.volume ?? 0),
-            }
-          : c,
-      ),
-    );
-  }
-
-  // A new candle opens where the last one closed
-  protected addCandle(): void {
-    const last = this.candles().at(-1);
-    const open = last?.close ?? 100;
-    this.candles.update(candles => [
-      ...candles,
-      {
-        id: this.nextId++,
-        label: `${this.messages().ui.component.demos.candlestickChart.period} ${candles.length + 1}`,
-        open,
-        high: open + 2,
-        low: open - 1,
-        close: open + 1,
-        volume: last?.volume ?? null,
-      },
-    ]);
-  }
-
-  protected removeCandle(id: number): void {
-    this.candles.update(candles => candles.filter(c => c.id !== id));
-  }
-
-  protected updateReferenceLine(id: number, patch: Partial<DemoReferenceLine>): void {
-    this.referenceRows.update(lines =>
-      lines.map(line => (line.id === id ? { ...line, ...patch } : line)),
-    );
-  }
-
-  protected addReferenceLine(): void {
-    const last = this.referenceRows().at(-1);
-    this.referenceRows.update(lines => [
-      ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? SEED_BUY_PRICE },
-    ]);
-  }
-
-  protected removeReferenceLine(id: number): void {
-    this.referenceRows.update(lines => lines.filter(line => line.id !== id));
-  }
-
-  private seedReferenceLines(): DemoReferenceLine[] {
-    return [
-      {
-        id: this.nextId++,
-        label: this.messages().ui.component.demos.candlestickChart.buyPrice,
-        value: SEED_BUY_PRICE,
-      },
-    ];
-  }
-
-  private seedCandles(): DemoCandle[] {
-    const day = new Intl.DateTimeFormat(this.i18n.locale(), {
+  // Weekdays on from Monday 2 March 2026, skipping the weekends markets close for
+  private dayLabel(index: number): string {
+    const day = 2 + Math.floor(index / 5) * 7 + (index % 5);
+    return new Date(2026, 2, day).toLocaleDateString(this.i18n.locale(), {
       month: 'short',
       day: 'numeric',
     });
-    return SEED_PRICES.map(([open, high, low, close, volume], i) => ({
-      id: this.nextId++,
-      label: day.format(new Date(2026, 2, SEED_DAYS[i])),
-      open,
-      high,
-      low,
-      close,
-      volume,
-    }));
   }
 }

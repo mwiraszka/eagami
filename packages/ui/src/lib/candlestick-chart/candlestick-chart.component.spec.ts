@@ -207,6 +207,39 @@ describe('CandlestickChartComponent', () => {
       );
     });
 
+    it('sets a reference label beside the plot, clear of the candles', () => {
+      set('referenceLines', [{ value: 104, label: 'Buy' }]);
+
+      const label = query('.ea-candlestick-chart__reference-label')!;
+      const plotEnd = Number(
+        query('.ea-candlestick-chart__reference-line')!.getAttribute('x2'),
+      );
+
+      expect(label.getAttribute('text-anchor')).toBe('start');
+      expect(Number(label.getAttribute('x'))).toBeGreaterThan(plotEnd);
+    });
+
+    it('keeps a reference label too long for the side inside the plot', () => {
+      set('referenceLines', [{ value: 104, label: 'Average purchase price '.repeat(8) }]);
+
+      const label = query('.ea-candlestick-chart__reference-label')!;
+
+      expect(label.getAttribute('text-anchor')).toBe('end');
+    });
+
+    it('pushes apart the labels of reference lines at nearly the same price', () => {
+      set('referenceLines', [
+        { value: 104, label: 'Buy' },
+        { value: 104.1, label: 'Average' },
+      ]);
+
+      const [upper, lower] = queryAll('.ea-candlestick-chart__reference-label').map(t =>
+        Number(t.getAttribute('y')),
+      );
+
+      expect(lower - upper).toBeGreaterThan(8);
+    });
+
     it('uses custom formatting', () => {
       set('formatValue', (value: number) => `$${value}`);
       press('ArrowRight');
@@ -287,14 +320,25 @@ describe('CandlestickChartComponent', () => {
       expect(tallest).toBeGreaterThan(divider);
     });
 
-    it('labels the volume axis in a short form above zero', () => {
-      const labels = queryAll('.ea-candlestick-chart__axis--volume').map(t =>
+    it('labels the volume axis from zero, in a short form', () => {
+      const [zero, ...labels] = queryAll('.ea-candlestick-chart__axis--volume').map(t =>
         t.textContent?.trim(),
       );
 
+      expect(zero).toBe('0');
       expect(labels.length).toBeGreaterThan(0);
-      expect(labels).not.toContain('0');
       expect(labels.every(label => /K$/.test(label ?? ''))).toBe(true);
+    });
+
+    it('titles both panes, and neither once only the prices are left', () => {
+      const titles = () =>
+        queryAll('.ea-candlestick-chart__pane-title').map(t => t.textContent?.trim());
+
+      expect(titles()).toEqual(['Price', 'Volume']);
+
+      set('showVolume', false);
+
+      expect(titles()).toEqual([]);
     });
 
     it('hides the pane but keeps the volume in the tooltip when showVolume is false', () => {

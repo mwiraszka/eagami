@@ -43,7 +43,7 @@ export const CANDLESTICK_CHART_KNOBS: ComponentKnobs = {
     size: 'md',
     animation: 'grow',
     animationDuration: 600,
-    height: 240,
+    height: 320,
     hollow: true,
     showVolume: true,
     showGrid: true,

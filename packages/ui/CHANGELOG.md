@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.113.0] - 2026-12-15
+
+### Added
+
+- Add a title to the candlestick chart's price and volume panes.
+- Add a zero to the candlestick chart's volume axis.
+
+### Changed
+
+- Separate the candlestick chart's price and volume panes with a wider gap.
+- Move the candlestick chart's reference labels beside the plot, clear of the candles.
+
 ## [5.112.0] - 2026-12-15
 
 ### Added
@@ -2436,6 +2448,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.113.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.112.0...ui-v5.113.0
 [5.112.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.111.0...ui-v5.112.0
 [5.111.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.2...ui-v5.111.0
 [5.110.2]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.1...ui-v5.110.2

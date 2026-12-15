@@ -8,7 +8,13 @@ import {
   TrashIconComponent,
 } from '@eagami/ui';
 
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 
 import { WebI18nService } from '@app/i18n/web-i18n.service';
 
@@ -50,10 +56,17 @@ export class DemoGridEditorComponent<C extends DemoGridColumnSeed> {
   readonly rowLabel = input<string>('');
   /** Controls shown under each column's label, for what else a column carries. */
   readonly columnFields = input<readonly DemoRowField<C>[]>([]);
-  /** How many of the first columns the component always needs, so cannot be renamed or removed. */
+  /**
+   * How many of the first columns the component always needs, so cannot be renamed
+   * or removed. When that is all of them, none can be added either.
+   */
   readonly fixedColumns = input<number>(0);
   /** Narrows the cells to fit short numbers. */
   readonly compact = input<boolean>(false);
+
+  protected readonly lockedColumns = computed(
+    () => this.fixedColumns() >= this.grid().columns().length,
+  );
 
   protected text(column: DemoGridColumn<C>, field: DemoRowField<C>): string {
     return String(column[field.key] ?? '');

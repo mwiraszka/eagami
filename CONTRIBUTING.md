@@ -138,6 +138,7 @@ Component demos are for people to play with, so nothing a demo shows is hard-cod
 - **Lists** (avatars, options, tabs, menu items, breadcrumbs): keep the items in `DemoRows` and project a `web-demo-rows-editor`, with one field per input an item takes
 - **Tables of values** (heatmap, data table, chart series): keep them in `DemoGrid` and project a `web-demo-grid-editor`, with one input per cell. A large number of values is a reason to lay the inputs out well, not to leave them out
 - **Text in a slot** (a dialog's header, an alert's message): add a `demoTextKnob` or `textKnob`
+- **Subjects**: sample content, in demos and Storybook alike, draws on varied everyday things a personal, hobby, school or small-business site would recognise (hikes, books, weather, disk space), each demo its own. Only the candlestick chart is about finance
 - The generated code and the reset button follow the edited content, not the samples
 - Bounds keep to values that make sense, in the component as well as the control: an avatar group always shows at least one avatar, and the last tab cannot be removed
 
