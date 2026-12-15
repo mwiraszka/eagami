@@ -854,6 +854,30 @@ export const el: WebMessages = {
         deleteSegment: 'Διαγραφή τμήματος',
         description: 'Περιγραφή',
         label: 'Ετικέτα',
+        addRow: 'Προσθήκη γραμμής',
+        deleteRow: 'Διαγραφή γραμμής',
+        addColumn: 'Προσθήκη στήλης',
+        deleteColumn: 'Διαγραφή στήλης',
+        addSeries: 'Προσθήκη σειράς',
+        deleteSeries: 'Διαγραφή σειράς',
+        columnLabel: 'Ετικέτα στήλης',
+        rowLabel: 'Ετικέτα γραμμής',
+        link: 'Σύνδεσμος',
+        completed: 'Ολοκληρωμένο',
+        sortable: 'Ταξινομήσιμη',
+        newItem: 'Νέο στοιχείο',
+        addInside: 'Προσθήκη στοιχείου μέσα',
+        series: 'Σειρές',
+        seriesName: 'Όνομα σειράς',
+        data: 'Δεδομένα',
+        typedHint: 'Υπόδειξη πλαισίου',
+        value: 'Τιμή',
+        variant: 'Παραλλαγή',
+        optional: 'Προαιρετικό',
+        alignment: 'Στοίχιση',
+        initials: 'Αρχικά',
+        altText: 'Εναλλακτικό κείμενο',
+        imageSource: 'Πηγή εικόνας',
       },
       demos: {
         accordion: {
@@ -1219,6 +1243,12 @@ export const el: WebMessages = {
           leftTooltip: 'Υπόδειξη αριστερά',
           rightLabel: 'Δεξιά',
           rightTooltip: 'Υπόδειξη δεξιά',
+          templateTip: 'Επεξήγηση με πρότυπο',
+          name: 'Όνομα',
+          role: 'Ρόλος',
+          company: 'Εταιρεία',
+          location: 'Τοποθεσία',
+          status: 'Κατάσταση',
         },
         transferList: {
           sourceLabel: 'Διαθέσιμα',
@@ -1232,7 +1262,7 @@ export const el: WebMessages = {
         },
         virtualList: {
           row: 'Γραμμή',
-          detail: n => `Δημιουργημένη εγγραφή #${n}`,
+          detail: 'Δημιουργημένη εγγραφή #{n}',
           scrollPosition: (first, total) =>
             `Εμφάνιση γραμμής ${first.toLocaleString('el')} από ${total.toLocaleString('el')}`,
         },
@@ -1406,9 +1436,35 @@ export const el: WebMessages = {
         twoWayBadge: 'αμφίδρομο',
         rangeHint: { between: 'έως', min: 'Ελάχ.', max: 'Μέγ.' },
         knobLabels: {
-          dialog: { openWith: 'Άνοιγμα μέσω' },
+          'avatar-group': {
+            ariaLabel: 'Προσβάσιμο όνομα',
+            size: 'Μέγεθος',
+            shape: 'Σχήμα',
+            max: 'Μέγιστο',
+          },
+          'virtual-list': {
+            rowCount: 'Πλήθος γραμμών',
+            rowTitle: 'Τίτλος γραμμής',
+            rowDetail: 'Λεπτομέρεια γραμμής',
+          },
+          drawer: {
+            headerText: 'Κεφαλίδα',
+            bodyText: 'Σώμα',
+            cancelText: 'Κείμενο κουμπιού ακύρωσης',
+            saveText: 'Κείμενο κουμπιού αποθήκευσης',
+          },
+          dialog: {
+            openWith: 'Άνοιγμα μέσω',
+            headerText: 'Κεφαλίδα',
+            bodyText: 'Σώμα',
+            cancelText: 'Κείμενο κουμπιού ακύρωσης',
+            confirmText: 'Κείμενο κουμπιού επιβεβαίωσης',
+          },
           menu: { opensOn: 'Ανοίγει με' },
-          popover: { opensOn: 'Ανοίγει με' },
+          popover: {
+            opensOn: 'Ανοίγει με',
+            contentText: 'Περιεχόμενο',
+          },
           accordion: { highlightExpanded: 'Επισήμανση ανοιχτών στοιχείων' },
           'bar-chart': {
             orientation: 'Προσανατολισμός',
@@ -1470,6 +1526,9 @@ export const el: WebMessages = {
             maxBubbleRadius: 'Ακτίνα μεγαλύτερης φυσαλίδας',
             showGrid: 'Εμφάνιση πλέγματος',
             showLegend: 'Εμφάνιση υπομνήματος',
+            xTitle: 'Τίτλος άξονα X',
+            yTitle: 'Τίτλος άξονα Y',
+            sizeTitle: 'Τίτλος μεγέθους',
           },
           'line-chart': {
             curve: 'Καμπύλη',
@@ -1585,6 +1644,8 @@ export const el: WebMessages = {
             hint: 'Βοήθεια',
             required: 'Υποχρεωτικό',
             optional: 'Προαιρετικό',
+            inputType: 'Τύπος πεδίου',
+            inputPlaceholder: 'Κείμενο υπόδειξης πεδίου',
           },
           alert: {
             variant: 'Παραλλαγή',
@@ -1592,6 +1653,7 @@ export const el: WebMessages = {
             size: 'Μέγεθος',
             icon: 'Εικονίδιο (παράκαμψη)',
             live: 'Ανακοίνωση',
+            text: 'Περιεχόμενο',
           },
           toast: {
             icon: 'Εικονίδιο (παράκαμψη)',
@@ -1811,6 +1873,10 @@ export const el: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Και τα δύο ανοίγουν τον ίδιο διάλογο.' },
           'transfer-list': { headingLevel: '(μόνο σημασιολογικά)' },
+          'virtual-list': {
+            rowTitle: 'Το {n} είναι ο αριθμός γραμμής',
+            rowDetail: 'Το {n} είναι ο αριθμός γραμμής',
+          },
         },
 
         descriptions: {
@@ -2805,7 +2871,7 @@ export const el: WebMessages = {
           'avatar-group': {
             ariaLabelledby:
               'Αναγνωριστικά των στοιχείων των οποίων το κείμενο ονομάζει το συστατικό, όπως μια επικεφαλίδα, που χρησιμοποιούνται αντί για το ariaLabel.',
-            max: 'Μέγιστος αριθμός άβαταρ που εμφανίζονται πριν τα υπόλοιπα συμπτυχθούν σε ένα άβαταρ «+N»· χωρίς τιμή εμφανίζονται όλα.',
+            max: 'Μέγιστος αριθμός άβαταρ που εμφανίζονται, τουλάχιστον 1, πριν τα υπόλοιπα συμπτυχθούν σε ένα άβαταρ «+N»· χωρίς τιμή εμφανίζονται όλα.',
             shape: 'Περίγραμμα για κάθε άβαταρ της ομάδας.',
             size: 'Προκαθορισμένη διάμετρος για κάθε άβαταρ της ομάδας.',
           },

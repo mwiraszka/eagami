@@ -25,5 +25,10 @@
       [optional]="state().optional"
       [maxVisibleChips]="state().maxVisibleChips"
       [maxChipWidth]="state().maxChipWidth" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="optionRows.rows"
+      [fields]="optionRows.fields()" />
   </web-component-playground>
 </web-ui-component-demo-layout>

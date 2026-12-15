@@ -6,7 +6,7 @@
     [slug]="slug"
     [knobs]="knobs"
     [state]="state()"
-    [childMarkup]="childMarkup"
+    [childMarkup]="childMarkup()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-avatar-group
@@ -14,9 +14,18 @@
       [size]="state().size"
       [shape]="state().shape"
       [max]="state().max">
-      @for (initial of initials; track initial) {
-        <ea-avatar [initials]="initial" />
+      @for (avatar of avatars.items(); track avatar.id) {
+        <ea-avatar
+          [initials]="avatar.initials"
+          [alt]="avatar.alt"
+          [src]="avatar.src || undefined" />
       }
     </ea-avatar-group>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="avatars"
+      [fields]="avatarFields()"
+      [minRows]="1" />
   </web-component-playground>
 </web-ui-component-demo-layout>

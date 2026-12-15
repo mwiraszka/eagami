@@ -25,16 +25,16 @@
       [manualClose]="state().manualClose"
       (closed)="dismiss()"
       (closeRequested)="dismiss()">
-      <span slot="header">{{ messages().ui.component.demos.dialog.title }}</span>
-      <p>{{ messages().ui.component.demos.dialog.body }}</p>
+      <span slot="header">{{ state().headerText }}</span>
+      <p>{{ state().bodyText }}</p>
       <span slot="footer">
         <ea-button
           variant="secondary"
           (clicked)="choose(false)">
-          {{ messages().ui.component.common.cancel }}
+          {{ state().cancelText }}
         </ea-button>
         <ea-button (clicked)="choose(true)">
-          {{ messages().ui.component.common.confirm }}
+          {{ state().confirmText }}
         </ea-button>
       </span>
     </ea-dialog>

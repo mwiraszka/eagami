@@ -30,6 +30,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoGrid, cellNumber } from '../_playground/demo-grid';
+import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface BarChartKnobState {
@@ -50,12 +52,6 @@ interface BarChartKnobState {
 }
 
 const SLUG = 'bar-chart';
-
-interface DemoCategory {
-  id: number;
-  label: string;
-  values: number[];
-}
 
 interface DemoReferenceLine {
   id: number;
@@ -85,6 +81,7 @@ const SEED_TARGET = 60;
     TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoGridEditorComponent,
   ],
 })
 export class BarChartDemoPageComponent {
@@ -102,26 +99,40 @@ export class BarChartDemoPageComponent {
   ];
 
   private nextId = 1;
-  protected readonly categories = signal<DemoCategory[]>(this.seedCategories());
+  protected readonly grid = new DemoGrid({
+    seed: () => {
+      const m = this.messages().ui.component.demos.barChart;
+      return {
+        columns: [m.hardware, m.software, m.services].map(label => ({ label })),
+        rows: SEED_VALUES.map((values, i) => ({
+          label: m.quarters[i],
+          cells: values.map(String),
+        })),
+      };
+    },
+    newColumn: position => ({
+      label: `${this.messages().ui.component.common.series} ${position}`,
+    }),
+    newRow: (rows, columnCount) => ({
+      label: `${this.messages().ui.component.demos.barChart.category} ${rows.length + 1}`,
+      cells: rows.at(-1)?.cells ?? Array(columnCount).fill('50'),
+    }),
+    newCell: row => row.cells.at(-1) ?? '50',
+  });
   protected readonly referenceRows = signal<DemoReferenceLine[]>(
     this.seedReferenceLines(),
   );
-
-  protected readonly seriesNames = computed(() => {
-    const m = this.messages().ui.component.demos.barChart;
-    return [m.hardware, m.software, m.services];
-  });
 
   protected readonly referenceLines = computed<ChartReferenceLine[]>(() =>
     this.referenceRows().map(({ label, value }) => ({ label, value })),
   );
 
-  protected readonly labels = computed(() => this.categories().map(c => c.label));
+  protected readonly labels = computed(() => this.grid.rows().map(row => row.label));
 
   protected readonly series = computed<ChartSeries[]>(() =>
-    this.seriesNames().map((name, s) => ({
-      name,
-      data: this.categories().map(c => c.values[s]),
+    this.grid.columns().map(({ label }, s) => ({
+      name: label,
+      data: this.grid.rows().map(row => cellNumber(row.cells[s])),
     })),
   );
 
@@ -134,7 +145,7 @@ export class BarChartDemoPageComponent {
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['bar-chart']) as BarChartKnobState,
     );
     this.nextId = 1;
-    this.categories.set(this.seedCategories());
+    this.grid.reset();
     this.referenceRows.set(this.seedReferenceLines());
   }
 
@@ -142,43 +153,6 @@ export class BarChartDemoPageComponent {
   protected toNumber(text: string, fallback: number): number {
     const value = Number(text);
     return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected updateLabel(id: number, label: string): void {
-    this.categories.update(categories =>
-      categories.map(c => (c.id === id ? { ...c, label } : c)),
-    );
-  }
-
-  protected updateValue(id: number, seriesIndex: number, text: string): void {
-    this.categories.update(categories =>
-      categories.map(c =>
-        c.id === id
-          ? {
-              ...c,
-              values: c.values.map((v, s) =>
-                s === seriesIndex ? this.toNumber(text, v) : v,
-              ),
-            }
-          : c,
-      ),
-    );
-  }
-
-  protected addCategory(): void {
-    const last = this.categories().at(-1);
-    this.categories.update(categories => [
-      ...categories,
-      {
-        id: this.nextId++,
-        label: `${this.messages().ui.component.demos.barChart.category} ${categories.length + 1}`,
-        values: last ? [...last.values] : this.seriesNames().map(() => 50),
-      },
-    ]);
-  }
-
-  protected removeCategory(id: number): void {
-    this.categories.update(categories => categories.filter(c => c.id !== id));
   }
 
   protected updateReferenceLine(id: number, patch: Partial<DemoReferenceLine>): void {
@@ -207,14 +181,5 @@ export class BarChartDemoPageComponent {
         value: SEED_TARGET,
       },
     ];
-  }
-
-  private seedCategories(): DemoCategory[] {
-    const quarters = this.messages().ui.component.demos.barChart.quarters;
-    return SEED_VALUES.map((values, i) => ({
-      id: this.nextId++,
-      label: quarters[i],
-      values: [...values],
-    }));
   }
 }

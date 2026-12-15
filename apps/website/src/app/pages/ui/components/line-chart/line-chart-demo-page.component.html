@@ -29,49 +29,16 @@
       [xLabelOrientation]="state().xLabelOrientation"
       [referenceLines]="referenceLines()" />
 
+    <web-demo-grid-editor
+      customControls
+      [grid]="grid"
+      [heading]="messages().ui.component.demos.lineChart.points"
+      [rowLabel]="messages().ui.component.demos.lineChart.tooltipTitle"
+      [fixedColumns]="1" />
+
     <div
       customControls
       class="demo-items-editor">
-      <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.lineChart.points }}
-      </h3>
-      @for (point of points(); track point.id) {
-        <div class="demo-item-row">
-          <ea-input
-            [placeholder]="messages().ui.component.demos.lineChart.xPosition"
-            [value]="'' + point.x"
-            (valueChange)="updatePoint(point.id, { x: toNumber($event, point.x) })" />
-          <ea-input
-            [placeholder]="messages().ui.component.demos.lineChart.value"
-            [value]="'' + point.value"
-            (valueChange)="
-              updatePoint(point.id, { value: toNumber($event, point.value) })
-            " />
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.demos.lineChart.tooltipTitle"
-            [value]="point.title"
-            (valueChange)="updatePoint(point.id, { title: $event })" />
-          <ea-button
-            variant="ghost"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.deleteItem"
-            [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removePoint(point.id)">
-            <ea-icon-trash class="demo-item-row__delete-icon" />
-          </ea-button>
-        </div>
-      }
-      <ea-button
-        class="demo-items-editor__add"
-        variant="secondary"
-        size="sm"
-        [eaTooltip]="messages().ui.component.common.addItem"
-        [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addPoint()">
-        <ea-icon-plus />
-      </ea-button>
-
       <h3 class="demo-items-editor__heading">
         {{ messages().ui.component.demos.lineChart.ticks }}
       </h3>

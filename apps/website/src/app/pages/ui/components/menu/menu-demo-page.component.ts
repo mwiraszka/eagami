@@ -3,6 +3,7 @@ import {
   ContextMenuTriggerDirective,
   MenuComponent,
   MenuItemComponent,
+  type MenuItemVariant,
   type MenuPlacement,
   type MenuSize,
   MenuTriggerDirective,
@@ -26,6 +27,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows, valueOptions } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import {
   type KnobValue,
   buildKnobs,
@@ -33,6 +36,7 @@ import {
   injectKnobDefaults,
 } from '../_playground/knob';
 import { type DemoOpensOn, OPENS_ON_KNOB } from '../_playground/opens-on-knob';
+import { childElement } from '../_playground/snippet';
 
 interface MenuKnobState {
   [key: string]: KnobValue;
@@ -46,12 +50,13 @@ interface MenuKnobState {
 
 const SLUG = 'menu';
 
-const SNIPPET_CHILDREN = [
-  '<ea-menu-item>Edit</ea-menu-item>',
-  '<ea-menu-item>Duplicate</ea-menu-item>',
-  '<ea-menu-item>Archive</ea-menu-item>',
-  '<ea-menu-item variant="danger">Delete</ea-menu-item>',
-].join('\n');
+const VARIANTS = valueOptions(['default', 'danger'] satisfies MenuItemVariant[]);
+
+interface ItemRow {
+  label: string;
+  variant: MenuItemVariant;
+  disabled: boolean;
+}
 
 @Component({
   selector: 'web-menu-demo-page',
@@ -65,6 +70,7 @@ const SNIPPET_CHILDREN = [
     MenuTriggerDirective,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class MenuDemoPageComponent {
@@ -72,7 +78,6 @@ export class MenuDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  protected readonly childMarkup = SNIPPET_CHILDREN;
   protected readonly extraAttributes = ['#menuRef'];
 
   private readonly knobDefaults = injectKnobDefaults(SLUG);
@@ -86,6 +91,48 @@ export class MenuDemoPageComponent {
       PLAYGROUND_KNOBS.menu,
       this.knobDefaults,
     ) as MenuKnobState,
+  );
+
+  protected readonly items = new DemoRows<ItemRow>(
+    () => {
+      const m = this.messages().ui.component.demos.menu;
+      return [
+        { label: m.edit, variant: 'default', disabled: false },
+        { label: m.duplicate, variant: 'default', disabled: false },
+        { label: m.archive, variant: 'default', disabled: false },
+        { label: m.delete, variant: 'danger', disabled: false },
+      ];
+    },
+    () => ({
+      label: this.messages().ui.component.common.newItem,
+      variant: 'default',
+      disabled: false,
+    }),
+  );
+
+  protected readonly fields = computed<readonly DemoRowField<ItemRow>[]>(() => {
+    const common = this.messages().ui.component.common;
+    return [
+      { key: 'label', label: common.label, wide: true },
+      { key: 'variant', label: common.variant, control: 'select', options: VARIANTS },
+      { key: 'disabled', label: common.disabled, control: 'checkbox' },
+    ];
+  });
+
+  protected readonly childMarkup = computed(() =>
+    this.items
+      .items()
+      .map(({ label, variant, disabled }) =>
+        childElement(
+          'ea-menu-item',
+          [
+            variant !== 'default' && `variant="${variant}"`,
+            disabled && '[disabled]="true"',
+          ],
+          label,
+        ),
+      )
+      .join('\n'),
   );
 
   protected readonly onRightClick = computed(
@@ -107,6 +154,7 @@ export class MenuDemoPageComponent {
   }
 
   protected reset(): void {
+    this.items.reset();
     this.state.set(
       initialKnobState(
         this.knobs,

@@ -1,5 +1,3 @@
-@let menu = messages().ui.component.demos.menu;
-
 <web-ui-component-demo-layout
   [slug]="slug"
   [bare]="true">
@@ -9,7 +7,7 @@
     [knobs]="knobs"
     [state]="state()"
     [extraAttributes]="extraAttributes"
-    [childMarkup]="childMarkup"
+    [childMarkup]="childMarkup()"
     [extraSnippet]="extraSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
@@ -24,7 +22,7 @@
       <ea-button
         [eaMenuTrigger]="menuRef"
         [disabled]="state().disabled">
-        {{ menu.openButton }}
+        {{ messages().ui.component.demos.menu.openButton }}
       </ea-button>
     }
     <ea-menu
@@ -34,18 +32,20 @@
       [disabled]="state().disabled"
       [maxHeight]="state().maxHeight"
       [aria-label]="state().ariaLabel">
-      <ea-menu-item (clicked)="choose(menu.edit)">{{ menu.edit }}</ea-menu-item>
-      <ea-menu-item (clicked)="choose(menu.duplicate)">
-        {{ menu.duplicate }}
-      </ea-menu-item>
-      <ea-menu-item (clicked)="choose(menu.archive)">
-        {{ menu.archive }}
-      </ea-menu-item>
-      <ea-menu-item
-        variant="danger"
-        (clicked)="choose(menu.delete)">
-        {{ menu.delete }}
-      </ea-menu-item>
+      @for (item of items.items(); track item.id) {
+        <ea-menu-item
+          [variant]="item.variant"
+          [disabled]="item.disabled"
+          (clicked)="choose(item.label)">
+          {{ item.label }}
+        </ea-menu-item>
+      }
     </ea-menu>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="items"
+      [fields]="fields()"
+      [minRows]="1" />
   </web-component-playground>
 </web-ui-component-demo-layout>

@@ -1,0 +1,62 @@
+// A wide table scrolls on its own, so the rest of the controls stay in view
+.demo-grid {
+  overflow-x: auto;
+  // Room for a focused input's ring, which the scroll container would clip
+  padding: 4px;
+}
+
+.demo-grid__table {
+  width: 100%;
+  border-spacing: 0;
+
+  th,
+  td {
+    vertical-align: top;
+    padding: 0 8px 8px 0;
+    font-weight: inherit;
+    text-align: start;
+  }
+}
+
+.demo-grid__cell {
+  min-width: 8rem;
+}
+
+// Leaves the room to spare to the cells
+.demo-grid__row-label {
+  width: 1px;
+  min-width: 8rem;
+}
+
+// Tight enough for a dozen short numbers side by side
+.demo-grid__table--compact {
+  th,
+  td {
+    padding: 0 4px 4px 0;
+  }
+
+  .demo-grid__cell {
+    min-width: 3.5rem;
+  }
+
+  .demo-grid__row-label {
+    min-width: 4.5rem;
+  }
+}
+
+.demo-grid__column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo-grid__fixed {
+  display: block;
+  padding-block: 8px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.demo-grid__action {
+  width: 1px;
+}

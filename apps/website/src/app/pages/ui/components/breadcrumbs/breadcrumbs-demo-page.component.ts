@@ -24,7 +24,10 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { dataMember } from '../_playground/snippet';
 
 interface BreadcrumbsKnobState {
   [key: string]: KnobValue;
@@ -34,6 +37,12 @@ interface BreadcrumbsKnobState {
   overflow: BreadcrumbsOverflow;
   width: number;
   ariaLabel: string;
+}
+
+interface BreadcrumbRow {
+  label: string;
+  href: string;
+  disabled: boolean;
 }
 
 const SLUG = 'breadcrumbs';
@@ -46,6 +55,7 @@ const SLUG = 'breadcrumbs';
     BreadcrumbsComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class BreadcrumbsDemoPageComponent {
@@ -59,20 +69,46 @@ export class BreadcrumbsDemoPageComponent {
 
   protected readonly extraAttributes = ['[items]="items"'];
 
-  protected readonly items = computed<BreadcrumbItem[]>(() => {
-    const shared = this.messages().ui.component.sharedOptions;
+  protected readonly rows = new DemoRows<BreadcrumbRow>(
+    () => {
+      const shared = this.messages().ui.component.sharedOptions;
+      return [
+        { label: shared.breadcrumbHome, href: '/' },
+        { label: shared.breadcrumbProducts, href: '/products' },
+        { label: shared.breadcrumbElectronics, href: '/products/electronics' },
+        { label: shared.breadcrumbComputers, href: '/products/electronics/computers' },
+        {
+          label: shared.breadcrumbLaptops,
+          href: '/products/electronics/computers/laptops',
+        },
+        { label: shared.breadcrumbMacBookPro, href: '' },
+      ].map(item => ({ ...item, disabled: false }));
+    },
+    () => ({
+      label: this.messages().ui.component.common.newItem,
+      href: '',
+      disabled: false,
+    }),
+  );
+
+  protected readonly fields = computed<readonly DemoRowField<BreadcrumbRow>[]>(() => {
+    const common = this.messages().ui.component.common;
     return [
-      { label: shared.breadcrumbHome, href: '/' },
-      { label: shared.breadcrumbProducts, href: '/products' },
-      { label: shared.breadcrumbElectronics, href: '/products/electronics' },
-      { label: shared.breadcrumbComputers, href: '/products/electronics/computers' },
-      {
-        label: shared.breadcrumbLaptops,
-        href: '/products/electronics/computers/laptops',
-      },
-      { label: shared.breadcrumbMacBookPro },
+      { key: 'label', label: common.label, wide: true },
+      { key: 'href', label: common.link, wide: true },
+      { key: 'disabled', label: common.disabled, control: 'checkbox' },
     ];
   });
+
+  protected readonly items = computed<BreadcrumbItem[]>(() =>
+    this.rows.items().map(({ label, href, disabled }) => ({
+      label,
+      ...(href && { href }),
+      ...(disabled && { disabled }),
+    })),
+  );
+
+  protected readonly itemsSnippet = computed(() => dataMember('items', this.items()));
 
   protected onBreadcrumbClick(event: BreadcrumbClickEvent): void {
     event.event.preventDefault();
@@ -83,6 +119,7 @@ export class BreadcrumbsDemoPageComponent {
   }
 
   protected reset(): void {
+    this.rows.reset();
     this.state.set(
       initialKnobState(
         this.knobs,

@@ -7,6 +7,7 @@
     [knobs]="knobs"
     [state]="state()"
     [extraAttributes]="extraAttributes"
+    [extraSnippet]="itemsSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-transfer-list
@@ -20,5 +21,10 @@
       [sourceLabel]="state().sourceLabel || undefined"
       [targetLabel]="state().targetLabel || undefined"
       [headingLevel]="state().headingLevel" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="rows"
+      [fields]="fields()" />
   </web-component-playground>
 </web-ui-component-demo-layout>

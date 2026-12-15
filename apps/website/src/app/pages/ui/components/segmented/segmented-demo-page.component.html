@@ -12,7 +12,7 @@
     <ea-segmented
       class="demo-reserve-messages"
       [formControl]="control"
-      [options]="options()"
+      [options]="optionRows.options()"
       [label]="state().label"
       [labelIcon]="labelIconComponent()"
       [readonly]="state().readonly"
@@ -20,5 +20,11 @@
       [fullWidth]="state().fullWidth"
       [required]="state().required"
       [optional]="state().optional" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="optionRows.rows"
+      [fields]="optionRows.fields()"
+      [minRows]="1" />
   </web-component-playground>
 </web-ui-component-demo-layout>

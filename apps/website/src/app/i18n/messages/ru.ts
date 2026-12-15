@@ -832,6 +832,30 @@ export const ru: WebMessages = {
         deleteSegment: 'Удалить сегмент',
         description: 'Описание',
         label: 'Метка',
+        addRow: 'Добавить строку',
+        deleteRow: 'Удалить строку',
+        addColumn: 'Добавить столбец',
+        deleteColumn: 'Удалить столбец',
+        addSeries: 'Добавить серию',
+        deleteSeries: 'Удалить серию',
+        columnLabel: 'Подпись столбца',
+        rowLabel: 'Подпись строки',
+        link: 'Ссылка',
+        completed: 'Завершён',
+        sortable: 'Сортируемый',
+        newItem: 'Новый элемент',
+        addInside: 'Добавить элемент внутрь',
+        series: 'Серии',
+        seriesName: 'Название серии',
+        data: 'Данные',
+        typedHint: 'Подсказка в поле',
+        value: 'Значение',
+        variant: 'Вариант',
+        optional: 'Необязательно',
+        alignment: 'Выравнивание',
+        initials: 'Инициалы',
+        altText: 'Альтернативный текст',
+        imageSource: 'Источник изображения',
       },
       demos: {
         accordion: {
@@ -1185,6 +1209,12 @@ export const ru: WebMessages = {
           leftTooltip: 'Подсказка слева',
           rightLabel: 'Справа',
           rightTooltip: 'Подсказка справа',
+          templateTip: 'Подсказка с шаблоном',
+          name: 'Имя',
+          role: 'Роль',
+          company: 'Компания',
+          location: 'Местоположение',
+          status: 'Статус',
         },
         transferList: {
           sourceLabel: 'Доступно',
@@ -1198,7 +1228,7 @@ export const ru: WebMessages = {
         },
         virtualList: {
           row: 'Строка',
-          detail: n => `Сгенерированная запись #${n}`,
+          detail: 'Сгенерированная запись #{n}',
           scrollPosition: (first, total) =>
             `Показана строка ${first.toLocaleString('ru-RU')} из ${total.toLocaleString('ru-RU')}`,
         },
@@ -1372,9 +1402,35 @@ export const ru: WebMessages = {
         twoWayBadge: 'двусторонняя',
         rangeHint: { between: 'до', min: 'Мин', max: 'Макс' },
         knobLabels: {
-          dialog: { openWith: 'Открыть через' },
+          'avatar-group': {
+            ariaLabel: 'Доступное имя',
+            size: 'Размер',
+            shape: 'Форма',
+            max: 'Максимум',
+          },
+          'virtual-list': {
+            rowCount: 'Количество строк',
+            rowTitle: 'Заголовок строки',
+            rowDetail: 'Описание строки',
+          },
+          drawer: {
+            headerText: 'Заголовок',
+            bodyText: 'Содержимое',
+            cancelText: 'Текст кнопки отмены',
+            saveText: 'Текст кнопки сохранения',
+          },
+          dialog: {
+            openWith: 'Открыть через',
+            headerText: 'Заголовок',
+            bodyText: 'Содержимое',
+            cancelText: 'Текст кнопки отмены',
+            confirmText: 'Текст кнопки подтверждения',
+          },
           menu: { opensOn: 'Открывается по' },
-          popover: { opensOn: 'Открывается по' },
+          popover: {
+            opensOn: 'Открывается по',
+            contentText: 'Содержимое',
+          },
           accordion: { highlightExpanded: 'Выделять открытые элементы' },
           'bar-chart': {
             orientation: 'Ориентация',
@@ -1436,6 +1492,9 @@ export const ru: WebMessages = {
             maxBubbleRadius: 'Радиус самого большого пузырька',
             showGrid: 'Показать сетку',
             showLegend: 'Показать легенду',
+            xTitle: 'Заголовок оси X',
+            yTitle: 'Заголовок оси Y',
+            sizeTitle: 'Заголовок размера',
           },
           'line-chart': {
             curve: 'Кривая',
@@ -1547,6 +1606,8 @@ export const ru: WebMessages = {
             hint: 'Подсказка',
             required: 'Обязательно',
             optional: 'Необязательно',
+            inputType: 'Тип поля',
+            inputPlaceholder: 'Заполнитель поля',
           },
           alert: {
             variant: 'Вариант',
@@ -1554,6 +1615,7 @@ export const ru: WebMessages = {
             size: 'Размер',
             icon: 'Иконка (переопределение)',
             live: 'Объявление',
+            text: 'Содержимое',
           },
           toast: {
             icon: 'Иконка (переопределение)',
@@ -1773,6 +1835,10 @@ export const ru: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Оба открывают один и тот же диалог.' },
           'transfer-list': { headingLevel: '(только семантически)' },
+          'virtual-list': {
+            rowTitle: '{n} — номер строки',
+            rowDetail: '{n} — номер строки',
+          },
         },
 
         descriptions: {
@@ -2720,7 +2786,7 @@ export const ru: WebMessages = {
           'avatar-group': {
             ariaLabelledby:
               'Идентификаторы элементов, текст которых задаёт имя компонента, например заголовка, используются вместо ariaLabel.',
-            max: 'Наибольшее число показанных аватаров, после которого остальные сворачиваются в аватар «+N»; без значения показываются все.',
+            max: 'Наибольшее число показанных аватаров, не меньше 1, после которого остальные сворачиваются в аватар «+N»; без значения показываются все.',
             shape: 'Форма каждого аватара в группе.',
             size: 'Предустановленный диаметр каждого аватара в группе.',
           },

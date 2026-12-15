@@ -777,6 +777,30 @@ export const zhCN: WebMessages = {
         deleteSegment: '删除分段',
         description: '描述',
         label: '标签',
+        addRow: '添加行',
+        deleteRow: '删除行',
+        addColumn: '添加列',
+        deleteColumn: '删除列',
+        addSeries: '添加系列',
+        deleteSeries: '删除系列',
+        columnLabel: '列标签',
+        rowLabel: '行标签',
+        link: '链接',
+        completed: '已完成',
+        sortable: '可排序',
+        newItem: '新项目',
+        addInside: '在内部添加项目',
+        series: '系列',
+        seriesName: '系列名称',
+        data: '数据',
+        typedHint: '占位提示',
+        value: '数值',
+        variant: '变体',
+        optional: '可选',
+        alignment: '对齐',
+        initials: '首字母',
+        altText: '替代文本',
+        imageSource: '图片来源',
       },
       demos: {
         accordion: {
@@ -1124,6 +1148,12 @@ export const zhCN: WebMessages = {
           leftTooltip: '左侧工具提示',
           rightLabel: '右',
           rightTooltip: '右侧工具提示',
+          templateTip: '模板工具提示',
+          name: '姓名',
+          role: '职位',
+          company: '公司',
+          location: '地点',
+          status: '状态',
         },
         transferList: {
           sourceLabel: '可选',
@@ -1137,7 +1167,7 @@ export const zhCN: WebMessages = {
         },
         virtualList: {
           row: '行',
-          detail: n => `生成的记录 #${n}`,
+          detail: '生成的记录 #{n}',
           scrollPosition: (first, total) =>
             `共 ${total.toLocaleString('zh-CN')} 行中的第 ${first.toLocaleString('zh-CN')} 行`,
         },
@@ -1309,9 +1339,35 @@ export const zhCN: WebMessages = {
         twoWayBadge: '双向',
         rangeHint: { between: '至', min: '最小', max: '最大' },
         knobLabels: {
-          dialog: { openWith: '打开方式' },
+          'avatar-group': {
+            ariaLabel: '无障碍名称',
+            size: '尺寸',
+            shape: '形状',
+            max: '最大值',
+          },
+          'virtual-list': {
+            rowCount: '行数',
+            rowTitle: '行标题',
+            rowDetail: '行详情',
+          },
+          drawer: {
+            headerText: '页眉',
+            bodyText: '正文',
+            cancelText: '取消按钮文本',
+            saveText: '保存按钮文本',
+          },
+          dialog: {
+            openWith: '打开方式',
+            headerText: '页眉',
+            bodyText: '正文',
+            cancelText: '取消按钮文本',
+            confirmText: '确认按钮文本',
+          },
           menu: { opensOn: '触发方式' },
-          popover: { opensOn: '触发方式' },
+          popover: {
+            opensOn: '触发方式',
+            contentText: '内容',
+          },
           accordion: { highlightExpanded: '突出显示展开项' },
           'bar-chart': {
             orientation: '方向',
@@ -1373,6 +1429,9 @@ export const zhCN: WebMessages = {
             maxBubbleRadius: '最大气泡半径',
             showGrid: '显示网格',
             showLegend: '显示图例',
+            xTitle: 'X 轴标题',
+            yTitle: 'Y 轴标题',
+            sizeTitle: '大小标题',
           },
           'line-chart': {
             curve: '曲线',
@@ -1484,6 +1543,8 @@ export const zhCN: WebMessages = {
             hint: '提示',
             required: '必填',
             optional: '可选',
+            inputType: '输入类型',
+            inputPlaceholder: '输入占位符',
           },
           alert: {
             variant: '变体',
@@ -1491,6 +1552,7 @@ export const zhCN: WebMessages = {
             size: '尺寸',
             icon: '图标（覆盖）',
             live: '播报',
+            text: '内容',
           },
           toast: {
             icon: '图标（覆盖）',
@@ -1710,6 +1772,7 @@ export const zhCN: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: '两者打开的是同一个对话框。' },
           'transfer-list': { headingLevel: '(仅语义)' },
+          'virtual-list': { rowTitle: '{n} 是行号', rowDetail: '{n} 是行号' },
         },
 
         descriptions: {
@@ -2454,7 +2517,7 @@ export const zhCN: WebMessages = {
           },
           'avatar-group': {
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
-            max: '在其余头像收拢为“+N”头像之前最多显示的头像数；未设置时全部显示。',
+            max: '在其余头像收拢为“+N”头像之前最多显示的头像数，至少为 1；未设置时全部显示。',
             shape: '应用于组内每个头像的轮廓。',
             size: '应用于组内每个头像的直径预设。',
           },

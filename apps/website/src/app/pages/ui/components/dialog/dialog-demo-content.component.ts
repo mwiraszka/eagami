@@ -7,8 +7,6 @@ import {
 
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 
-import { WebI18nService } from '@app/i18n/web-i18n.service';
-
 /** The playground dialog opened through DialogService, configured by the same knobs. */
 @Component({
   selector: 'web-dialog-demo-content',
@@ -18,7 +16,6 @@ import { WebI18nService } from '@app/i18n/web-i18n.service';
 })
 export class DialogDemoContentComponent {
   protected readonly ref = inject<DialogRef<boolean>>(DialogRef);
-  protected readonly messages = inject(WebI18nService).messages;
 
   readonly width = input<DialogWidth>('md');
   readonly modal = input<boolean>(true);
@@ -27,4 +24,8 @@ export class DialogDemoContentComponent {
   readonly showClose = input<boolean>(true);
   readonly closeDisabled = input<boolean>(false);
   readonly manualClose = input<boolean>(false);
+  readonly headerText = input<string>('');
+  readonly bodyText = input<string>('');
+  readonly cancelText = input<string>('');
+  readonly confirmText = input<string>('');
 }

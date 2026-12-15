@@ -6,21 +6,31 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
+import { WebI18nService } from '@app/i18n/web-i18n.service';
 
 import { UiComponentDemoLayoutComponent } from '../_layout/ui-component-demo-layout.component';
 import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import {
   type KnobValue,
   buildKnobs,
   initialKnobState,
   injectKnobDefaults,
 } from '../_playground/knob';
+import { childElement } from '../_playground/snippet';
 
 interface AvatarGroupKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -32,7 +42,20 @@ interface AvatarGroupKnobState {
   max: number;
 }
 
+interface AvatarRow {
+  initials: string;
+  alt: string;
+  src: string;
+}
+
 const SLUG = 'avatar-group';
+const SEED_AVATARS = [1, 2, 3, 4, 5];
+
+// Made-up initials, which read the same in every locale: AK, BL, CM and so on
+function avatarRow(id: number): AvatarRow {
+  const letter = (index: number) => String.fromCharCode(65 + (index % 26));
+  return { initials: letter(id - 1) + letter(id + 9), alt: '', src: '' };
+}
 
 @Component({
   selector: 'web-avatar-group-demo-page',
@@ -43,18 +66,43 @@ const SLUG = 'avatar-group';
     AvatarGroupComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class AvatarGroupDemoPageComponent {
+  private readonly messages = inject(WebI18nService).messages;
+
   protected readonly slug = SLUG;
   private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
   protected readonly state = signal<AvatarGroupKnobState>(this.initialState());
 
-  // Initials stand in for people, so they read the same in every locale
-  protected readonly initials = ['AK', 'BL', 'CM', 'DN', 'EO'];
+  protected readonly avatars = new DemoRows<AvatarRow>(
+    () => SEED_AVATARS.map(avatarRow),
+    avatarRow,
+  );
 
-  protected readonly childMarkup = '<ea-avatar initials="AK" />';
+  protected readonly avatarFields = computed<readonly DemoRowField<AvatarRow>[]>(() => {
+    const common = this.messages().ui.component.common;
+    return [
+      { key: 'initials', label: common.initials },
+      { key: 'alt', label: common.altText, wide: true },
+      { key: 'src', label: common.imageSource, wide: true },
+    ];
+  });
+
+  protected readonly childMarkup = computed(() =>
+    this.avatars
+      .items()
+      .map(({ initials, alt, src }) =>
+        childElement('ea-avatar', [
+          initials && `initials="${initials}"`,
+          alt && `alt="${alt}"`,
+          src && `src="${src}"`,
+        ]),
+      )
+      .join('\n'),
+  );
 
   protected onKnob({ name, value }: KnobChange): void {
     // The control panel is keyed by string; one cast bridges it back to the
@@ -64,6 +112,7 @@ export class AvatarGroupDemoPageComponent {
 
   protected reset(): void {
     this.state.set(this.initialState());
+    this.avatars.reset();
   }
 
   private initialState(): AvatarGroupKnobState {

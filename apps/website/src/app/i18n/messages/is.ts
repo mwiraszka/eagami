@@ -835,6 +835,30 @@ export const is: WebMessages = {
         deleteSegment: 'Eyða bút',
         description: 'Lýsing',
         label: 'Merkimiði',
+        addRow: 'Bæta við röð',
+        deleteRow: 'Eyða röð',
+        addColumn: 'Bæta við dálki',
+        deleteColumn: 'Eyða dálki',
+        addSeries: 'Bæta við gagnaröð',
+        deleteSeries: 'Eyða gagnaröð',
+        columnLabel: 'Merki dálks',
+        rowLabel: 'Merki raðar',
+        link: 'Tengill',
+        completed: 'Lokið',
+        sortable: 'Raðanlegt',
+        newItem: 'Nýtt atriði',
+        addInside: 'Bæta atriði við innan í',
+        series: 'Gagnaraðir',
+        seriesName: 'Heiti gagnaraðar',
+        data: 'Gögn',
+        typedHint: 'Vísbending í staðgengli',
+        value: 'Gildi',
+        variant: 'Afbrigði',
+        optional: 'Valfrjálst',
+        alignment: 'Jöfnun',
+        initials: 'Upphafsstafir',
+        altText: 'Staðgengilstexti',
+        imageSource: 'Uppspretta myndar',
       },
       demos: {
         accordion: {
@@ -1198,6 +1222,12 @@ export const is: WebMessages = {
           leftTooltip: 'Ábending vinstra megin',
           rightLabel: 'Hægri',
           rightTooltip: 'Ábending hægra megin',
+          templateTip: 'Ábending með sniðmáti',
+          name: 'Nafn',
+          role: 'Hlutverk',
+          company: 'Fyrirtæki',
+          location: 'Staðsetning',
+          status: 'Staða',
         },
         transferList: {
           sourceLabel: 'Í boði',
@@ -1211,7 +1241,7 @@ export const is: WebMessages = {
         },
         virtualList: {
           row: 'Röð',
-          detail: n => `Búin til færsla #${n}`,
+          detail: 'Búin til færsla #{n}',
           scrollPosition: (first, total) =>
             `Sýni röð ${first.toLocaleString('is')} af ${total.toLocaleString('is')}`,
         },
@@ -1385,9 +1415,35 @@ export const is: WebMessages = {
         twoWayBadge: 'tvíátta',
         rangeHint: { between: 'til', min: 'Lágm.', max: 'Hám.' },
         knobLabels: {
-          dialog: { openWith: 'Opna með' },
+          'avatar-group': {
+            ariaLabel: 'Aðgengilegt nafn',
+            size: 'Stærð',
+            shape: 'Lögun',
+            max: 'Hámark',
+          },
+          'virtual-list': {
+            rowCount: 'Fjöldi raða',
+            rowTitle: 'Titill raðar',
+            rowDetail: 'Nánar um röð',
+          },
+          drawer: {
+            headerText: 'Haus',
+            bodyText: 'Meginmál',
+            cancelText: 'Texti á hætta við-hnappi',
+            saveText: 'Texti á vistunarhnappi',
+          },
+          dialog: {
+            openWith: 'Opna með',
+            headerText: 'Haus',
+            bodyText: 'Meginmál',
+            cancelText: 'Texti á hætta við-hnappi',
+            confirmText: 'Texti á staðfestingarhnappi',
+          },
           menu: { opensOn: 'Opnast við' },
-          popover: { opensOn: 'Opnast við' },
+          popover: {
+            opensOn: 'Opnast við',
+            contentText: 'Efni',
+          },
           accordion: { highlightExpanded: 'Auðkenna opin atriði' },
           'bar-chart': {
             orientation: 'Stefna',
@@ -1449,6 +1505,9 @@ export const is: WebMessages = {
             maxBubbleRadius: 'Radíus stærstu bólunnar',
             showGrid: 'Sýna hnitanet',
             showLegend: 'Sýna skýringar',
+            xTitle: 'Titill X-áss',
+            yTitle: 'Titill Y-áss',
+            sizeTitle: 'Titill stærðar',
           },
           'line-chart': {
             curve: 'Ferill',
@@ -1560,6 +1619,8 @@ export const is: WebMessages = {
             hint: 'Vísbending',
             required: 'Krafist',
             optional: 'Valfrjálst',
+            inputType: 'Gerð innsláttar',
+            inputPlaceholder: 'Staðgengill innsláttar',
           },
           alert: {
             variant: 'Afbrigði',
@@ -1567,6 +1628,7 @@ export const is: WebMessages = {
             size: 'Stærð',
             icon: 'Táknmynd (yfirskrift)',
             live: 'Upplestur',
+            text: 'Efni',
           },
           toast: {
             icon: 'Táknmynd (yfirskrift)',
@@ -1786,6 +1848,10 @@ export const is: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Báðir opna sama gluggann.' },
           'transfer-list': { headingLevel: '(aðeins merkingarlegt)' },
+          'virtual-list': {
+            rowTitle: '{n} er númer raðar',
+            rowDetail: '{n} er númer raðar',
+          },
         },
 
         descriptions: {
@@ -2710,7 +2776,7 @@ export const is: WebMessages = {
           'avatar-group': {
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
-            max: 'Mesti fjöldi notandamynda sem birtist áður en hinar falla saman í „+N“ notandamynd; án gildis birtast allar.',
+            max: 'Mesti fjöldi notandamynda sem birtist, minnst 1, áður en hinar falla saman í „+N“ notandamynd; án gildis birtast allar.',
             shape: 'Útlínur hverrar notandamyndar í hópnum.',
             size: 'Fyrirfram stillt þvermál hverrar notandamyndar í hópnum.',
           },

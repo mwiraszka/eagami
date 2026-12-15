@@ -13,13 +13,13 @@
       {{
         messages().ui.component.demos.virtualList.scrollPosition(
           visibleIndex() + 1,
-          rows.length
+          rows().length
         )
       }}
     </p>
     <ea-virtual-list
       class="playground-fill"
-      [items]="rows"
+      [items]="rows()"
       [itemHeight]="state().itemHeight"
       [viewportHeight]="state().viewportHeight"
       [overscan]="state().overscan"

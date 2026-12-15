@@ -7,16 +7,16 @@
   [closeDisabled]="closeDisabled()"
   [manualClose]="manualClose()"
   (closeRequested)="ref.close()">
-  <span slot="header">{{ messages().ui.component.demos.dialog.title }}</span>
-  <p>{{ messages().ui.component.demos.dialog.body }}</p>
+  <span slot="header">{{ headerText() }}</span>
+  <p>{{ bodyText() }}</p>
   <span slot="footer">
     <ea-button
       variant="secondary"
       (clicked)="ref.close(false)">
-      {{ messages().ui.component.common.cancel }}
+      {{ cancelText() }}
     </ea-button>
     <ea-button (clicked)="ref.close(true)">
-      {{ messages().ui.component.common.confirm }}
+      {{ confirmText() }}
     </ea-button>
   </span>
 </ea-dialog>

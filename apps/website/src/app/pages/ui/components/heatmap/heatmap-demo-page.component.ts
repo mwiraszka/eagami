@@ -23,7 +23,10 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoGrid, cellNumber } from '../_playground/demo-grid';
+import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { dataMember } from '../_playground/snippet';
 
 interface HeatmapKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -41,9 +44,8 @@ interface HeatmapKnobState {
 
 const SLUG = 'heatmap';
 
-const YEARS = [2021, 2022, 2023, 2024, 2025];
-
 // Monthly returns of a portfolio, in percent, with the last months of 2025 still to come
+const FIRST_YEAR = 2021;
 const RETURNS: (number | null)[][] = [
   [-0.8, 2.9, 3.4, 4.1, 0.6, 1.9, 2.1, 2.6, -4.6, 6.4, -0.9, 4.2],
   [-5.6, -3.1, 3.2, -8.8, 0.1, -8.4, 8.9, -4.2, -9.3, 7.8, 5.4, -5.9],
@@ -60,10 +62,12 @@ const RETURNS: (number | null)[][] = [
     HeatmapComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoGridEditorComponent,
   ],
 })
 export class HeatmapDemoPageComponent {
   private readonly i18n = inject(WebI18nService);
+  protected readonly messages = this.i18n.messages;
   protected readonly slug = SLUG;
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
   protected readonly state = signal<HeatmapKnobState>(
@@ -77,17 +81,38 @@ export class HeatmapDemoPageComponent {
     '[formatValue]="formatValue"',
   ];
 
-  protected readonly values = RETURNS;
-
-  protected readonly rows = computed(() => {
-    const year = new Intl.DateTimeFormat(this.i18n.locale(), { year: 'numeric' });
-    return YEARS.map(y => year.format(new Date(y, 0, 1)));
+  protected readonly grid = new DemoGrid({
+    seed: () => ({
+      columns: Array.from({ length: 12 }, (_, i) => ({ label: this.monthLabel(i) })),
+      rows: RETURNS.map((returns, i) => ({
+        label: this.yearLabel(i),
+        cells: returns.map(value => (value === null ? '' : String(value))),
+      })),
+    }),
+    newColumn: position => ({ label: this.monthLabel(position - 1) }),
+    newRow: (rows, columnCount) => ({
+      label: this.yearLabel(rows.length),
+      cells: Array(columnCount).fill('0'),
+    }),
+    newCell: () => '0',
   });
 
-  protected readonly columns = computed(() => {
-    const month = new Intl.DateTimeFormat(this.i18n.locale(), { month: 'short' });
-    return Array.from({ length: 12 }, (_, i) => month.format(new Date(2026, i, 1)));
-  });
+  protected readonly rows = computed(() => this.grid.rows().map(row => row.label));
+  protected readonly columns = computed(() =>
+    this.grid.columns().map(column => column.label),
+  );
+  // A blank cell has no value, which leaves its square empty
+  protected readonly values = computed(() =>
+    this.grid.rows().map(row => row.cells.map(cellNumber)),
+  );
+
+  protected readonly dataSnippet = computed(() =>
+    [
+      dataMember('rows', this.rows()),
+      dataMember('columns', this.columns()),
+      dataMember('values', this.values()),
+    ].join('\n'),
+  );
 
   protected readonly formatValue = computed(() => {
     const percent = new Intl.NumberFormat(this.i18n.locale(), {
@@ -104,8 +129,21 @@ export class HeatmapDemoPageComponent {
   }
 
   protected reset(): void {
+    this.grid.reset();
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as HeatmapKnobState,
     );
+  }
+
+  private monthLabel(index: number): string {
+    return new Date(FIRST_YEAR, index, 1).toLocaleDateString(this.i18n.locale(), {
+      month: 'short',
+    });
+  }
+
+  private yearLabel(index: number): string {
+    return new Date(FIRST_YEAR + index, 0, 1).toLocaleDateString(this.i18n.locale(), {
+      year: 'numeric',
+    });
   }
 }

@@ -12,6 +12,7 @@ import {
   Component,
   computed,
   inject,
+  linkedSignal,
   signal,
 } from '@angular/core';
 
@@ -29,6 +30,7 @@ import {
   buildKnobs,
   initialKnobState,
 } from '../_playground/knob';
+import { demoTextKnob } from '../_playground/text-knob';
 import { DialogDemoContentComponent } from './dialog-demo-content.component';
 
 type DialogOpenWith = 'template' | 'service';
@@ -37,6 +39,10 @@ interface DialogKnobState {
   // Index signature lets this typed state satisfy the playground's generic
   // KnobState input; the explicit fields below still drive checked bindings.
   [key: string]: KnobValue;
+  headerText: string;
+  bodyText: string;
+  cancelText: string;
+  confirmText: string;
   openWith: DialogOpenWith;
   width: DialogWidth;
   modal: boolean;
@@ -57,27 +63,6 @@ const OPEN_WITH_KNOB: PlaygroundKnob = {
   demoOnly: true,
 };
 
-// Projected slot markup the generated snippet reflects; the live preview renders
-// the equivalent localized content.
-const TEMPLATE_SNIPPET_CHILDREN = [
-  '<span slot="header">Confirm</span>',
-  '<p>Are you sure you want to continue?</p>',
-  '<span slot="footer">',
-  '  <ea-button variant="secondary" (clicked)="open = false">Cancel</ea-button>',
-  '  <ea-button (clicked)="open = false">Confirm</ea-button>',
-  '</span>',
-].join('\n');
-
-// The template of a component opened through the service, whose buttons answer through the ref
-const SERVICE_SNIPPET_CHILDREN = [
-  '<span slot="header">Confirm</span>',
-  '<p>Are you sure you want to continue?</p>',
-  '<span slot="footer">',
-  '  <ea-button variant="secondary" (clicked)="ref.close(false)">Cancel</ea-button>',
-  '  <ea-button (clicked)="ref.close(true)">Confirm</ea-button>',
-  '</span>',
-].join('\n');
-
 const SERVICE_SNIPPET = [
   '@Component({',
   "  selector: 'app-confirm-dialog',",
@@ -90,6 +75,8 @@ const SERVICE_SNIPPET = [
   '',
   'const confirmed = await dialogService.open<boolean>(ConfirmDialogComponent).result;',
 ].join('\n');
+
+const TEXT_KNOBS = ['headerText', 'bodyText', 'cancelText', 'confirmText'];
 
 @Component({
   selector: 'web-dialog-demo-page',
@@ -112,17 +99,28 @@ export class DialogDemoPageComponent {
 
   protected readonly knobs = [
     OPEN_WITH_KNOB,
+    ...TEXT_KNOBS.map(demoTextKnob),
     ...buildKnobs(PLAYGROUND_KNOBS.dialog, UI_API[SLUG]),
   ];
-  protected readonly state = signal<DialogKnobState>(
-    initialKnobState(this.knobs, PLAYGROUND_KNOBS.dialog) as DialogKnobState,
-  );
+  protected readonly state = linkedSignal(() => this.initialState());
 
   private readonly throughService = computed(() => this.state().openWith === 'service');
 
-  protected readonly childMarkup = computed(() =>
-    this.throughService() ? SERVICE_SNIPPET_CHILDREN : TEMPLATE_SNIPPET_CHILDREN,
-  );
+  // A dialog opened through the service answers through its ref instead
+  protected readonly childMarkup = computed(() => {
+    const { headerText, bodyText, cancelText, confirmText } = this.state();
+    const service = this.throughService();
+    const cancel = service ? 'ref.close(false)' : 'open = false';
+    const confirm = service ? 'ref.close(true)' : 'open = false';
+    return [
+      `<span slot="header">${headerText}</span>`,
+      `<p>${bodyText}</p>`,
+      '<span slot="footer">',
+      `  <ea-button variant="secondary" (clicked)="${cancel}">${cancelText}</ea-button>`,
+      `  <ea-button (clicked)="${confirm}">${confirmText}</ea-button>`,
+      '</span>',
+    ].join('\n');
+  });
   protected readonly extraAttributes = computed(() => {
     if (!this.throughService()) {
       return ['[(open)]="open"'];
@@ -138,9 +136,7 @@ export class DialogDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(this.knobs, PLAYGROUND_KNOBS.dialog) as DialogKnobState,
-    );
+    this.state.set(this.initialState());
   }
 
   protected openDialog(): void {
@@ -174,21 +170,34 @@ export class DialogDemoPageComponent {
         showClose: state.showClose,
         closeDisabled: state.closeDisabled,
         manualClose: state.manualClose,
+        headerText: state.headerText,
+        bodyText: state.bodyText,
+        cancelText: state.cancelText,
+        confirmText: state.confirmText,
       },
     });
     this.announce(await ref.result);
   }
 
   private announce(confirmed: boolean | undefined): void {
-    const messages = this.messages().ui.component;
+    const messages = this.messages().ui.component.demos.dialog;
+    const { cancelText, confirmText } = this.state();
     if (confirmed === undefined) {
-      this.toastService.info(messages.demos.dialog.dismissedToast);
+      this.toastService.info(messages.dismissedToast);
     } else if (confirmed) {
-      this.toastService.success(
-        messages.demos.dialog.pressedToast(messages.common.confirm),
-      );
+      this.toastService.success(messages.pressedToast(confirmText));
     } else {
-      this.toastService.info(messages.demos.dialog.pressedToast(messages.common.cancel));
+      this.toastService.info(messages.pressedToast(cancelText));
     }
+  }
+
+  private initialState(): DialogKnobState {
+    const { common, demos } = this.messages().ui.component;
+    return initialKnobState(this.knobs, PLAYGROUND_KNOBS.dialog, {
+      headerText: demos.dialog.title,
+      bodyText: demos.dialog.body,
+      cancelText: common.cancel,
+      confirmText: common.confirm,
+    }) as DialogKnobState;
   }
 }

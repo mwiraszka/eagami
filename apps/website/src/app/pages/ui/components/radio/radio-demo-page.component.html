@@ -6,21 +6,29 @@
     [slug]="slug"
     [knobs]="knobs"
     [state]="state()"
-    [childMarkup]="childMarkup"
+    [childMarkup]="childMarkup()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-radio-group
       class="demo-reserve-messages"
       [formControl]="control"
-      value="apple"
       [label]="state().label"
       [labelIcon]="labelIconComponent()"
       [optional]="state().optional"
       [readonly]="state().readonly"
       [size]="state().size">
-      <ea-radio
-        value="apple"
-        [label]="messages().ui.component.demos.radio.appleLabel" />
+      @for (option of optionRows.rows.items(); track option.id) {
+        <ea-radio
+          [value]="option.value"
+          [label]="option.label"
+          [disabled]="option.disabled" />
+      }
     </ea-radio-group>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="optionRows.rows"
+      [fields]="optionRows.fields()"
+      [minRows]="1" />
   </web-component-playground>
 </web-ui-component-demo-layout>

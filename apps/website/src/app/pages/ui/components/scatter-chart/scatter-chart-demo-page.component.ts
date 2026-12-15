@@ -17,6 +17,7 @@ import {
   Component,
   computed,
   inject,
+  linkedSignal,
   signal,
 } from '@angular/core';
 
@@ -28,12 +29,21 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { DemoRows } from '../_playground/demo-rows';
+import {
+  type KnobValue,
+  type PlaygroundKnob,
+  buildKnobs,
+  initialKnobState,
+} from '../_playground/knob';
 
 interface ScatterChartKnobState {
   // Index signature lets this typed state satisfy the playground's generic
   // KnobState input; the explicit fields below still drive the checked bindings.
   [key: string]: KnobValue;
+  xTitle: string;
+  yTitle: string;
+  sizeTitle: string;
   size: ChartSize;
   animation: ScatterChartAnimation;
   animationDuration: number;
@@ -47,6 +57,7 @@ const SLUG = 'scatter-chart';
 
 interface DemoPoint {
   id: number;
+  /** Id of the series the point belongs to. */
   series: number;
   label: string;
   x: number;
@@ -78,16 +89,23 @@ const SEED: readonly {
   y: number;
   size: number;
 }[] = [
-  { series: 0, key: 'usLargeCap', x: 15.8, y: 10.2, size: 42000 },
-  { series: 0, key: 'usSmallCap', x: 21.4, y: 11.6, size: 14000 },
-  { series: 0, key: 'international', x: 16.9, y: 7.4, size: 22000 },
-  { series: 0, key: 'emergingMarkets', x: 22.8, y: 8.9, size: 9000 },
-  { series: 1, key: 'government', x: 4.6, y: 3.2, size: 26000 },
-  { series: 1, key: 'corporate', x: 6.9, y: 4.8, size: 18000 },
-  { series: 1, key: 'highYield', x: 10.4, y: 6.5, size: 7000 },
+  { series: 1, key: 'usLargeCap', x: 15.8, y: 10.2, size: 42000 },
+  { series: 1, key: 'usSmallCap', x: 21.4, y: 11.6, size: 14000 },
+  { series: 1, key: 'international', x: 16.9, y: 7.4, size: 22000 },
+  { series: 1, key: 'emergingMarkets', x: 22.8, y: 8.9, size: 9000 },
+  { series: 2, key: 'government', x: 4.6, y: 3.2, size: 26000 },
+  { series: 2, key: 'corporate', x: 6.9, y: 4.8, size: 18000 },
+  { series: 2, key: 'highYield', x: 10.4, y: 6.5, size: 7000 },
 ];
 const SEED_TARGET_RETURN = 6;
 const SEED_RISK_LIMIT = 18;
+
+const TITLE_KNOBS = ['xTitle', 'yTitle', 'sizeTitle'].map((name): PlaygroundKnob => ({
+  name,
+  control: 'text',
+  options: [],
+  default: '',
+}));
 
 @Component({
   selector: 'web-scatter-chart-demo-page',
@@ -108,16 +126,14 @@ export class ScatterChartDemoPageComponent {
   private readonly i18n = inject(WebI18nService);
   protected readonly messages = this.i18n.messages;
   protected readonly slug = SLUG;
-  protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
-  protected readonly state = signal<ScatterChartKnobState>(
-    initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as ScatterChartKnobState,
-  );
+  protected readonly knobs = [
+    ...TITLE_KNOBS,
+    ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
+  ];
+  protected readonly state = linkedSignal(() => this.initialState());
 
   protected readonly extraAttributes = [
     '[series]="series"',
-    '[xTitle]="xTitle"',
-    '[yTitle]="yTitle"',
-    '[sizeTitle]="sizeTitle"',
     '[formatX]="formatPercent"',
     '[formatY]="formatPercent"',
     '[formatSize]="formatSize"',
@@ -126,21 +142,21 @@ export class ScatterChartDemoPageComponent {
   ];
 
   private nextId = 1;
+  protected readonly seriesRows = new DemoRows<{ name: string }>(
+    () => {
+      const m = this.messages().ui.component.demos.scatterChart;
+      return [{ name: m.equities }, { name: m.bonds }];
+    },
+    id => ({ name: `${this.messages().ui.component.common.series} ${id}` }),
+  );
   protected readonly points = signal<DemoPoint[]>(this.seedPoints());
   protected readonly returnLines = signal<DemoReferenceLine[]>(this.seedReturnLines());
   protected readonly riskLines = signal<DemoReferenceLine[]>(this.seedRiskLines());
 
-  protected readonly seriesNames = computed(() => {
-    const messages = this.messages().ui.component.demos.scatterChart;
-    return [messages.equities, messages.bonds];
-  });
-
   protected readonly series = computed<ScatterChartSeries[]>(() =>
-    this.seriesNames().map((name, index) => ({
+    this.seriesRows.items().map(({ id, name }) => ({
       name,
-      points: this.points()
-        .filter(point => point.series === index)
-        .map(({ label, x, y, size }) => ({ label, x, y, size })),
+      points: this.pointsIn(id).map(({ label, x, y, size }) => ({ label, x, y, size })),
     })),
   );
 
@@ -175,9 +191,8 @@ export class ScatterChartDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as ScatterChartKnobState,
-    );
+    this.state.set(this.initialState());
+    this.seriesRows.reset();
     this.nextId = 1;
     this.points.set(this.seedPoints());
     this.returnLines.set(this.seedReturnLines());
@@ -192,6 +207,17 @@ export class ScatterChartDemoPageComponent {
   protected toNumber(text: string, fallback: number): number {
     const value = Number(text);
     return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
+  }
+
+  // Starts with a point of its own, so it shows up in the chart straight away
+  protected addSeries(): void {
+    this.seriesRows.add();
+    this.addPoint(this.seriesRows.items().at(-1)!.id);
+  }
+
+  protected removeSeries(id: number): void {
+    this.seriesRows.remove(id);
+    this.points.update(points => points.filter(point => point.series !== id));
   }
 
   protected updatePoint(id: number, patch: Partial<DemoPoint>): void {
@@ -262,6 +288,15 @@ export class ScatterChartDemoPageComponent {
 
   protected removeRiskLine(id: number): void {
     this.riskLines.update(lines => lines.filter(line => line.id !== id));
+  }
+
+  private initialState(): ScatterChartKnobState {
+    const m = this.messages().ui.component.demos.scatterChart;
+    return initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG], {
+      xTitle: m.risk,
+      yTitle: m.annualReturn,
+      sizeTitle: m.value,
+    }) as ScatterChartKnobState;
   }
 
   private seedPoints(): DemoPoint[] {

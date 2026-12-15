@@ -830,6 +830,30 @@ export const ptBR: WebMessages = {
         deleteSegment: 'Excluir segmento',
         description: 'Descrição',
         label: 'Rótulo',
+        addRow: 'Adicionar linha',
+        deleteRow: 'Excluir linha',
+        addColumn: 'Adicionar coluna',
+        deleteColumn: 'Excluir coluna',
+        addSeries: 'Adicionar série',
+        deleteSeries: 'Excluir série',
+        columnLabel: 'Rótulo da coluna',
+        rowLabel: 'Rótulo da linha',
+        link: 'Link',
+        completed: 'Concluído',
+        sortable: 'Ordenável',
+        newItem: 'Novo item',
+        addInside: 'Adicionar item dentro',
+        series: 'Séries',
+        seriesName: 'Nome da série',
+        data: 'Dados',
+        typedHint: 'Dica do placeholder',
+        value: 'Valor',
+        variant: 'Variante',
+        optional: 'Opcional',
+        alignment: 'Alinhamento',
+        initials: 'Iniciais',
+        altText: 'Texto alternativo',
+        imageSource: 'Origem da imagem',
       },
       demos: {
         accordion: {
@@ -1184,6 +1208,12 @@ export const ptBR: WebMessages = {
           leftTooltip: 'Dica à esquerda',
           rightLabel: 'Direita',
           rightTooltip: 'Dica à direita',
+          templateTip: 'Tooltip com template',
+          name: 'Nome',
+          role: 'Função',
+          company: 'Empresa',
+          location: 'Local',
+          status: 'Status',
         },
         transferList: {
           sourceLabel: 'Disponíveis',
@@ -1197,7 +1227,7 @@ export const ptBR: WebMessages = {
         },
         virtualList: {
           row: 'Linha',
-          detail: n => `Registro gerado nº ${n}`,
+          detail: 'Registro gerado nº {n}',
           scrollPosition: (first, total) =>
             `Exibindo linha ${first.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')}`,
         },
@@ -1371,9 +1401,35 @@ export const ptBR: WebMessages = {
         twoWayBadge: 'bidirecional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
-          dialog: { openWith: 'Abrir com' },
+          'avatar-group': {
+            ariaLabel: 'Nome acessível',
+            size: 'Tamanho',
+            shape: 'Forma',
+            max: 'Máximo',
+          },
+          'virtual-list': {
+            rowCount: 'Número de linhas',
+            rowTitle: 'Título da linha',
+            rowDetail: 'Detalhe da linha',
+          },
+          drawer: {
+            headerText: 'Cabeçalho',
+            bodyText: 'Corpo',
+            cancelText: 'Texto do botão Cancelar',
+            saveText: 'Texto do botão Salvar',
+          },
+          dialog: {
+            openWith: 'Abrir com',
+            headerText: 'Cabeçalho',
+            bodyText: 'Corpo',
+            cancelText: 'Texto do botão Cancelar',
+            confirmText: 'Texto do botão Confirmar',
+          },
           menu: { opensOn: 'Abre com' },
-          popover: { opensOn: 'Abre com' },
+          popover: {
+            opensOn: 'Abre com',
+            contentText: 'Conteúdo',
+          },
           accordion: { highlightExpanded: 'Destacar itens abertos' },
           'bar-chart': {
             orientation: 'Orientação',
@@ -1435,6 +1491,9 @@ export const ptBR: WebMessages = {
             maxBubbleRadius: 'Raio da maior bolha',
             showGrid: 'Mostrar grade',
             showLegend: 'Mostrar legenda',
+            xTitle: 'Título do eixo X',
+            yTitle: 'Título do eixo Y',
+            sizeTitle: 'Título do tamanho',
           },
           'line-chart': {
             curve: 'Curva',
@@ -1546,6 +1605,8 @@ export const ptBR: WebMessages = {
             hint: 'Dica',
             required: 'Obrigatório',
             optional: 'Opcional',
+            inputType: 'Tipo de campo',
+            inputPlaceholder: 'Placeholder do campo',
           },
           alert: {
             variant: 'Variante',
@@ -1553,6 +1614,7 @@ export const ptBR: WebMessages = {
             size: 'Tamanho',
             icon: 'Ícone (sobrescrita)',
             live: 'Anúncio',
+            text: 'Conteúdo',
           },
           toast: {
             icon: 'Ícone (sobrescrita)',
@@ -1772,6 +1834,10 @@ export const ptBR: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Ambos abrem o mesmo diálogo.' },
           'transfer-list': { headingLevel: '(apenas semântico)' },
+          'virtual-list': {
+            rowTitle: '{n} é o número da linha',
+            rowDetail: '{n} é o número da linha',
+          },
         },
 
         descriptions: {
@@ -2722,7 +2788,7 @@ export const ptBR: WebMessages = {
           'avatar-group': {
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
-            max: 'Máximo de avatares exibidos antes que os demais se agrupem em um avatar "+N"; sem valor, todos são exibidos.',
+            max: 'Máximo de avatares exibidos, pelo menos 1, antes que os demais se agrupem em um avatar "+N"; sem valor, todos são exibidos.',
             shape: 'Contorno aplicado a cada avatar do grupo.',
             size: 'Diâmetro predefinido aplicado a cada avatar do grupo.',
           },

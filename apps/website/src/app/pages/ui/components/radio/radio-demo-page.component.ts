@@ -4,20 +4,20 @@ import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
-  inject,
   signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
-import { WebI18nService } from '@app/i18n/web-i18n.service';
 
 import { UiComponentDemoLayoutComponent } from '../_layout/ui-component-demo-layout.component';
 import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import {
   type KnobValue,
@@ -25,6 +25,8 @@ import {
   initialKnobState,
   injectKnobDefaults,
 } from '../_playground/knob';
+import { injectOptionRows } from '../_playground/option-rows';
+import { childElement } from '../_playground/snippet';
 
 interface RadioKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -53,10 +55,10 @@ const API_SLUG = 'radio-group';
     RadioGroupComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class RadioDemoPageComponent {
-  protected readonly messages = inject(WebI18nService).messages;
   protected readonly slug = SLUG;
   private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
@@ -71,9 +73,22 @@ export class RadioDemoPageComponent {
     ) as RadioKnobState,
   );
 
-  protected readonly childMarkup = '<ea-radio\n  value="apple"\n  label="Apple" />';
+  protected readonly optionRows = injectOptionRows(shared => shared.fruitOptions);
 
-  protected readonly control = new FormControl(null, {
+  protected readonly childMarkup = computed(() =>
+    this.optionRows
+      .options()
+      .map(({ value, label, disabled }) =>
+        childElement('ea-radio', [
+          `value="${value}"`,
+          `label="${label}"`,
+          !!disabled && '[disabled]="true"',
+        ]),
+      )
+      .join('\n'),
+  );
+
+  protected readonly control = new FormControl<string | null>(this.firstValue(), {
     validators: () => (this.state().triggerError ? { required: true } : null),
   });
 
@@ -105,6 +120,8 @@ export class RadioDemoPageComponent {
   }
 
   protected reset(): void {
+    this.optionRows.rows.reset();
+    this.control.setValue(this.firstValue());
     this.state.set(
       initialKnobState(
         this.knobs,
@@ -112,5 +129,9 @@ export class RadioDemoPageComponent {
         this.knobDefaults,
       ) as RadioKnobState,
     );
+  }
+
+  private firstValue(): string | null {
+    return this.optionRows.options()[0]?.value ?? null;
   }
 }

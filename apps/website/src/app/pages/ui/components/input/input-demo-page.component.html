@@ -28,5 +28,13 @@
       [clearable]="state().clearable"
       [keepIcon]="state().keepIcon"
       [autocomplete]="state().autocomplete" />
+
+    @if (state().typedHints) {
+      <web-demo-rows-editor
+        customControls
+        [rows]="hints"
+        [fields]="hintFields()"
+        [minRows]="1" />
+    }
   </web-component-playground>
 </web-ui-component-demo-layout>

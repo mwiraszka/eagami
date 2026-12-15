@@ -1,7 +1,6 @@
 import {
   MultiSelectComponent,
   type MultiSelectSize,
-  type SelectOption,
   type SelectOptions,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
@@ -11,19 +10,18 @@ import {
   Component,
   computed,
   effect,
-  inject,
   signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
-import { WebI18nService } from '@app/i18n/web-i18n.service';
 
 import { UiComponentDemoLayoutComponent } from '../_layout/ui-component-demo-layout.component';
 import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import {
   type KnobValue,
@@ -32,6 +30,7 @@ import {
   injectKnobDefaults,
 } from '../_playground/knob';
 import { demoOptionGroups, optionsAttribute } from '../_playground/option-groups';
+import { injectOptionRows } from '../_playground/option-rows';
 
 interface MultiSelectKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -68,11 +67,10 @@ const SLUG = 'multi-select';
     MultiSelectComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class MultiSelectDemoPageComponent {
-  private readonly messages = inject(WebI18nService).messages;
-
   protected readonly slug = SLUG;
   private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
@@ -87,17 +85,12 @@ export class MultiSelectDemoPageComponent {
     ) as MultiSelectKnobState,
   );
 
-  /** Options the visitor added through the `allowCreate` row, on top of the fixed list. */
-  private readonly createdOptions = signal<SelectOption[]>([]);
-
-  private readonly fruits = computed<SelectOption[]>(() => [
-    ...this.messages().ui.component.sharedOptions.fruitOptions.map(o => ({ ...o })),
-    ...this.createdOptions(),
-  ]);
+  protected readonly optionRows = injectOptionRows(shared => shared.fruitOptions);
 
   protected readonly options = computed<SelectOptions>(() => {
     const state = this.state();
-    return state.groupedOptions ? demoOptionGroups(this.fruits(), state) : this.fruits();
+    const options = this.optionRows.options();
+    return state.groupedOptions ? demoOptionGroups(options, state) : options;
   });
 
   protected readonly extraAttributes = computed(() => [optionsAttribute(this.options())]);
@@ -129,9 +122,9 @@ export class MultiSelectDemoPageComponent {
   // What a consumer does for real: create the record, then select it. Here the
   // record is just another option appended to the list.
   protected onCreated(text: string): void {
-    const option: SelectOption = { value: text.toLowerCase(), label: text };
-    this.createdOptions.update(created => [...created, option]);
-    this.control.setValue([...this.control.value, option.value]);
+    const value = text.toLowerCase();
+    this.optionRows.rows.add({ label: text, value, disabled: false });
+    this.control.setValue([...this.control.value, value]);
   }
 
   protected readonly labelIconComponent = labelIconFor(this.state);
@@ -141,7 +134,7 @@ export class MultiSelectDemoPageComponent {
   }
 
   protected reset(): void {
-    this.createdOptions.set([]);
+    this.optionRows.rows.reset();
     this.state.set(
       initialKnobState(
         this.knobs,

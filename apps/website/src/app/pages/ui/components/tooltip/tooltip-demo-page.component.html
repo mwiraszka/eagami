@@ -24,34 +24,44 @@
       <ng-template #richTip>
         <div class="demo-tooltip-tip">
           <div class="demo-tooltip-tip-header">
-            <img
-              class="demo-tooltip-tip-avatar"
-              alt=""
-              [src]="avatarSrc" />
+            @if (tip().image) {
+              <img
+                class="demo-tooltip-tip-avatar"
+                alt=""
+                [src]="tip().image" />
+            }
             <div class="demo-tooltip-tip-identity">
               <span class="demo-tooltip-tip-name">
-                Bob Vance
+                {{ tip().name }}
                 <ea-icon-badge-check class="demo-tooltip-tip-verified" />
               </span>
-              <span class="demo-tooltip-tip-role">Vance Refrigeration</span>
+              @if (tip().role) {
+                <span class="demo-tooltip-tip-role">{{ tip().role }}</span>
+              }
             </div>
           </div>
           <div class="demo-tooltip-tip-meta">
-            <span class="demo-tooltip-tip-meta-row">
-              <ea-icon-building class="demo-tooltip-tip-meta-icon" />
-              Dunder Mifflin
-            </span>
-            <span class="demo-tooltip-tip-meta-row">
-              <ea-icon-map-pin class="demo-tooltip-tip-meta-icon" />
-              Scranton, PA
-            </span>
-            <span class="demo-tooltip-tip-meta-row">
-              <span
-                class="demo-tooltip-tip-status-dot"
-                aria-hidden="true">
+            @if (tip().company) {
+              <span class="demo-tooltip-tip-meta-row">
+                <ea-icon-building class="demo-tooltip-tip-meta-icon" />
+                {{ tip().company }}
               </span>
-              {{ messages().ui.component.demos.tooltip.templateTipStatus }}
-            </span>
+            }
+            @if (tip().location) {
+              <span class="demo-tooltip-tip-meta-row">
+                <ea-icon-map-pin class="demo-tooltip-tip-meta-icon" />
+                {{ tip().location }}
+              </span>
+            }
+            @if (tip().status) {
+              <span class="demo-tooltip-tip-meta-row">
+                <span
+                  class="demo-tooltip-tip-status-dot"
+                  aria-hidden="true">
+                </span>
+                {{ tip().status }}
+              </span>
+            }
           </div>
         </div>
       </ng-template>
@@ -66,6 +76,24 @@
         [flip]="state().flip"
         [whenClipped]="state().whenClipped">
         {{ messages().ui.component.demos.tooltip.templateTriggerLabel }}
+      </div>
+    </div>
+
+    <div
+      customControls
+      class="demo-items-editor">
+      <h3 class="demo-items-editor__heading">
+        {{ messages().ui.component.demos.tooltip.templateTip }}
+      </h3>
+      <div class="demo-item-row">
+        @for (field of tipFields(); track field.key) {
+          <ea-input
+            class="demo-item-row__grow"
+            autocomplete="off"
+            [label]="field.label"
+            [value]="tip()[field.key]"
+            (valueChange)="updateTip(field.key, $event)" />
+        }
       </div>
     </div>
   </web-component-playground>

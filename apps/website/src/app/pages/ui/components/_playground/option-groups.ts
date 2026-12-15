@@ -5,7 +5,7 @@ import {
   isGrouped,
 } from '@eagami/ui';
 
-import { quoted } from './snippet';
+import { literal, quoted } from './snippet';
 
 /** The option-group knobs shared by the select-like demos. */
 export interface OptionGroupState {
@@ -16,12 +16,8 @@ export interface OptionGroupState {
   secondGroupLabel: string;
 }
 
-function optionLiteral(option: SelectOption): string {
-  return `{ value: ${quoted(option.value)}, label: ${quoted(option.label)} }`;
-}
-
 function groupLiteral(group: SelectOptionGroup): string {
-  const options = `options: [${group.options.map(optionLiteral).join(', ')}]`;
+  const options = `options: [${group.options.map(option => literal(option)).join(', ')}]`;
   return group.label ? `{ label: ${quoted(group.label)}, ${options} }` : `{ ${options} }`;
 }
 
@@ -48,8 +44,8 @@ export function demoOptionGroups(
 
 /** The `[options]` binding for the generated snippet, mirroring the live one. */
 export function optionsAttribute(options: SelectOptions): string {
-  const literal = isGrouped(options)
+  const list = isGrouped(options)
     ? options.map(groupLiteral).join(', ')
-    : options.map(optionLiteral).join(', ');
-  return `[options]="[${literal}]"`;
+    : options.map(option => literal(option)).join(', ');
+  return `[options]="[${list}]"`;
 }

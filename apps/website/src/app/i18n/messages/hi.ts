@@ -801,6 +801,30 @@ export const hi: WebMessages = {
         deleteSegment: 'खंड हटाएं',
         description: 'विवरण',
         label: 'लेबल',
+        addRow: 'पंक्ति जोड़ें',
+        deleteRow: 'पंक्ति हटाएँ',
+        addColumn: 'कॉलम जोड़ें',
+        deleteColumn: 'कॉलम हटाएँ',
+        addSeries: 'शृंखला जोड़ें',
+        deleteSeries: 'शृंखला हटाएँ',
+        columnLabel: 'कॉलम लेबल',
+        rowLabel: 'पंक्ति लेबल',
+        link: 'लिंक',
+        completed: 'पूर्ण',
+        sortable: 'क्रमबद्ध करने योग्य',
+        newItem: 'नया आइटम',
+        addInside: 'अंदर आइटम जोड़ें',
+        series: 'शृंखलाएँ',
+        seriesName: 'शृंखला का नाम',
+        data: 'डेटा',
+        typedHint: 'प्लेसहोल्डर संकेत',
+        value: 'मान',
+        variant: 'वेरिएंट',
+        optional: 'वैकल्पिक',
+        alignment: 'संरेखण',
+        initials: 'आद्याक्षर',
+        altText: 'वैकल्पिक टेक्स्ट',
+        imageSource: 'छवि स्रोत',
       },
       demos: {
         accordion: {
@@ -1150,6 +1174,12 @@ export const hi: WebMessages = {
           leftTooltip: 'बायां टूलटिप',
           rightLabel: 'दाएं',
           rightTooltip: 'दायां टूलटिप',
+          templateTip: 'टेम्पलेट टूलटिप',
+          name: 'नाम',
+          role: 'भूमिका',
+          company: 'कंपनी',
+          location: 'स्थान',
+          status: 'स्थिति',
         },
         transferList: {
           sourceLabel: 'उपलब्ध',
@@ -1163,7 +1193,7 @@ export const hi: WebMessages = {
         },
         virtualList: {
           row: 'पंक्ति',
-          detail: n => `उत्पन्न रिकॉर्ड #${n}`,
+          detail: 'उत्पन्न रिकॉर्ड #{n}',
           scrollPosition: (first, total) =>
             `${total.toLocaleString('hi-IN')} में से पंक्ति ${first.toLocaleString('hi-IN')} दिखाई जा रही है`,
         },
@@ -1337,9 +1367,35 @@ export const hi: WebMessages = {
         twoWayBadge: 'दो-तरफ़ा',
         rangeHint: { between: 'से', min: 'न्यूनतम', max: 'अधिकतम' },
         knobLabels: {
-          dialog: { openWith: 'इससे खोलें' },
+          'avatar-group': {
+            ariaLabel: 'सुलभ नाम',
+            size: 'आकार',
+            shape: 'आकृति',
+            max: 'अधिकतम',
+          },
+          'virtual-list': {
+            rowCount: 'पंक्तियों की संख्या',
+            rowTitle: 'पंक्ति शीर्षक',
+            rowDetail: 'पंक्ति विवरण',
+          },
+          drawer: {
+            headerText: 'हेडर',
+            bodyText: 'बॉडी',
+            cancelText: 'रद्द करें बटन का टेक्स्ट',
+            saveText: 'सहेजें बटन का टेक्स्ट',
+          },
+          dialog: {
+            openWith: 'इससे खोलें',
+            headerText: 'हेडर',
+            bodyText: 'बॉडी',
+            cancelText: 'रद्द करें बटन का टेक्स्ट',
+            confirmText: 'पुष्टि करें बटन का टेक्स्ट',
+          },
           menu: { opensOn: 'इस पर खुलता है' },
-          popover: { opensOn: 'इस पर खुलता है' },
+          popover: {
+            opensOn: 'इस पर खुलता है',
+            contentText: 'सामग्री',
+          },
           accordion: { highlightExpanded: 'खुले आइटम हाइलाइट करें' },
           'bar-chart': {
             orientation: 'अभिविन्यास',
@@ -1401,6 +1457,9 @@ export const hi: WebMessages = {
             maxBubbleRadius: 'सबसे बड़े बबल की त्रिज्या',
             showGrid: 'ग्रिड दिखाएं',
             showLegend: 'लीजेंड दिखाएं',
+            xTitle: 'X-अक्ष शीर्षक',
+            yTitle: 'Y-अक्ष शीर्षक',
+            sizeTitle: 'आकार शीर्षक',
           },
           'line-chart': {
             curve: 'वक्र',
@@ -1512,6 +1571,8 @@ export const hi: WebMessages = {
             hint: 'संकेत',
             required: 'आवश्यक',
             optional: 'वैकल्पिक',
+            inputType: 'इनपुट प्रकार',
+            inputPlaceholder: 'इनपुट प्लेसहोल्डर',
           },
           alert: {
             variant: 'वेरिएंट',
@@ -1519,6 +1580,7 @@ export const hi: WebMessages = {
             size: 'आकार',
             icon: 'आइकन (ओवरराइड)',
             live: 'घोषणा',
+            text: 'सामग्री',
           },
           toast: {
             icon: 'आइकन (ओवरराइड)',
@@ -1738,6 +1800,7 @@ export const hi: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'दोनों एक ही डायलॉग खोलते हैं।' },
           'transfer-list': { headingLevel: '(केवल सिमैंटिक)' },
+          'virtual-list': { rowTitle: '{n} पंक्ति संख्या है', rowDetail: '{n} पंक्ति संख्या है' },
         },
 
         descriptions: {
@@ -2616,7 +2679,7 @@ export const hi: WebMessages = {
           'avatar-group': {
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
-            max: 'अधिकतम अवतार जो दिखाए जाते हैं, उसके बाद बाकी एक "+N" अवतार में समेट दिए जाते हैं; मान न होने पर सभी दिखते हैं।',
+            max: 'अधिकतम अवतार, कम से कम 1, जो दिखाए जाते हैं, उसके बाद बाकी एक "+N" अवतार में समेट दिए जाते हैं; मान न होने पर सभी दिखते हैं।',
             shape: 'समूह के हर अवतार पर लागू आकार।',
             size: 'समूह के हर अवतार पर लागू पूर्वनिर्धारित व्यास।',
           },

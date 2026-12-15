@@ -791,6 +791,30 @@ export const he: WebMessages = {
         deleteSegment: 'מחיקת המקטע',
         description: 'תיאור',
         label: 'תווית',
+        addRow: 'הוספת שורה',
+        deleteRow: 'מחיקת שורה',
+        addColumn: 'הוספת עמודה',
+        deleteColumn: 'מחיקת עמודה',
+        addSeries: 'הוספת סדרה',
+        deleteSeries: 'מחיקת סדרה',
+        columnLabel: 'תווית עמודה',
+        rowLabel: 'תווית שורה',
+        link: 'קישור',
+        completed: 'הושלם',
+        sortable: 'ניתן למיון',
+        newItem: 'פריט חדש',
+        addInside: 'הוספת פריט בפנים',
+        series: 'סדרות',
+        seriesName: 'שם הסדרה',
+        data: 'נתונים',
+        typedHint: 'רמז למציין מיקום',
+        value: 'ערך',
+        variant: 'וריאנט',
+        optional: 'אופציונלי',
+        alignment: 'יישור',
+        initials: 'ראשי תיבות',
+        altText: 'טקסט חלופי',
+        imageSource: 'מקור תמונה',
       },
       demos: {
         accordion: {
@@ -1140,6 +1164,12 @@ export const he: WebMessages = {
           leftTooltip: 'חלונית עזר שמאלית',
           rightLabel: 'ימין',
           rightTooltip: 'חלונית עזר ימנית',
+          templateTip: 'חלונית מידע עם תבנית',
+          name: 'שם',
+          role: 'תפקיד',
+          company: 'חברה',
+          location: 'מיקום',
+          status: 'סטטוס',
         },
         transferList: {
           sourceLabel: 'זמין',
@@ -1153,7 +1183,7 @@ export const he: WebMessages = {
         },
         virtualList: {
           row: 'שורה',
-          detail: n => `רשומה שנוצרה #${n}`,
+          detail: 'רשומה שנוצרה #{n}',
           scrollPosition: (first, total) =>
             `מציג שורה ${first.toLocaleString('he-IL')} מתוך ${total.toLocaleString('he-IL')}`,
         },
@@ -1327,9 +1357,35 @@ export const he: WebMessages = {
         twoWayBadge: 'דו-כיווני',
         rangeHint: { between: 'עד', min: 'מינ', max: 'מקס' },
         knobLabels: {
-          dialog: { openWith: 'פתיחה באמצעות' },
+          'avatar-group': {
+            ariaLabel: 'שם נגיש',
+            size: 'גודל',
+            shape: 'צורה',
+            max: 'מקסימום',
+          },
+          'virtual-list': {
+            rowCount: 'מספר השורות',
+            rowTitle: 'כותרת השורה',
+            rowDetail: 'פירוט השורה',
+          },
+          drawer: {
+            headerText: 'כותרת עליונה',
+            bodyText: 'גוף',
+            cancelText: 'טקסט כפתור הביטול',
+            saveText: 'טקסט כפתור השמירה',
+          },
+          dialog: {
+            openWith: 'פתיחה באמצעות',
+            headerText: 'כותרת עליונה',
+            bodyText: 'גוף',
+            cancelText: 'טקסט כפתור הביטול',
+            confirmText: 'טקסט כפתור האישור',
+          },
           menu: { opensOn: 'נפתח בלחיצה' },
-          popover: { opensOn: 'נפתח בלחיצה' },
+          popover: {
+            opensOn: 'נפתח בלחיצה',
+            contentText: 'תוכן',
+          },
           accordion: { highlightExpanded: 'הדגשת פריטים פתוחים' },
           'bar-chart': {
             orientation: 'כיוון',
@@ -1391,6 +1447,9 @@ export const he: WebMessages = {
             maxBubbleRadius: 'רדיוס הבועה הגדולה ביותר',
             showGrid: 'הצג רשת',
             showLegend: 'הצג מקרא',
+            xTitle: 'כותרת ציר X',
+            yTitle: 'כותרת ציר Y',
+            sizeTitle: 'כותרת הגודל',
           },
           'line-chart': {
             curve: 'עקומה',
@@ -1502,6 +1561,8 @@ export const he: WebMessages = {
             hint: 'רמז',
             required: 'חובה',
             optional: 'אופציונלי',
+            inputType: 'סוג השדה',
+            inputPlaceholder: 'מציין המיקום של השדה',
           },
           alert: {
             variant: 'וריאנט',
@@ -1509,6 +1570,7 @@ export const he: WebMessages = {
             size: 'גודל',
             icon: 'אייקון (דריסה)',
             live: 'הכרזה',
+            text: 'תוכן',
           },
           toast: {
             icon: 'אייקון (דריסה)',
@@ -1728,6 +1790,10 @@ export const he: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'שניהם פותחים את אותו דו-שיח.' },
           'transfer-list': { headingLevel: '(סמנטי בלבד)' },
+          'virtual-list': {
+            rowTitle: '{n} הוא מספר השורה',
+            rowDetail: '{n} הוא מספר השורה',
+          },
         },
 
         descriptions: {
@@ -2559,7 +2625,7 @@ export const he: WebMessages = {
           'avatar-group': {
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
-            max: 'המספר המרבי של אווטארים המוצגים לפני שהשאר מתכווצים לאווטאר "+N"; ללא ערך כולם מוצגים.',
+            max: 'המספר המרבי של אווטארים המוצגים, לפחות 1, לפני שהשאר מתכווצים לאווטאר "+N"; ללא ערך כולם מוצגים.',
             shape: 'צורת המתאר של כל אווטאר בקבוצה.',
             size: 'קוטר מוגדר מראש לכל אווטאר בקבוצה.',
           },

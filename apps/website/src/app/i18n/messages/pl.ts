@@ -832,6 +832,30 @@ export const pl: WebMessages = {
         deleteSegment: 'Usuń segment',
         description: 'Opis',
         label: 'Etykieta',
+        addRow: 'Dodaj wiersz',
+        deleteRow: 'Usuń wiersz',
+        addColumn: 'Dodaj kolumnę',
+        deleteColumn: 'Usuń kolumnę',
+        addSeries: 'Dodaj serię',
+        deleteSeries: 'Usuń serię',
+        columnLabel: 'Etykieta kolumny',
+        rowLabel: 'Etykieta wiersza',
+        link: 'Link',
+        completed: 'Ukończony',
+        sortable: 'Sortowalna',
+        newItem: 'Nowy element',
+        addInside: 'Dodaj element wewnątrz',
+        series: 'Serie',
+        seriesName: 'Nazwa serii',
+        data: 'Dane',
+        typedHint: 'Podpowiedź w polu',
+        value: 'Wartość',
+        variant: 'Wariant',
+        optional: 'Opcjonalne',
+        alignment: 'Wyrównanie',
+        initials: 'Inicjały',
+        altText: 'Tekst alternatywny',
+        imageSource: 'Źródło obrazu',
       },
       demos: {
         accordion: {
@@ -1194,6 +1218,12 @@ export const pl: WebMessages = {
           leftTooltip: 'Podpowiedź po lewej',
           rightLabel: 'Prawo',
           rightTooltip: 'Podpowiedź po prawej',
+          templateTip: 'Dymek z szablonem',
+          name: 'Imię i nazwisko',
+          role: 'Rola',
+          company: 'Firma',
+          location: 'Lokalizacja',
+          status: 'Status',
         },
         transferList: {
           sourceLabel: 'Dostępne',
@@ -1207,7 +1237,7 @@ export const pl: WebMessages = {
         },
         virtualList: {
           row: 'Wiersz',
-          detail: n => `Wygenerowany rekord nr ${n}`,
+          detail: 'Wygenerowany rekord nr {n}',
           scrollPosition: (first, total) =>
             `Wyświetlanie wiersza ${first.toLocaleString('pl-PL')} z ${total.toLocaleString('pl-PL')}`,
         },
@@ -1381,9 +1411,35 @@ export const pl: WebMessages = {
         twoWayBadge: 'dwukierunkowe',
         rangeHint: { between: 'do', min: 'Min', max: 'Maks' },
         knobLabels: {
-          dialog: { openWith: 'Otwórz przez' },
+          'avatar-group': {
+            ariaLabel: 'Dostępna nazwa',
+            size: 'Rozmiar',
+            shape: 'Kształt',
+            max: 'Maksimum',
+          },
+          'virtual-list': {
+            rowCount: 'Liczba wierszy',
+            rowTitle: 'Tytuł wiersza',
+            rowDetail: 'Szczegóły wiersza',
+          },
+          drawer: {
+            headerText: 'Nagłówek',
+            bodyText: 'Treść',
+            cancelText: 'Tekst przycisku anulowania',
+            saveText: 'Tekst przycisku zapisu',
+          },
+          dialog: {
+            openWith: 'Otwórz przez',
+            headerText: 'Nagłówek',
+            bodyText: 'Treść',
+            cancelText: 'Tekst przycisku anulowania',
+            confirmText: 'Tekst przycisku potwierdzenia',
+          },
           menu: { opensOn: 'Otwiera się po' },
-          popover: { opensOn: 'Otwiera się po' },
+          popover: {
+            opensOn: 'Otwiera się po',
+            contentText: 'Treść',
+          },
           accordion: { highlightExpanded: 'Wyróżnij otwarte elementy' },
           'bar-chart': {
             orientation: 'Orientacja',
@@ -1445,6 +1501,9 @@ export const pl: WebMessages = {
             maxBubbleRadius: 'Promień największego bąbla',
             showGrid: 'Pokaż siatkę',
             showLegend: 'Pokaż legendę',
+            xTitle: 'Tytuł osi X',
+            yTitle: 'Tytuł osi Y',
+            sizeTitle: 'Tytuł rozmiaru',
           },
           'line-chart': {
             curve: 'Krzywa',
@@ -1556,6 +1615,8 @@ export const pl: WebMessages = {
             hint: 'Podpowiedź',
             required: 'Wymagane',
             optional: 'Opcjonalne',
+            inputType: 'Typ pola',
+            inputPlaceholder: 'Tekst zastępczy pola',
           },
           alert: {
             variant: 'Wariant',
@@ -1563,6 +1624,7 @@ export const pl: WebMessages = {
             size: 'Rozmiar',
             icon: 'Ikona (zastąp)',
             live: 'Ogłaszanie',
+            text: 'Treść',
           },
           toast: {
             icon: 'Ikona (zastąp)',
@@ -1782,6 +1844,10 @@ export const pl: WebMessages = {
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Oba otwierają to samo okno.' },
           'transfer-list': { headingLevel: '(tylko semantycznie)' },
+          'virtual-list': {
+            rowTitle: '{n} to numer wiersza',
+            rowDetail: '{n} to numer wiersza',
+          },
         },
 
         descriptions: {
@@ -2712,7 +2778,7 @@ export const pl: WebMessages = {
           'avatar-group': {
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
-            max: 'Największa liczba wyświetlanych awatarów, zanim pozostałe zostaną zwinięte w awatar „+N”; bez wartości wyświetlane są wszystkie.',
+            max: 'Największa liczba wyświetlanych awatarów, co najmniej 1, zanim pozostałe zostaną zwinięte w awatar „+N”; bez wartości wyświetlane są wszystkie.',
             shape: 'Kształt każdego awatara w grupie.',
             size: 'Predefiniowana średnica każdego awatara w grupie.',
           },

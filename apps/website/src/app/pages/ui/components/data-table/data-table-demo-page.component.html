@@ -9,14 +9,15 @@
     [knobs]="knobs"
     [state]="state()"
     [extraAttributes]="extraAttributes()"
+    [extraSnippet]="dataSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-data-table
       class="demo-data-table"
       [class.demo-sticky-table]="state().stickyHeader"
       [columns]="tableColumns()"
-      [data]="tableData"
-      [sizingRows]="tableData"
+      [data]="tableData()"
+      [sizingRows]="tableData()"
       [caption]="state().caption"
       [density]="state().density"
       [size]="state().size"
@@ -47,5 +48,11 @@
         {{ table.rowMenuDelete }}
       </ea-menu-item>
     </ea-menu>
+
+    <web-demo-grid-editor
+      customControls
+      [grid]="grid"
+      [heading]="messages().ui.component.common.data"
+      [columnFields]="columnFields()" />
   </web-component-playground>
 </web-ui-component-demo-layout>

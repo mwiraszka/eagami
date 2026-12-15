@@ -11,6 +11,7 @@ import {
   Component,
   computed,
   inject,
+  linkedSignal,
   signal,
 } from '@angular/core';
 
@@ -24,11 +25,13 @@ import {
 } from '../_playground/component-playground.component';
 import { iconComponentForSlug, iconKnob } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { textKnob } from '../_playground/text-knob';
 
 interface AlertKnobState {
   // Index signature lets this typed state satisfy the playground's generic
   // KnobState input; the explicit fields below still drive checked bindings.
   [key: string]: KnobValue;
+  text: string;
   variant: AlertVariant;
   size: AlertSize;
   dismissible: boolean;
@@ -48,12 +51,11 @@ export class AlertDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
   protected readonly slug = SLUG;
   protected readonly knobs = [
+    textKnob(''),
     ...buildKnobs(PLAYGROUND_KNOBS.alert, UI_API[SLUG]),
     iconKnob(['info', 'check', 'alert-circle', 'bell', 'star', 'heart']),
   ];
-  protected readonly state = signal<AlertKnobState>(
-    initialKnobState(this.knobs, PLAYGROUND_KNOBS.alert) as AlertKnobState,
-  );
+  protected readonly state = linkedSignal(() => this.initialState());
   protected readonly iconComponent = computed(() =>
     iconComponentForSlug(this.state().icon),
   );
@@ -72,9 +74,13 @@ export class AlertDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(this.knobs, PLAYGROUND_KNOBS.alert) as AlertKnobState,
-    );
+    this.state.set(this.initialState());
     this.alertVisible.set(true);
+  }
+
+  private initialState(): AlertKnobState {
+    return initialKnobState(this.knobs, PLAYGROUND_KNOBS.alert, {
+      text: this.messages().ui.component.demos.alert.message,
+    }) as AlertKnobState;
   }
 }

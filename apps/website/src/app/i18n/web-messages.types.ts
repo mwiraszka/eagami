@@ -597,6 +597,30 @@ export interface WebMessages {
         deleteCommand: string;
         addSegment: string;
         deleteSegment: string;
+        addRow: string;
+        deleteRow: string;
+        addColumn: string;
+        deleteColumn: string;
+        addSeries: string;
+        deleteSeries: string;
+        columnLabel: string;
+        rowLabel: string;
+        link: string;
+        completed: string;
+        sortable: string;
+        newItem: string;
+        addInside: string;
+        series: string;
+        seriesName: string;
+        data: string;
+        typedHint: string;
+        value: string;
+        variant: string;
+        optional: string;
+        alignment: string;
+        initials: string;
+        altText: string;
+        imageSource: string;
       };
       demos: {
         accordion: {
@@ -940,6 +964,12 @@ export interface WebMessages {
           leftTooltip: string;
           rightLabel: string;
           rightTooltip: string;
+          templateTip: string;
+          name: string;
+          role: string;
+          company: string;
+          location: string;
+          status: string;
         };
         transferList: {
           sourceLabel: string;
@@ -953,7 +983,8 @@ export interface WebMessages {
         };
         virtualList: {
           row: string;
-          detail: (n: number) => string;
+          /** `{n}` stands for the row number. */
+          detail: string;
           scrollPosition: (first: number, total: number) => string;
         };
         stepper: {

@@ -23,7 +23,10 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { childElement } from '../_playground/snippet';
 
 interface TabsKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -36,10 +39,10 @@ interface TabsKnobState {
 
 const SLUG = 'tabs';
 
-interface TabItem {
-  value: string;
+interface TabRow {
   label: string;
   content: string;
+  disabled: boolean;
 }
 
 @Component({
@@ -51,6 +54,7 @@ interface TabItem {
     TabsComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class TabsDemoPageComponent {
@@ -61,33 +65,57 @@ export class TabsDemoPageComponent {
     initialKnobState(this.knobs, PLAYGROUND_KNOBS.tabs) as TabsKnobState,
   );
 
-  protected readonly tabs = computed<readonly TabItem[]>(() => {
-    const m = this.messages().ui.component.demos.tabs;
+  protected readonly tabs = new DemoRows<TabRow>(
+    () => {
+      const m = this.messages().ui.component.demos.tabs;
+      return [
+        { label: m.account, content: m.accountContent, disabled: false },
+        { label: m.security, content: m.securityContent, disabled: false },
+        { label: m.notifications, content: m.notificationsContent, disabled: false },
+      ];
+    },
+    () => {
+      const common = this.messages().ui.component.common;
+      return { label: common.newItem, content: common.content, disabled: false };
+    },
+  );
+
+  protected readonly fields = computed<readonly DemoRowField<TabRow>[]>(() => {
+    const common = this.messages().ui.component.common;
     return [
-      { value: 'account', label: m.account, content: m.accountContent },
-      { value: 'security', label: m.security, content: m.securityContent },
-      {
-        value: 'notifications',
-        label: m.notifications,
-        content: m.notificationsContent,
-      },
+      { key: 'label', label: common.label },
+      { key: 'content', label: common.content, wide: true },
+      { key: 'disabled', label: common.disabled, control: 'checkbox' },
     ];
   });
 
   protected readonly childMarkup = computed(() =>
-    this.tabs()
-      .map(tab => {
-        const attrBlock = `  value="${tab.value}"\n  label="${tab.label}">`;
-        return `<ea-tab\n${attrBlock}\n  ${tab.content}\n</ea-tab>`;
-      })
+    this.tabs
+      .items()
+      .map(({ id, label, content, disabled }) =>
+        childElement(
+          'ea-tab',
+          [
+            `value="${this.valueFor(id)}"`,
+            `label="${label}"`,
+            disabled && '[disabled]="true"',
+          ],
+          content,
+        ),
+      )
       .join('\n'),
   );
+
+  protected valueFor(id: number): string {
+    return `tab-${id}`;
+  }
 
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }) as TabsKnobState);
   }
 
   protected reset(): void {
+    this.tabs.reset();
     this.state.set(initialKnobState(this.knobs, PLAYGROUND_KNOBS.tabs) as TabsKnobState);
   }
 }
