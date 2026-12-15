@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
 } from '@angular/core';
 
 import { EA_AVATAR_GROUP } from '../avatar-group/avatar-group.token';
@@ -18,9 +19,9 @@ export type AvatarShape = 'circle' | 'square';
 
 /**
  * Compact image used to represent a user or entity. Falls back to initials
- * when no `src` is provided, then to a generic user icon when neither image
- * nor initials are available. Inside an `ea-avatar-group` it takes the group's
- * size and shape.
+ * when no `src` is provided or its image fails to load, then to a generic user
+ * icon when neither image nor initials are available. Inside an
+ * `ea-avatar-group` it takes the group's size and shape.
  */
 @Component({
   selector: 'ea-avatar',
@@ -54,11 +55,17 @@ export class AvatarComponent {
 
   readonly accessibleName = computed(() => this.alt() || this.initials() || null);
 
-  readonly showImage = computed(() => !!this.src());
-  readonly showInitials = computed(() => !this.src() && !!this.initials());
-  readonly showFallback = computed(() => !this.src() && !this.initials());
+  // Every new image gets its own chance to load
+  private readonly imageFailed = linkedSignal({
+    source: this.src,
+    computation: () => false,
+  });
 
-  handleImageError(event: Event): void {
-    (event.target as HTMLImageElement).style.display = 'none';
+  readonly showImage = computed(() => !!this.src() && !this.imageFailed());
+  readonly showInitials = computed(() => !this.showImage() && !!this.initials());
+  readonly showFallback = computed(() => !this.showImage() && !this.initials());
+
+  handleImageError(): void {
+    this.imageFailed.set(true);
   }
 }

@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Set the treemap's labels in one flat gray that contrasts with their tile.
 - Shift the treemap's default tile color slightly, so its labels meet AA contrast.
 
+### Fixed
+
+- Show an avatar's initials when its image fails to load.
+
 ## [5.110.2] - 2026-12-14
 
 ### Changed

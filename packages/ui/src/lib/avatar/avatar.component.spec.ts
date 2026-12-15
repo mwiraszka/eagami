@@ -115,16 +115,40 @@ describe('AvatarComponent', () => {
   });
 
   describe('Image error', () => {
-    it('hides the broken image element on error', () => {
+    function image(): HTMLImageElement | null {
+      return fixture.nativeElement.querySelector('.ea-avatar__image');
+    }
+
+    function failToLoad(): void {
       fixture.componentRef.setInput('src', '/nope.jpg');
       fixture.detectChanges();
+      image()!.dispatchEvent(new Event('error'));
+      fixture.detectChanges();
+    }
 
-      const img = fixture.nativeElement.querySelector(
-        '.ea-avatar__image',
-      ) as HTMLImageElement;
-      img.dispatchEvent(new Event('error'));
+    it('shows the initials in place of an image that fails to load', () => {
+      fixture.componentRef.setInput('initials', 'AK');
 
-      expect(img.style.display).toBe('none');
+      failToLoad();
+
+      expect(image()).toBeNull();
+      expect(getHost().textContent?.trim()).toBe('AK');
+    });
+
+    it('shows the fallback icon when a failed image leaves no initials to show', () => {
+      failToLoad();
+
+      expect(image()).toBeNull();
+      expect(fixture.nativeElement.querySelector('.ea-avatar__fallback')).not.toBeNull();
+    });
+
+    it('tries again once the image source changes', () => {
+      failToLoad();
+
+      fixture.componentRef.setInput('src', '/photo.jpg');
+      fixture.detectChanges();
+
+      expect(image()?.getAttribute('src')).toBe('/photo.jpg');
     });
   });
 });

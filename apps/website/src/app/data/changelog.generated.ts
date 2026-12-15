@@ -34,6 +34,10 @@ export const UI_CHANGELOG: readonly ChangelogRelease[] = [
           "Shift the treemap's default tile color slightly, so its labels meet AA contrast.",
         ],
       },
+      {
+        heading: 'Fixed',
+        entries: ["Show an avatar's initials when its image fails to load."],
+      },
     ],
   },
   {
