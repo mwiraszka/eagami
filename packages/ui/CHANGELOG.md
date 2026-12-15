@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.111.0] - 2026-12-15
+
+### Added
+
+- Add an avatar group that overlaps its avatars with a ring in the surface colour and collapses those past `max` into a "+N" avatar.
+- Add a `--ea-spinner-color` custom property that sets the spinner's colour.
+- Show the spinner's circle alone when its `label` is an empty string.
+
+### Changed
+
+- Draw the button's loading indicator with the spinner.
+
 ## [5.110.2] - 2026-12-14
 
 ### Changed
@@ -2410,6 +2422,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.111.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.2...ui-v5.111.0
 [5.110.2]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.1...ui-v5.110.2
 [5.110.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.0...ui-v5.110.1
 [5.110.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.109.1...ui-v5.110.0
