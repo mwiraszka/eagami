@@ -50,8 +50,9 @@
       var(--ea-avatar-group-ring-color, var(--color-bg-base));
   }
 
+  // Shallow enough, with the ring, to stay clear of the previous avatar's initials
   &--overlapped {
-    margin-inline-start: calc(var(--ea-avatar-size, 2.5rem) * -0.25);
+    margin-inline-start: calc(var(--ea-avatar-size, 2.5rem) * -0.15);
   }
 
   &__image {

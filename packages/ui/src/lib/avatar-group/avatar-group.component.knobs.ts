@@ -15,7 +15,7 @@ export const AVATAR_GROUP_KNOBS: ComponentKnobs = {
       control: 'select',
       options: ['circle', 'square'],
     },
-    max: { control: 'number', min: 0, max: 10, maxLength: 2 },
+    max: { control: 'number', min: 1, max: 10, maxLength: 2 },
   },
   args: {
     ariaLabel: 'Team members',

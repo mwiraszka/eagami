@@ -100,6 +100,14 @@ describe('AvatarGroupComponent', () => {
     expect(more?.getAttribute('aria-label')).toBe('2 more');
   });
 
+  it('always shows at least one avatar beside the "+N" avatar', () => {
+    host.max.set(0);
+
+    fixture.detectChanges();
+
+    expect(shownInitials()).toEqual(['AK', '+4']);
+  });
+
   it('adds no "+N" avatar when max covers every avatar', () => {
     host.max.set(5);
 

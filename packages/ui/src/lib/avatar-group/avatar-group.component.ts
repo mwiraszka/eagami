@@ -43,7 +43,7 @@ export class AvatarGroupComponent implements AvatarGroupContext {
   readonly size = input<AvatarSize>('md');
   /** Outline applied to every avatar in the group. */
   readonly shape = input<AvatarShape>('circle');
-  /** Most avatars shown before the rest collapse into a "+N" avatar; unset shows them all. */
+  /** Most avatars shown before the rest collapse into a "+N" avatar, never fewer than 1; unset shows them all. */
   readonly max = input<number | undefined>(undefined);
   /** Accessible name for the group, such as the team it shows. */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
@@ -55,18 +55,19 @@ export class AvatarGroupComponent implements AvatarGroupContext {
   // Descendants, so an avatar wrapped in a link to a profile still counts
   private readonly avatars = contentChildren(AvatarComponent, { descendants: true });
 
-  protected readonly hiddenCount = computed(() => {
-    const max = this.max();
-    return max == null ? 0 : Math.max(0, this.avatars().length - Math.max(0, max));
-  });
+  // A count with no face beside it says nothing, so one avatar always shows
+  private readonly limit = computed(() => Math.max(1, this.max() ?? Infinity));
+
+  protected readonly hiddenCount = computed(() =>
+    Math.max(0, this.avatars().length - this.limit()),
+  );
   protected readonly moreText = computed(() => `+${this.hiddenCount()}`);
   protected readonly moreLabel = computed(() =>
     this.i18n.messages().avatarGroup.more(this.hiddenCount()),
   );
 
   isHidden(avatar: AvatarComponent): boolean {
-    const max = this.max();
-    return max != null && this.avatars().indexOf(avatar) >= Math.max(0, max);
+    return this.avatars().indexOf(avatar) >= this.limit();
   }
 
   // The "+N" avatar sits outside the projected list, after every other one
