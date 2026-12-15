@@ -180,6 +180,20 @@ describe('HeatmapComponent', () => {
       ]);
     });
 
+    it('places each printed value on the scale with its cell, so its text contrasts', () => {
+      set('showValues', true);
+      set('scale', 'diverging');
+
+      const values = queryAll('.ea-heatmap__value') as unknown as SVGTextElement[];
+
+      expect(
+        values.map(value => value.style.getPropertyValue('--ea-heatmap-mix')),
+      ).toEqual(mixes());
+      expect(
+        values.map(value => value.classList.contains('ea-heatmap__value--below')),
+      ).toEqual([false, true, false, false, true, false, false, false, false]);
+    });
+
     it('prints no value in a cell too small to hold it', () => {
       set('showValues', true);
       set('height', 60);
