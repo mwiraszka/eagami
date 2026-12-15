@@ -8,7 +8,11 @@
     <thead>
       <tr>
         @if (rowLabel()) {
-          <td></td>
+          <th
+            class="demo-grid__row-label"
+            scope="col">
+            <span class="demo-grid__fixed">{{ rowLabel() }}</span>
+          </th>
         }
         @for (column of grid().columns(); track column.id; let c = $index) {
           <th
@@ -60,14 +64,16 @@
           </th>
         }
         <td class="demo-grid__action">
-          <ea-button
-            variant="secondary"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.addColumn"
-            [aria-label]="messages().ui.component.common.addColumn"
-            (clicked)="grid().addColumn()">
-            <ea-icon-plus />
-          </ea-button>
+          @if (!lockedColumns()) {
+            <ea-button
+              variant="secondary"
+              size="sm"
+              [eaTooltip]="messages().ui.component.common.addColumn"
+              [aria-label]="messages().ui.component.common.addColumn"
+              (clicked)="grid().addColumn()">
+              <ea-icon-plus />
+            </ea-button>
+          }
         </td>
       </tr>
     </thead>
@@ -111,29 +117,31 @@
         </tr>
       }
     </tbody>
-    <tfoot>
-      <tr>
-        @if (rowLabel()) {
+    @if (!lockedColumns()) {
+      <tfoot>
+        <tr>
+          @if (rowLabel()) {
+            <td></td>
+          }
+          @for (column of grid().columns(); track column.id; let c = $index) {
+            <td class="demo-grid__action">
+              @if (c >= fixedColumns()) {
+                <ea-button
+                  variant="ghost"
+                  size="sm"
+                  [disabled]="grid().columns().length <= fixedColumns() + 1"
+                  [eaTooltip]="messages().ui.component.common.deleteColumn"
+                  [aria-label]="messages().ui.component.common.deleteColumn"
+                  (clicked)="grid().removeColumn(c)">
+                  <ea-icon-trash class="demo-item-row__delete-icon" />
+                </ea-button>
+              }
+            </td>
+          }
           <td></td>
-        }
-        @for (column of grid().columns(); track column.id; let c = $index) {
-          <td class="demo-grid__action">
-            @if (c >= fixedColumns()) {
-              <ea-button
-                variant="ghost"
-                size="sm"
-                [disabled]="grid().columns().length <= fixedColumns() + 1"
-                [eaTooltip]="messages().ui.component.common.deleteColumn"
-                [aria-label]="messages().ui.component.common.deleteColumn"
-                (clicked)="grid().removeColumn(c)">
-                <ea-icon-trash class="demo-item-row__delete-icon" />
-              </ea-button>
-            }
-          </td>
-        }
-        <td></td>
-      </tr>
-    </tfoot>
+        </tr>
+      </tfoot>
+    }
   </table>
 </div>
 <ea-button

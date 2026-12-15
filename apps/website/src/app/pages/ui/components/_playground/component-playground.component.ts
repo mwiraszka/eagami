@@ -103,6 +103,14 @@ export class ComponentPlaygroundComponent {
     ),
   );
 
+  // Switches get rows of their own, since one beside a taller field leaves a hole under it
+  protected readonly fields = computed(() =>
+    this.knobs().filter(knob => knob.control !== 'boolean'),
+  );
+  protected readonly switches = computed(() =>
+    this.knobs().filter(knob => knob.control === 'boolean'),
+  );
+
   private readonly optionsByKnob = computed(() => {
     const map = new Map<string, SelectOption[]>();
     for (const knob of this.knobs()) {
