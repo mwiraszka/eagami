@@ -85,8 +85,6 @@ export class ToastDemoPageComponent implements OnDestroy {
     },
     iconKnob(
       [
-        VARIANT_ICON,
-        ICON_NONE,
         'bell',
         'heart',
         'star',
@@ -98,7 +96,7 @@ export class ToastDemoPageComponent implements OnDestroy {
         'shield',
         'rocket',
       ],
-      { includeNone: false, default: VARIANT_ICON, demoOnly: true },
+      { extraOptions: [VARIANT_ICON], default: VARIANT_ICON, demoOnly: true },
     ),
   ];
   protected readonly state = signal<KnobState>(

@@ -42,7 +42,7 @@ interface SwitchKnobState {
 
 const SLUG = 'switch';
 
-const THUMB_ICON_SLUGS = ['check', 'x', 'sun', 'moon', 'lock', 'unlock'];
+const THUMB_ICON_SLUGS = ['check', 'x', 'sun', 'moon', 'lock', 'unlock'] as const;
 
 @Component({
   selector: 'web-switch-demo-page',
