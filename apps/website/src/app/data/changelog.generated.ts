@@ -14,6 +14,22 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.114.0',
+    date: '2026-12-16',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          "Add a choice of months and years to the date picker, opened from the calendar's heading.",
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: ["Let Enter and Space press the buttons in the date picker's calendar."],
+      },
+    ],
+  },
+  {
     version: '5.113.0',
     date: '2026-12-15',
     sections: [

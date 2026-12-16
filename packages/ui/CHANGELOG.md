@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.114.0] - 2026-12-16
+
+### Added
+
+- Add a choice of months and years to the date picker, opened from the calendar's heading.
+
+### Fixed
+
+- Let Enter and Space press the buttons in the date picker's calendar.
+
 ## [5.113.0] - 2026-12-15
 
 ### Added
@@ -2448,6 +2458,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.114.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.113.0...ui-v5.114.0
 [5.113.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.112.0...ui-v5.113.0
 [5.112.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.111.0...ui-v5.112.0
 [5.111.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.110.2...ui-v5.111.0
