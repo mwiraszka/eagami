@@ -796,7 +796,9 @@ describe('DatePickerComponent', () => {
     }
 
     function pressInCalendar(key: string): void {
-      getPopover()!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      getPopover()!
+        .querySelector('.ea-date-picker__grid')!
+        .dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
       fixture.detectChanges();
     }
 

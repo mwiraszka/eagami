@@ -132,6 +132,21 @@ describe('DatePickerComponent a11y', () => {
     expect(results).toHaveNoViolations();
   });
 
+  it('has no detectable violations while choosing a month, and then a year', async () => {
+    const el = await render();
+    const surface = openCalendar(el);
+
+    for (const view of ['months', 'years']) {
+      surface.querySelector<HTMLElement>('.ea-date-picker__heading')!.click();
+      fixture.detectChanges();
+
+      const results = await axe(surface);
+
+      expect(surface.querySelector('.ea-date-picker__period'), view).not.toBeNull();
+      expect(results).toHaveNoViolations();
+    }
+  });
+
   it('has no detectable violations with a range open in the calendar', async () => {
     const el = await render(host => {
       host.mode = 'range';

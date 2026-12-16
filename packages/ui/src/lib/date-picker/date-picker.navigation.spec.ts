@@ -28,6 +28,10 @@ describe('DatePickerComponent calendar navigation', () => {
     return surface()!.querySelector<HTMLElement>('.ea-date-picker__popover')!;
   }
 
+  function grid(): HTMLElement {
+    return popover().querySelector<HTMLElement>('.ea-date-picker__grid')!;
+  }
+
   function dayCells(): HTMLButtonElement[] {
     return Array.from(
       surface()?.querySelectorAll<HTMLButtonElement>('.ea-date-picker__day') ?? [],
@@ -79,9 +83,7 @@ describe('DatePickerComponent calendar navigation', () => {
   }
 
   function press(key: string, init: KeyboardEventInit = {}): void {
-    popover().dispatchEvent(
-      new KeyboardEvent('keydown', { key, bubbles: true, ...init }),
-    );
+    grid().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...init }));
     fixture.detectChanges();
   }
 
@@ -471,7 +473,7 @@ describe('DatePickerComponent calendar navigation', () => {
         cancelable: true,
       });
 
-      popover().dispatchEvent(event);
+      grid().dispatchEvent(event);
       fixture.detectChanges();
 
       expect(event.defaultPrevented).toBe(false);
@@ -559,6 +561,265 @@ describe('DatePickerComponent calendar navigation', () => {
     });
   });
 
+  describe('Choosing a month and year', () => {
+    function heading(): HTMLElement {
+      return surface()!.querySelector<HTMLElement>('.ea-date-picker__heading')!;
+    }
+
+    function periods(): HTMLButtonElement[] {
+      return Array.from(
+        surface()!.querySelectorAll<HTMLButtonElement>('.ea-date-picker__period'),
+      );
+    }
+
+    function period(text: string): HTMLButtonElement {
+      return periods().find(cell => cell.textContent!.trim() === text)!;
+    }
+
+    function focusedPeriod(): HTMLButtonElement {
+      return surface()!.querySelector<HTMLButtonElement>(
+        '.ea-date-picker__period--focused',
+      )!;
+    }
+
+    function click(element: HTMLElement): void {
+      element.click();
+      fixture.detectChanges();
+    }
+
+    async function openAt(date: Date): Promise<void> {
+      fixture.componentRef.setInput('value', date);
+      fixture.detectChanges();
+      open();
+      await revealSurface();
+    }
+
+    it('leads from the days to the months, then to the years', async () => {
+      await openAt(new Date(2026, 11, 15));
+
+      expect(heading().textContent?.trim()).toBe('December 2026');
+
+      click(heading());
+
+      expect(heading().textContent?.trim()).toBe('2026');
+      expect(periods().map(cell => cell.textContent!.trim())).toEqual([
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
+      ]);
+
+      click(heading());
+
+      expect(heading().textContent?.trim()).toBe('2020 – 2039');
+      expect(periods()).toHaveLength(20);
+    });
+
+    it('reaches a distant date in a few clicks', async () => {
+      await openAt(new Date(2026, 11, 15));
+
+      click(heading());
+      click(heading());
+      click(navButton('Earlier years'));
+      click(navButton('Earlier years'));
+      click(period('1985'));
+      click(period('Mar'));
+      click(inMonthCell(4));
+
+      expect(component.value()).toEqual(new Date(1985, 2, 4));
+      expect(component.isOpen()).toBe(false);
+    });
+
+    it('says what the heading button leads to', async () => {
+      await openAt(new Date(2026, 11, 15));
+
+      expect(heading().getAttribute('aria-label')).toBe('December 2026, Choose a month');
+
+      click(heading());
+
+      expect(heading().getAttribute('aria-label')).toBe('2026, Choose a year');
+      expect(grid().getAttribute('aria-label')).toBe('Choose a month');
+    });
+
+    it('reads out the full name of a shortened month', async () => {
+      await openAt(new Date(2026, 11, 15));
+      click(heading());
+
+      expect(period('Sep').getAttribute('aria-label')).toBe('September');
+    });
+
+    it('marks the month and year of the value, and opens focused on them', async () => {
+      await openAt(new Date(1985, 2, 4));
+      click(heading());
+
+      expect(document.activeElement).toBe(period('Mar'));
+      expect(
+        period('Mar').closest('[role="gridcell"]')!.getAttribute('aria-selected'),
+      ).toBe('true');
+
+      click(heading());
+
+      expect(document.activeElement).toBe(period('1985'));
+    });
+
+    it('turns a whole page of years at a time', async () => {
+      await openAt(new Date(2026, 11, 15));
+      click(heading());
+      click(heading());
+
+      click(navButton('Later years'));
+
+      expect(heading().textContent?.trim()).toBe('2040 – 2059');
+      expect(focusedPeriod().textContent?.trim()).toBe('2046');
+    });
+
+    it('steps the year by one while the months are showing', async () => {
+      await openAt(new Date(2026, 11, 15));
+      click(heading());
+
+      click(navButton('Previous year'));
+
+      expect(heading().textContent?.trim()).toBe('2025');
+    });
+
+    it('moves through the months with the keyboard, over the ends of the year', async () => {
+      await openAt(new Date(2026, 11, 15));
+      click(heading());
+
+      press('ArrowRight');
+
+      expect(heading().textContent?.trim()).toBe('2027');
+      expect(document.activeElement).toBe(period('Jan'));
+
+      press('ArrowDown');
+      press('End');
+
+      expect(document.activeElement).toBe(period('Jun'));
+
+      press('Home');
+      press('ArrowUp');
+
+      expect(document.activeElement).toBe(period('Jan'));
+
+      press('PageUp');
+
+      expect(heading().textContent?.trim()).toBe('2026');
+    });
+
+    it('moves through the years with the keyboard, over the ends of the page', async () => {
+      await openAt(new Date(2026, 11, 15));
+      click(heading());
+      click(heading());
+
+      press('ArrowUp');
+      press('ArrowUp');
+
+      expect(heading().textContent?.trim()).toBe('2000 – 2019');
+      expect(document.activeElement).toBe(period('2018'));
+
+      press('PageDown');
+
+      expect(document.activeElement).toBe(period('2038'));
+    });
+
+    it('mirrors the left and right arrows in a right-to-left layout', async () => {
+      await openAt(new Date(2026, 5, 15));
+      click(heading());
+      grid().style.direction = 'rtl';
+
+      press('ArrowLeft');
+
+      expect(document.activeElement).toBe(period('Jul'));
+    });
+
+    it('turns down months and years wholly outside the bounds', async () => {
+      fixture.componentRef.setInput('minDate', new Date(2025, 9, 20));
+      fixture.componentRef.setInput('maxDate', new Date(2026, 2, 10));
+      await openAt(new Date(2026, 1, 15));
+      click(heading());
+
+      expect(period('Mar').hasAttribute('aria-disabled')).toBe(false);
+      expect(period('Apr').getAttribute('aria-disabled')).toBe('true');
+
+      click(period('Apr'));
+
+      expect(heading().textContent?.trim()).toBe('2026');
+
+      click(heading());
+
+      expect(period('2024').getAttribute('aria-disabled')).toBe('true');
+      expect(period('2025').hasAttribute('aria-disabled')).toBe(false);
+    });
+
+    it('keeps a picked start date while choosing the month of the end date', async () => {
+      fixture.componentRef.setInput('mode', 'range');
+      fixture.componentRef.setInput('range', {
+        start: new Date(2026, 5, 1),
+        end: new Date(2026, 5, 2),
+      });
+      fixture.detectChanges();
+      open();
+      await revealSurface();
+
+      click(inMonthCell(10));
+      click(heading());
+      click(period('Aug'));
+      click(inMonthCell(20));
+
+      expect(component.range()).toEqual({
+        start: new Date(2026, 5, 10),
+        end: new Date(2026, 7, 20),
+      });
+    });
+
+    it('returns to the days for today, and whenever it opens', async () => {
+      await openAt(new Date(1985, 2, 4));
+      click(heading());
+
+      click(surface()!.querySelector<HTMLElement>('.ea-date-picker__today-btn')!);
+
+      expect(dayCells().length).toBeGreaterThan(0);
+
+      click(heading());
+      press('Escape');
+
+      expect(component.isOpen()).toBe(false);
+
+      open();
+
+      expect(dayCells().length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('Calendar buttons', () => {
+    it('leaves Enter and Space to the button they are pressed on', async () => {
+      open();
+      await revealSurface();
+
+      for (const key of ['Enter', ' ']) {
+        const event = new KeyboardEvent('keydown', {
+          key,
+          bubbles: true,
+          cancelable: true,
+        });
+        navButton('Previous month').dispatchEvent(event);
+        fixture.detectChanges();
+
+        expect(event.defaultPrevented).toBe(false);
+        expect(component.value()).toBeNull();
+        expect(component.isOpen()).toBe(true);
+      }
+    });
+  });
+
   describe('Multiple pickers', () => {
     it("focuses its own day cell, not the other open picker's", async () => {
       open();
@@ -576,9 +837,11 @@ describe('DatePickerComponent calendar navigation', () => {
       const secondSurface: HTMLElement = document.getElementById(
         second.componentInstance.dialogId(),
       )!;
-      secondSurface.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
-      );
+      secondSurface
+        .querySelector('.ea-date-picker__grid')!
+        .dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+        );
       second.detectChanges();
       await second.whenStable();
       second.detectChanges();

@@ -75,12 +75,12 @@
       <div
         class="ea-date-picker__popover"
         [class]="popoverClasses()"
-        (keydown)="handleGridKeydown($event)">
+        (keydown)="onPopoverKeydown($event)">
         <div class="ea-date-picker__header">
           <button
             type="button"
             class="ea-date-picker__nav-btn"
-            [attr.aria-label]="i18n.messages().datePicker.previousYear"
+            [attr.aria-label]="stepLabels().previous"
             (click)="goToPrevYear()">
             <ea-icon-chevron-left
               class="ea-rtl-flip"
@@ -89,33 +89,48 @@
               class="ea-rtl-flip"
               aria-hidden="true" />
           </button>
+          @if (view() === 'days') {
+            <button
+              type="button"
+              class="ea-date-picker__nav-btn"
+              [attr.aria-label]="i18n.messages().datePicker.previousMonth"
+              (click)="goToPrevMonth()">
+              <ea-icon-chevron-left
+                class="ea-rtl-flip"
+                aria-hidden="true" />
+            </button>
+          }
+          @if (view() === 'years') {
+            <span
+              class="ea-date-picker__heading"
+              aria-live="polite">
+              {{ headingText() }}
+            </span>
+          } @else {
+            <button
+              type="button"
+              class="ea-date-picker__heading ea-date-picker__heading--button"
+              [attr.aria-label]="headingText() + ', ' + nextViewLabel()"
+              (click)="openNextView()">
+              <span aria-live="polite">{{ headingText() }}</span>
+              <ea-icon-chevron-down aria-hidden="true" />
+            </button>
+          }
+          @if (view() === 'days') {
+            <button
+              type="button"
+              class="ea-date-picker__nav-btn"
+              [attr.aria-label]="i18n.messages().datePicker.nextMonth"
+              (click)="goToNextMonth()">
+              <ea-icon-chevron-right
+                class="ea-rtl-flip"
+                aria-hidden="true" />
+            </button>
+          }
           <button
             type="button"
             class="ea-date-picker__nav-btn"
-            [attr.aria-label]="i18n.messages().datePicker.previousMonth"
-            (click)="goToPrevMonth()">
-            <ea-icon-chevron-left
-              class="ea-rtl-flip"
-              aria-hidden="true" />
-          </button>
-          <span
-            class="ea-date-picker__month-label"
-            aria-live="polite">
-            {{ monthYearLabel() }}
-          </span>
-          <button
-            type="button"
-            class="ea-date-picker__nav-btn"
-            [attr.aria-label]="i18n.messages().datePicker.nextMonth"
-            (click)="goToNextMonth()">
-            <ea-icon-chevron-right
-              class="ea-rtl-flip"
-              aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            class="ea-date-picker__nav-btn"
-            [attr.aria-label]="i18n.messages().datePicker.nextYear"
+            [attr.aria-label]="stepLabels().next"
             (click)="goToNextYear()">
             <ea-icon-chevron-right
               class="ea-rtl-flip"
@@ -126,52 +141,89 @@
           </button>
         </div>
 
-        <div
-          class="ea-date-picker__grid"
-          role="grid"
-          (mouseleave)="onGridLeave()">
+        @if (view() === 'days') {
           <div
-            class="ea-date-picker__weekday-row"
-            role="row">
-            @for (label of weekdayLabels(); track label) {
-              <div
-                class="ea-date-picker__weekday"
-                role="columnheader">
-                {{ label }}
-              </div>
-            }
-          </div>
-          @for (week of weeks(); track $index) {
+            class="ea-date-picker__grid"
+            role="grid"
+            (keydown)="handleGridKeydown($event)"
+            (mouseleave)="onGridLeave()">
             <div
-              class="ea-date-picker__week"
+              class="ea-date-picker__weekday-row"
               role="row">
-              @for (day of week; track day.date.getTime()) {
+              @for (label of weekdayLabels(); track label) {
                 <div
-                  class="ea-date-picker__cell"
-                  role="gridcell"
-                  [attr.aria-selected]="day.isSelected || day.isInRange">
-                  <button
-                    type="button"
-                    class="ea-date-picker__day"
-                    [class.ea-date-picker__day--outside]="!day.isCurrentMonth"
-                    [class.ea-date-picker__day--today]="day.isToday"
-                    [class.ea-date-picker__day--selected]="day.isSelected"
-                    [class.ea-date-picker__day--in-range]="day.isInRange"
-                    [class.ea-date-picker__day--focused]="day.isFocused"
-                    [class.ea-date-picker__day--disabled]="day.isDisabled"
-                    [attr.aria-label]="rangeDayLabel(day)"
-                    [attr.aria-disabled]="day.isDisabled || null"
-                    [attr.aria-current]="day.isToday ? 'date' : null"
-                    [attr.tabindex]="day.isFocused ? 0 : -1"
-                    (click)="selectDay(day)"
-                    (mouseenter)="onDayHover(day)">
-                    {{ day.day }}
-                  </button>
+                  class="ea-date-picker__weekday"
+                  role="columnheader">
+                  {{ label }}
                 </div>
               }
             </div>
-          }
-        </div>
+            @for (week of weeks(); track $index) {
+              <div
+                class="ea-date-picker__week"
+                role="row">
+                @for (day of week; track day.date.getTime()) {
+                  <div
+                    class="ea-date-picker__cell"
+                    role="gridcell"
+                    [attr.aria-selected]="day.isSelected || day.isInRange">
+                    <button
+                      type="button"
+                      class="ea-date-picker__day"
+                      [class.ea-date-picker__day--outside]="!day.isCurrentMonth"
+                      [class.ea-date-picker__day--today]="day.isToday"
+                      [class.ea-date-picker__day--selected]="day.isSelected"
+                      [class.ea-date-picker__day--in-range]="day.isInRange"
+                      [class.ea-date-picker__day--focused]="day.isFocused"
+                      [class.ea-date-picker__day--disabled]="day.isDisabled"
+                      [attr.aria-label]="rangeDayLabel(day)"
+                      [attr.aria-disabled]="day.isDisabled || null"
+                      [attr.aria-current]="day.isToday ? 'date' : null"
+                      [attr.tabindex]="day.isFocused ? 0 : -1"
+                      (click)="selectDay(day)"
+                      (mouseenter)="onDayHover(day)">
+                      {{ day.day }}
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        } @else {
+          <div
+            class="ea-date-picker__grid ea-date-picker__grid--periods"
+            role="grid"
+            [attr.aria-label]="periodsLabel()"
+            (keydown)="handlePeriodKeydown($event)">
+            @for (row of periods(); track $index) {
+              <div
+                class="ea-date-picker__period-row"
+                role="row">
+                @for (period of row; track period.index) {
+                  <div
+                    class="ea-date-picker__cell"
+                    role="gridcell"
+                    [attr.aria-selected]="period.isSelected">
+                    <button
+                      type="button"
+                      class="ea-date-picker__period"
+                      [class.ea-date-picker__period--current]="period.isCurrent"
+                      [class.ea-date-picker__period--selected]="period.isSelected"
+                      [class.ea-date-picker__period--focused]="period.isFocused"
+                      [class.ea-date-picker__period--disabled]="period.isDisabled"
+                      [attr.aria-label]="period.label"
+                      [attr.aria-disabled]="period.isDisabled || null"
+                      [attr.aria-current]="period.isCurrent ? 'date' : null"
+                      [attr.tabindex]="period.isFocused ? 0 : -1"
+                      (click)="choosePeriod(period)">
+                      {{ period.text }}
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
 
         @if (isRange()) {
           <span

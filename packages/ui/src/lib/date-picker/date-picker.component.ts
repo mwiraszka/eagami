@@ -25,6 +25,7 @@ import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { CalendarIconComponent } from '../icons/calendar.component';
+import { ChevronDownIconComponent } from '../icons/chevron-down.component';
 import { ChevronLeftIconComponent } from '../icons/chevron-left.component';
 import { ChevronRightIconComponent } from '../icons/chevron-right.component';
 import { XIconComponent } from '../icons/x.component';
@@ -55,6 +56,29 @@ export type DatePickerControlValue = Date | DatePickerDateRange | null;
 // A hyphen needs spaces around it, since ISO and some numeric dates contain one
 const RANGE_SEPARATOR = /\s*–\s*|\s+-\s+/;
 
+/** What the calendar shows: one month's days, one year's months, or a page of years. */
+type CalendarView = 'days' | 'months' | 'years';
+
+const MONTHS_PER_YEAR = 12;
+const MONTH_COLUMNS = 3;
+
+/** Years shown at once, on pages that start at a multiple of it: 1980, 2000, 2020. */
+const YEARS_PER_PAGE = 20;
+const YEAR_COLUMNS = 4;
+
+/** A month or year to jump to. */
+interface CalendarPeriod {
+  /** The year, or the month counted from January of year 0. */
+  index: number;
+  text: string;
+  /** Name read out where the text is shortened. */
+  label: string | null;
+  isCurrent: boolean;
+  isSelected: boolean;
+  isDisabled: boolean;
+  isFocused: boolean;
+}
+
 interface CalendarDay {
   date: Date;
   day: number;
@@ -75,7 +99,9 @@ interface CalendarDay {
  * or with a month name) and is rewritten in the configured `format` on commit.
  * Supports `min`/`max` bounds, disabled weekdays and dates, configurable week
  * start, locale-aware formatting via `Intl.DateTimeFormat`, and full keyboard
- * navigation (arrows, PageUp/PageDown, Home/End, Enter, Escape). In `range`
+ * navigation (arrows, PageUp/PageDown, Home/End, Enter, Escape). The calendar's
+ * heading opens a choice of months, and then of years, to reach a distant date in
+ * a few steps. In `range`
  * mode two picks set a start and end date, and the range is typed as two dates
  * joined by an en dash. Integrates with Angular forms via `ControlValueAccessor`.
  */
@@ -83,6 +109,7 @@ interface CalendarDay {
   selector: 'ea-date-picker',
   imports: [
     CalendarIconComponent,
+    ChevronDownIconComponent,
     ChevronLeftIconComponent,
     ChevronRightIconComponent,
     FieldLabelComponent,
@@ -115,7 +142,7 @@ export class DatePickerComponent
   private readonly focusDayCellOnReveal = focusOnReveal(
     () => this.isOpen(),
     () => this.popover(),
-    () => this.focusFocusedDayCell(),
+    () => this.focusFocusedCell(),
   );
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -159,6 +186,7 @@ export class DatePickerComponent
   readonly viewYear = signal(new Date().getFullYear());
   readonly viewMonth = signal(new Date().getMonth());
   readonly focusedDate = signal<Date | null>(null);
+  protected readonly view = signal<CalendarView>('days');
   private readonly _formDisabled = signal(false);
   private readonly isFocused = signal(false);
   /** Entry in progress, held verbatim until it is committed or abandoned. */
@@ -277,6 +305,76 @@ export class DatePickerComponent
       month: 'long',
       year: 'numeric',
     }).format(new Date(year, month, 1));
+  });
+
+  protected readonly headingText = computed(() => {
+    switch (this.view()) {
+      case 'days':
+        return this.monthYearLabel();
+      case 'months':
+        return this.formatYear(this.viewYear());
+      case 'years': {
+        const first = this.firstYearOnPage();
+        return `${this.formatYear(first)} – ${this.formatYear(first + YEARS_PER_PAGE - 1)}`;
+      }
+    }
+  });
+
+  /** Names the months or years on show, and the heading button that leads to them. */
+  protected readonly nextViewLabel = computed(() => {
+    const messages = this.i18n.messages().datePicker;
+    return this.view() === 'days' ? messages.chooseMonth : messages.chooseYear;
+  });
+  protected readonly periodsLabel = computed(() => {
+    const messages = this.i18n.messages().datePicker;
+    return this.view() === 'months' ? messages.chooseMonth : messages.chooseYear;
+  });
+
+  protected readonly stepLabels = computed(() => {
+    const messages = this.i18n.messages().datePicker;
+    return this.view() === 'years'
+      ? { previous: messages.previousYears, next: messages.nextYears }
+      : { previous: messages.previousYear, next: messages.nextYear };
+  });
+
+  private readonly firstYearOnPage = computed(
+    () => Math.floor(this.viewYear() / YEARS_PER_PAGE) * YEARS_PER_PAGE,
+  );
+
+  /** The year's months or the page's years, in rows. */
+  protected readonly periods = computed<CalendarPeriod[][]>(() => {
+    const byMonth = this.view() === 'months';
+    const columns = byMonth ? MONTH_COLUMNS : YEAR_COLUMNS;
+    const count = byMonth ? MONTHS_PER_YEAR : YEARS_PER_PAGE;
+    const first = byMonth ? this.viewYear() * MONTHS_PER_YEAR : this.firstYearOnPage();
+    const indexOf = (date: Date) =>
+      byMonth ? this.monthIndex(date) : date.getFullYear();
+
+    const focused = byMonth ? first + this.viewMonth() : this.viewYear();
+    const today = indexOf(new Date());
+    const range = this.range();
+    const value = this.value();
+    const selected = (this.isRange() ? [range?.start, range?.end] : [value]).flatMap(
+      date => (date ? [indexOf(date)] : []),
+    );
+    const min = this.minDate();
+    const max = this.maxDate();
+
+    const cells = Array.from({ length: count }, (_, i): CalendarPeriod => {
+      const index = first + i;
+      return {
+        index,
+        text: byMonth ? this.monthName(i, 'short') : this.formatYear(index),
+        label: byMonth ? this.monthName(i, 'long') : null,
+        isCurrent: index === today,
+        isSelected: selected.includes(index),
+        isDisabled: (!!min && index < indexOf(min)) || (!!max && index > indexOf(max)),
+        isFocused: index === focused,
+      };
+    });
+    return Array.from({ length: count / columns }, (_, row) =>
+      cells.slice(row * columns, (row + 1) * columns),
+    );
   });
 
   readonly weekdayLabels = computed(() => {
@@ -409,6 +507,7 @@ export class DatePickerComponent
     this.viewYear.set(current.getFullYear());
     this.viewMonth.set(current.getMonth());
     this.focusedDate.set(this.startOfDay(current));
+    this.view.set('days');
     this.isOpen.set(true);
     this.focusDayCellOnReveal();
   }
@@ -421,7 +520,8 @@ export class DatePickerComponent
     this.hoveredDate.set(null);
   }
 
-  private focusFocusedDayCell(): void {
+  // The roving cell of whichever view is showing
+  private focusFocusedCell(): void {
     // The calendar lives inside the popover surface, which `<ea-popover>`
     // teleports to `document.body`, so the lookup starts from the surface's own
     // id rather than the document. Two pickers open at once would otherwise
@@ -431,7 +531,7 @@ export class DatePickerComponent
     }
     const surface = this.document.getElementById(this.dialogId());
     const focusedCell = surface?.querySelector<HTMLButtonElement>(
-      '.ea-date-picker__day--focused',
+      '.ea-date-picker__day--focused, .ea-date-picker__period--focused',
     );
     focusedCell?.focus();
   }
@@ -499,6 +599,45 @@ export class DatePickerComponent
     this.focus();
   }
 
+  // Days lead to the year's months, and those to the years
+  protected openNextView(): void {
+    this.hoveredDate.set(null);
+    this.view.update(view => (view === 'days' ? 'months' : 'years'));
+    this.focusCellAfterRender();
+  }
+
+  // A year leads on to its months, and a month to its days
+  protected choosePeriod(period: CalendarPeriod): void {
+    // As with a day that cannot be picked, a click still moves the roving focus
+    this.showPeriod(period.index);
+    if (period.isDisabled) {
+      return;
+    }
+    if (this.view() === 'years') {
+      this.view.set('months');
+    } else {
+      this.view.set('days');
+      this.pullFocusIntoView();
+    }
+    this.focusCellAfterRender();
+  }
+
+  private showPeriod(index: number): void {
+    if (this.view() === 'years') {
+      this.viewYear.set(index);
+    } else {
+      this.viewYear.set(Math.floor(index / MONTHS_PER_YEAR));
+      this.viewMonth.set(index % MONTHS_PER_YEAR);
+    }
+  }
+
+  // Turns a whole page while the years are showing
+  private stepYears(direction: 1 | -1): void {
+    const years = this.view() === 'years' ? YEARS_PER_PAGE : 1;
+    this.viewYear.update(year => year + direction * years);
+    this.pullFocusIntoView();
+  }
+
   goToPrevMonth(): void {
     const month = this.viewMonth();
     if (month === 0) {
@@ -522,13 +661,11 @@ export class DatePickerComponent
   }
 
   goToPrevYear(): void {
-    this.viewYear.update(y => y - 1);
-    this.pullFocusIntoView();
+    this.stepYears(-1);
   }
 
   goToNextYear(): void {
-    this.viewYear.update(y => y + 1);
-    this.pullFocusIntoView();
+    this.stepYears(1);
   }
 
   /**
@@ -550,6 +687,7 @@ export class DatePickerComponent
     this.viewYear.set(today.getFullYear());
     this.viewMonth.set(today.getMonth());
     this.focusedDate.set(today);
+    this.view.set('days');
   }
 
   // Tracks the entry verbatim so the rendered text and the DOM stay in step
@@ -746,11 +884,6 @@ export class DatePickerComponent
         this.pick(this.startOfDay(current));
         return;
       }
-      case 'Escape':
-        event.preventDefault();
-        this.close();
-        this.focus();
-        return;
       default:
         return;
     }
@@ -761,7 +894,44 @@ export class DatePickerComponent
       this.focusedDate.set(next);
       this.viewYear.set(next.getFullYear());
       this.viewMonth.set(next.getMonth());
-      afterNextRender(() => this.focusFocusedDayCell(), { injector: this.injector });
+      this.focusCellAfterRender();
+    }
+  }
+
+  protected handlePeriodKeydown(event: KeyboardEvent): void {
+    const byMonth = this.view() === 'months';
+    const columns = byMonth ? MONTH_COLUMNS : YEAR_COLUMNS;
+    const page = byMonth ? MONTHS_PER_YEAR : YEARS_PER_PAGE;
+    const index = byMonth
+      ? this.viewYear() * MONTHS_PER_YEAR + this.viewMonth()
+      : this.viewYear();
+    const forward = isRtl(event.currentTarget as Element) ? -1 : 1;
+    // Every page starts a row, so a cell's column follows from its index alone
+    const column = index % columns;
+    const steps: Record<string, number> = {
+      ArrowLeft: -forward,
+      ArrowRight: forward,
+      ArrowUp: -columns,
+      ArrowDown: columns,
+      PageUp: -page,
+      PageDown: page,
+      Home: -column,
+      End: columns - 1 - column,
+    };
+    const step = steps[event.key];
+    if (step === undefined) {
+      return;
+    }
+    event.preventDefault();
+    this.showPeriod(index + step);
+    this.focusCellAfterRender();
+  }
+
+  protected onPopoverKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.close();
+      this.focus();
     }
   }
 
@@ -772,6 +942,32 @@ export class DatePickerComponent
   }
 
   // Internal helpers
+  private focusCellAfterRender(): void {
+    afterNextRender(() => this.focusFocusedCell(), { injector: this.injector });
+  }
+
+  private monthIndex(date: Date): number {
+    return date.getFullYear() * MONTHS_PER_YEAR + date.getMonth();
+  }
+
+  private monthName(month: number, length: 'short' | 'long'): string {
+    if (this.bundleCalendarApplies() && !this.intlLocalizesEffectiveLocale()) {
+      return this.i18n.messages().datePicker.months[month];
+    }
+    return new Intl.DateTimeFormat(this.effectiveLocale(), { month: length }).format(
+      new Date(2024, month, 1),
+    );
+  }
+
+  private formatYear(year: number): string {
+    if (this.bundleCalendarApplies() && !this.intlLocalizesEffectiveLocale()) {
+      return String(year);
+    }
+    return new Intl.DateTimeFormat(this.effectiveLocale(), { year: 'numeric' }).format(
+      new Date(year, 0, 1),
+    );
+  }
+
   private formatDate(date: Date): string {
     if (this.bundleCalendarApplies() && !this.intlLocalizesEffectiveLocale()) {
       const months = this.i18n.messages().datePicker.months;

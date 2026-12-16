@@ -136,6 +136,10 @@ const messages: EagamiMessages = {
     rangeStartDay: day => `${day}，开始日期`,
     rangeEndDay: day => `${day}，结束日期`,
     chooseEndDate: '请选择结束日期',
+    chooseMonth: '选择月份',
+    chooseYear: '选择年份',
+    previousYears: '更早的年份',
+    nextYears: '更晚的年份',
     weekdaysShort: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
     months: [
       '一月',
