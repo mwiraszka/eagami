@@ -150,6 +150,7 @@ The only exceptions are the trigger that opens an overlay, and data too long to 
 - Signals (`input()`, `model()`, `output()`, `signal()`, `computed()`); reach for RxJS only when something genuinely needs streams
 - Native class bindings (`[class]`, `[class.name]`) rather than `NgClass`, and the `host` metadata rather than `@HostListener` or `@HostBinding`. `pnpm ui check-angular-apis` fails on any of them in `packages/ui/src/lib`
 - Icon search tags are grouped by locale: an icon's `tags` array has a `// <locale>` comment for every message file in `packages/ui/src/lib/i18n/messages` (English first, then the rest alphabetically), each followed by at least one tag. `pnpm ui check-icon-tags` fails on a missing, empty or misordered group, so adding a locale to the library means tagging every icon in it
+- Re-export values with `export *` in `packages/ui/src/public-api.ts` and the `index.ts` files it names, never `export { name }`. The bundler treats a file that re-exports a value by name as part of every page importing from it, which once put the whole library in the website's first download. The size budget in `apps/website/angular.json` fails the build if that comes back
 - Selector prefix: `ea-` for library, `web-` for website
 - No inline styles; everything in `.scss`
 - No hard-coded color literals in component SCSS; use the tokens in `packages/ui/src/styles/tokens/_colors.scss` or `apps/website/src/styles/_variables.scss`
