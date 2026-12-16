@@ -20,3 +20,11 @@ export interface SelectOptionGroup {
 
 /** Option list accepted by select-like controls: flat, or split into groups. */
 export type SelectOptions = readonly SelectOption[] | readonly SelectOptionGroup[];
+
+/** Whether the consumer supplied groups rather than a flat option list. */
+export function isGrouped(
+  options: SelectOptions,
+): options is readonly SelectOptionGroup[] {
+  const first = options[0];
+  return first !== undefined && 'options' in first;
+}

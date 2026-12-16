@@ -20,12 +20,11 @@ import { injectControlErrorState } from '../forms/control-error-state';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { XIconComponent } from '../icons/x.component';
 import { PopoverComponent } from '../popover/popover.component';
-import type { SelectOption, SelectOptions } from '../select-option';
+import { type SelectOption, type SelectOptions, isGrouped } from '../select-option';
 import {
   filterGroups,
   flattenGroups,
   foldForSearch,
-  isGrouped,
   limitGroups,
   toGroups,
   toRenderedGroups,

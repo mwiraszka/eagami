@@ -1,4 +1,9 @@
-import type { SelectOption, SelectOptionGroup, SelectOptions } from './select-option';
+import {
+  type SelectOption,
+  type SelectOptionGroup,
+  type SelectOptions,
+  isGrouped,
+} from './select-option';
 
 /** An option paired with its position in the flattened option list. */
 export interface IndexedOption {
@@ -47,14 +52,6 @@ export function foldForSearch(value: string): string {
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .replace(SPELLED, letter => SPELLINGS[letter]);
-}
-
-/** Whether the consumer supplied groups rather than a flat option list. */
-export function isGrouped(
-  options: SelectOptions,
-): options is readonly SelectOptionGroup[] {
-  const first = options[0];
-  return first !== undefined && 'options' in first;
 }
 
 /** Normalizes either accepted shape to groups; a flat list becomes one unlabelled group. */

@@ -7,7 +7,7 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { type TopLayerStubs, installTopLayerStubs } from '../../test-setup';
 import { provideEagamiUi } from '../eagami-ui.provider';
-import { EAGAMI_ALL_LOCALES } from '../i18n/messages';
+import { EAGAMI_ALL_LOCALES } from '../i18n/all-locales';
 import { SunIconComponent } from '../icons/sun.component';
 import { FieldLabelComponent } from './field-label.component';
 

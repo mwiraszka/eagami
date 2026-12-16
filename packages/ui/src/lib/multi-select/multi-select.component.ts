@@ -31,12 +31,16 @@ import { PlusIconComponent } from '../icons/plus.component';
 import { SearchIconComponent } from '../icons/search.component';
 import { XIconComponent } from '../icons/x.component';
 import { PopoverComponent, type PopoverMaxWidth } from '../popover/popover.component';
-import type { SelectOption, SelectOptionGroup, SelectOptions } from '../select-option';
+import {
+  type SelectOption,
+  type SelectOptionGroup,
+  type SelectOptions,
+  isGrouped,
+} from '../select-option';
 import {
   filterGroups,
   flattenGroups,
   foldForSearch,
-  isGrouped,
   toGroups,
   toRenderedGroups,
 } from '../select-option-list';

@@ -9,8 +9,8 @@ import { RangeSliderComponent } from '../range-slider/range-slider.component';
 import { SliderComponent } from '../slider/slider.component';
 import { StatComponent } from '../stat/stat.component';
 import { TreeComponent } from '../tree/tree.component';
+import { EAGAMI_ALL_LOCALES } from './all-locales';
 import { EagamiI18nService } from './i18n.service';
-import { EAGAMI_ALL_LOCALES } from './messages';
 
 // Proves the components fixed in the i18n audit actually render/emit localized
 // output under a non-English locale (German), not just that the keys exist.

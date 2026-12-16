@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { provideEagamiUi } from '../eagami-ui.provider';
 import { _eagamiI18nLocaleOverride } from './_storybook-locale-override';
+import { EAGAMI_ALL_LOCALES } from './all-locales';
 import { EagamiI18nService } from './i18n.service';
 import {
   EAGAMI_LOCALES,
@@ -9,7 +10,7 @@ import {
   type EagamiLocale,
   type EagamiLocaleBundle,
 } from './i18n.types';
-import { EAGAMI_ALL_LOCALES, de, frFR } from './messages';
+import { de, frFR } from './messages';
 
 function deferredBundle(): {
   promise: Promise<EagamiLocaleBundle>;
