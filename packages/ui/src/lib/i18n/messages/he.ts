@@ -137,6 +137,10 @@ const messages: EagamiMessages = {
     rangeStartDay: day => `${day}, תאריך התחלה`,
     rangeEndDay: day => `${day}, תאריך סיום`,
     chooseEndDate: 'בחר תאריך סיום',
+    chooseMonth: 'בחירת חודש',
+    chooseYear: 'בחירת שנה',
+    previousYears: 'שנים קודמות',
+    nextYears: 'שנים הבאות',
     weekdaysShort: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'],
     months: [
       'ינואר',

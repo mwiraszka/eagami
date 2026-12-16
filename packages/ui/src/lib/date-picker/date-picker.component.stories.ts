@@ -54,6 +54,14 @@ export const DateRange: Story = {
   }),
 };
 
+// The calendar's heading leads to the months and then the years, for a date far back
+export const BirthDate: Story = {
+  render: () => ({
+    props: { today: new Date() },
+    template: `<ea-date-picker label="Date of birth" [maxDate]="today" class="story-narrow"></ea-date-picker>`,
+  }),
+};
+
 export const WeekendsDisabled: Story = {
   render: () => ({
     template: `<ea-date-picker label="Delivery date" [disabledWeekdays]="[0, 6]" class="story-narrow"></ea-date-picker>`,

@@ -1,5 +1,5 @@
+import { EAGAMI_ALL_LOCALES } from './all-locales';
 import type { EagamiMessages } from './i18n.types';
-import { EAGAMI_ALL_LOCALES } from './messages';
 
 type MessageFn = (...args: string[]) => string;
 

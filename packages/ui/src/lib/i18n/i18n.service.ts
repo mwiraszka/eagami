@@ -3,7 +3,7 @@ import { Injectable, type Signal, computed, effect, inject, signal } from '@angu
 import { _eagamiI18nLocaleOverride } from './_storybook-locale-override';
 import { EAGAMI_I18N_CONFIG } from './i18n.token';
 import type { EagamiLocale, EagamiMessages, EagamiMessagesOverride } from './i18n.types';
-import { en } from './messages';
+import { en } from './messages/en';
 
 /** Shallow-merges per-component override groups over a complete base dictionary. */
 function applyOverrides(

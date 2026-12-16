@@ -27,12 +27,11 @@ import { ChevronDownIconComponent } from '../icons/chevron-down.component';
 import { SearchIconComponent } from '../icons/search.component';
 import { XIconComponent } from '../icons/x.component';
 import { PopoverComponent } from '../popover/popover.component';
-import type { SelectOption, SelectOptions } from '../select-option';
+import { type SelectOption, type SelectOptions, isGrouped } from '../select-option';
 import {
   filterGroups,
   flattenGroups,
   foldForSearch,
-  isGrouped,
   toGroups,
   toRenderedGroups,
 } from '../select-option-list';

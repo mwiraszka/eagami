@@ -1,8 +1,8 @@
-import { ICONS } from '@eagami/ui';
 import { LABEL_ICON_SLUGS } from '@eagami/ui-knobs';
 
 import { type Signal, type Type, computed } from '@angular/core';
 
+import { DEMO_ICONS, type DemoIconSlug } from './demo-icons';
 import type { PlaygroundKnob } from './knob';
 
 /** Sentinel option for "no icon" in an icon-picker knob. */
@@ -15,13 +15,15 @@ export interface IconKnobConfig {
   default?: string;
   /** Prepend a "none" option for inputs whose icon is optional. Defaults to true. */
   includeNone?: boolean;
+  /** Choices before the icons that stand for something other than one of them. */
+  extraOptions?: readonly string[];
   /** Exclude from the generated snippet, for icons applied outside a component input */
   demoOnly?: boolean;
 }
 
 /**
  * Builds a docs-only playground knob that lets the reader pick one of the
- * library's icons (by slug) for a component's component-class icon input. The
+ * library's icons (by slug, from those in `DEMO_ICONS`) for a component's component-class icon input. The
  * library keeps that input typed as a component class for tree-shaking; the demo
  * resolves the chosen slug back to the class via `iconComponentForSlug`, and the
  * generated snippet emits the matching `[<name>]="<Name>IconComponent"`.
@@ -30,19 +32,20 @@ export interface IconKnobConfig {
  * and a concrete `default` slug so the input never resolves to `undefined`.
  */
 export function iconKnob(
-  options: readonly string[],
+  icons: readonly DemoIconSlug[],
   config: IconKnobConfig = {},
 ): PlaygroundKnob {
   const {
     name = 'icon',
     default: defaultSlug = ICON_NONE,
     includeNone = true,
+    extraOptions = [],
     demoOnly,
   } = config;
   return {
     name,
     control: 'icon',
-    options: includeNone ? [ICON_NONE, ...options] : [...options],
+    options: [...extraOptions, ...(includeNone ? [ICON_NONE] : []), ...icons],
     default: defaultSlug,
     demoOnly,
   };
@@ -62,5 +65,7 @@ export function labelIconFor(
 
 /** Resolves an icon slug to its component class, or undefined for "none". */
 export function iconComponentForSlug(slug: string): Type<unknown> | undefined {
-  return slug && slug !== ICON_NONE ? ICONS.find(icon => icon.slug === slug) : undefined;
+  return slug && slug !== ICON_NONE
+    ? DEMO_ICONS.find(icon => icon.slug === slug)
+    : undefined;
 }

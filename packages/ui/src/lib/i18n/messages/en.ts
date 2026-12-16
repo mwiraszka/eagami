@@ -137,6 +137,10 @@ const messages: EagamiMessages = {
     rangeStartDay: day => `${day}, start date`,
     rangeEndDay: day => `${day}, end date`,
     chooseEndDate: 'Choose an end date',
+    chooseMonth: 'Choose a month',
+    chooseYear: 'Choose a year',
+    previousYears: 'Earlier years',
+    nextYears: 'Later years',
     weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     months: [
       'January',

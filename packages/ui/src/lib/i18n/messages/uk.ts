@@ -138,6 +138,10 @@ const messages: EagamiMessages = {
     rangeStartDay: day => `${day}, дата початку`,
     rangeEndDay: day => `${day}, дата завершення`,
     chooseEndDate: 'Виберіть дату завершення',
+    chooseMonth: 'Вибрати місяць',
+    chooseYear: 'Вибрати рік',
+    previousYears: 'Раніші роки',
+    nextYears: 'Пізніші роки',
     weekdaysShort: ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'],
     months: [
       'січень',

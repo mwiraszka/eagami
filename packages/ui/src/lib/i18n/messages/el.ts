@@ -138,6 +138,10 @@ const messages: EagamiMessages = {
     rangeStartDay: day => `${day}, ημερομηνία έναρξης`,
     rangeEndDay: day => `${day}, ημερομηνία λήξης`,
     chooseEndDate: 'Επιλέξτε ημερομηνία λήξης',
+    chooseMonth: 'Επιλογή μήνα',
+    chooseYear: 'Επιλογή έτους',
+    previousYears: 'Προηγούμενα έτη',
+    nextYears: 'Επόμενα έτη',
     weekdaysShort: ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ'],
     months: [
       'Ιανουαρίου',

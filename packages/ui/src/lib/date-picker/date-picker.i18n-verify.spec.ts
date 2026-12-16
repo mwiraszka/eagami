@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { provideEagamiUi } from '../eagami-ui.provider';
 import { _eagamiI18nLocaleOverride } from '../i18n/_storybook-locale-override';
-import { EAGAMI_ALL_LOCALES } from '../i18n/messages';
+import { EAGAMI_ALL_LOCALES } from '../i18n/all-locales';
 import { DatePickerComponent } from './date-picker.component';
 
 function openAndRead(): { weekdays: string[]; month: string; today: string } {
@@ -17,7 +17,7 @@ function openAndRead(): { weekdays: string[]; month: string; today: string } {
     e => (e.textContent ?? '').trim(),
   );
   const month = (
-    surface.querySelector('.ea-date-picker__month-label')?.textContent ?? ''
+    surface.querySelector('.ea-date-picker__heading')?.textContent ?? ''
   ).trim();
   const today = (
     surface.querySelector('.ea-date-picker__today-btn')?.textContent ?? ''

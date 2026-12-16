@@ -30,6 +30,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import type { DemoIconSlug } from '../_playground/demo-icons';
 import { ICON_NONE, iconComponentForSlug } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 import { iconComponentName } from '../_playground/snippet';
@@ -55,7 +56,15 @@ interface AccordionKnobState {
 
 const SLUG = 'accordion';
 
-const ITEM_ICONS = [ICON_NONE, 'info', 'settings', 'star', 'book', 'package', 'palette'];
+const ITEM_ICONS: readonly (DemoIconSlug | typeof ICON_NONE)[] = [
+  ICON_NONE,
+  'info',
+  'settings',
+  'star',
+  'book',
+  'package',
+  'palette',
+];
 
 @Component({
   selector: 'web-accordion-demo-page',

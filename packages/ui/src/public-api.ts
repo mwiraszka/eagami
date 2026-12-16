@@ -1,3 +1,6 @@
+// Value exports go through `export *` only. A bundler counts a file that re-exports a
+// value by name as part of every page importing from it, along with all it imports, which
+// puts the whole library in an app's first download. `export type` is fine.
 export * from './lib/eagami-ui.provider';
 export * from './lib/i18n';
 export * from './lib/palette';
@@ -73,7 +76,6 @@ export * from './lib/rating/rating.component';
 export * from './lib/scatter-chart/scatter-chart.component';
 export * from './lib/segmented/segmented.component';
 export * from './lib/select-option';
-export { isGrouped } from './lib/select-option-list';
 export * from './lib/skeleton/skeleton.component';
 export * from './lib/slider/slider.component';
 export * from './lib/sparkline/sparkline.component';

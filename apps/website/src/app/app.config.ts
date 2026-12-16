@@ -12,16 +12,12 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import {
-  PreloadAllModules,
-  provideRouter,
-  withInMemoryScrolling,
-  withPreloading,
-} from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withPreloading } from '@angular/router';
 
 import { version } from '../../package.json';
 import { routes } from './app.routes';
 import { UI_LOCALE_LOADERS } from './i18n/locale-chunks';
+import { SectionPreloadingStrategy } from './section-preloading-strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -33,7 +29,7 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'top',
         anchorScrolling: 'enabled',
       }),
-      withPreloading(PreloadAllModules),
+      withPreloading(SectionPreloadingStrategy),
     ),
     provideStaleBuildReload({
       version,

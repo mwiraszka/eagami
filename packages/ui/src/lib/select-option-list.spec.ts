@@ -1,9 +1,8 @@
-import type { SelectOption, SelectOptionGroup } from './select-option';
+import { type SelectOption, type SelectOptionGroup, isGrouped } from './select-option';
 import {
   filterGroups,
   flattenGroups,
   foldForSearch,
-  isGrouped,
   limitGroups,
   toGroups,
   toRenderedGroups,

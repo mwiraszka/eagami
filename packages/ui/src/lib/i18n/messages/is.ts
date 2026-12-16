@@ -138,6 +138,10 @@ const messages: EagamiMessages = {
     rangeStartDay: day => `${day}, upphafsdagur`,
     rangeEndDay: day => `${day}, lokadagur`,
     chooseEndDate: 'Veldu lokadag',
+    chooseMonth: 'Velja mánuð',
+    chooseYear: 'Velja ár',
+    previousYears: 'Fyrri ár',
+    nextYears: 'Síðari ár',
     weekdaysShort: ['sun.', 'mán.', 'þri.', 'mið.', 'fim.', 'fös.', 'lau.'],
     months: [
       'janúar',

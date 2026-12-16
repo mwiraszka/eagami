@@ -263,6 +263,13 @@ export interface EagamiMessages {
     rangeStartDay: (day: number) => string;
     rangeEndDay: (day: number) => string;
     chooseEndDate: string;
+    /** Names the date picker's months, and follows the heading of the button that shows them. */
+    chooseMonth: string;
+    /** Names the date picker's years, and follows the heading of the button that shows them. */
+    chooseYear: string;
+    /** Buttons that turn a page of years. */
+    previousYears: string;
+    nextYears: string;
     /** Abbreviated weekday names, Sunday first (index 0), for the calendar
      *  header. Bundled so the calendar localizes even when the runtime's
      *  `Intl` lacks this locale's date data. */
