@@ -30,6 +30,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { demoState } from '../_playground/demo-state';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface WaterfallChartKnobState {
@@ -95,8 +96,8 @@ export class WaterfallChartDemoPageComponent {
   ];
 
   private nextId = 1;
-  protected readonly steps = signal<DemoStep[]>(this.seedSteps());
-  protected readonly referenceRows = signal<DemoReferenceLine[]>(
+  protected readonly steps = demoState<DemoStep[]>(() => this.seedSteps());
+  protected readonly referenceRows = demoState<DemoReferenceLine[]>(() =>
     this.seedReferenceLines(),
   );
 
@@ -119,8 +120,8 @@ export class WaterfallChartDemoPageComponent {
       initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as WaterfallChartKnobState,
     );
     this.nextId = 1;
-    this.steps.set(this.seedSteps());
-    this.referenceRows.set(this.seedReferenceLines());
+    this.steps.reset();
+    this.referenceRows.reset();
   }
 
   // Blank or partly typed numbers keep the last valid value until the input reads as one

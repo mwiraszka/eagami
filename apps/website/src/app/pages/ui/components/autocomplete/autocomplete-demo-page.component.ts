@@ -17,7 +17,6 @@ import {
   computed,
   effect,
   inject,
-  signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -29,13 +28,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { demoState, injectKnobState } from '../_playground/demo-state';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { demoOptionGroups, optionsAttribute } from '../_playground/option-groups';
 
 interface OptionModel {
@@ -97,21 +92,18 @@ function slugify(label: string): string {
 export class AutocompleteDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS.autocomplete, UI_API[SLUG]),
     labelIconKnob(),
   ];
-  protected readonly state = signal<AutocompleteKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS.autocomplete,
-      this.knobDefaults,
-    ) as AutocompleteKnobState,
+  protected readonly state = injectKnobState<AutocompleteKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.autocomplete,
   );
 
   private nextId = 1;
-  protected readonly optionItems = signal<OptionModel[]>(this.seedOptions());
+  protected readonly optionItems = demoState<OptionModel[]>(() => this.seedOptions());
 
   private readonly breeds = computed<SelectOption[]>(() =>
     this.optionItems()
@@ -162,15 +154,8 @@ export class AutocompleteDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.autocomplete,
-        this.knobDefaults,
-      ) as AutocompleteKnobState,
-    );
-    this.nextId = 1;
-    this.optionItems.set(this.seedOptions());
+    this.state.reset();
+    this.optionItems.reset();
   }
 
   protected addOption(): void {
@@ -194,6 +179,7 @@ export class AutocompleteDemoPageComponent {
   }
 
   private seedOptions(): OptionModel[] {
+    this.nextId = 1;
     const m = this.messages().ui.component.demos.autocomplete;
     return [
       m.goldenRetriever,

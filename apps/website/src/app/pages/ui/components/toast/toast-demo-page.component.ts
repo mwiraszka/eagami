@@ -18,8 +18,8 @@ import {
   Component,
   type OnDestroy,
   computed,
+  effect,
   inject,
-  signal,
 } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
@@ -31,14 +31,11 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { demoState, injectKnobState } from '../_playground/demo-state';
 import { ICON_NONE, iconComponentForSlug, iconKnob } from '../_playground/icon-knob';
-import {
-  type KnobState,
-  type PlaygroundKnob,
-  buildKnobs,
-  initialKnobState,
-} from '../_playground/knob';
+import { type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 import { quoted } from '../_playground/snippet';
+import { demoTextKnob } from '../_playground/text-knob';
 
 const SLUG = 'toast';
 
@@ -76,13 +73,7 @@ export class ToastDemoPageComponent implements OnDestroy {
     ...buildKnobs(PLAYGROUND_KNOBS.toast, UI_API[SLUG]),
     // demoOnly: the title and icon are ToastService.show() arguments, not
     // <ea-toast> inputs, so they must stay out of the generated snippet
-    {
-      name: 'title',
-      control: 'text',
-      options: [],
-      default: this.messages().ui.component.demos.toast.title,
-      demoOnly: true,
-    },
+    demoTextKnob('title'),
     iconKnob(
       [
         'bell',
@@ -99,12 +90,19 @@ export class ToastDemoPageComponent implements OnDestroy {
       { extraOptions: [VARIANT_ICON], default: VARIANT_ICON, demoOnly: true },
     ),
   ];
-  protected readonly state = signal<KnobState>(
-    initialKnobState(this.knobs, PLAYGROUND_KNOBS.toast),
+  protected readonly state = injectKnobState(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.toast,
+    ({ ui }) => ({
+      title: ui.component.demos.toast.title,
+    }),
   );
 
   private nextId = 1;
-  protected readonly segments = signal<MessageSegmentModel[]>(this.seedSegments());
+  protected readonly segments = demoState<MessageSegmentModel[]>(() =>
+    this.seedSegments(),
+  );
 
   /** The `show()` call behind the preview; the outlet markup alone never shows a toast. */
   protected readonly serviceSnippet = computed(() => {
@@ -123,7 +121,12 @@ export class ToastDemoPageComponent implements OnDestroy {
   // The single docs-section outlet lives in the shell; mirror the knobs onto it
   // so the playground can move and declutter the stack without a second outlet.
   constructor() {
-    this.syncOutlet();
+    effect(() => {
+      const current = this.state();
+      this.toastOutlet.position.set(current['position'] as ToastPosition);
+      this.toastOutlet.size.set(current['size'] as ToastSize);
+      this.toastOutlet.dismissible.set(current['dismissible'] as boolean);
+    });
   }
 
   ngOnDestroy(): void {
@@ -150,14 +153,11 @@ export class ToastDemoPageComponent implements OnDestroy {
 
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }));
-    this.syncOutlet();
   }
 
   protected reset(): void {
-    this.state.set(initialKnobState(this.knobs, PLAYGROUND_KNOBS.toast));
-    this.nextId = 1;
-    this.segments.set(this.seedSegments());
-    this.syncOutlet();
+    this.state.reset();
+    this.segments.reset();
   }
 
   protected addSegment(): void {
@@ -188,6 +188,7 @@ export class ToastDemoPageComponent implements OnDestroy {
   }
 
   private seedSegments(): MessageSegmentModel[] {
+    this.nextId = 1;
     const m = this.messages().ui.component.demos.toast;
     return [
       { text: m.movedSegment, strong: false },
@@ -195,12 +196,5 @@ export class ToastDemoPageComponent implements OnDestroy {
       { text: m.toSegment, strong: false },
       { text: m.archivedSegment, strong: true },
     ].map(segment => ({ ...segment, id: this.nextId++ }));
-  }
-
-  private syncOutlet(): void {
-    const current = this.state();
-    this.toastOutlet.position.set(current['position'] as ToastPosition);
-    this.toastOutlet.size.set(current['size'] as ToastSize);
-    this.toastOutlet.dismissible.set(current['dismissible'] as boolean);
   }
 }

@@ -12,7 +12,6 @@ import {
   Component,
   computed,
   inject,
-  linkedSignal,
   signal,
 } from '@angular/core';
 
@@ -24,12 +23,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  type PlaygroundKnob,
-  buildKnobs,
-  initialKnobState,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 import { demoTextKnob } from '../_playground/text-knob';
 import { DialogDemoContentComponent } from './dialog-demo-content.component';
 
@@ -102,7 +97,17 @@ export class DialogDemoPageComponent {
     ...TEXT_KNOBS.map(demoTextKnob),
     ...buildKnobs(PLAYGROUND_KNOBS.dialog, UI_API[SLUG]),
   ];
-  protected readonly state = linkedSignal(() => this.initialState());
+  protected readonly state = injectKnobState<DialogKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.dialog,
+    ({ ui }) => ({
+      headerText: ui.component.demos.dialog.title,
+      bodyText: ui.component.demos.dialog.body,
+      cancelText: ui.component.common.cancel,
+      confirmText: ui.component.common.confirm,
+    }),
+  );
 
   private readonly throughService = computed(() => this.state().openWith === 'service');
 
@@ -136,7 +141,7 @@ export class DialogDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
+    this.state.reset();
   }
 
   protected openDialog(): void {
@@ -189,15 +194,5 @@ export class DialogDemoPageComponent {
     } else {
       this.toastService.info(messages.pressedToast(cancelText));
     }
-  }
-
-  private initialState(): DialogKnobState {
-    const { common, demos } = this.messages().ui.component;
-    return initialKnobState(this.knobs, PLAYGROUND_KNOBS.dialog, {
-      headerText: demos.dialog.title,
-      bodyText: demos.dialog.body,
-      cancelText: common.cancel,
-      confirmText: common.confirm,
-    }) as DialogKnobState;
   }
 }

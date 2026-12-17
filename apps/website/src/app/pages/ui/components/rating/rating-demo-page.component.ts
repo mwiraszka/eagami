@@ -14,7 +14,6 @@ import {
   type Type,
   computed,
   effect,
-  signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -25,18 +24,14 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { injectKnobState } from '../_playground/demo-state';
 import {
   iconComponentForSlug,
   iconKnob,
   labelIconFor,
   labelIconKnob,
 } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface RatingKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -72,7 +67,6 @@ const SLUG = 'rating';
 })
 export class RatingDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS.rating, UI_API[SLUG]),
     iconKnob(['star', 'heart', 'circle'], {
@@ -81,12 +75,10 @@ export class RatingDemoPageComponent {
     }),
     labelIconKnob(),
   ];
-  protected readonly state = signal<RatingKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS.rating,
-      this.knobDefaults,
-    ) as RatingKnobState,
+  protected readonly state = injectKnobState<RatingKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.rating,
   );
   protected readonly iconComponent = computed(
     () => iconComponentForSlug(this.state().icon) ?? StarIconComponent,
@@ -136,12 +128,6 @@ export class RatingDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.rating,
-        this.knobDefaults,
-      ) as RatingKnobState,
-    );
+    this.state.reset();
   }
 }

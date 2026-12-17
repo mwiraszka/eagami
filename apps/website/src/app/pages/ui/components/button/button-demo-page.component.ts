@@ -8,13 +8,7 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -24,14 +18,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { ICON_NONE, iconComponentForSlug, iconKnob } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  type PlaygroundKnob,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 
 interface ButtonKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -77,7 +66,6 @@ export class ButtonDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     LABEL_KNOB,
     ...buildKnobs(PLAYGROUND_KNOBS.button, UI_API[SLUG]),
@@ -94,12 +82,10 @@ export class ButtonDemoPageComponent {
       'star',
     ]),
   ];
-  protected readonly state = signal<ButtonKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS.button,
-      this.knobDefaults,
-    ) as ButtonKnobState,
+  protected readonly state = injectKnobState<ButtonKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.button,
   );
   protected readonly iconComponent = computed(() =>
     iconComponentForSlug(this.state().icon),
@@ -122,12 +108,6 @@ export class ButtonDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.button,
-        this.knobDefaults,
-      ) as ButtonKnobState,
-    );
+    this.state.reset();
   }
 }

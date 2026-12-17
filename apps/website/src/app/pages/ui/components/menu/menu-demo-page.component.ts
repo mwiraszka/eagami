@@ -11,13 +11,7 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -29,12 +23,8 @@ import {
 } from '../_playground/component-playground.component';
 import { type DemoRowField, DemoRows, valueOptions } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { type DemoOpensOn, OPENS_ON_KNOB } from '../_playground/opens-on-knob';
 import { childElement } from '../_playground/snippet';
 
@@ -80,17 +70,14 @@ export class MenuDemoPageComponent {
   protected readonly slug = SLUG;
   protected readonly extraAttributes = ['#menuRef'];
 
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     OPENS_ON_KNOB,
     ...buildKnobs(PLAYGROUND_KNOBS.menu, UI_API[SLUG]),
   ];
-  protected readonly state = signal<MenuKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS.menu,
-      this.knobDefaults,
-    ) as MenuKnobState,
+  protected readonly state = injectKnobState<MenuKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.menu,
   );
 
   protected readonly items = new DemoRows<ItemRow>(
@@ -155,12 +142,6 @@ export class MenuDemoPageComponent {
 
   protected reset(): void {
     this.items.reset();
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.menu,
-        this.knobDefaults,
-      ) as MenuKnobState,
-    );
+    this.state.reset();
   }
 }

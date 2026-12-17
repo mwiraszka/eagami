@@ -28,12 +28,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { demoState, injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { quoted } from '../_playground/snippet';
 
 interface CommandModel {
@@ -101,21 +97,18 @@ export class CommandPaletteDemoPageComponent {
     '[(open)]="open"',
   ]);
 
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(
     PLAYGROUND_KNOBS['command-palette'],
     UI_API[SLUG],
   );
-  protected readonly state = signal<CommandPaletteKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS['command-palette'],
-      this.knobDefaults,
-    ) as CommandPaletteKnobState,
+  protected readonly state = injectKnobState<CommandPaletteKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS['command-palette'],
   );
 
   private nextId = 1;
-  protected readonly items = signal<CommandModel[]>(this.seedItems());
+  protected readonly items = demoState<CommandModel[]>(() => this.seedItems());
 
   protected readonly commands = computed<CommandPaletteItem[]>(() =>
     this.items().map(item => ({
@@ -149,15 +142,8 @@ export class CommandPaletteDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS['command-palette'],
-        this.knobDefaults,
-      ) as CommandPaletteKnobState,
-    );
-    this.nextId = 1;
-    this.items.set(this.seedItems());
+    this.state.reset();
+    this.items.reset();
   }
 
   protected addItem(): void {
@@ -185,6 +171,7 @@ export class CommandPaletteDemoPageComponent {
   }
 
   private seedItems(): CommandModel[] {
+    this.nextId = 1;
     const m = this.messages().ui.component.demos.commandPalette;
     return [
       { label: m.newFile, description: '', shortcut: 'Ctrl+N', group: m.fileGroup },

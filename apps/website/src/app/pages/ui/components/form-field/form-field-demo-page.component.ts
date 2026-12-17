@@ -7,7 +7,6 @@ import {
   computed,
   effect,
   inject,
-  linkedSignal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -19,14 +18,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  type PlaygroundKnob,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 import { childElement } from '../_playground/snippet';
 import { demoTextKnob } from '../_playground/text-knob';
 
@@ -71,14 +65,20 @@ export class FormFieldDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
     labelIconKnob(),
     INPUT_TYPE_KNOB,
     demoTextKnob('inputPlaceholder'),
   ];
-  protected readonly state = linkedSignal(() => this.initialState());
+  protected readonly state = injectKnobState<FormFieldKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS[SLUG],
+    ({ ui }) => ({
+      inputPlaceholder: ui.component.demos.formField.emailPlaceholder,
+    }),
+  );
 
   protected readonly childMarkup = computed(() => {
     const { inputType, inputPlaceholder } = this.state();
@@ -115,13 +115,6 @@ export class FormFieldDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
-  }
-
-  private initialState(): FormFieldKnobState {
-    return initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG], {
-      ...this.knobDefaults,
-      inputPlaceholder: this.messages().ui.component.demos.formField.emailPlaceholder,
-    }) as FormFieldKnobState;
+    this.state.reset();
   }
 }

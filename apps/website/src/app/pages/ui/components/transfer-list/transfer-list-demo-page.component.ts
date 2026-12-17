@@ -12,7 +12,6 @@ import {
   computed,
   effect,
   inject,
-  signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -26,12 +25,8 @@ import {
 } from '../_playground/component-playground.component';
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { dataMember } from '../_playground/snippet';
 
 interface TransferListKnobState {
@@ -70,9 +65,17 @@ export class TransferListDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['transfer-list'], UI_API[SLUG]);
-  protected readonly state = signal<TransferListKnobState>(this.initialState());
+  // The heading knobs show the component's own defaults rather than starting blank
+  protected readonly state = injectKnobState<TransferListKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS['transfer-list'],
+    ({ ui }) => {
+      const { sourceLabel, targetLabel } = ui.component.demos.transferList;
+      return { sourceLabel, targetLabel };
+    },
+  );
 
   protected readonly extraAttributes = ['[items]="items"'];
 
@@ -142,19 +145,7 @@ export class TransferListDemoPageComponent {
   protected reset(): void {
     this.rows.reset();
     this.control.reset();
-    this.state.set(this.initialState());
-  }
-
-  // Seed the label knobs with the component's resolved defaults so the controls
-  // read the same values the demo card shows, rather than starting blank.
-  private initialState(): TransferListKnobState {
-    const base = initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS['transfer-list'],
-      this.knobDefaults,
-    ) as TransferListKnobState;
-    const m = this.messages().ui.component.demos.transferList;
-    return { ...base, sourceLabel: m.sourceLabel, targetLabel: m.targetLabel };
+    this.state.reset();
   }
 
   // Clearing a label field would otherwise fall back to the component's own

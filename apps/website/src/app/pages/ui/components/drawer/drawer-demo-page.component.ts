@@ -13,7 +13,6 @@ import {
   Component,
   computed,
   inject,
-  linkedSignal,
   signal,
 } from '@angular/core';
 
@@ -25,7 +24,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { demoTextKnob } from '../_playground/text-knob';
 
 interface DrawerKnobState {
@@ -69,7 +69,16 @@ export class DrawerDemoPageComponent {
     ...TEXT_KNOBS.map(demoTextKnob),
     ...buildKnobs(PLAYGROUND_KNOBS.drawer, UI_API[SLUG]),
   ];
-  protected readonly state = linkedSignal(() => this.initialState());
+  protected readonly state = injectKnobState<DrawerKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.drawer,
+    ({ ui }) => ({
+      ...this.sampleText('right'),
+      cancelText: ui.component.common.cancel,
+      saveText: ui.component.common.save,
+    }),
+  );
 
   protected readonly childMarkup = computed(() => {
     const { headerText, bodyText, cancelText, saveText } = this.state();
@@ -98,16 +107,7 @@ export class DrawerDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
-  }
-
-  private initialState(): DrawerKnobState {
-    const common = this.messages().ui.component.common;
-    return initialKnobState(this.knobs, PLAYGROUND_KNOBS.drawer, {
-      ...this.sampleText('right'),
-      cancelText: common.cancel,
-      saveText: common.save,
-    }) as DrawerKnobState;
+    this.state.reset();
   }
 
   private sampleText(position: DrawerPosition): { headerText: string; bodyText: string } {

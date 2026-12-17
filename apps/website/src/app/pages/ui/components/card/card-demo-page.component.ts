@@ -6,7 +6,7 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 
@@ -15,12 +15,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface CardKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -46,14 +42,11 @@ const SLUG = 'card';
 })
 export class CardDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS.card, UI_API[SLUG]);
-  protected readonly state = signal<CardKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS.card,
-      this.knobDefaults,
-    ) as CardKnobState,
+  protected readonly state = injectKnobState<CardKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.card,
   );
 
   protected readonly childMarkup = computed(() => {
@@ -74,12 +67,6 @@ export class CardDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.card,
-        this.knobDefaults,
-      ) as CardKnobState,
-    );
+    this.state.reset();
   }
 }

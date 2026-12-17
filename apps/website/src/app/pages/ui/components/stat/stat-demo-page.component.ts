@@ -24,12 +24,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface StatKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -65,9 +61,12 @@ const SEED_SPARKLINE = '6200, 7100, 5400, 8900, 9700, 6800, 7300, 7650, 8420';
 export class StatDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
-  protected readonly state = signal<StatKnobState>(this.initialState());
+  protected readonly state = injectKnobState<StatKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS[SLUG],
+  );
 
   protected readonly sparklineText = signal(SEED_SPARKLINE);
 
@@ -92,15 +91,7 @@ export class StatDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
+    this.state.reset();
     this.sparklineText.set(SEED_SPARKLINE);
-  }
-
-  private initialState(): StatKnobState {
-    return initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS[SLUG],
-      this.knobDefaults,
-    ) as StatKnobState;
   }
 }

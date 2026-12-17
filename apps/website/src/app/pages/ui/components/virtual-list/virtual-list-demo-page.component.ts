@@ -6,7 +6,6 @@ import {
   Component,
   computed,
   inject,
-  linkedSignal,
   signal,
 } from '@angular/core';
 
@@ -18,12 +17,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  type PlaygroundKnob,
-  buildKnobs,
-  initialKnobState,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 import { demoTextKnob } from '../_playground/text-knob';
 
 interface DemoRow {
@@ -78,7 +73,15 @@ export class VirtualListDemoPageComponent {
     demoTextKnob('rowDetail'),
     ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
   ];
-  protected readonly state = linkedSignal(() => this.initialState());
+  protected readonly state = injectKnobState<VirtualListKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS[SLUG],
+    ({ ui }) => {
+      const m = ui.component.demos.virtualList;
+      return { rowCount: SEED_ROW_COUNT, rowTitle: `${m.row} {n}`, rowDetail: m.detail };
+    },
+  );
 
   protected readonly extraAttributes = ['[items]="items"'];
 
@@ -102,21 +105,10 @@ export class VirtualListDemoPageComponent {
 
   protected reset(): void {
     this.visibleIndex.set(0);
-    this.state.set(this.initialState());
+    this.state.reset();
   }
 
   protected onScrollIndex(index: number): void {
     this.visibleIndex.set(index);
-  }
-
-  private initialState(): VirtualListKnobState {
-    const m = this.messages().ui.component.demos.virtualList;
-    return {
-      ...initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG], {
-        rowTitle: `${m.row} {n}`,
-        rowDetail: m.detail,
-      }),
-      rowCount: SEED_ROW_COUNT,
-    } as VirtualListKnobState;
   }
 }

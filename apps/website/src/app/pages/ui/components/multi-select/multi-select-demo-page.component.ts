@@ -5,13 +5,7 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  effect,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
@@ -22,13 +16,9 @@ import {
   type KnobChange,
 } from '../_playground/component-playground.component';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { demoOptionGroups, optionsAttribute } from '../_playground/option-groups';
 import { injectOptionRows } from '../_playground/option-rows';
 
@@ -72,17 +62,14 @@ const SLUG = 'multi-select';
 })
 export class MultiSelectDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
     labelIconKnob(),
   ];
-  protected readonly state = signal<MultiSelectKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS[SLUG],
-      this.knobDefaults,
-    ) as MultiSelectKnobState,
+  protected readonly state = injectKnobState<MultiSelectKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS[SLUG],
   );
 
   protected readonly optionRows = injectOptionRows(shared => shared.fruitOptions);
@@ -135,12 +122,6 @@ export class MultiSelectDemoPageComponent {
 
   protected reset(): void {
     this.optionRows.rows.reset();
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS[SLUG],
-        this.knobDefaults,
-      ) as MultiSelectKnobState,
-    );
+    this.state.reset();
   }
 }

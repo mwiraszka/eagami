@@ -1,7 +1,7 @@
 import { AvatarComponent, type AvatarShape, type AvatarSize } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 
@@ -10,12 +10,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface AvatarKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -43,9 +39,13 @@ const DEMO_SRC = 'https://i.pravatar.cc/150?img=15';
 })
 export class AvatarDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS.avatar, UI_API[SLUG]);
-  protected readonly state = signal<AvatarKnobState>(this.initialState());
+  protected readonly state = injectKnobState<AvatarKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.avatar,
+    () => ({ src: DEMO_SRC }),
+  );
 
   protected onKnob({ name, value }: KnobChange): void {
     // The control panel is keyed by string; one cast bridges it back to the
@@ -54,13 +54,6 @@ export class AvatarDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
-  }
-
-  private initialState(): AvatarKnobState {
-    return {
-      ...initialKnobState(this.knobs, PLAYGROUND_KNOBS.avatar, this.knobDefaults),
-      src: DEMO_SRC,
-    } as AvatarKnobState;
+    this.state.reset();
   }
 }

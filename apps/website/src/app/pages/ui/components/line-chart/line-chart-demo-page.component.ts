@@ -32,6 +32,7 @@ import {
 } from '../_playground/component-playground.component';
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
+import { demoState } from '../_playground/demo-state';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface LineChartKnobState {
@@ -143,8 +144,8 @@ export class LineChartDemoPageComponent {
     },
     newCell: row => row.cells.at(-1) ?? '300',
   });
-  protected readonly ticks = signal<DemoTick[]>(this.seedTicks());
-  protected readonly referenceRows = signal<DemoReferenceLine[]>(
+  protected readonly ticks = demoState<DemoTick[]>(() => this.seedTicks());
+  protected readonly referenceRows = demoState<DemoReferenceLine[]>(() =>
     this.seedReferenceLines(),
   );
 
@@ -190,8 +191,8 @@ export class LineChartDemoPageComponent {
     );
     this.nextId = 1;
     this.grid.reset();
-    this.ticks.set(this.seedTicks());
-    this.referenceRows.set(this.seedReferenceLines());
+    this.ticks.reset();
+    this.referenceRows.reset();
   }
 
   // Blank or partly typed numbers keep the last valid value until the input reads as one
