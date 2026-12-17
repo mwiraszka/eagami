@@ -394,6 +394,9 @@ export const en: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Your first component',
+      formsHeading: 'Forms',
+      formsBody:
+        'Form components work with signal, reactive and template-driven forms. In a signal form, the required marker, the disabled state, the limits and the error messages all follow the field.',
     },
     integrations: {
       heading: 'Beyond Angular',

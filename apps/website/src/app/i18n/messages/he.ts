@@ -379,6 +379,9 @@ export const he: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'הרכיב הראשון שלכם',
+      formsHeading: 'טפסים',
+      formsBody:
+        'רכיבי הטופס עובדים עם טופסי סיגנלים, טפסים ריאקטיביים וטפסים מונחי תבנית. בטופס סיגנלים, סימון השדה כחובה, מצב ההשבתה, הגבולות והודעות השגיאה נקבעים לפי השדה.',
     },
     integrations: {
       heading: 'מעבר ל-Angular',

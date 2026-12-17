@@ -416,6 +416,9 @@ export const ptBR: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Seu primeiro componente',
+      formsHeading: 'Formulários',
+      formsBody:
+        'Os componentes de formulário funcionam com formulários de sinais, reativos e orientados a template. Em um formulário de sinais, a marca de obrigatório, o estado desativado, os limites e as mensagens de erro seguem o campo.',
     },
     integrations: {
       heading: 'Além do Angular',

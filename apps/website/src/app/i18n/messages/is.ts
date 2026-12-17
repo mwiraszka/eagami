@@ -422,6 +422,9 @@ export const is: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Fyrsta einingin þín',
+      formsHeading: 'Eyðublöð',
+      formsBody:
+        'Eyðublaðaeiningar virka með merkjaeyðublöðum, viðbragðseyðublöðum og sniðmátsdrifnum eyðublöðum. Í merkjaeyðublaði fylgja skyldumerkið, óvirka staðan, mörkin og villuskilaboðin reitnum.',
     },
     integrations: {
       heading: 'Út fyrir Angular',

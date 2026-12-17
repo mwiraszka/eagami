@@ -427,6 +427,9 @@ export const esES: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Tu primer componente',
+      formsHeading: 'Formularios',
+      formsBody:
+        'Los componentes de formulario funcionan con formularios de señales, reactivos y basados en plantillas. En un formulario de señales, la marca de obligatorio, el estado deshabilitado, los límites y los mensajes de error siguen al campo.',
     },
     integrations: {
       heading: 'Más allá de Angular',

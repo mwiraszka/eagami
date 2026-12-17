@@ -443,6 +443,9 @@ export const frFR: WebMessages = {
         after: ' :',
       },
       firstComponentHeading: 'Votre premier composant',
+      formsHeading: 'Formulaires',
+      formsBody:
+        'Les composants de formulaire fonctionnent avec les formulaires à signaux, réactifs et pilotés par template. Dans un formulaire à signaux, la marque de champ obligatoire, l’état désactivé, les limites et les messages d’erreur suivent le champ.',
     },
     integrations: {
       heading: 'Au-delà d’Angular',

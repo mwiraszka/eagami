@@ -320,6 +320,8 @@ export interface WebMessages {
         after: string;
       };
       firstComponentHeading: string;
+      formsHeading: string;
+      formsBody: string;
     };
     integrations: {
       heading: string;

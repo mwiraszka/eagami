@@ -369,6 +369,9 @@ export const zhCN: WebMessages = {
         after: '：',
       },
       firstComponentHeading: '你的第一个组件',
+      formsHeading: '表单',
+      formsBody:
+        '表单组件支持信号表单、响应式表单和模板驱动表单。在信号表单中，必填标记、禁用状态、限制和错误消息都跟随字段。',
     },
     integrations: {
       heading: '超越 Angular',

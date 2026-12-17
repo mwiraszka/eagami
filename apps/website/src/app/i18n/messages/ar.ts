@@ -394,6 +394,9 @@ export const ar: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'مكوّنك الأول',
+      formsHeading: 'النماذج',
+      formsBody:
+        'تعمل مكوّنات النماذج مع نماذج الإشارات والنماذج التفاعلية والنماذج المعتمدة على القوالب. في نموذج الإشارات، تتبع علامة الإلزام وحالة التعطيل والحدود ورسائل الخطأ الحقلَ نفسه.',
     },
     integrations: {
       heading: 'ما بعد Angular',

@@ -418,6 +418,9 @@ export const nl: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Je eerste component',
+      formsHeading: 'Formulieren',
+      formsBody:
+        'Formuliercomponenten werken met signal-, reactieve en templategestuurde formulieren. In een signalformulier volgen de verplicht-markering, de uitgeschakelde status, de limieten en de foutmeldingen het veld.',
     },
     integrations: {
       heading: 'Voorbij Angular',

@@ -419,6 +419,9 @@ export const pl: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Twój pierwszy komponent',
+      formsHeading: 'Formularze',
+      formsBody:
+        'Komponenty formularzy działają z formularzami sygnałowymi, reaktywnymi i opartymi na szablonach. W formularzu sygnałowym oznaczenie pola wymaganego, stan wyłączenia, limity i komunikaty o błędach wynikają z pola.',
     },
     integrations: {
       heading: 'Poza Angularem',

@@ -422,6 +422,9 @@ export const de: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Ihre erste Komponente',
+      formsHeading: 'Formulare',
+      formsBody:
+        'Formularkomponenten funktionieren mit Signal-, reaktiven und Template-gesteuerten Formularen. In einem Signal-Formular richten sich Pflichtmarkierung, deaktivierter Zustand, Grenzwerte und Fehlermeldungen nach dem Feld.',
     },
     integrations: {
       heading: 'Über Angular hinaus',
