@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.117.0] - 2026-12-17
+
+### Added
+
+- Add an `action` option to toasts for a button such as Undo, which dismisses the toast when pressed.
+- Give a toast with an action 10 seconds on screen by default instead of 4.
+
+### Fixed
+
+- Send focus back to where it was after a focused toast button dismisses its toast.
+- Lighten the dismiss button of a default toast, which was hard to see in light mode.
+
 ## [5.116.0] - 2026-12-17
 
 ### Added
@@ -2482,6 +2494,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.117.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.116.0...ui-v5.117.0
 [5.116.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.115.0...ui-v5.116.0
 [5.115.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.114.0...ui-v5.115.0
 [5.114.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.113.0...ui-v5.114.0
