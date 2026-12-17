@@ -2,13 +2,16 @@
 // drift between a component's real API and what the website + Storybook expose:
 //   1. ui-api.generated.ts  - inputs/outputs/methods (compodoc, source of truth)
 //   2. *.component.knobs.ts  - interactive playground controls (website + stories)
-//   3. messages/en.ts        - API-reference descriptions (mirrored to all locales)
+//   3. messages/en.ts        - API-reference descriptions and control labels
+//                              (mirrored to all locales)
 //
 // Run via `pnpm --filter @eagami/ui check-parity`. Exits non-zero when any
-// input or output lacks a description, or a knob points at no real input.
+// input or output lacks a description, a knob points at no real input, or a
+// demo control has no label.
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../../..');
@@ -72,6 +75,10 @@ const SHARED_DESCRIPTIONS = new Set([
   'ariaLabel',
   'labelHelp',
 ]);
+
+// Controls labelled once for every demo by a fallback in the website's
+// component-playground.component.ts, rather than per slug.
+const SHARED_LABELS = new Set(['triggerError']);
 
 function readText(path) {
   return readFileSync(path, 'utf8');
@@ -290,6 +297,76 @@ for (const [slug, knob] of knobNames) {
   }
 }
 
+// Demo control labels: every control a demo page lists needs an entry in
+// `knobLabels`, or each locale falls back to the English name of the input. The
+// page's own `knobs` list is evaluated, so controls it adds through the
+// playground helpers count as well as those from the component's knobs file.
+const moduleExports = new Map();
+
+// Stands in for Angular, the library and everything else a knob list never reads
+const inert = new Proxy(function () {}, {
+  get: (_, key) => (key === Symbol.toPrimitive ? () => '' : inert),
+  apply: () => inert,
+  construct: () => inert,
+});
+
+function evaluateModule(source, dir) {
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const require = specifier => {
+    if (specifier === '@app/data/ui-api.generated') {
+      return { UI_API };
+    }
+    if (specifier === '@eagami/ui-knobs') {
+      return loadModule(KNOBS_BARREL);
+    }
+    return specifier.startsWith('.')
+      ? loadModule(`${resolve(dir, specifier)}.ts`)
+      : inert;
+  };
+  const exports = {};
+  new Function('exports', 'require', outputText)(exports, require);
+  return exports;
+}
+
+function loadModule(path) {
+  if (!moduleExports.has(path)) {
+    moduleExports.set(path, evaluateModule(readText(path), dirname(path)));
+  }
+  return moduleExports.get(path);
+}
+
+function demoControls(slug) {
+  const path = resolve(DEMO_PAGES_DIR, slug, `${slug}-demo-page.component.ts`);
+  const page = ts.createSourceFile(path, readText(path), ts.ScriptTarget.Latest, true);
+  const knobs = page.statements
+    .filter(ts.isClassDeclaration)
+    .flatMap(declaration => [...declaration.members])
+    .find(
+      member => ts.isPropertyDeclaration(member) && member.name.getText() === 'knobs',
+    );
+  if (!knobs?.initializer) {
+    throw new Error(`Could not find the knobs list in ${path}`);
+  }
+  const setup = page.statements.filter(statement => !ts.isClassDeclaration(statement));
+  const source = [
+    ...setup.map(statement => statement.getText()),
+    `export const knobs = ${knobs.initializer.getText()};`,
+  ].join('\n');
+  return evaluateModule(source, dirname(path)).knobs.map(knob => knob.name);
+}
+
+const knobLabels = evalObject(extractObjectLiteral(enSrc, 'knobLabels:'));
+const missingLabel = []; // { slug, name }
+for (const slug of knobNames.keys()) {
+  for (const name of demoControls(slug)) {
+    if (!knobLabels[slug]?.[name] && !SHARED_LABELS.has(name)) {
+      missingLabel.push({ slug, name });
+    }
+  }
+}
+
 // Story wiring: a component with a knobs file must surface those knobs in its
 // Storybook story (import *_KNOBS + spread its argTypes/args), so Storybook and
 // the website playground expose the same controls. Catches the class of drift
@@ -354,6 +431,11 @@ report(
   unboundKnobs,
   r => `${r.slug}.${r.name} [instance ${r.index}/${r.total}]`,
 );
+report(
+  'Demo controls MISSING a label (English input name in every locale)',
+  missingLabel,
+  r => `${r.slug}.${r.name}`,
+);
 report('STALE knobs (no matching input)', staleKnob, r => `${r.slug}.${r.name}`);
 report(
   'STALE descriptions (no matching input/output/method)',
@@ -367,8 +449,9 @@ const hardFailures =
   staleDesc.length +
   unwiredStories.length +
   undocSlugs.length +
-  unboundKnobs.length;
+  unboundKnobs.length +
+  missingLabel.length;
 console.log(
-  `\nSummary: ${missingDesc.length} missing descriptions, ${missingKnob.length} missing knobs (advisory), ${staleKnob.length} stale knobs, ${staleDesc.length} stale descriptions, ${undocSlugs.length} undocumented slugs, ${unwiredStories.length} unwired stories, ${unboundKnobs.length} unbound demo knobs.`,
+  `\nSummary: ${missingDesc.length} missing descriptions, ${missingKnob.length} missing knobs (advisory), ${staleKnob.length} stale knobs, ${staleDesc.length} stale descriptions, ${undocSlugs.length} undocumented slugs, ${unwiredStories.length} unwired stories, ${unboundKnobs.length} unbound demo knobs, ${missingLabel.length} unlabelled controls.`,
 );
 process.exitCode = hardFailures > 0 ? 1 : 0;
