@@ -14,6 +14,32 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.115.0',
+    date: '2026-12-17',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a fade to the edge of the tab bar that has more tabs behind it.',
+          'Add an `aria-label` input to the tabs, autocomplete and virtual list.',
+        ],
+      },
+      {
+        heading: 'Changed',
+        entries: [
+          'Deprecate the `ariaLabel` input of the tabs, autocomplete and virtual list in favor of `aria-label`.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Scroll the tab bar when its tabs do not fit, keeping the active tab in view.',
+          "Remove the `aria-label` left on a component's host element, where ARIA prohibits it.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.114.0',
     date: '2026-12-16',
     sections: [
