@@ -340,6 +340,7 @@ export const ar: WebMessages = {
       comparison: {
         heading: 'مقارنة',
         lede: 'الخيارات التي تشكّل العمل اليومي مع مكتبة مكوّنات Angular، جنبًا إلى جنب.',
+        featureColumn: 'الميزة',
         rows: [
           {
             feature: 'نموذج التنسيق',
@@ -394,6 +395,9 @@ export const ar: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'مكوّنك الأول',
+      formsHeading: 'النماذج',
+      formsBody:
+        'تعمل مكوّنات النماذج مع نماذج الإشارات والنماذج التفاعلية والنماذج المعتمدة على القوالب. في نموذج الإشارات، تتبع علامة الإلزام وحالة التعطيل والحدود ورسائل الخطأ الحقلَ نفسه.',
     },
     integrations: {
       heading: 'ما بعد Angular',
@@ -553,6 +557,7 @@ export const ar: WebMessages = {
       frenchSpacingBody:
         'تتطلّب الطباعة الفرنسية مسافة ضيقة غير قابلة للكسر قبل <code>? ! : ; »</code> وبعد <code>«</code>. يحوّل المساعد المُصدَّر <code>frenchSpacing()</code> المسافات العادية في سلاسلك الفرنسية الخاصة (تتولّى المكتبة معالجة رسائلها الفرنسية المدمجة داخليًا).',
       demoLocaleLabel: 'اللغة',
+      demoDirectionLabel: 'الاتجاه',
     },
     accessibility: {
       metaTitle: 'إمكانية الوصول | Eagami UI',
@@ -1354,6 +1359,7 @@ export const ar: WebMessages = {
         },
       },
       playground: {
+        preview: 'معاينة',
         controls: 'عناصر التحكم',
         reset: 'إعادة تعيين',
         code: 'الشيفرة',

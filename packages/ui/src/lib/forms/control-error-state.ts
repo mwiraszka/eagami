@@ -35,6 +35,7 @@ export type EaValidationErrorKey =
  * shown when that error is the active one. Keys left unset fall back to the
  * library's localized default message, and a key set to `null` is never shown,
  * so a field whose only errors are hidden keeps out of its error state.
+ * `minlength` and `maxlength` also cover Signal Forms' `minLength` and `maxLength`.
  */
 export type EaErrorMessages = Partial<Record<string, string | null>>;
 
@@ -45,6 +46,8 @@ export interface ControlErrorStateConfig {
   errorMessages: Signal<EaErrorMessages | undefined>;
   /** Field-level `showErrorsOn`; `undefined` falls back to the app-wide `forms` config. */
   showErrorsOn?: Signal<EaShowErrorsOn | undefined>;
+  /** Focuses the control when a signal form asks; without it, focus goes to the first focusable element. */
+  focus?: () => void;
 }
 
 export interface ControlErrorState {
@@ -108,15 +111,39 @@ export function controlErrorStateFrom(
   };
   destroyRef.onDestroy(() => dropPendingReveal?.());
 
+  // Whether the field was already touched when focus came in, so leaving it can
+  // tell a field passed through for the first time from one touched before
+  let touchedBeforeFocus = false;
+
+  const onSubmit = (): void => {
+    revealedBySubmit.set(true);
+    passedThrough.set(false);
+    touchedBeforeFocus = true;
+  };
+
+  effect(() => {
+    const ctrl = control();
+    if (ctrl && isSignalField(ctrl) && !ctrl.touched) {
+      passedThrough.set(false);
+      touchedBeforeFocus = false;
+    }
+  });
+
   effect(onCleanup => {
     const ctrl = control();
     if (!ctrl) {
       return;
     }
-    const onSubmit = (): void => {
-      revealedBySubmit.set(true);
-      passedThrough.set(false);
-    };
+    if (isSignalField(ctrl)) {
+      const form = host?.nativeElement.closest('form');
+      form?.addEventListener('submit', onSubmit);
+      onCleanup(() => {
+        form?.removeEventListener('submit', onSubmit);
+        dropPendingReveal?.();
+        revealPending.set(false);
+      });
+      return;
+    }
     const sub = ctrl.events.subscribe(event => {
       if (event instanceof TouchedChangeEvent) {
         if (event.touched) {
@@ -160,6 +187,9 @@ export function controlErrorStateFrom(
         // these run outside the template's reactive context, as Angular's own listeners do
         const onFocusIn = (): void =>
           untracked(() => {
+            if (!editing()) {
+              touchedBeforeFocus = !!control()?.touched;
+            }
             editing.set(true);
             revealedBySubmit.set(false);
           });
@@ -171,6 +201,10 @@ export function controlErrorStateFrom(
             return;
           }
           untracked(() => {
+            const ctrl = control();
+            if (ctrl && isSignalField(ctrl) && !touchedBeforeFocus) {
+              passedThrough.set(ctrl.touched && ctrl.pristine);
+            }
             editing.set(false);
             revealedBySubmit.set(false);
             holdRevealForPress();
@@ -222,6 +256,31 @@ export function controlErrorStateFrom(
 }
 
 /**
+ * Signal Forms' `[formField]` provides a stand-in `NgControl` whose state is read
+ * from signals, so it has no `events` stream to announce a touch or a submit.
+ */
+function isSignalField(control: AbstractControl): boolean {
+  return !('events' in control);
+}
+
+const FOCUS_TARGET =
+  ':is(button, input, select, textarea, [tabindex]):not(:disabled, [tabindex="-1"])';
+
+/**
+ * Signal Forms' `focusBoundControl()` focuses the element `[formField]` sits on.
+ * A form component's host can't take focus, so hand it to the control inside,
+ * past any help button in the label.
+ */
+function passFocusInside(host: HTMLElement, focus?: () => void): void {
+  host.focus =
+    focus ??
+    (options =>
+      Array.from(host.querySelectorAll<HTMLElement>(FOCUS_TARGET))
+        .find(element => !element.closest('ea-field-label'))
+        ?.focus(options));
+}
+
+/**
  * `controlErrorStateFrom` for a component hosting its own form directive.
  *
  * The bound `NgControl` is resolved lazily from the injector rather than via
@@ -240,19 +299,30 @@ export function injectControlErrorState(
   config: ControlErrorStateConfig,
 ): ControlErrorState {
   const injector = inject(Injector);
+  const host = inject<ElementRef<HTMLElement>>(ElementRef, { optional: true });
 
   const control = signal<AbstractControl | null>(null);
 
   afterNextRender(
     () => {
       const ngControl = injector.get(NgControl, null, { self: true, optional: true });
-      control.set(ngControl?.control ?? null);
+      const bound = ngControl?.control ?? null;
+      if (host && bound && isSignalField(bound)) {
+        passFocusInside(host.nativeElement, config.focus);
+      }
+      control.set(bound);
     },
     { injector },
   );
 
   return controlErrorStateFrom(control, config);
 }
+
+/** Signal Forms error kinds that differ only in case from the reactive forms key. */
+const SHARED_KEYS: Partial<Record<string, EaValidationErrorKey>> = {
+  minLength: 'minlength',
+  maxLength: 'maxlength',
+};
 
 /**
  * Picks the first active error key the consumer hasn't hidden and resolves its
@@ -265,18 +335,26 @@ function resolveValidationMessage(
   overrides: EaErrorMessages | undefined,
   messages: EagamiMessages,
 ): string | null {
-  const key = Object.keys(errors).find(name => overrides?.[name] !== null);
+  const overrideFor = (name: string): string | null | undefined => {
+    const own = overrides?.[name];
+    return own === undefined ? overrides?.[SHARED_KEYS[name] ?? name] : own;
+  };
+  const key = Object.keys(errors).find(name => overrideFor(name) !== null);
   if (!key) {
     return null;
   }
 
-  const override = overrides?.[key];
+  const override = overrideFor(key);
   if (override) {
     return override;
   }
 
   const v = messages.validation;
   const detail = errors[key];
+  // A Signal Forms error repeats its key as `kind` and may carry the text to show
+  if (detail?.kind === key && detail.message) {
+    return detail.message;
+  }
   switch (key) {
     case 'required':
       return v.required;
@@ -284,8 +362,12 @@ function resolveValidationMessage(
       return v.email;
     case 'minlength':
       return v.minlength(detail?.requiredLength ?? 0);
+    case 'minLength':
+      return v.minlength(detail?.minLength ?? 0);
     case 'maxlength':
       return v.maxlength(detail?.requiredLength ?? 0);
+    case 'maxLength':
+      return v.maxlength(detail?.maxLength ?? 0);
     case 'min':
       return v.min(detail?.min ?? 0);
     case 'max':

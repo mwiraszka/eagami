@@ -335,6 +335,7 @@ export const hi: WebMessages = {
       comparison: {
         heading: 'तुलना',
         lede: 'Angular कंपोनेंट लाइब्रेरी के साथ रोज़मर्रा के काम को आकार देने वाले विकल्प, आमने-सामने।',
+        featureColumn: 'विशेषता',
         rows: [
           {
             feature: 'स्टाइलिंग मॉडल',
@@ -389,6 +390,9 @@ export const hi: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'आपका पहला कंपोनेंट',
+      formsHeading: 'फ़ॉर्म',
+      formsBody:
+        'फ़ॉर्म कंपोनेंट सिग्नल, रिएक्टिव और टेम्पलेट-आधारित फ़ॉर्म के साथ काम करते हैं। सिग्नल फ़ॉर्म में अनिवार्य चिह्न, अक्षम स्थिति, सीमाएँ और त्रुटि संदेश फ़ील्ड के अनुसार चलते हैं।',
     },
     integrations: {
       heading: 'Angular से आगे',
@@ -549,6 +553,7 @@ export const hi: WebMessages = {
       frenchSpacingBody:
         'फ़्रेंच टाइपोग्राफी <code>? ! : ; »</code> से पहले और <code>«</code> के बाद एक संकीर्ण नॉन-ब्रेकिंग स्पेस की अपेक्षा करती है। एक्सपोर्ट किया गया <code>frenchSpacing()</code> हेल्पर आपकी अपनी फ़्रेंच स्ट्रिंग में नियमित स्पेस को बदलता है (लाइब्रेरी अपने बंडल किए गए फ़्रेंच संदेशों को आंतरिक रूप से संभालती है)।',
       demoLocaleLabel: 'लोकेल',
+      demoDirectionLabel: 'दिशा',
     },
     accessibility: {
       metaTitle: 'सुलभता | Eagami UI',
@@ -1348,6 +1353,7 @@ export const hi: WebMessages = {
         },
       },
       playground: {
+        preview: 'पूर्वावलोकन',
         controls: 'नियंत्रण',
         reset: 'रीसेट करें',
         code: 'कोड',

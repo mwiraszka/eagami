@@ -20,13 +20,7 @@
   color: var(--color-text-secondary);
 
   a {
-    color: var(--color-text-link);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--color-text-link-hover);
-      text-decoration: underline;
-    }
+    @include mixins.prose-link;
   }
 
   code {
@@ -53,13 +47,7 @@
 }
 
 .tokens-section__cta a {
-  color: var(--color-text-link);
-  text-decoration: none;
-
-  &:hover {
-    color: var(--color-text-link-hover);
-    text-decoration: underline;
-  }
+  @include mixins.prose-link;
 }
 
 .tokens-subsection__lede {

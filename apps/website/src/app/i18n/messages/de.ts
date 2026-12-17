@@ -367,6 +367,7 @@ export const de: WebMessages = {
       comparison: {
         heading: 'Im Vergleich',
         lede: 'Die Entscheidungen, die die tägliche Arbeit mit einer Angular-Komponentenbibliothek prägen, im direkten Vergleich.',
+        featureColumn: 'Merkmal',
         rows: [
           {
             feature: 'Styling-Modell',
@@ -422,6 +423,9 @@ export const de: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Ihre erste Komponente',
+      formsHeading: 'Formulare',
+      formsBody:
+        'Formularkomponenten funktionieren mit Signal-, reaktiven und Template-gesteuerten Formularen. In einem Signal-Formular richten sich Pflichtmarkierung, deaktivierter Zustand, Grenzwerte und Fehlermeldungen nach dem Feld.',
     },
     integrations: {
       heading: 'Über Angular hinaus',
@@ -584,6 +588,7 @@ export const de: WebMessages = {
       frenchSpacingBody:
         'Die französische Typografie erwartet ein schmales geschütztes Leerzeichen vor <code>? ! : ; »</code> und nach <code>«</code>. Die exportierte Hilfsfunktion <code>frenchSpacing()</code> wandelt normale Leerzeichen in Ihren eigenen französischen Zeichenketten um (die gebündelten französischen Messages verwaltet die Bibliothek intern).',
       demoLocaleLabel: 'Sprachraum',
+      demoDirectionLabel: 'Richtung',
     },
     accessibility: {
       metaTitle: 'Barrierefreiheit | Eagami UI',
@@ -1396,6 +1401,7 @@ export const de: WebMessages = {
         },
       },
       playground: {
+        preview: 'Vorschau',
         controls: 'Steuerungen',
         reset: 'Zurücksetzen',
         code: 'Code',

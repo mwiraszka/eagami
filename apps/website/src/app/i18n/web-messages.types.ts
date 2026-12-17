@@ -290,6 +290,7 @@ export interface WebMessages {
       comparison: {
         heading: string;
         lede: string;
+        featureColumn: string;
         rows: ReadonlyArray<{
           feature: string;
           eagami: string;
@@ -320,6 +321,8 @@ export interface WebMessages {
         after: string;
       };
       firstComponentHeading: string;
+      formsHeading: string;
+      formsBody: string;
     };
     integrations: {
       heading: string;
@@ -439,6 +442,7 @@ export interface WebMessages {
       frenchSpacingHeading: string;
       frenchSpacingBody: string;
       demoLocaleLabel: string;
+      demoDirectionLabel: string;
     };
     accessibility: {
       metaTitle: string;
@@ -1138,6 +1142,7 @@ export interface WebMessages {
         };
       };
       playground: {
+        preview: string;
         controls: string;
         reset: string;
         code: string;

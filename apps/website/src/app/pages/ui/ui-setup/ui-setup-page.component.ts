@@ -50,6 +50,22 @@ export class MyComponent {
   save() { /* ... */ }
 }`;
 
+  protected readonly signalFormSnippet = `import { InputComponent } from '@eagami/ui';
+
+import { FormField, email, form, required } from '@angular/forms/signals';
+
+@Component({
+  imports: [FormField, InputComponent],
+  template: \`<ea-input label="Email" [formField]="signup.email" />\`,
+})
+export class SignupComponent {
+  readonly model = signal({ email: '' });
+  readonly signup = form(this.model, path => {
+    required(path.email);
+    email(path.email);
+  });
+}`;
+
   constructor() {
     effect(() => {
       const m = this.messages().ui.setup;

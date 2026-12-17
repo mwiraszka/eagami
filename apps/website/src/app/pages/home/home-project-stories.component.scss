@@ -219,7 +219,7 @@ $staggered-features: 12;
   text-overflow: ellipsis;
   border-radius: 999px;
   background-color: var(--web-color-bandFrameUrl);
-  color: var(--web-color-bandSubtle);
+  color: var(--web-color-bandMuted);
 
   @include mixins.respond-to('lt-lg') {
     font-size: 11px;

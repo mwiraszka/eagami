@@ -363,6 +363,7 @@ export const nl: WebMessages = {
       comparison: {
         heading: 'In vergelijking',
         lede: 'De keuzes die het dagelijkse werk met een Angular-componentenbibliotheek bepalen, naast elkaar gezet.',
+        featureColumn: 'Kenmerk',
         rows: [
           {
             feature: 'Stylingmodel',
@@ -418,6 +419,9 @@ export const nl: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Je eerste component',
+      formsHeading: 'Formulieren',
+      formsBody:
+        'Formuliercomponenten werken met signal-, reactieve en templategestuurde formulieren. In een signalformulier volgen de verplicht-markering, de uitgeschakelde status, de limieten en de foutmeldingen het veld.',
     },
     integrations: {
       heading: 'Voorbij Angular',
@@ -580,6 +584,7 @@ export const nl: WebMessages = {
       frenchSpacingBody:
         'Franse typografie verwacht een smalle vaste spatie voor <code>? ! : ; »</code> en na <code>«</code>. De geëxporteerde <code>frenchSpacing()</code>-helper zet gewone spaties in je eigen Franse teksten om (de bibliotheek verwerkt haar meegeleverde Franse teksten intern).',
       demoLocaleLabel: 'Taal',
+      demoDirectionLabel: 'Richting',
     },
     accessibility: {
       metaTitle: 'Toegankelijkheid | Eagami UI',
@@ -1385,6 +1390,7 @@ export const nl: WebMessages = {
         },
       },
       playground: {
+        preview: 'Voorbeeld',
         controls: 'Bediening',
         reset: 'Resetten',
         code: 'Code',

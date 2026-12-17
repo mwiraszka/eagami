@@ -363,6 +363,7 @@ export const ru: WebMessages = {
       comparison: {
         heading: 'Сравнение',
         lede: 'Решения, которые определяют повседневную работу с библиотекой компонентов Angular, бок о бок.',
+        featureColumn: 'Характеристика',
         rows: [
           {
             feature: 'Модель стилизации',
@@ -418,6 +419,9 @@ export const ru: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Ваш первый компонент',
+      formsHeading: 'Формы',
+      formsBody:
+        'Компоненты форм работают с сигнальными, реактивными и шаблонными формами. В сигнальной форме отметка обязательного поля, отключённое состояние, ограничения и сообщения об ошибках берутся из поля.',
     },
     integrations: {
       heading: 'За пределами Angular',
@@ -580,6 +584,7 @@ export const ru: WebMessages = {
       frenchSpacingBody:
         'Французская типографика требует узкого неразрывного пробела перед <code>? ! : ; »</code> и после <code>«</code>. Экспортируемый помощник <code>frenchSpacing()</code> преобразует обычные пробелы в ваших собственных французских строках (библиотека обрабатывает свои встроенные французские сообщения внутри).',
       demoLocaleLabel: 'Язык',
+      demoDirectionLabel: 'Направление',
     },
     accessibility: {
       metaTitle: 'Доступность | Eagami UI',
@@ -1383,6 +1388,7 @@ export const ru: WebMessages = {
         },
       },
       playground: {
+        preview: 'Предпросмотр',
         controls: 'Элементы управления',
         reset: 'Сбросить',
         code: 'Код',

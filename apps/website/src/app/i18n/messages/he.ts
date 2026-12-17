@@ -325,6 +325,7 @@ export const he: WebMessages = {
       comparison: {
         heading: 'בהשוואה',
         lede: 'הבחירות שמעצבות את העבודה היומיומית עם ספריית רכיבי Angular, זו לצד זו.',
+        featureColumn: 'תכונה',
         rows: [
           {
             feature: 'מודל עיצוב',
@@ -379,6 +380,9 @@ export const he: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'הרכיב הראשון שלכם',
+      formsHeading: 'טפסים',
+      formsBody:
+        'רכיבי הטופס עובדים עם טופסי סיגנלים, טפסים ריאקטיביים וטפסים מונחי תבנית. בטופס סיגנלים, סימון השדה כחובה, מצב ההשבתה, הגבולות והודעות השגיאה נקבעים לפי השדה.',
     },
     integrations: {
       heading: 'מעבר ל-Angular',
@@ -539,6 +543,7 @@ export const he: WebMessages = {
       frenchSpacingBody:
         'הטיפוגרפיה הצרפתית מצפה לרווח צר שאינו שובר שורה לפני <code>? ! : ; »</code> ואחרי <code>«</code>. המסייע המיוצא <code>frenchSpacing()</code> ממיר רווחים רגילים במחרוזות הצרפתיות שלכם (הספרייה מטפלת בהודעות הצרפתיות המצורפות שלה באופן פנימי).',
       demoLocaleLabel: 'שפה',
+      demoDirectionLabel: 'כיוון',
     },
     accessibility: {
       metaTitle: 'נגישות | Eagami UI',
@@ -1338,6 +1343,7 @@ export const he: WebMessages = {
         },
       },
       playground: {
+        preview: 'תצוגה מקדימה',
         controls: 'בקרות',
         reset: 'איפוס',
         code: 'קוד',

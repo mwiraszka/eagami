@@ -365,6 +365,7 @@ export const pl: WebMessages = {
       comparison: {
         heading: 'Porównanie',
         lede: 'Decyzje, które kształtują codzienną pracę z biblioteką komponentów Angular, zestawione obok siebie.',
+        featureColumn: 'Cecha',
         rows: [
           {
             feature: 'Model stylowania',
@@ -419,6 +420,9 @@ export const pl: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Twój pierwszy komponent',
+      formsHeading: 'Formularze',
+      formsBody:
+        'Komponenty formularzy działają z formularzami sygnałowymi, reaktywnymi i opartymi na szablonach. W formularzu sygnałowym oznaczenie pola wymaganego, stan wyłączenia, limity i komunikaty o błędach wynikają z pola.',
     },
     integrations: {
       heading: 'Poza Angularem',
@@ -580,6 +584,7 @@ export const pl: WebMessages = {
       frenchSpacingBody:
         'Typografia francuska wymaga wąskiej, niełamliwej spacji przed <code>? ! : ; »</code> oraz po <code>«</code>. Wyeksportowany pomocnik <code>frenchSpacing()</code> konwertuje zwykłe spacje we własnych francuskich ciągach (biblioteka obsługuje swoje wbudowane francuskie komunikaty wewnętrznie).',
       demoLocaleLabel: 'Język',
+      demoDirectionLabel: 'Kierunek',
     },
     accessibility: {
       metaTitle: 'Dostępność | Eagami UI',
@@ -1392,6 +1397,7 @@ export const pl: WebMessages = {
         },
       },
       playground: {
+        preview: 'Podgląd',
         controls: 'Opcje',
         reset: 'Resetuj',
         code: 'Kod',

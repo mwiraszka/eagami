@@ -362,6 +362,7 @@ export const ptBR: WebMessages = {
       comparison: {
         heading: 'Comparativo',
         lede: 'As escolhas que moldam o trabalho diário com uma biblioteca de componentes Angular, lado a lado.',
+        featureColumn: 'Recurso',
         rows: [
           {
             feature: 'Modelo de estilização',
@@ -416,6 +417,9 @@ export const ptBR: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Seu primeiro componente',
+      formsHeading: 'Formulários',
+      formsBody:
+        'Os componentes de formulário funcionam com formulários de sinais, reativos e orientados a template. Em um formulário de sinais, a marca de obrigatório, o estado desativado, os limites e as mensagens de erro seguem o campo.',
     },
     integrations: {
       heading: 'Além do Angular',
@@ -578,6 +582,7 @@ export const ptBR: WebMessages = {
       frenchSpacingBody:
         'A tipografia francesa exige um espaço estreito não separável antes de <code>? ! : ; »</code> e depois de <code>«</code>. O auxiliar exportado <code>frenchSpacing()</code> converte os espaços normais em suas próprias strings em francês (a biblioteca trata internamente suas mensagens em francês incluídas).',
       demoLocaleLabel: 'Idioma',
+      demoDirectionLabel: 'Direção',
     },
     accessibility: {
       metaTitle: 'Acessibilidade | Eagami UI',
@@ -1382,6 +1387,7 @@ export const ptBR: WebMessages = {
         },
       },
       playground: {
+        preview: 'Prévia',
         controls: 'Controles',
         reset: 'Redefinir',
         code: 'Código',

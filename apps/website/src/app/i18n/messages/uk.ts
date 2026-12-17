@@ -358,6 +358,7 @@ export const uk: WebMessages = {
       comparison: {
         heading: 'Порівняння',
         lede: 'Рішення, що визначають повсякденну роботу з бібліотекою компонентів Angular, поруч одне з одним.',
+        featureColumn: 'Характеристика',
         rows: [
           {
             feature: 'Модель стилізації',
@@ -413,6 +414,9 @@ export const uk: WebMessages = {
         after: ':',
       },
       firstComponentHeading: 'Ваш перший компонент',
+      formsHeading: 'Форми',
+      formsBody:
+        'Компоненти форм працюють із сигнальними, реактивними та шаблонними формами. У сигнальній формі позначка обов’язкового поля, вимкнений стан, обмеження та повідомлення про помилки беруться з поля.',
     },
     integrations: {
       heading: 'За межами Angular',
@@ -575,6 +579,7 @@ export const uk: WebMessages = {
       frenchSpacingBody:
         'Французька типографіка очікує вузький нерозривний пробіл перед <code>? ! : ; »</code> та після <code>«</code>. Експортований помічник <code>frenchSpacing()</code> перетворює звичайні пробіли у ваших власних французьких рядках (вбудовані французькі повідомлення бібліотека опрацьовує внутрішньо).',
       demoLocaleLabel: 'Мова',
+      demoDirectionLabel: 'Напрямок',
     },
     accessibility: {
       metaTitle: 'Доступність | Eagami UI',
@@ -1380,6 +1385,7 @@ export const uk: WebMessages = {
         },
       },
       playground: {
+        preview: 'Попередній перегляд',
         controls: 'Елементи керування',
         reset: 'Скинути',
         code: 'Код',

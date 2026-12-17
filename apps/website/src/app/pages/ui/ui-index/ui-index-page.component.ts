@@ -148,13 +148,13 @@ export class UiIndexPageComponent {
 
   protected readonly messages = this.i18n.messages;
 
-  protected readonly comparisonColumns: DataTableColumn[] = [
-    { key: 'feature', label: '' },
+  protected readonly comparisonColumns = computed<DataTableColumn[]>(() => [
+    { key: 'feature', label: this.messages().ui.index.comparison.featureColumn },
     { key: 'eagami', label: 'Eagami UI' },
     { key: 'material', label: 'Angular Material' },
     { key: 'primeng', label: 'PrimeNG' },
     { key: 'spartan', label: 'Spartan' },
-  ];
+  ]);
   protected readonly comparisonRows = computed(() => [
     ...this.messages().ui.index.comparison.rows,
   ]);

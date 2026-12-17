@@ -315,6 +315,7 @@ export const zhCN: WebMessages = {
       comparison: {
         heading: '横向对比',
         lede: '与其他 Angular 组件库并排比较那些影响日常开发的选择。',
+        featureColumn: '特性',
         rows: [
           {
             feature: '样式模型',
@@ -369,6 +370,9 @@ export const zhCN: WebMessages = {
         after: '：',
       },
       firstComponentHeading: '你的第一个组件',
+      formsHeading: '表单',
+      formsBody:
+        '表单组件支持信号表单、响应式表单和模板驱动表单。在信号表单中，必填标记、禁用状态、限制和错误消息都跟随字段。',
     },
     integrations: {
       heading: '超越 Angular',
@@ -525,6 +529,7 @@ export const zhCN: WebMessages = {
       frenchSpacingBody:
         '法语排版要求在 <code>? ! : ; »</code> 前以及 <code>«</code> 后使用窄不间断空格。导出的 <code>frenchSpacing()</code> 助手会转换你自己的法语字符串中的普通空格（库会在内部处理其捆绑的法语消息）。',
       demoLocaleLabel: '语言',
+      demoDirectionLabel: '方向',
     },
     accessibility: {
       metaTitle: '无障碍 | Eagami UI',
@@ -1322,6 +1327,7 @@ export const zhCN: WebMessages = {
         },
       },
       playground: {
+        preview: '预览',
         controls: '控件',
         reset: '重置',
         code: '代码',

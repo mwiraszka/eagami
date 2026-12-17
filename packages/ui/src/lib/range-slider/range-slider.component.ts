@@ -18,6 +18,7 @@ import { LabelledFieldControlBase } from '../field/field-base.directive';
 import { FieldLabelComponent } from '../field/field-label.component';
 import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
+import { limitOr } from '../forms/limit-input';
 import { formatGroupedNumber } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { type EaSize } from '../sizes';
@@ -71,8 +72,12 @@ export class RangeSliderComponent
 
   readonly trackEl = viewChild<ElementRef<HTMLDivElement>>('trackEl');
 
-  readonly min = input<number>(0);
-  readonly max = input<number>(100);
+  readonly min = input<number, number | RangeSliderValue | undefined>(0, {
+    transform: limitOr(0),
+  });
+  readonly max = input<number, number | RangeSliderValue | undefined>(100, {
+    transform: limitOr(100),
+  });
   readonly step = input<number>(1);
   readonly size = input<RangeSliderSize>('md');
   readonly disabled = input<boolean>(false);

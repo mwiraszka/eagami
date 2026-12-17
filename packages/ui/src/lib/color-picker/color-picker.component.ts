@@ -241,6 +241,7 @@ export class ColorPickerComponent
     errorMsg: this.errorMsg,
     errorMessages: this.errorMessages,
     showErrorsOn: this.showErrorsOn,
+    focus: () => this.focus(),
   });
   readonly errorText = this.errorState.error;
   readonly hasError = this.errorState.hasError;

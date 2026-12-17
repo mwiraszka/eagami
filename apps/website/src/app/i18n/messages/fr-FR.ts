@@ -388,6 +388,7 @@ export const frFR: WebMessages = {
       comparison: {
         heading: 'En comparaison',
         lede: 'Les choix qui façonnent le travail quotidien avec une bibliothèque de composants Angular, côte à côte.',
+        featureColumn: 'Fonctionnalité',
         rows: [
           {
             feature: 'Modèle de style',
@@ -443,6 +444,9 @@ export const frFR: WebMessages = {
         after: ' :',
       },
       firstComponentHeading: 'Votre premier composant',
+      formsHeading: 'Formulaires',
+      formsBody:
+        'Les composants de formulaire fonctionnent avec les formulaires à signaux, réactifs et pilotés par template. Dans un formulaire à signaux, la marque de champ obligatoire, l’état désactivé, les limites et les messages d’erreur suivent le champ.',
     },
     integrations: {
       heading: 'Au-delà d’Angular',
@@ -606,6 +610,7 @@ export const frFR: WebMessages = {
       frenchSpacingBody:
         'La typographie française attend une espace fine insécable avant <code>? ! : ; »</code> et après <code>«</code>. L’assistant <code>frenchSpacing()</code> exporté convertit les espaces ordinaires dans vos propres chaînes françaises (la bibliothèque gère ses messages français intégrés en interne).',
       demoLocaleLabel: 'Langue',
+      demoDirectionLabel: 'Direction',
     },
     accessibility: {
       metaTitle: 'Accessibilité | Eagami UI',
@@ -1420,6 +1425,7 @@ export const frFR: WebMessages = {
         },
       },
       playground: {
+        preview: 'Aperçu',
         controls: 'Options',
         reset: 'Réinitialiser',
         code: 'Code',

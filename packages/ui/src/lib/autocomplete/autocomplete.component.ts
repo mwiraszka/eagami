@@ -17,6 +17,7 @@ import { LabelledFieldControlBase } from '../field/field-base.directive';
 import { FieldLabelComponent } from '../field/field-label.component';
 import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
+import { limitOr } from '../forms/limit-input';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { XIconComponent } from '../icons/x.component';
 import { PopoverComponent } from '../popover/popover.component';
@@ -88,7 +89,7 @@ export class AutocompleteComponent
   readonly size = input<AutocompleteSize>('md');
   readonly disabled = input<boolean>(false);
   readonly readonly = input<boolean>(false);
-  readonly minLength = input<number>(0);
+  readonly minLength = input<number, number | undefined>(0, { transform: limitOr(0) });
   /** Maximum number of characters the input accepts (native `maxlength`). */
   readonly maxLength = input<number | undefined>(undefined);
   readonly maxResults = input<number>(10);
@@ -135,6 +136,7 @@ export class AutocompleteComponent
     errorMsg: this.errorMsg,
     errorMessages: this.errorMessages,
     showErrorsOn: this.showErrorsOn,
+    focus: () => this.focus(),
   });
   readonly errorText = this.errorState.error;
   readonly hasError = this.errorState.hasError;
