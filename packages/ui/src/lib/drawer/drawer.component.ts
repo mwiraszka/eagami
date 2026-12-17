@@ -95,6 +95,9 @@ function runningTransitions(
   styleUrl: './drawer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  host: {
+    '[attr.aria-label]': 'null',
+  },
 })
 export class DrawerComponent implements AfterContentChecked {
   private readonly drawerEl = viewChild<ElementRef<HTMLDialogElement>>('drawerEl');

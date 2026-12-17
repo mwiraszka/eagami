@@ -72,6 +72,7 @@ function arcPath(cx: number, cy: number, r: number, start: number, end: number):
   styleUrl: './gauge.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   encapsulation: ViewEncapsulation.None,

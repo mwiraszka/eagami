@@ -48,6 +48,7 @@ export type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
   styleUrl: './input.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   imports: [

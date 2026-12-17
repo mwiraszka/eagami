@@ -1,12 +1,18 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  type ElementRef,
+  afterRenderEffect,
   computed,
   contentChildren,
   forwardRef,
   input,
   model,
   output,
+  signal,
+  untracked,
+  viewChild,
+  viewChildren,
 } from '@angular/core';
 
 import { isRtl } from '../direction';
@@ -25,7 +31,9 @@ export type TabsOrientation = 'horizontal' | 'vertical';
  * Tab bar paired with content panels. Child `ea-tab` components appear in the
  * tab bar in document order and the active panel is shown based on the
  * `activeTab` two-way binding. Supports keyboard navigation
- * (arrow keys, Home/End).
+ * (arrow keys, Home/End). Tabs that do not fit scroll within the bar, which
+ * keeps the active one in view and fades the edge that has more behind it. A
+ * vertical bar scrolls once `ea-tabs` is given a height shorter than its tabs.
  */
 @Component({
   selector: 'ea-tabs',
@@ -33,6 +41,7 @@ export type TabsOrientation = 'horizontal' | 'vertical';
   styleUrl: './tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   providers: [{ provide: EA_TABS, useExisting: forwardRef(() => TabsComponent) }],
@@ -43,14 +52,18 @@ export class TabsComponent {
   protected readonly tabs = computed(() =>
     this.contentTabs().filter(tab => tab.group === this && tab.isReady()),
   );
+  private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
+  private readonly triggerEls = viewChildren<ElementRef<HTMLButtonElement>>('triggerEl');
 
   readonly variant = input<TabsVariant>('underline');
   readonly size = input<TabsSize>('md');
   /** Places the tab bar above the panel, or in a column beside it. */
   readonly orientation = input<TabsOrientation>('horizontal');
   /** Accessible name for the tablist, announced by screen readers. */
-  readonly ariaLabel = input<string | undefined>(undefined);
-  /** Space-separated ids of the elements whose text names the tab list, such as a heading; wins over `ariaLabel`. */
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** @deprecated Use `aria-label`, which wins when both are set. */
+  readonly legacyAriaLabel = input<string | undefined>(undefined, { alias: 'ariaLabel' });
+  /** Space-separated ids of the elements whose text names the tab list, such as a heading; wins over `aria-label`. */
   readonly ariaLabelledby = input<string | undefined>(undefined, {
     alias: 'aria-labelledby',
   });
@@ -68,6 +81,37 @@ export class TabsComponent {
 
   /** Fires with the value of the newly active tab. */
   readonly changed = output<string>();
+
+  protected readonly resolvedAriaLabel = computed(
+    () => this.ariaLabel() ?? this.legacyAriaLabel(),
+  );
+
+  // Ends of the bar with tabs scrolled out of view behind them
+  protected readonly clippedStart = signal(false);
+  protected readonly clippedEnd = signal(false);
+
+  constructor() {
+    // Observing the tabs as well as the bar catches a label or font change,
+    // which moves tabs out of view without resizing the bar
+    afterRenderEffect(onCleanup => {
+      const list = this.listEl()?.nativeElement;
+      const triggers = this.triggerEls();
+      if (!list || typeof ResizeObserver === 'undefined') {
+        return;
+      }
+      const observer = new ResizeObserver(() => this.revealSelectedTab());
+      observer.observe(list);
+      for (const trigger of triggers) {
+        observer.observe(trigger.nativeElement);
+      }
+      onCleanup(() => observer.disconnect());
+    });
+
+    afterRenderEffect(() => {
+      this.selectedTab();
+      untracked(() => this.revealSelectedTab());
+    });
+  }
 
   /** Programmatically activates the tab with the given value. */
   selectTab(value: string): void {
@@ -109,5 +153,58 @@ export class TabsComponent {
       ).querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])');
       buttons[nextIndex]?.focus();
     }
+  }
+
+  protected updateClippedEnds(): void {
+    const list = this.listEl()?.nativeElement;
+    if (!list) {
+      return;
+    }
+    const vertical = this.orientation() === 'vertical';
+    const visible = vertical ? list.clientHeight : list.clientWidth;
+    const total = vertical ? list.scrollHeight : list.scrollWidth;
+    const scrolled = Math.abs(vertical ? list.scrollTop : list.scrollLeft);
+    // The pixel of slack absorbs fractional layout rounding
+    this.clippedStart.set(scrolled > 1);
+    this.clippedEnd.set(total - visible - scrolled > 1);
+  }
+
+  // Scrolls the bar alone, where scrollIntoView would move the page too
+  private revealSelectedTab(): void {
+    const list = this.listEl()?.nativeElement;
+    const tab =
+      this.triggerEls()[this.tabs().findIndex(t => t.isActive())]?.nativeElement;
+    if (!list || !tab) {
+      return;
+    }
+
+    const vertical = this.orientation() === 'vertical';
+    const rtl = !vertical && isRtl(list);
+    const style = getComputedStyle(list);
+    const margin =
+      parseFloat(vertical ? style.scrollPaddingTop : style.scrollPaddingLeft) || 0;
+    const visible = vertical ? list.clientHeight : list.clientWidth;
+    const size = vertical ? tab.offsetHeight : tab.offsetWidth;
+    // Distances run from the start of the bar, which is its right edge in RTL
+    const fromLeft = rtl ? visible - tab.offsetLeft - size : tab.offsetLeft;
+    const before = (vertical ? tab.offsetTop : fromLeft) - margin;
+    const after = before + size + 2 * margin;
+    const scrolled = Math.abs(vertical ? list.scrollTop : list.scrollLeft);
+
+    let target = scrolled;
+    if (before < scrolled) {
+      target = Math.max(before, 0);
+    } else if (after > scrolled + visible) {
+      target = Math.min(before, after - visible);
+    }
+
+    if (target !== scrolled) {
+      if (vertical) {
+        list.scrollTop = target;
+      } else {
+        list.scrollLeft = rtl ? -target : target;
+      }
+    }
+    this.updateClippedEnds();
   }
 }

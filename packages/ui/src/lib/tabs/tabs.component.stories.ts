@@ -38,6 +38,48 @@ export const Vertical: Story = {
   args: { orientation: 'vertical' },
 };
 
+const MANY_TABS = `
+  <ea-tab value="account" label="Account">Account settings content</ea-tab>
+  <ea-tab value="security" label="Security">Security settings content</ea-tab>
+  <ea-tab value="notifications" label="Notifications">Notification preferences content</ea-tab>
+  <ea-tab value="language" label="Language">Language settings content</ea-tab>
+  <ea-tab value="appearance" label="Appearance">Appearance settings content</ea-tab>
+  <ea-tab value="connections" label="Connections">Connected apps content</ea-tab>
+  <ea-tab value="downloads" label="Downloads">Download settings content</ea-tab>
+`;
+
+export const Overflowing: Story = {
+  args: { activeTab: 'notifications' },
+  render: args => ({
+    props: args,
+    template: `
+      <div class="story-stack">
+        <div class="story-narrow">
+          <ea-tabs variant="${args['variant']}" size="${args['size']}" activeTab="${args['activeTab']}">
+            ${MANY_TABS}
+          </ea-tabs>
+        </div>
+        <div class="story-narrow" dir="rtl">
+          <ea-tabs variant="${args['variant']}" size="${args['size']}" activeTab="${args['activeTab']}">
+            ${MANY_TABS}
+          </ea-tabs>
+        </div>
+        <div class="story-narrow">
+          <ea-tabs class="sb-short-tabs" orientation="vertical" variant="${args['variant']}" size="${args['size']}" activeTab="${args['activeTab']}">
+            ${MANY_TABS}
+          </ea-tabs>
+        </div>
+      </div>
+
+      <style>
+        .sb-short-tabs {
+          height: 12rem;
+        }
+      </style>
+    `,
+  }),
+};
+
 export const InteractionTest: Story = {
   ...Playground,
   tags: ['!autodocs'],

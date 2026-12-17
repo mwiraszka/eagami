@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.115.0] - 2026-12-17
+
+### Added
+
+- Add a fade to the edge of the tab bar that has more tabs behind it.
+- Add an `aria-label` input to the tabs, autocomplete and virtual list.
+
+### Changed
+
+- Deprecate the `ariaLabel` input of the tabs, autocomplete and virtual list in favor of `aria-label`.
+
+### Fixed
+
+- Scroll the tab bar when its tabs do not fit, keeping the active tab in view.
+- Remove the `aria-label` left on a component's host element, where ARIA prohibits it.
+
 ## [5.114.0] - 2026-12-16
 
 ### Added
@@ -2458,6 +2474,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.115.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.114.0...ui-v5.115.0
 [5.114.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.113.0...ui-v5.114.0
 [5.113.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.112.0...ui-v5.113.0
 [5.112.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.111.0...ui-v5.112.0

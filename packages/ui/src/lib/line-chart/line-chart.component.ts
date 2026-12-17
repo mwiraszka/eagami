@@ -155,6 +155,7 @@ let nextId = 0;
   styleUrl: './line-chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   encapsulation: ViewEncapsulation.None,

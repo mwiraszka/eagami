@@ -84,6 +84,7 @@ interface PlotCell {
   styleUrl: './heatmap.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   encapsulation: ViewEncapsulation.None,

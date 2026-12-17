@@ -2,29 +2,38 @@
   class="ea-tabs"
   [class.ea-tabs--vertical]="orientation() === 'vertical'">
   <div
-    class="ea-tabs__list ea-tabs__list--{{ size() }}"
-    [class.ea-tabs__list--underline]="variant() === 'underline'"
-    [class.ea-tabs__list--filled]="variant() === 'filled'"
-    role="tablist"
-    [attr.aria-orientation]="orientation()"
-    [attr.aria-label]="ariaLabelledby() ? null : ariaLabel() || null"
-    [attr.aria-labelledby]="ariaLabelledby() || null"
-    (keydown)="handleKeydown($event)">
-    @for (tab of tabs(); track tab.value()) {
-      <button
-        class="ea-tabs__trigger"
-        [class.ea-tabs__trigger--active]="tab.isActive()"
-        type="button"
-        role="tab"
-        [id]="tab.id() + '-tab'"
-        [attr.aria-selected]="tab.isActive()"
-        [attr.aria-controls]="tab.id() + '-panel'"
-        [disabled]="tab.disabled()"
-        [tabindex]="tab.isActive() ? 0 : -1"
-        (click)="selectTab(tab.value())">
-        {{ tab.label() }}
-      </button>
-    }
+    class="ea-tabs__bar"
+    [class.ea-tabs__bar--underline]="variant() === 'underline'">
+    <div
+      #listEl
+      class="ea-tabs__list ea-tabs__list--{{ size() }}"
+      [class.ea-tabs__list--underline]="variant() === 'underline'"
+      [class.ea-tabs__list--filled]="variant() === 'filled'"
+      [class.ea-tabs__list--clipped-start]="clippedStart()"
+      [class.ea-tabs__list--clipped-end]="clippedEnd()"
+      role="tablist"
+      [attr.aria-orientation]="orientation()"
+      [attr.aria-label]="ariaLabelledby() ? null : resolvedAriaLabel() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
+      (keydown)="handleKeydown($event)"
+      (scroll)="updateClippedEnds()">
+      @for (tab of tabs(); track tab.value()) {
+        <button
+          #triggerEl
+          class="ea-tabs__trigger"
+          [class.ea-tabs__trigger--active]="tab.isActive()"
+          type="button"
+          role="tab"
+          [id]="tab.id() + '-tab'"
+          [attr.aria-selected]="tab.isActive()"
+          [attr.aria-controls]="tab.id() + '-panel'"
+          [disabled]="tab.disabled()"
+          [tabindex]="tab.isActive() ? 0 : -1"
+          (click)="selectTab(tab.value())">
+          {{ tab.label() }}
+        </button>
+      }
+    </div>
   </div>
   <ng-content />
 </div>

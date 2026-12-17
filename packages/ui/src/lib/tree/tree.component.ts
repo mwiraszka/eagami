@@ -51,6 +51,7 @@ export type TreeSize = EaSize;
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The name belongs on the inner element that forwards it, not on the host element
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   imports: [FieldLabelComponent, FieldMessagesComponent, TreeNodeComponent],

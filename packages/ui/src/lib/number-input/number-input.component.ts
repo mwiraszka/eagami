@@ -37,6 +37,7 @@ export type NumberInputSize = EaSize;
   styleUrl: './number-input.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   imports: [FieldLabelComponent, FieldMessagesComponent],
