@@ -5,7 +5,7 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 
@@ -14,12 +14,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface ProgressBarKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -49,14 +45,11 @@ const SLUG = 'progress-bar';
 })
 export class ProgressBarDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['progress-bar'], UI_API[SLUG]);
-  protected readonly state = signal<ProgressBarKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS['progress-bar'],
-      this.knobDefaults,
-    ) as ProgressBarKnobState,
+  protected readonly state = injectKnobState<ProgressBarKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS['progress-bar'],
   );
 
   protected onKnob({ name, value }: KnobChange): void {
@@ -66,12 +59,6 @@ export class ProgressBarDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS['progress-bar'],
-        this.knobDefaults,
-      ) as ProgressBarKnobState,
-    );
+    this.state.reset();
   }
 }

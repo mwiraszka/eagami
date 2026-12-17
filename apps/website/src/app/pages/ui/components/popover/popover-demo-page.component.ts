@@ -15,7 +15,6 @@ import {
   type ElementRef,
   computed,
   inject,
-  linkedSignal,
   signal,
   viewChild,
 } from '@angular/core';
@@ -28,7 +27,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { type DemoOpensOn, OPENS_ON_KNOB } from '../_playground/opens-on-knob';
 import { demoTextKnob } from '../_playground/text-knob';
 
@@ -75,7 +75,14 @@ export class PopoverDemoPageComponent {
     demoTextKnob('contentText'),
     ...buildKnobs(PLAYGROUND_KNOBS.popover, UI_API[SLUG]),
   ];
-  protected readonly state = linkedSignal(() => this.initialState());
+  protected readonly state = injectKnobState<PopoverKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.popover,
+    ({ ui }) => ({
+      contentText: ui.component.demos.popover.basicContent,
+    }),
+  );
 
   protected readonly childMarkup = computed(
     () => `<div>${this.state().contentText}</div>`,
@@ -129,12 +136,6 @@ export class PopoverDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
-  }
-
-  private initialState(): PopoverKnobState {
-    return initialKnobState(this.knobs, PLAYGROUND_KNOBS.popover, {
-      contentText: this.messages().ui.component.demos.popover.basicContent,
-    }) as PopoverKnobState;
+    this.state.reset();
   }
 }

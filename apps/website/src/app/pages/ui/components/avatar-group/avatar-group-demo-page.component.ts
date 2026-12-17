@@ -6,13 +6,7 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -24,12 +18,8 @@ import {
 } from '../_playground/component-playground.component';
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { childElement } from '../_playground/snippet';
 
 interface AvatarGroupKnobState {
@@ -85,9 +75,12 @@ export class AvatarGroupDemoPageComponent {
   private readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
-  protected readonly state = signal<AvatarGroupKnobState>(this.initialState());
+  protected readonly state = injectKnobState<AvatarGroupKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS[SLUG],
+  );
 
   protected readonly avatars = new DemoRows<AvatarRow>(() => SEED_AVATARS, newAvatar);
 
@@ -120,15 +113,7 @@ export class AvatarGroupDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
+    this.state.reset();
     this.avatars.reset();
-  }
-
-  private initialState(): AvatarGroupKnobState {
-    return initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS[SLUG],
-      this.knobDefaults,
-    ) as AvatarGroupKnobState;
   }
 }

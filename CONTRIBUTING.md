@@ -33,7 +33,7 @@ pnpm format             # prettier every package
 pnpm build              # build every workspace package
 
 pnpm regen-docs         # regenerate the website's generated API and changelog data
-pnpm ui check-parity    # every input/output has a description, knob, and story wiring
+pnpm ui check-parity    # every input/output has a description, knob, and story wiring, and every demo control a label
 pnpm website check-i18n # every website locale file carries the same keys
 pnpm ui check-tokens    # the framework integration guides match the token source
 pnpm ui check-changelog # the release's changelog entry follows the conventions below
@@ -138,6 +138,8 @@ Component demos are for people to play with, so nothing a demo shows is hard-cod
 - **Lists** (avatars, options, tabs, menu items, breadcrumbs): keep the items in `DemoRows` and project a `web-demo-rows-editor`, with one field per input an item takes
 - **Tables of values** (heatmap, data table, chart series): keep them in `DemoGrid` and project a `web-demo-grid-editor`, with one input per cell. A large number of values is a reason to lay the inputs out well, not to leave them out
 - **Text in a slot** (a dialog's header, an alert's message): add a `demoTextKnob` or `textKnob`
+- **Labels**: every control has one under `ui.component.playground.knobLabels` in every locale file. `pnpm ui check-parity` fails on a control without
+- **Languages**: sample content follows a language switch. `DemoRows` and `DemoGrid` already do; hold knob values in `injectKnobState` and anything else a visitor edits in `demoState`, never in a plain `signal` seeded from the messages
 - **Subjects**: sample content, in demos and Storybook alike, draws on varied everyday things a personal, hobby, school or small-business site would recognise (hikes, books, weather, disk space), each demo its own. Only the candlestick chart is about finance
 - The generated code and the reset button follow the edited content, not the samples
 - Bounds keep to values that make sense, in the component as well as the control: an avatar group always shows at least one avatar, and the last tab cannot be removed

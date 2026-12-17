@@ -3,7 +3,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   type ElementRef,
+  Injector,
   ViewEncapsulation,
+  afterNextRender,
   computed,
   inject,
   input,
@@ -18,6 +20,7 @@ import { InfoIconComponent } from '../icons/info.component';
 import { XIconComponent } from '../icons/x.component';
 import { type EaSize } from '../sizes';
 import {
+  type Toast,
   type ToastSegment,
   ToastService,
   type ToastText,
@@ -55,10 +58,13 @@ export type ToastSize = EaSize;
 export class ToastComponent {
   protected readonly toastService = inject(ToastService);
   protected readonly i18n = inject(EagamiI18nService);
+  private readonly injector = inject(Injector);
   private readonly containerEl = viewChild<ElementRef<HTMLElement>>('containerEl');
 
   private hovered = false;
   private focused = false;
+  // What had focus before it moved onto the stack
+  private focusOrigin: HTMLElement | null = null;
 
   /** Viewport corner or edge the toast stack is pinned to. */
   readonly position = input<ToastPosition>('bottom-right');
@@ -108,7 +114,10 @@ export class ToastComponent {
     this.syncPause();
   }
 
-  protected onFocusIn(): void {
+  protected onFocusIn({ relatedTarget }: FocusEvent): void {
+    if (!this.focused) {
+      this.focusOrigin = relatedTarget instanceof HTMLElement ? relatedTarget : null;
+    }
     this.focused = true;
     this.syncPause();
   }
@@ -116,6 +125,30 @@ export class ToastComponent {
   protected onFocusOut(event: FocusEvent): void {
     const container = this.containerEl()?.nativeElement;
     this.focused = !!container && container.contains(event.relatedTarget as Node | null);
+    this.syncPause();
+  }
+
+  protected runAction(toast: Toast): void {
+    this.dismiss(toast);
+    toast.action?.onClick();
+  }
+
+  protected dismiss(toast: Toast): void {
+    this.toastService.dismiss(toast.id);
+    if (this.focused) {
+      afterNextRender(() => this.releaseFocus(), { injector: this.injector });
+    }
+  }
+
+  // The pressed button leaves with its toast, dropping focus to the page, and not
+  // every browser fires the `focusout` that would restart the other toasts
+  private releaseFocus(): void {
+    const container = this.containerEl()?.nativeElement;
+    const active = container?.ownerDocument.activeElement;
+    if (!active || active === container?.ownerDocument.body) {
+      this.focusOrigin?.focus({ preventScroll: true });
+    }
+    this.focused = !!container?.contains(container.ownerDocument.activeElement);
     this.syncPause();
   }
 

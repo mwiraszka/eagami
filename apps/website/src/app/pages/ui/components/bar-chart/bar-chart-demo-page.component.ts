@@ -32,6 +32,7 @@ import {
 } from '../_playground/component-playground.component';
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
+import { demoState } from '../_playground/demo-state';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface BarChartKnobState {
@@ -120,7 +121,7 @@ export class BarChartDemoPageComponent {
     }),
     newCell: row => row.cells.at(-1) ?? '5',
   });
-  protected readonly referenceRows = signal<DemoReferenceLine[]>(
+  protected readonly referenceRows = demoState<DemoReferenceLine[]>(() =>
     this.seedReferenceLines(),
   );
 
@@ -145,9 +146,8 @@ export class BarChartDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['bar-chart']) as BarChartKnobState,
     );
-    this.nextId = 1;
     this.grid.reset();
-    this.referenceRows.set(this.seedReferenceLines());
+    this.referenceRows.reset();
   }
 
   // Blank or partly typed numbers keep the last valid value until the input reads as one
@@ -175,6 +175,7 @@ export class BarChartDemoPageComponent {
   }
 
   private seedReferenceLines(): DemoReferenceLine[] {
+    this.nextId = 1;
     return [
       {
         id: this.nextId++,

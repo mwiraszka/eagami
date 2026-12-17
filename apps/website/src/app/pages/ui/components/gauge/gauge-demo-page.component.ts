@@ -27,6 +27,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { demoState } from '../_playground/demo-state';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface GaugeKnobState {
@@ -89,7 +90,7 @@ export class GaugeDemoPageComponent {
   });
 
   private nextId = 1;
-  protected readonly bandRows = signal<DemoBand[]>(this.seedBands());
+  protected readonly bandRows = demoState<DemoBand[]>(() => this.seedBands());
 
   protected readonly bands = computed<GaugeBand[]>(() =>
     this.bandRows().map(({ from, to, label, color }) => ({ from, to, label, color })),
@@ -103,8 +104,7 @@ export class GaugeDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as GaugeKnobState,
     );
-    this.nextId = 1;
-    this.bandRows.set(this.seedBands());
+    this.bandRows.reset();
   }
 
   // Blank or partly typed numbers keep the last valid value until the input reads as one
@@ -133,6 +133,7 @@ export class GaugeDemoPageComponent {
   }
 
   private seedBands(): DemoBand[] {
+    this.nextId = 1;
     const messages = this.messages().ui.component.demos.gauge;
     return [
       {

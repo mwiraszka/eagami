@@ -5,7 +5,7 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 
@@ -14,13 +14,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { iconComponentForSlug, iconKnob } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface EmptyStateKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -48,17 +44,14 @@ const SLUG = 'empty-state';
 })
 export class EmptyStateDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS['empty-state'], UI_API[SLUG]),
     iconKnob(['search', 'file', 'bell', 'mail', 'calendar', 'star', 'home', 'user']),
   ];
-  protected readonly state = signal<EmptyStateKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS['empty-state'],
-      this.knobDefaults,
-    ) as EmptyStateKnobState,
+  protected readonly state = injectKnobState<EmptyStateKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS['empty-state'],
   );
   protected readonly iconComponent = computed(() =>
     iconComponentForSlug(this.state().icon),
@@ -71,12 +64,6 @@ export class EmptyStateDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS['empty-state'],
-        this.knobDefaults,
-      ) as EmptyStateKnobState,
-    );
+    this.state.reset();
   }
 }

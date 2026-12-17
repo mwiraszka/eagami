@@ -28,6 +28,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { demoState } from '../_playground/demo-state';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface PieChartKnobState {
@@ -79,7 +80,7 @@ export class PieChartDemoPageComponent {
   protected readonly extraAttributes = ['[data]="data"'];
 
   private nextId = 1;
-  protected readonly slices = signal<DemoSlice[]>(this.seedSlices());
+  protected readonly slices = demoState<DemoSlice[]>(() => this.seedSlices());
 
   protected readonly data = computed<PieChartSlice[]>(() =>
     this.slices().map(({ label, value }) => ({ label, value })),
@@ -93,8 +94,7 @@ export class PieChartDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['pie-chart']) as PieChartKnobState,
     );
-    this.nextId = 1;
-    this.slices.set(this.seedSlices());
+    this.slices.reset();
   }
 
   // Blank or partly typed numbers keep the last valid value until the input reads as one
@@ -126,6 +126,7 @@ export class PieChartDemoPageComponent {
   }
 
   private seedSlices(): DemoSlice[] {
+    this.nextId = 1;
     const m = this.messages().ui.component.demos.pieChart;
     return [
       { label: m.desktop, value: 5480 },

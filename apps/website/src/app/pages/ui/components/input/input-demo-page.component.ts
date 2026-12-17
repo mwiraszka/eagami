@@ -7,7 +7,6 @@ import {
   computed,
   effect,
   inject,
-  signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -21,18 +20,14 @@ import {
 } from '../_playground/component-playground.component';
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
+import { injectKnobState } from '../_playground/demo-state';
 import {
   iconComponentForSlug,
   iconKnob,
   labelIconFor,
   labelIconKnob,
 } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { typedPlaceholderAttribute } from '../_playground/snippet';
 
 interface InputKnobState {
@@ -78,18 +73,15 @@ export class InputDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS.input, UI_API[SLUG]),
     iconKnob(['search', 'filter', 'mail', 'user', 'lock', 'calendar']),
     labelIconKnob(),
   ];
-  protected readonly state = signal<InputKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS.input,
-      this.knobDefaults,
-    ) as InputKnobState,
+  protected readonly state = injectKnobState<InputKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.input,
   );
   protected readonly iconComponent = computed(() =>
     iconComponentForSlug(this.state().icon),
@@ -150,12 +142,6 @@ export class InputDemoPageComponent {
 
   protected reset(): void {
     this.hints.reset();
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.input,
-        this.knobDefaults,
-      ) as InputKnobState,
-    );
+    this.state.reset();
   }
 }

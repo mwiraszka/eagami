@@ -19,6 +19,14 @@ export interface ToastSegment {
  */
 export type ToastText = string | readonly ToastSegment[];
 
+/** A button on a toast that acts on what the toast reports, such as Undo. */
+export interface ToastAction {
+  /** Text of the button. */
+  label: string;
+  /** Called when the button is pressed, once the toast is dismissed. */
+  onClick: () => void;
+}
+
 /** A single live toast notification rendered by `ea-toast`. */
 export interface Toast {
   id: number;
@@ -29,16 +37,26 @@ export interface Toast {
   duration: number;
   /** Icon component rendered in place of the variant's own; `null` renders none. */
   icon?: Type<unknown> | null;
+  /** Button shown after the message. */
+  action?: ToastAction;
 }
+
+/** How long a toast stays up, in milliseconds. */
+const DEFAULT_DURATION = 4000;
+/** An action needs time to be read, decided on and reached by keyboard. */
+const DEFAULT_ACTION_DURATION = 10_000;
 
 /** Optional configuration for a toast; defaults to `default` variant and 4s duration. */
 export interface ToastOptions {
   /** Heading shown above the message; the message steps back when set. */
   title?: ToastText;
   variant?: ToastVariant;
+  /** Milliseconds until the toast goes by itself, `0` for never; 4s by default, 10s with an `action`. */
   duration?: number;
   /** Any icon component to render in place of the variant's own; `null` for no icon. */
   icon?: Type<unknown> | null;
+  /** A button that acts on what the toast reports, such as Undo, and dismisses the toast. */
+  action?: ToastAction;
 }
 
 /**
@@ -66,8 +84,10 @@ export class ToastService {
       message,
       title: options.title,
       variant: options.variant ?? 'default',
-      duration: options.duration ?? 4000,
+      duration:
+        options.duration ?? (options.action ? DEFAULT_ACTION_DURATION : DEFAULT_DURATION),
       icon: options.icon,
+      action: options.action,
     };
 
     this.toasts.update(list => [...list, toast]);

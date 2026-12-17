@@ -29,12 +29,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { dataMember } from '../_playground/snippet';
 
 interface TreeKnobState {
@@ -121,14 +117,11 @@ export class TreeDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['tree'], UI_API[SLUG]);
-  protected readonly state = signal<TreeKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS['tree'],
-      this.knobDefaults,
-    ) as TreeKnobState,
+  protected readonly state = injectKnobState<TreeKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS['tree'],
   );
 
   protected readonly extraAttributes = ['[nodes]="nodes"'];
@@ -171,13 +164,7 @@ export class TreeDemoPageComponent {
     this.rows.set(SEED_ROWS);
     this.expanded.set(SEED_EXPANDED);
     this.control.reset();
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS['tree'],
-        this.knobDefaults,
-      ) as TreeKnobState,
-    );
+    this.state.reset();
   }
 
   protected updateRow(id: number, patch: Partial<OutlineRow>): void {

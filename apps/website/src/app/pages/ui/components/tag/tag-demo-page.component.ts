@@ -1,7 +1,7 @@
 import { TagComponent, type TagSize, type TagTooltip, type TagVariant } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 
@@ -10,13 +10,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { iconComponentForSlug, iconKnob } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { textKnob } from '../_playground/text-knob';
 
 interface TagKnobState {
@@ -47,7 +43,6 @@ const SLUG = 'tag';
 })
 export class TagDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     textKnob('Eagami'),
     ...buildKnobs(PLAYGROUND_KNOBS.tag, UI_API[SLUG]),
@@ -64,8 +59,10 @@ export class TagDemoPageComponent {
       'zap',
     ]),
   ];
-  protected readonly state = signal<TagKnobState>(
-    initialKnobState(this.knobs, PLAYGROUND_KNOBS.tag, this.knobDefaults) as TagKnobState,
+  protected readonly state = injectKnobState<TagKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.tag,
   );
   protected readonly iconComponent = computed(() =>
     iconComponentForSlug(this.state().icon),
@@ -78,12 +75,6 @@ export class TagDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.tag,
-        this.knobDefaults,
-      ) as TagKnobState,
-    );
+    this.state.reset();
   }
 }

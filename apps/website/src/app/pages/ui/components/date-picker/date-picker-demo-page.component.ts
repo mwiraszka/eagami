@@ -17,7 +17,6 @@ import {
   Component,
   computed,
   effect,
-  signal,
   untracked,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -29,13 +28,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface DatePickerKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -78,17 +73,14 @@ const SLUG = 'date-picker';
 })
 export class DatePickerDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS['date-picker'], UI_API[SLUG]),
     labelIconKnob(),
   ];
-  protected readonly state = signal<DatePickerKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS['date-picker'],
-      this.knobDefaults,
-    ) as DatePickerKnobState,
+  protected readonly state = injectKnobState<DatePickerKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS['date-picker'],
   );
 
   protected readonly weekStartsOn = computed<DatePickerWeekStart>(() =>
@@ -157,12 +149,6 @@ export class DatePickerDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS['date-picker'],
-        this.knobDefaults,
-      ) as DatePickerKnobState,
-    );
+    this.state.reset();
   }
 }

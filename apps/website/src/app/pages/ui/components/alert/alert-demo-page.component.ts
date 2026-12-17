@@ -11,7 +11,6 @@ import {
   Component,
   computed,
   inject,
-  linkedSignal,
   signal,
 } from '@angular/core';
 
@@ -23,8 +22,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { iconComponentForSlug, iconKnob } from '../_playground/icon-knob';
-import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { textKnob } from '../_playground/text-knob';
 
 interface AlertKnobState {
@@ -55,7 +55,12 @@ export class AlertDemoPageComponent {
     ...buildKnobs(PLAYGROUND_KNOBS.alert, UI_API[SLUG]),
     iconKnob(['info', 'check', 'alert-circle', 'bell', 'star', 'heart']),
   ];
-  protected readonly state = linkedSignal(() => this.initialState());
+  protected readonly state = injectKnobState<AlertKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.alert,
+    ({ ui }) => ({ text: ui.component.demos.alert.message }),
+  );
   protected readonly iconComponent = computed(() =>
     iconComponentForSlug(this.state().icon),
   );
@@ -74,13 +79,7 @@ export class AlertDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
+    this.state.reset();
     this.alertVisible.set(true);
-  }
-
-  private initialState(): AlertKnobState {
-    return initialKnobState(this.knobs, PLAYGROUND_KNOBS.alert, {
-      text: this.messages().ui.component.demos.alert.message,
-    }) as AlertKnobState;
   }
 }

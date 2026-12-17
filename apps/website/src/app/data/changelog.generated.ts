@@ -14,6 +14,26 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.117.0',
+    date: '2026-12-17',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add an `action` option to toasts for a button such as Undo, which dismisses the toast when pressed.',
+          'Give a toast with an action 10 seconds on screen by default instead of 4.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Send focus back to where it was after a focused toast button dismisses its toast.',
+          'Lighten the dismiss button of a default toast, which was hard to see in light mode.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.116.0',
     date: '2026-12-17',
     sections: [

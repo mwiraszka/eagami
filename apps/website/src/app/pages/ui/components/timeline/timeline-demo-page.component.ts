@@ -23,6 +23,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { demoState } from '../_playground/demo-state';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface TimelineItemModel {
@@ -72,7 +73,7 @@ export class TimelineDemoPageComponent {
   protected readonly extraAttributes = ['[items]="items"'];
 
   private nextId = 1;
-  protected readonly items = signal<TimelineItemModel[]>(this.seedItems());
+  protected readonly items = demoState<TimelineItemModel[]>(() => this.seedItems());
 
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }) as TimelineKnobState);
@@ -82,8 +83,7 @@ export class TimelineDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['timeline']) as TimelineKnobState,
     );
-    this.nextId = 1;
-    this.items.set(this.seedItems());
+    this.items.reset();
   }
 
   protected addItem(): void {
@@ -118,6 +118,7 @@ export class TimelineDemoPageComponent {
   }
 
   private seedItems(): TimelineItemModel[] {
+    this.nextId = 1;
     const m = this.messages().ui.component.demos.timeline;
     return [
       {

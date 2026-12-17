@@ -18,8 +18,6 @@ import {
   type Signal,
   computed,
   inject,
-  linkedSignal,
-  signal,
 } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
@@ -31,12 +29,8 @@ import {
   type KnobChange,
 } from '../_playground/component-playground.component';
 import { DemoRows } from '../_playground/demo-rows';
-import {
-  type KnobValue,
-  type PlaygroundKnob,
-  buildKnobs,
-  initialKnobState,
-} from '../_playground/knob';
+import { demoState, injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 
 interface ScatterChartKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -131,7 +125,15 @@ export class ScatterChartDemoPageComponent {
     ...TITLE_KNOBS,
     ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
   ];
-  protected readonly state = linkedSignal(() => this.initialState());
+  protected readonly state = injectKnobState<ScatterChartKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS[SLUG],
+    ({ ui }) => {
+      const m = ui.component.demos.scatterChart;
+      return { xTitle: m.distance, yTitle: m.climb, sizeTitle: m.duration };
+    },
+  );
 
   protected readonly extraAttributes = [
     '[series]="series"',
@@ -150,9 +152,11 @@ export class ScatterChartDemoPageComponent {
     },
     id => ({ name: `${this.messages().ui.component.common.series} ${id}` }),
   );
-  protected readonly points = signal<DemoPoint[]>(this.seedPoints());
-  protected readonly climbLines = signal<DemoReferenceLine[]>(this.seedClimbLines());
-  protected readonly distanceLines = signal<DemoReferenceLine[]>(
+  protected readonly points = demoState<DemoPoint[]>(() => this.seedPoints());
+  protected readonly climbLines = demoState<DemoReferenceLine[]>(() =>
+    this.seedClimbLines(),
+  );
+  protected readonly distanceLines = demoState<DemoReferenceLine[]>(() =>
     this.seedDistanceLines(),
   );
 
@@ -182,12 +186,12 @@ export class ScatterChartDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(this.initialState());
+    this.state.reset();
     this.seriesRows.reset();
     this.nextId = 1;
-    this.points.set(this.seedPoints());
-    this.climbLines.set(this.seedClimbLines());
-    this.distanceLines.set(this.seedDistanceLines());
+    this.points.reset();
+    this.climbLines.reset();
+    this.distanceLines.reset();
   }
 
   protected pointsIn(series: number): DemoPoint[] {
@@ -279,15 +283,6 @@ export class ScatterChartDemoPageComponent {
 
   protected removeDistanceLine(id: number): void {
     this.distanceLines.update(lines => lines.filter(line => line.id !== id));
-  }
-
-  private initialState(): ScatterChartKnobState {
-    const m = this.messages().ui.component.demos.scatterChart;
-    return initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG], {
-      xTitle: m.distance,
-      yTitle: m.climb,
-      sizeTitle: m.duration,
-    }) as ScatterChartKnobState;
   }
 
   private seedPoints(): DemoPoint[] {

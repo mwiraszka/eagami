@@ -954,6 +954,8 @@ export interface WebMessages {
           toSegment: string;
           archivedSegment: string;
           title: string;
+          action: string;
+          actionPressed: (label: string) => string;
           newSegment: string;
         };
         tooltip: {

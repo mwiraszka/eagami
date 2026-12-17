@@ -1,7 +1,7 @@
 import { CheckboxComponent, type CheckboxSize } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, effect, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
@@ -11,12 +11,8 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import {
-  type KnobValue,
-  buildKnobs,
-  initialKnobState,
-  injectKnobDefaults,
-} from '../_playground/knob';
+import { injectKnobState } from '../_playground/demo-state';
+import { type KnobValue, buildKnobs } from '../_playground/knob';
 
 interface CheckboxKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -48,14 +44,11 @@ const SLUG = 'checkbox';
 })
 export class CheckboxDemoPageComponent {
   protected readonly slug = SLUG;
-  private readonly knobDefaults = injectKnobDefaults(SLUG);
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS.checkbox, UI_API[SLUG]);
-  protected readonly state = signal<CheckboxKnobState>(
-    initialKnobState(
-      this.knobs,
-      PLAYGROUND_KNOBS.checkbox,
-      this.knobDefaults,
-    ) as CheckboxKnobState,
+  protected readonly state = injectKnobState<CheckboxKnobState>(
+    SLUG,
+    this.knobs,
+    PLAYGROUND_KNOBS.checkbox,
   );
 
   protected readonly control = new FormControl(null, {
@@ -88,12 +81,6 @@ export class CheckboxDemoPageComponent {
   }
 
   protected reset(): void {
-    this.state.set(
-      initialKnobState(
-        this.knobs,
-        PLAYGROUND_KNOBS.checkbox,
-        this.knobDefaults,
-      ) as CheckboxKnobState,
-    );
+    this.state.reset();
   }
 }

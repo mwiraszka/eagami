@@ -19,11 +19,13 @@ import {
   Component,
   computed,
   inject,
+  linkedSignal,
   signal,
 } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
+import type { WebMessages } from '@app/i18n/web-messages.types';
 
 import { UiComponentDemoLayoutComponent } from '../_layout/ui-component-demo-layout.component';
 import {
@@ -31,6 +33,7 @@ import {
   type KnobChange,
 } from '../_playground/component-playground.component';
 import type { DemoIconSlug } from '../_playground/demo-icons';
+import { demoState } from '../_playground/demo-state';
 import { ICON_NONE, iconComponentForSlug } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 import { iconComponentName } from '../_playground/snippet';
@@ -66,6 +69,9 @@ const ITEM_ICONS: readonly (DemoIconSlug | typeof ICON_NONE)[] = [
   'palette',
 ];
 
+// The value of the first sample item
+const SEED_EXPANDED: readonly string[] = ['item-1'];
+
 @Component({
   selector: 'web-accordion-demo-page',
   templateUrl: './accordion-demo-page.component.html',
@@ -96,8 +102,11 @@ export class AccordionDemoPageComponent {
   );
 
   private nextId = 1;
-  protected readonly items = signal<AccordionItemModel[]>(this.seedItems());
-  protected readonly expanded = signal<readonly string[]>(this.seedExpanded());
+  protected readonly items = demoState<AccordionItemModel[]>(() => this.seedItems());
+  protected readonly expanded = linkedSignal<WebMessages, readonly string[]>({
+    source: this.messages,
+    computation: () => SEED_EXPANDED,
+  });
 
   /** Snippet children for the playground's generated code, mirroring the live items. */
   protected readonly childMarkup = computed(() =>
@@ -150,9 +159,8 @@ export class AccordionDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS.accordion) as AccordionKnobState,
     );
-    this.nextId = 1;
-    this.items.set(this.seedItems());
-    this.expanded.set(this.seedExpanded());
+    this.items.reset();
+    this.expanded.set(SEED_EXPANDED);
   }
 
   protected valueFor(id: number): string {
@@ -201,15 +209,12 @@ export class AccordionDemoPageComponent {
   }
 
   private seedItems(): AccordionItemModel[] {
+    this.nextId = 1;
     const m = this.messages().ui.component.demos.accordion;
     return [
       { heading: m.whatLabel, content: m.whatBody, icon: 'info', badge: '' },
       { heading: m.installLabel, content: m.installBody, icon: 'package', badge: '' },
       { heading: m.themeLabel, content: m.themeBody, icon: 'palette', badge: m.newBadge },
     ].map(item => ({ ...item, disabled: false, id: this.nextId++ }));
-  }
-
-  private seedExpanded(): readonly string[] {
-    return [this.valueFor(this.items()[0].id)];
   }
 }
