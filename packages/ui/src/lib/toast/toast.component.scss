@@ -207,6 +207,34 @@
     }
   }
 
+  // Drawn in the toast's own text colour, so it reads on every variant
+  &__action {
+    flex-shrink: 0;
+    max-width: 50%;
+    min-height: ea.$target-size-min;
+    padding: 0.25em 0.5em;
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: var(--transition-colors);
+
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 12%, transparent);
+    }
+
+    // The focus colour can sink into a tinted or dark toast; its text colour can't
+    &:focus-visible {
+      @include ea.focus-ring;
+      outline-color: currentColor;
+    }
+  }
+
   &__close {
     @include ea.icon-button;
   }

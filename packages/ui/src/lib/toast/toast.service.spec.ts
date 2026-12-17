@@ -75,6 +75,29 @@ describe('ToastService', () => {
       expect(service.toasts()).toHaveLength(0);
     });
 
+    it('keeps a toast with an action up for longer', () => {
+      service.show('Archived', { action: { label: 'Undo', onClick: () => {} } });
+
+      vi.advanceTimersByTime(9999);
+
+      expect(service.toasts()).toHaveLength(1);
+
+      vi.advanceTimersByTime(1);
+
+      expect(service.toasts()).toHaveLength(0);
+    });
+
+    it('lets an explicit duration override the one an action brings', () => {
+      service.show('Archived', {
+        duration: 1000,
+        action: { label: 'Undo', onClick: () => {} },
+      });
+
+      vi.advanceTimersByTime(1000);
+
+      expect(service.toasts()).toHaveLength(0);
+    });
+
     it('does not auto-dismiss when duration is 0', () => {
       service.show('Sticky', { duration: 0 });
 

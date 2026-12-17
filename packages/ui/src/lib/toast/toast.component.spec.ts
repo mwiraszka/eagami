@@ -312,4 +312,107 @@ describe('ToastComponent', () => {
       0,
     );
   });
+
+  describe('action', () => {
+    let opener: HTMLButtonElement;
+
+    function showUndo(onClick = vi.fn()): HTMLButtonElement {
+      toastService.show('Recipe archived', {
+        duration: 0,
+        action: { label: 'Undo', onClick },
+      });
+      fixture.detectChanges();
+      return getToasts().at(-1)!.querySelector<HTMLButtonElement>('.ea-toast__action')!;
+    }
+
+    beforeEach(() => {
+      opener = document.createElement('button');
+      document.body.append(opener, fixture.nativeElement);
+    });
+
+    afterEach(() => {
+      opener.remove();
+      fixture.nativeElement.remove();
+    });
+
+    it('renders no action button when the toast has none', () => {
+      toastService.show('Saved', { duration: 0 });
+      fixture.detectChanges();
+
+      expect(getToasts()[0].querySelector('.ea-toast__action')).toBeNull();
+    });
+
+    it('renders the action as a button named by its label', () => {
+      const button = showUndo();
+
+      expect(button.type).toBe('button');
+      expect(button.textContent?.trim()).toBe('Undo');
+    });
+
+    it('runs the action once and dismisses the toast when pressed', () => {
+      const onClick = vi.fn();
+      const button = showUndo(onClick);
+
+      button.click();
+      fixture.detectChanges();
+
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(getToasts()).toHaveLength(0);
+    });
+
+    it('leaves a toast shown by the action in place', () => {
+      const button = showUndo(vi.fn(() => toastService.success('Recipe restored', 0)));
+
+      button.click();
+      fixture.detectChanges();
+
+      expect(getToasts().map(toast => toast.textContent?.trim())).toEqual([
+        'Recipe restored',
+      ]);
+    });
+
+    it('offers the action on a toast without a dismiss button', () => {
+      fixture.componentRef.setInput('dismissible', false);
+
+      const button = showUndo();
+
+      expect(button).not.toBeNull();
+      expect(getToasts()[0].querySelector('.ea-toast__close')).toBeNull();
+    });
+
+    it('announces the action after the message', () => {
+      showUndo();
+
+      const text = getLiveRegion('polite')!.textContent!.replace(/\s+/g, ' ').trim();
+
+      expect(text).toMatch(/^Recipe archived ?Undo$/);
+    });
+
+    it('returns focus to where it came from and restarts the other toasts', async () => {
+      const button = showUndo();
+      opener.focus();
+      button.focus();
+      const resume = vi.spyOn(toastService, 'resume');
+
+      button.click();
+      await fixture.whenStable();
+
+      expect(document.activeElement).toBe(opener);
+      expect(resume).toHaveBeenCalled();
+    });
+
+    it('leaves focus where the action moved it', async () => {
+      const field = document.createElement('input');
+      document.body.append(field);
+      const button = showUndo(vi.fn(() => field.focus()));
+      opener.focus();
+      button.focus();
+
+      button.click();
+      await fixture.whenStable();
+
+      expect(document.activeElement).toBe(field);
+      field.remove();
+    });
+  });
 });

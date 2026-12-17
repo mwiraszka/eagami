@@ -81,6 +81,44 @@ export const WithTitle: Story = {
   }),
 };
 
+export const WithAction: Story = {
+  render: args => ({
+    moduleMetadata: {
+      imports: [ButtonComponent],
+      providers: [{ provide: ToastService, useValue: toastService }],
+    },
+    template: `
+      <ea-toast
+        [position]="position"
+        [size]="size"
+        [dismissible]="dismissible" />
+      <div class="story-row">
+        <ea-button variant="secondary" (clicked)="archive()">Archive recipe</ea-button>
+        <ea-button variant="secondary" (clicked)="fail()">Upload photo</ea-button>
+      </div>
+    `,
+    props: {
+      ...args,
+      archive: () =>
+        toastService.show('Lemon tart moved to the archive', {
+          action: {
+            label: 'Undo',
+            onClick: () => toastService.success('Lemon tart is back in your recipes'),
+          },
+        }),
+      fail: () =>
+        toastService.show('The photo is larger than 10 MB', {
+          title: 'Upload failed',
+          variant: 'error',
+          action: {
+            label: 'Try again',
+            onClick: () => toastService.info('Choose a smaller photo'),
+          },
+        }),
+    },
+  }),
+};
+
 export const SegmentedText: Story = {
   render: args => ({
     moduleMetadata: {

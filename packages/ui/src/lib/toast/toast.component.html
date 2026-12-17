@@ -3,7 +3,7 @@
   [class]="containerClass()"
   (mouseenter)="onMouseEnter()"
   (mouseleave)="onMouseLeave()"
-  (focusin)="onFocusIn()"
+  (focusin)="onFocusIn($event)"
   (focusout)="onFocusOut($event)">
   <div
     class="ea-toast-container__live"
@@ -71,12 +71,20 @@
           <span class="ea-toast__message">{{ toast.message }}</span>
         }
       </div>
+      @if (toast.action; as action) {
+        <button
+          class="ea-toast__action"
+          type="button"
+          (click)="runAction(toast)">
+          {{ action.label }}
+        </button>
+      }
       @if (dismissible()) {
         <button
           class="ea-toast__close"
           type="button"
           [attr.aria-label]="i18n.messages().toast.dismiss"
-          (click)="toastService.dismiss(toast.id)">
+          (click)="dismiss(toast)">
           <ea-icon-x />
         </button>
       }
@@ -92,5 +100,8 @@
       <div>{{ plainText(toast.title) }}</div>
     }
     <div>{{ plainText(toast.message) }}</div>
+    @if (toast.action) {
+      <div>{{ toast.action.label }}</div>
+    }
   </div>
 </ng-template>
