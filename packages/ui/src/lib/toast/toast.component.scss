@@ -128,6 +128,20 @@
   &--default {
     background-color: var(--color-neutral-800);
     color: var(--color-neutral-0);
+
+    // Dark in both themes, so the page's own greys would sink into it
+    .ea-toast__close {
+      color: inherit;
+
+      &:hover {
+        background-color: color-mix(in srgb, currentColor 12%, transparent);
+        color: inherit;
+      }
+
+      &:focus-visible {
+        outline-color: currentColor;
+      }
+    }
   }
 
   // Stack the *-subtle tint over a solid elevated base so the toast stays opaque;
