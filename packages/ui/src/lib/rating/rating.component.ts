@@ -21,6 +21,7 @@ import { LabelledFieldControlBase } from '../field/field-base.directive';
 import { FieldLabelComponent } from '../field/field-label.component';
 import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
+import { limitOr } from '../forms/limit-input';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { LeftHalfStarIconComponent } from '../icons/left-half-star.component';
 import { StarIconComponent } from '../icons/star.component';
@@ -95,8 +96,8 @@ export class RatingComponent
     alias: 'aria-labelledby',
   });
   readonly size = input<RatingSize>('md');
-  readonly min = input<number>(0);
-  readonly max = input<number>(5);
+  readonly min = input<number, number | undefined>(0, { transform: limitOr(0) });
+  readonly max = input<number, number | undefined>(5, { transform: limitOr(5) });
   readonly allowHalf = input<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly disabled = input<boolean>(false);

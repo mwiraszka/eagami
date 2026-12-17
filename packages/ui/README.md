@@ -75,6 +75,40 @@ Everything else is a CSS custom property you can override. See [Design tokens](h
 
 ## Forms
 
+Every form component binds to signal forms, reactive forms and template-driven forms. In a [signal form](https://angular.dev/guide/forms/signals/overview), `[formField]` also carries the field's required, disabled and read-only state, its limits and its errors:
+
+```ts
+import { FormField, FormRoot, email, form, required } from '@angular/forms/signals';
+
+@Component({
+  imports: [ButtonComponent, FormField, FormRoot, InputComponent],
+  template: `
+    <form [formRoot]="signup">
+      <ea-input label="Email" [formField]="signup.email" />
+      <ea-button type="submit">Sign up</ea-button>
+    </form>
+  `,
+})
+export class SignupComponent {
+  readonly model = signal({ email: '' });
+  readonly signup = form(
+    this.model,
+    path => {
+      required(path.email);
+      email(path.email, { message: 'Enter an address like ada@example.com' });
+    },
+    { submission: { action: async field => save(field().value()) } },
+  );
+}
+```
+
+A `message` on a validator replaces the component's built-in text, and `errorMessages` on the component replaces both.
+
+Two components need a different binding, because of how Angular types `[formField]`:
+
+- A date picker with `mode="range"` takes `[formField]="$any(trip.dates)"`.
+- A range slider whose limits aren't 0 and 100 binds its value alone: `[min]="0" [max]="500" [(value)]="filters.price().value"`.
+
 `showErrorsOn` sets when form components show a validation error:
 
 - `'change'` (the default): once the user changes the field and leaves it, or submits the form. A field the user tabs past stays quiet, and a new error waits until focus leaves the field.
