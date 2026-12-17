@@ -1213,6 +1213,8 @@ export const is: WebMessages = {
           toSegment: ' í ',
           archivedSegment: 'Geymd verkefni',
           title: 'Verkefni uppfært',
+          action: 'Afturkalla',
+          actionPressed: label => `Ýtt á „${label}“`,
           newSegment: ' nýr bútur',
         },
         tooltip: {
@@ -1691,6 +1693,7 @@ export const is: WebMessages = {
           toast: {
             icon: 'Táknmynd (yfirskrift)',
             title: 'Titill',
+            action: 'Texti aðgerðarhnapps',
             size: 'Stærð',
             dismissible: 'Lokanlegt',
             position: 'Staðsetning',
@@ -2455,7 +2458,7 @@ export const is: WebMessages = {
             position: 'Horn eða brún sýnisvæðis sem tilkynningastaflinn er festur við.',
             dismissible: 'Sýna lokunarhnapp á hverri tilkynningu.',
             'ToastService.show':
-              'Sýnir tilkynningu og skilar auðkenni hennar. Skilaboð hennar og titill taka venjulegan streng eða áherslubúta.',
+              'Sýnir tilkynningu og skilar auðkenni hennar. Skilaboð hennar og titill taka venjulegan streng eða áherslubúta. Aðgerð bætir við hnappi sem lokar tilkynningunni líka.',
             'ToastService.success':
               'Sýnir tilkynningu um velgengni og skilar auðkenni hennar.',
             'ToastService.error': 'Sýnir villutilkynningu og skilar auðkenni hennar.',

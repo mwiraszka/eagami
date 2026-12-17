@@ -1237,6 +1237,8 @@ export const frFR: WebMessages = {
           toSegment: ' vers ',
           archivedSegment: 'Projets archivés',
           title: 'Projet mis à jour',
+          action: 'Annuler',
+          actionPressed: label => `« ${label} » activé`,
           newSegment: ' nouveau segment',
         },
         tooltip: {
@@ -1715,6 +1717,7 @@ export const frFR: WebMessages = {
           toast: {
             icon: 'Icône (remplacer)',
             title: 'Titre',
+            action: 'Texte du bouton d’action',
             size: 'Taille',
             dismissible: 'Fermable',
             position: 'Position',
@@ -2499,7 +2502,7 @@ export const frFR: WebMessages = {
             position: 'Coin ou bord de la fenêtre où la pile de toasts est ancrée.',
             dismissible: 'Affiche un bouton de fermeture sur chaque toast.',
             'ToastService.show':
-              'Affiche un toast et renvoie son id. Son message et son titre acceptent une chaîne simple ou des segments mis en avant.',
+              'Affiche un toast et renvoie son id. Son message et son titre acceptent une chaîne simple ou des segments mis en avant. Une action ajoute un bouton qui ferme aussi le toast.',
             'ToastService.success': 'Affiche un toast de succès et renvoie son id.',
             'ToastService.error': 'Affiche un toast d’erreur et renvoie son id.',
             'ToastService.warning': 'Affiche un toast d’avertissement et renvoie son id.',

@@ -1202,6 +1202,8 @@ export const nl: WebMessages = {
           toSegment: ' naar ',
           archivedSegment: 'Gearchiveerde projecten',
           title: 'Project bijgewerkt',
+          action: 'Ongedaan maken',
+          actionPressed: label => `“${label}” ingedrukt`,
           newSegment: ' nieuw segment',
         },
         tooltip: {
@@ -1680,6 +1682,7 @@ export const nl: WebMessages = {
           toast: {
             icon: 'Icoon (overschrijven)',
             title: 'Titel',
+            action: 'Tekst van de actieknop',
             size: 'Grootte',
             dismissible: 'Sluitbaar',
             position: 'Positie',
@@ -2445,7 +2448,7 @@ export const nl: WebMessages = {
             position: 'Hoek of rand van de viewport waaraan de toaststapel is vastgezet.',
             dismissible: 'Toon een sluitknop op elke toast.',
             'ToastService.show':
-              'Toont een toast en geeft het id ervan terug. Het bericht en de titel accepteren een gewone tekenreeks of nadruksegmenten.',
+              'Toont een toast en geeft het id ervan terug. Het bericht en de titel accepteren een gewone tekenreeks of nadruksegmenten. Een actie voegt een knop toe die de toast ook sluit.',
             'ToastService.success': 'Toont een succes-toast en geeft het id ervan terug.',
             'ToastService.error': 'Toont een fout-toast en geeft het id ervan terug.',
             'ToastService.warning':

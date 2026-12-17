@@ -1155,6 +1155,8 @@ export const he: WebMessages = {
           toSegment: ' אל ',
           archivedSegment: 'פרויקטים בארכיון',
           title: 'הפרויקט עודכן',
+          action: 'ביטול',
+          actionPressed: label => `נלחץ: ${label}`,
           newSegment: ' מקטע חדש',
         },
         tooltip: {
@@ -1633,6 +1635,7 @@ export const he: WebMessages = {
           toast: {
             icon: 'אייקון (דריסה)',
             title: 'כותרת',
+            action: 'טקסט לחצן הפעולה',
             size: 'גודל',
             dismissible: 'ניתן לסגירה',
             position: 'מיקום',
@@ -2360,7 +2363,7 @@ export const he: WebMessages = {
             position: 'הפינה או הקצה של אזור התצוגה שאליו מוצמדת ערימת ה-toast.',
             dismissible: 'הצג כפתור סגירה על כל toast.',
             'ToastService.show':
-              'מציג toast ומחזיר את המזהה שלו. ההודעה והכותרת מקבלות מחרוזת רגילה או מקטעי הדגשה.',
+              'מציג toast ומחזיר את המזהה שלו. ההודעה והכותרת מקבלות מחרוזת רגילה או מקטעי הדגשה. פעולה מוסיפה לחצן שגם סוגר את ה-toast.',
             'ToastService.success': 'מציג toast של הצלחה ומחזיר את המזהה שלו.',
             'ToastService.error': 'מציג toast של שגיאה ומחזיר את המזהה שלו.',
             'ToastService.warning': 'מציג toast של אזהרה ומחזיר את המזהה שלו.',

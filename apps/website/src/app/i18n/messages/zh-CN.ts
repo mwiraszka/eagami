@@ -1139,6 +1139,8 @@ export const zhCN: WebMessages = {
           toSegment: '至',
           archivedSegment: '已归档项目',
           title: '项目已更新',
+          action: '撤销',
+          actionPressed: label => `已按下“${label}”`,
           newSegment: '新分段',
         },
         tooltip: {
@@ -1615,6 +1617,7 @@ export const zhCN: WebMessages = {
           toast: {
             icon: '图标（覆盖）',
             title: '标题',
+            action: '操作按钮文本',
             size: '尺寸',
             dismissible: '可关闭',
             position: '位置',
@@ -2305,7 +2308,7 @@ export const zhCN: WebMessages = {
             position: '提示堆栈固定到的视口角落或边缘。',
             dismissible: '在每条提示上显示关闭按钮。',
             'ToastService.show':
-              '显示一条提示并返回其 id。其消息和标题均可接受纯字符串或强调分段。',
+              '显示一条提示并返回其 id。其消息和标题均可接受纯字符串或强调分段。操作会添加一个按钮，按下后也会关闭提示。',
             'ToastService.success': '显示一条成功提示并返回其 id。',
             'ToastService.error': '显示一条错误提示并返回其 id。',
             'ToastService.warning': '显示一条警告提示并返回其 id。',

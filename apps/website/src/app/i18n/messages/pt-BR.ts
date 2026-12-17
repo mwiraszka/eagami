@@ -1199,6 +1199,8 @@ export const ptBR: WebMessages = {
           toSegment: ' para ',
           archivedSegment: 'Projetos arquivados',
           title: 'Projeto atualizado',
+          action: 'Desfazer',
+          actionPressed: label => `“${label}” pressionado`,
           newSegment: ' novo segmento',
         },
         tooltip: {
@@ -1677,6 +1679,7 @@ export const ptBR: WebMessages = {
           toast: {
             icon: 'Ícone (sobrescrita)',
             title: 'Título',
+            action: 'Texto do botão de ação',
             size: 'Tamanho',
             dismissible: 'Dispensável',
             position: 'Posição',
@@ -2452,7 +2455,7 @@ export const ptBR: WebMessages = {
               'Canto ou borda da janela de visualização onde a pilha de toasts é fixada.',
             dismissible: 'Mostra um botão de dispensar em cada toast.',
             'ToastService.show':
-              'Exibe um toast e retorna seu id. Sua mensagem e seu título aceitam uma string simples ou segmentos com ênfase.',
+              'Exibe um toast e retorna seu id. Sua mensagem e seu título aceitam uma string simples ou segmentos com ênfase. Uma ação adiciona um botão que também fecha o toast.',
             'ToastService.success': 'Exibe um toast de sucesso e retorna seu id.',
             'ToastService.error': 'Exibe um toast de erro e retorna seu id.',
             'ToastService.warning': 'Exibe um toast de aviso e retorna seu id.',

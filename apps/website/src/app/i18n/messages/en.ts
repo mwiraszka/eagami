@@ -1173,6 +1173,8 @@ export const en: WebMessages = {
           toSegment: ' to ',
           archivedSegment: 'Archived projects',
           title: 'Project updated',
+          action: 'Undo',
+          actionPressed: label => `“${label}” pressed`,
           newSegment: ' new segment',
         },
         tooltip: {
@@ -1651,6 +1653,7 @@ export const en: WebMessages = {
           toast: {
             icon: 'Icon (override)',
             title: 'Title',
+            action: 'Action button text',
             size: 'Size',
             dismissible: 'Dismissible',
             position: 'Position',
@@ -2403,7 +2406,7 @@ export const en: WebMessages = {
             position: 'Viewport corner or edge the toast stack is pinned to.',
             dismissible: 'Show a dismiss button on each toast.',
             'ToastService.show':
-              'Shows a toast and returns its id. Its message and title each take a plain string or emphasis segments.',
+              'Shows a toast and returns its id. Its message and title each take a plain string or emphasis segments. An action adds a button that also dismisses the toast.',
             'ToastService.success': 'Shows a success toast and returns its id.',
             'ToastService.error': 'Shows an error toast and returns its id.',
             'ToastService.warning': 'Shows a warning toast and returns its id.',

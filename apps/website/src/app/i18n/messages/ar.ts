@@ -1171,6 +1171,8 @@ export const ar: WebMessages = {
           toSegment: ' إلى ',
           archivedSegment: 'المشاريع المؤرشفة',
           title: 'تم تحديث المشروع',
+          action: 'تراجع',
+          actionPressed: label => `تم الضغط على «${label}»`,
           newSegment: ' مقطع جديد',
         },
         tooltip: {
@@ -1649,6 +1651,7 @@ export const ar: WebMessages = {
           toast: {
             icon: 'الأيقونة (تجاوز)',
             title: 'العنوان',
+            action: 'نص زر الإجراء',
             size: 'الحجم',
             dismissible: 'قابل للإغلاق',
             position: 'الموضع',
@@ -2376,7 +2379,7 @@ export const ar: WebMessages = {
             position: 'زاوية أو حافة منطقة العرض التي تُثبَّت بها مجموعة الإشعارات.',
             dismissible: 'إظهار زر إغلاق على كل إشعار.',
             'ToastService.show':
-              'يعرض إشعارًا ويعيد معرّفه. تقبل رسالته وعنوانه نصًا عاديًا أو مقاطع توكيد.',
+              'يعرض إشعارًا ويعيد معرّفه. تقبل رسالته وعنوانه نصًا عاديًا أو مقاطع توكيد. يضيف الإجراء زرًا يغلق الإشعار أيضًا.',
             'ToastService.success': 'يعرض إشعار نجاح ويعيد معرّفه.',
             'ToastService.error': 'يعرض إشعار خطأ ويعيد معرّفه.',
             'ToastService.warning': 'يعرض إشعار تحذير ويعيد معرّفه.',

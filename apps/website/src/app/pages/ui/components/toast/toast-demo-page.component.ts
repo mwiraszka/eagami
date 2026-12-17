@@ -71,9 +71,10 @@ export class ToastDemoPageComponent implements OnDestroy {
   protected readonly slug = SLUG;
   protected readonly knobs: PlaygroundKnob[] = [
     ...buildKnobs(PLAYGROUND_KNOBS.toast, UI_API[SLUG]),
-    // demoOnly: the title and icon are ToastService.show() arguments, not
+    // demoOnly: the title, action and icon are ToastService.show() arguments, not
     // <ea-toast> inputs, so they must stay out of the generated snippet
     demoTextKnob('title'),
+    demoTextKnob('action'),
     iconKnob(
       [
         'bell',
@@ -96,6 +97,7 @@ export class ToastDemoPageComponent implements OnDestroy {
     PLAYGROUND_KNOBS.toast,
     ({ ui }) => ({
       title: ui.component.demos.toast.title,
+      action: ui.component.demos.toast.action,
     }),
   );
 
@@ -114,7 +116,12 @@ export class ToastDemoPageComponent implements OnDestroy {
       .join('\n');
     const message = rows ? `[\n${rows}\n  ]` : '[]';
     const title = this.state()['title'] as string;
-    const options = title ? `,\n  { title: ${quoted(title)} }` : '';
+    const action = this.state()['action'] as string;
+    const entries = [
+      title && `    title: ${quoted(title)},`,
+      action && `    action: { label: ${quoted(action)}, onClick: () => undo() },`,
+    ].filter(Boolean);
+    const options = entries.length ? `,\n  {\n${entries.join('\n')}\n  }` : '';
     return `toastService.show(\n  ${message}${options},\n);`;
   });
 
@@ -135,6 +142,7 @@ export class ToastDemoPageComponent implements OnDestroy {
 
   protected showToast(variant: ToastVariant): void {
     const slug = this.state()['icon'] as string;
+    const action = this.state()['action'] as string;
     this.toastService.show(this.messageText(), {
       title: (this.state()['title'] as string) || undefined,
       variant,
@@ -144,7 +152,16 @@ export class ToastDemoPageComponent implements OnDestroy {
           : slug === ICON_NONE
             ? null
             : iconComponentForSlug(slug),
+      action: action
+        ? { label: action, onClick: () => this.confirmAction(action) }
+        : undefined,
     });
+  }
+
+  private confirmAction(label: string): void {
+    this.toastService.success(
+      this.messages().ui.component.demos.toast.actionPressed(label),
+    );
   }
 
   protected onDirection(direction: 'ltr' | 'rtl'): void {

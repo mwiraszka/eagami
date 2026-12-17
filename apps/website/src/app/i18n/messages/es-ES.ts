@@ -1217,6 +1217,8 @@ export const esES: WebMessages = {
           toSegment: ' a ',
           archivedSegment: 'Proyectos archivados',
           title: 'Proyecto actualizado',
+          action: 'Deshacer',
+          actionPressed: label => `«${label}» pulsado`,
           newSegment: ' segmento nuevo',
         },
         tooltip: {
@@ -1695,6 +1697,7 @@ export const esES: WebMessages = {
           toast: {
             icon: 'Icono (sustituir)',
             title: 'Título',
+            action: 'Texto del botón de acción',
             size: 'Tamaño',
             dismissible: 'Descartable',
             position: 'Posición',
@@ -2476,7 +2479,7 @@ export const esES: WebMessages = {
             position: 'Esquina o borde de la ventana donde se ancla la pila de toasts.',
             dismissible: 'Muestra un botón de cierre en cada toast.',
             'ToastService.show':
-              'Muestra un toast y devuelve su id. Su mensaje y su título aceptan una cadena simple o segmentos con énfasis.',
+              'Muestra un toast y devuelve su id. Su mensaje y su título aceptan una cadena simple o segmentos con énfasis. Una acción añade un botón que además cierra el toast.',
             'ToastService.success': 'Muestra un toast de éxito y devuelve su id.',
             'ToastService.error': 'Muestra un toast de error y devuelve su id.',
             'ToastService.warning': 'Muestra un toast de advertencia y devuelve su id.',

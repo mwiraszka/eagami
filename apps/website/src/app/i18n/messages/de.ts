@@ -1213,6 +1213,8 @@ export const de: WebMessages = {
           toSegment: ' nach ',
           archivedSegment: 'Archivierte Projekte',
           title: 'Projekt aktualisiert',
+          action: 'Rückgängig',
+          actionPressed: label => `„${label}“ gedrückt`,
           newSegment: ' neues Segment',
         },
         tooltip: {
@@ -1691,6 +1693,7 @@ export const de: WebMessages = {
           toast: {
             icon: 'Symbol (Überschreibung)',
             title: 'Titel',
+            action: 'Text der Aktionsschaltfläche',
             size: 'Größe',
             dismissible: 'Schließbar',
             position: 'Position',
@@ -2474,7 +2477,7 @@ export const de: WebMessages = {
               'Ecke oder Rand des Viewports, an dem der Toast-Stapel verankert ist.',
             dismissible: 'Zeigt auf jedem Toast einen Schließen-Button.',
             'ToastService.show':
-              'Zeigt einen Toast und gibt seine ID zurück. Nachricht und Titel akzeptieren jeweils einen einfachen String oder Hervorhebungssegmente.',
+              'Zeigt einen Toast und gibt seine ID zurück. Nachricht und Titel akzeptieren jeweils einen einfachen String oder Hervorhebungssegmente. Eine Aktion fügt eine Schaltfläche hinzu, die den Toast auch schließt.',
             'ToastService.success': 'Zeigt einen Erfolgs-Toast und gibt seine ID zurück.',
             'ToastService.error': 'Zeigt einen Fehler-Toast und gibt seine ID zurück.',
             'ToastService.warning':

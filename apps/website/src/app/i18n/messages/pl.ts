@@ -1209,6 +1209,8 @@ export const pl: WebMessages = {
           toSegment: ' do ',
           archivedSegment: 'Zarchiwizowane projekty',
           title: 'Zaktualizowano projekt',
+          action: 'Cofnij',
+          actionPressed: label => `Naciśnięto „${label}”`,
           newSegment: ' nowy segment',
         },
         tooltip: {
@@ -1687,6 +1689,7 @@ export const pl: WebMessages = {
           toast: {
             icon: 'Ikona (zastąp)',
             title: 'Tytuł',
+            action: 'Tekst przycisku akcji',
             size: 'Rozmiar',
             dismissible: 'Z możliwością zamknięcia',
             position: 'Położenie',
@@ -2450,7 +2453,7 @@ export const pl: WebMessages = {
             position: 'Róg lub krawędź okna, do której przypięty jest stos powiadomień.',
             dismissible: 'Pokazuje przycisk zamknięcia na każdym powiadomieniu.',
             'ToastService.show':
-              'Pokazuje powiadomienie i zwraca jego id. Jego treść i tytuł przyjmują zwykły tekst albo segmenty z wyróżnieniem.',
+              'Pokazuje powiadomienie i zwraca jego id. Jego treść i tytuł przyjmują zwykły tekst albo segmenty z wyróżnieniem. Akcja dodaje przycisk, który także zamyka powiadomienie.',
             'ToastService.success':
               'Pokazuje powiadomienie o powodzeniu i zwraca jego id.',
             'ToastService.error': 'Pokazuje powiadomienie o błędzie i zwraca jego id.',
