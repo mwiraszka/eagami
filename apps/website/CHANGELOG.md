@@ -5,6 +5,25 @@ All notable changes to eagami.com are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.46.0] - 2026-12-17
+
+### Added
+
+- Add a section on forms to the setup page.
+
+### Changed
+
+- Pick up @eagami/ui v5.116.0.
+- Show an underline on every link inside running text.
+
+### Fixed
+
+- Name the dropdown, multi-select, date picker and rating in the component showcase for screen readers.
+- Name the language menu and the controls in the i18n page's live demo for screen readers.
+- Add a heading to the feature column of the library comparison.
+- Add a heading for screen readers above the preview in every component demo.
+- Darken the project addresses on the home page in light mode.
+
 ## [3.45.2] - 2026-12-17
 
 ### Changed
@@ -2234,6 +2253,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Animated gradient backdrop on home and `/ui` using muted brand-palette colors, with automatic light / dark mode and `prefers-reduced-motion` opt-out.
 - Theme-aware `theme-color` meta tag so the browser chrome matches the active color scheme.
 
+[3.46.0]: https://github.com/mwiraszka/eagami/compare/website-v3.45.2...website-v3.46.0
 [3.45.2]: https://github.com/mwiraszka/eagami/compare/website-v3.45.1...website-v3.45.2
 [3.45.1]: https://github.com/mwiraszka/eagami/compare/website-v3.45.0...website-v3.45.1
 [3.45.0]: https://github.com/mwiraszka/eagami/compare/website-v3.44.1...website-v3.45.0

@@ -14,6 +14,20 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.116.0',
+    date: '2026-12-17',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          "Support Angular signal forms in every form component, with `[formField]` carrying the field's state, limits and errors.",
+          "Show a signal form validator's own `message` when it has one.",
+          'Move focus into a form component when a signal form calls `focusBoundControl()`.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.115.0',
     date: '2026-12-17',
     sections: [
