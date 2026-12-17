@@ -1,22 +1,73 @@
 @use '../../styles/mixins' as ea;
 
+:host {
+  display: block;
+}
+
 .ea-tabs {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 
-  &__list {
-    display: flex;
-    gap: 0.25em;
+  // Holds the underline variant's rule, so it spans the full width and neither
+  // scrolls nor fades along with the tabs
+  &__bar {
+    display: grid;
+    // With no minimum, the bar scrolls inside a shrink-to-fit parent rather than
+    // widening it
+    grid-template-columns: minmax(0, 1fr);
 
     &--underline {
       border-bottom: var(--border-width-thin) solid var(--color-border-default);
+    }
+  }
+
+  &__list {
+    --_ea-tabs-fade: 3em;
+    --_ea-tabs-fade-angle: calc(90deg * var(--ea-rtl-sign, 1));
+
+    // Offset parent of the tabs, which the scroll position is worked out from
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    gap: 0.25em;
+    // Keeps a tab brought into view clear of the fade
+    scroll-padding: var(--_ea-tabs-fade);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &--clipped-start {
+      --_ea-tabs-fade-start: var(--_ea-tabs-fade);
+    }
+
+    &--clipped-end {
+      --_ea-tabs-fade-end: var(--_ea-tabs-fade);
+    }
+
+    &--clipped-start,
+    &--clipped-end {
+      // The mask only reads alpha, so any opaque color keeps the tabs visible
+      mask-image: linear-gradient(
+        var(--_ea-tabs-fade-angle),
+        transparent,
+        currentColor var(--_ea-tabs-fade-start, 0px),
+        currentColor calc(100% - var(--_ea-tabs-fade-end, 0px)),
+        transparent
+      );
+    }
+
+    &--underline {
       gap: 0;
+      // Lays the active tab's underline over the bar's rule
+      margin-bottom: calc(-1 * var(--border-width-thin));
 
       .ea-tabs__trigger {
         border-radius: 0;
         border-bottom: var(--border-width-medium) solid transparent;
-        margin-bottom: calc(-1 * var(--border-width-thin));
 
         &--active {
           border-bottom-color: var(--color-brand-text);
@@ -117,18 +168,33 @@
 
   &--vertical {
     flex-direction: row;
+    // Takes effect once the host has a height of its own
+    max-height: 100%;
 
-    .ea-tabs__list {
-      flex-direction: column;
+    .ea-tabs__bar {
+      // The row stops at the tabs' own height, so the muted track hugs them
+      // instead of stretching to the panel's
+      grid-template: minmax(0, max-content) / auto;
       flex-shrink: 0;
 
       &--underline {
         border-bottom: none;
         border-inline-end: var(--border-width-thin) solid var(--color-border-default);
+      }
+    }
+
+    .ea-tabs__list {
+      --_ea-tabs-fade-angle: 180deg;
+
+      overflow-x: hidden;
+      overflow-y: auto;
+      flex-direction: column;
+
+      &--underline {
+        margin-bottom: 0;
+        margin-inline-end: calc(-1 * var(--border-width-thin));
 
         .ea-tabs__trigger {
-          margin-bottom: 0;
-          margin-inline-end: calc(-1 * var(--border-width-thin));
           border-bottom: none;
           border-inline-end: var(--border-width-medium) solid transparent;
 
@@ -144,11 +210,6 @@
             border-inline-end-color: var(--color-border-strong);
           }
         }
-      }
-
-      // The muted track hugs its tabs instead of stretching to the panel's height
-      &--filled {
-        align-self: flex-start;
       }
     }
 

@@ -10,7 +10,8 @@ import { TabsComponent, type TabsOrientation } from './tabs.component';
     <ea-tabs
       [(activeTab)]="activeTab"
       [orientation]="orientation()"
-      [ariaLabel]="ariaLabel()"
+      [aria-label]="ariaLabel()"
+      [ariaLabel]="legacyAriaLabel()"
       [aria-labelledby]="labelledby()">
       <ea-tab
         value="one"
@@ -37,6 +38,7 @@ class TestHostComponent {
   oneDisabled = signal(false);
   orientation = signal<TabsOrientation>('horizontal');
   ariaLabel = signal<string | undefined>(undefined);
+  legacyAriaLabel = signal<string | undefined>(undefined);
   labelledby = signal<string | undefined>(undefined);
 }
 
@@ -59,7 +61,7 @@ class TestHostComponent {
       <ea-tab
         value="last"
         label="Tab Last">
-        <ea-tabs ariaLabel="Inner">
+        <ea-tabs aria-label="Inner">
           <ea-tab
             value="inner"
             label="Inner Tab">
@@ -117,7 +119,7 @@ describe('TabsComponent', () => {
       expect(getTabList().hasAttribute('aria-label')).toBe(false);
     });
 
-    it('applies ariaLabel to the tablist', () => {
+    it('applies aria-label to the tablist', () => {
       fixture.componentInstance.ariaLabel.set('Account sections');
 
       fixture.detectChanges();
@@ -125,7 +127,24 @@ describe('TabsComponent', () => {
       expect(getTabList().getAttribute('aria-label')).toBe('Account sections');
     });
 
-    it('prefers aria-labelledby over ariaLabel on the tablist', () => {
+    it('still takes the name from the former ariaLabel input', () => {
+      fixture.componentInstance.legacyAriaLabel.set('Account sections');
+
+      fixture.detectChanges();
+
+      expect(getTabList().getAttribute('aria-label')).toBe('Account sections');
+    });
+
+    it('prefers aria-label over the former ariaLabel input', () => {
+      fixture.componentInstance.ariaLabel.set('Account sections');
+      fixture.componentInstance.legacyAriaLabel.set('Old name');
+
+      fixture.detectChanges();
+
+      expect(getTabList().getAttribute('aria-label')).toBe('Account sections');
+    });
+
+    it('prefers aria-labelledby over aria-label on the tablist', () => {
       fixture.componentInstance.ariaLabel.set('Account sections');
       fixture.componentInstance.labelledby.set('account-title');
 
@@ -430,5 +449,219 @@ describe('TabsComponent with repeated tabs', () => {
     expect(root.querySelector('[role="tabpanel"]')?.textContent?.trim()).toBe(
       'Content b',
     );
+  });
+});
+
+@Component({
+  imports: [TabsComponent, TabComponent],
+  template: `
+    <ea-tabs
+      [(activeTab)]="activeTab"
+      [orientation]="orientation()">
+      @for (value of values; track value) {
+        <ea-tab
+          [value]="value"
+          [label]="value">
+          Content {{ value }}
+        </ea-tab>
+      }
+    </ea-tabs>
+  `,
+})
+class OverflowingTabsHostComponent {
+  readonly values = ['a', 'b', 'c', 'd', 'e'];
+  activeTab = signal('a');
+  orientation = signal<TabsOrientation>('horizontal');
+}
+
+describe('TabsComponent with tabs that do not fit', () => {
+  const TAB_SIZE = 100;
+  const TOTAL = 5 * TAB_SIZE;
+  const observers = new Set<ResizeObserverStub>();
+  let visible: number;
+  let rtl: boolean;
+  let fixture: ComponentFixture<OverflowingTabsHostComponent>;
+
+  class ResizeObserverStub implements ResizeObserver {
+    constructor(private readonly callback: ResizeObserverCallback) {
+      observers.add(this);
+    }
+
+    observe(): void {}
+
+    unobserve(): void {}
+
+    disconnect(): void {
+      observers.delete(this);
+    }
+
+    report(): void {
+      this.callback([], this);
+    }
+  }
+
+  function stubLayout(
+    target: Element,
+    property: string,
+    read: (element: HTMLElement) => number,
+  ): void {
+    Object.defineProperty(target, property, {
+      configurable: true,
+      get(this: HTMLElement) {
+        return read(this);
+      },
+    });
+  }
+
+  function getTabList(): HTMLElement {
+    return fixture.nativeElement.querySelector('[role="tablist"]');
+  }
+
+  function getClippedEnds(): string[] {
+    return ['start', 'end'].filter(end =>
+      getTabList().classList.contains(`ea-tabs__list--clipped-${end}`),
+    );
+  }
+
+  function layOut(): void {
+    const list = getTabList();
+    for (const property of ['clientWidth', 'clientHeight']) {
+      stubLayout(list, property, () => visible);
+    }
+    for (const property of ['scrollWidth', 'scrollHeight']) {
+      stubLayout(list, property, () => TOTAL);
+    }
+    Array.from(list.children).forEach((tab, index) => {
+      stubLayout(tab, 'offsetWidth', () => TAB_SIZE);
+      stubLayout(tab, 'offsetHeight', () => TAB_SIZE);
+      stubLayout(tab, 'offsetTop', () => index * TAB_SIZE);
+      stubLayout(tab, 'offsetLeft', () =>
+        rtl ? visible - (index + 1) * TAB_SIZE : index * TAB_SIZE,
+      );
+    });
+  }
+
+  function resizeTo(size: number): void {
+    visible = size;
+    for (const observer of observers) {
+      observer.report();
+    }
+    fixture.detectChanges();
+  }
+
+  function activate(value: string): void {
+    fixture.componentInstance.activeTab.set(value);
+    fixture.detectChanges();
+  }
+
+  function scrollTo(position: number): void {
+    getTabList().scrollLeft = position;
+    getTabList().dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+  }
+
+  beforeEach(async () => {
+    visible = 250;
+    rtl = false;
+    vi.stubGlobal('ResizeObserver', ResizeObserverStub);
+    await TestBed.configureTestingModule({
+      imports: [OverflowingTabsHostComponent],
+    }).compileComponents();
+    fixture = TestBed.createComponent(OverflowingTabsHostComponent);
+    fixture.detectChanges();
+    layOut();
+    resizeTo(visible);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    observers.clear();
+  });
+
+  it('marks only the end while the first tabs show', () => {
+    expect(getClippedEnds()).toEqual(['end']);
+  });
+
+  it('marks both ends while the tabs are scrolled part of the way', () => {
+    scrollTo(100);
+
+    expect(getClippedEnds()).toEqual(['start', 'end']);
+  });
+
+  it('marks only the start once scrolled to the last tab', () => {
+    scrollTo(250);
+
+    expect(getClippedEnds()).toEqual(['start']);
+  });
+
+  it('marks neither end once every tab fits', () => {
+    resizeTo(TOTAL);
+
+    expect(getClippedEnds()).toEqual([]);
+  });
+
+  it('scrolls just far enough to show an active tab beyond the end', () => {
+    activate('d');
+
+    expect(getTabList().scrollLeft).toBe(150);
+    expect(getClippedEnds()).toEqual(['start', 'end']);
+  });
+
+  it('scrolls back to show an active tab before the start', () => {
+    scrollTo(250);
+
+    activate('b');
+
+    expect(getTabList().scrollLeft).toBe(100);
+  });
+
+  it('stays put when the active tab already shows', () => {
+    activate('b');
+
+    expect(getTabList().scrollLeft).toBe(0);
+  });
+
+  it('shows the tab reached with the arrow keys', () => {
+    getTabList().dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
+    );
+    fixture.detectChanges();
+
+    expect(getTabList().scrollLeft).toBe(250);
+    expect(getClippedEnds()).toEqual(['start']);
+  });
+
+  it('keeps the active tab in view as the bar narrows', () => {
+    activate('c');
+
+    resizeTo(150);
+
+    expect(getTabList().scrollLeft).toBe(150);
+  });
+
+  it('scrolls the other way in RTL', () => {
+    getTabList().style.direction = 'rtl';
+    rtl = true;
+
+    activate('d');
+
+    expect(getTabList().scrollLeft).toBe(-150);
+    expect(getClippedEnds()).toEqual(['start', 'end']);
+  });
+
+  it('scrolls down a vertical bar', () => {
+    fixture.componentInstance.orientation.set('vertical');
+
+    activate('d');
+
+    expect(getTabList().scrollTop).toBe(150);
+    expect(getTabList().scrollLeft).toBe(0);
+    expect(getClippedEnds()).toEqual(['start', 'end']);
+  });
+
+  it('stops observing the bar once destroyed', () => {
+    fixture.destroy();
+
+    expect(observers.size).toBe(0);
   });
 });
