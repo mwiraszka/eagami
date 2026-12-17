@@ -340,6 +340,7 @@ export const en: WebMessages = {
       comparison: {
         heading: 'How it compares',
         lede: 'A side-by-side look at the choices that shape day-to-day work with an Angular component library.',
+        featureColumn: 'Feature',
         rows: [
           {
             feature: 'Styling model',
@@ -557,6 +558,7 @@ export const en: WebMessages = {
       frenchSpacingBody:
         'French typography expects a narrow non-breaking space before <code>? ! : ; »</code> and after <code>«</code>. The exported <code>frenchSpacing()</code> helper converts regular spaces in your own French strings (the library handles its bundled French messages internally).',
       demoLocaleLabel: 'Locale',
+      demoDirectionLabel: 'Direction',
     },
     accessibility: {
       metaTitle: 'Accessibility | Eagami UI',
@@ -1359,6 +1361,7 @@ export const en: WebMessages = {
         },
       },
       playground: {
+        preview: 'Preview',
         controls: 'Controls',
         reset: 'Reset',
         code: 'Code',

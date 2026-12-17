@@ -114,7 +114,7 @@
     <p class="ui-index__body">{{ messages().ui.index.comparison.lede }}</p>
     <ea-data-table
       class="ui-index__comparison"
-      [columns]="comparisonColumns"
+      [columns]="comparisonColumns()"
       [data]="comparisonRows()"
       [hoverable]="false"
       [aria-label]="messages().ui.index.comparison.heading" />

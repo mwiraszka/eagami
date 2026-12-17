@@ -384,6 +384,7 @@ export const el: WebMessages = {
       comparison: {
         heading: 'Σε σύγκριση',
         lede: 'Οι επιλογές που διαμορφώνουν την καθημερινή εργασία με μια βιβλιοθήκη στοιχείων Angular, δίπλα δίπλα.',
+        featureColumn: 'Χαρακτηριστικό',
         rows: [
           {
             feature: 'Μοντέλο στυλ',
@@ -605,6 +606,7 @@ export const el: WebMessages = {
       frenchSpacingBody:
         'Η γαλλική τυπογραφία απαιτεί ένα στενό αδιάσπαστο διάστημα πριν από τα <code>? ! : ; »</code> και μετά το <code>«</code>. Το εξαγόμενο βοήθημα <code>frenchSpacing()</code> μετατρέπει τα κανονικά διαστήματα στις δικές σας γαλλικές συμβολοσειρές (η βιβλιοθήκη χειρίζεται εσωτερικά τα δικά της γαλλικά μηνύματα).',
       demoLocaleLabel: 'Γλώσσα',
+      demoDirectionLabel: 'Κατεύθυνση',
     },
     accessibility: {
       metaTitle: 'Προσβασιμότητα | Eagami UI',
@@ -1420,6 +1422,7 @@ export const el: WebMessages = {
         },
       },
       playground: {
+        preview: 'Προεπισκόπηση',
         controls: 'Επιλογές',
         reset: 'Επαναφορά',
         code: 'Κώδικας',

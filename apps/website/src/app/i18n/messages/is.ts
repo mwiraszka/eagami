@@ -368,6 +368,7 @@ export const is: WebMessages = {
       comparison: {
         heading: 'Í samanburði',
         lede: 'Valkostirnir sem móta daglega vinnu með Angular-íhlutasafni, hlið við hlið.',
+        featureColumn: 'Eiginleiki',
         rows: [
           {
             feature: 'Stílunarlíkan',
@@ -586,6 +587,7 @@ export const is: WebMessages = {
       frenchSpacingBody:
         'Frönsk leturfræði býst við mjóu órjúfanlegu bili á undan <code>? ! : ; »</code> og á eftir <code>«</code>. Útflutta <code>frenchSpacing()</code> hjálpin breytir venjulegum bilum í þínum eigin frönsku strengjum (safnið meðhöndlar innfelldu frönsku skilaboðin sín innbyrðis).',
       demoLocaleLabel: 'Svæði',
+      demoDirectionLabel: 'Stefna',
     },
     accessibility: {
       metaTitle: 'Aðgengi | Eagami UI',
@@ -1399,6 +1401,7 @@ export const is: WebMessages = {
         },
       },
       playground: {
+        preview: 'Forskoðun',
         controls: 'Stýringar',
         reset: 'Endurstilla',
         code: 'Kóði',

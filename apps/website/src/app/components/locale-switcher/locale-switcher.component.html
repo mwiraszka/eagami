@@ -14,7 +14,7 @@
   #localeMenu
   placement="bottom-end"
   maxHeight="15.8em"
-  [attr.aria-label]="messages().common.localeMenuLabel">
+  [aria-label]="messages().common.localeMenuLabel">
   @for (locale of locales; track locale) {
     <ea-menu-item (clicked)="onSelect(locale)">
       <span class="web-locale-switcher__item">

@@ -373,6 +373,7 @@ export const esES: WebMessages = {
       comparison: {
         heading: 'Comparativa',
         lede: 'Las decisiones que marcan el trabajo diario con una biblioteca de componentes Angular, una junto a otra.',
+        featureColumn: 'Característica',
         rows: [
           {
             feature: 'Modelo de estilos',
@@ -592,6 +593,7 @@ export const esES: WebMessages = {
       frenchSpacingBody:
         'La tipografía francesa requiere un espacio estrecho indivisible antes de <code>? ! : ; »</code> y después de <code>«</code>. El asistente exportado <code>frenchSpacing()</code> convierte los espacios normales en tus propias cadenas en francés (la biblioteca gestiona sus mensajes franceses integrados internamente).',
       demoLocaleLabel: 'Idioma',
+      demoDirectionLabel: 'Dirección',
     },
     accessibility: {
       metaTitle: 'Accesibilidad | Eagami UI',
@@ -1403,6 +1405,7 @@ export const esES: WebMessages = {
         },
       },
       playground: {
+        preview: 'Vista previa',
         controls: 'Opciones',
         reset: 'Restablecer',
         code: 'Código',

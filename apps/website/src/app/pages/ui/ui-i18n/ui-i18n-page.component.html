@@ -68,6 +68,7 @@
           (changed)="onLocaleChange($event)" />
 
         <ea-segmented
+          [label]="messages().ui.i18n.demoDirectionLabel"
           [options]="directionOptions"
           [value]="direction()"
           (changed)="onDirectionChange($event)" />
@@ -75,9 +76,11 @@
         <div
           class="ui-i18n__demo-grid"
           [attr.dir]="direction()">
-          <ea-date-picker />
+          <ea-date-picker [aria-label]="messages().ui.index.showcase.ariaDate" />
 
-          <ea-multi-select [options]="demoSelectOptions" />
+          <ea-multi-select
+            [options]="demoSelectOptions"
+            [aria-label]="messages().ui.index.showcase.ariaMultiSelect" />
 
           <ea-data-table
             [columns]="demoTableColumns"

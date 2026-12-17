@@ -1,3 +1,5 @@
+@use 'mixins' as mixins;
+
 :host {
   display: block;
 }
@@ -10,6 +12,12 @@
 
 .playground__card {
   width: 100%;
+}
+
+// The preview reads as one by its place on the page; the heading gives a component's
+// own headings a level to sit under
+.playground__preview-heading {
+  @include mixins.sr-only;
 }
 
 .playground__preview {
