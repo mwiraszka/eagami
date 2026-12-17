@@ -154,11 +154,12 @@ $breakpoints: (
   }
 }
 
-/// Standard prose link: link-coloured, colour shift + underline on hover, focus ring.
+/// Standard prose link: link-coloured and underlined, so it stands out from the text
+/// around it without relying on colour; colour shift on hover, focus ring.
 ///
 /// Multi-attribute anchors that prettier wraps across lines have internal
 /// whitespace the browser renders as a space around the link text; underlining
-/// the anchor underlines that whitespace too, reading as stray dashes on hover.
+/// the anchor underlines that whitespace too, reading as stray dashes.
 /// Wrap the link text in a `<span>` for any prose anchor that might wrap:
 ///
 ///   <a class="..." href="..." target="_blank" rel="...">
@@ -168,21 +169,20 @@ $breakpoints: (
 /// The `:has` rule shifts the underline to the span only when one exists, so
 /// single-line inline anchors still underline the link text directly.
 @mixin prose-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
   color: var(--color-text-link);
-  text-decoration: none;
   transition: color 0.15s ease;
 
   &:hover {
     color: var(--color-text-link-hover);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
-  &:has(> span):hover {
+  &:has(> span) {
     text-decoration: none;
   }
 
-  &:hover > span {
+  > span {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
