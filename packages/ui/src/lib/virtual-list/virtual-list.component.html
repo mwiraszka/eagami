@@ -2,8 +2,8 @@
   #viewport
   class="ea-virtual-list__viewport"
   [attr.tabindex]="viewportTabindex"
-  [attr.role]="ariaLabel() ? 'region' : null"
-  [attr.aria-label]="ariaLabel() || null"
+  [attr.role]="regionLabel() ? 'region' : null"
+  [attr.aria-label]="regionLabel() || null"
   [style]="viewportStyle()"
   (scroll)="onScroll($event)">
   <div

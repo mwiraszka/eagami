@@ -54,6 +54,7 @@ export type ButtonAlign = 'start' | 'center' | 'end';
   imports: [NgComponentOutlet, SpinnerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[class.ea-button--full-width]': 'fullWidth()',
   },
 })

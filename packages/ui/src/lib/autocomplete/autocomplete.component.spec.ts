@@ -21,7 +21,8 @@ const FRUITS: SelectOption[] = [
       [(value)]="value"
       [options]="options()"
       [label]="label()"
-      [ariaLabel]="ariaLabel()"
+      [aria-label]="ariaLabel()"
+      [ariaLabel]="legacyAriaLabel()"
       [aria-labelledby]="ariaLabelledby()"
       [placeholder]="placeholder()"
       [size]="size()"
@@ -44,6 +45,7 @@ class TestHostComponent {
   options = signal<SelectOptions>(FRUITS);
   label = signal<string | undefined>(undefined);
   ariaLabel = signal<string | undefined>(undefined);
+  legacyAriaLabel = signal<string | undefined>(undefined);
   ariaLabelledby = signal<string | undefined>(undefined);
   placeholder = signal('');
   size = signal<AutocompleteSize>('md');
@@ -193,8 +195,23 @@ describe('AutocompleteComponent', () => {
       expect(getInput().getAttribute('maxlength')).toBe('20');
     });
 
-    it('applies ariaLabel to the input when no label is provided', () => {
+    it('applies aria-label to the input when no label is provided', () => {
       host.ariaLabel.set('Fruit');
+      fixture.detectChanges();
+
+      expect(getInput().getAttribute('aria-label')).toBe('Fruit');
+    });
+
+    it('still takes the name from the former ariaLabel input', () => {
+      host.legacyAriaLabel.set('Fruit');
+      fixture.detectChanges();
+
+      expect(getInput().getAttribute('aria-label')).toBe('Fruit');
+    });
+
+    it('prefers aria-label over the former ariaLabel input', () => {
+      host.ariaLabel.set('Fruit');
+      host.legacyAriaLabel.set('Old name');
       fixture.detectChanges();
 
       expect(getInput().getAttribute('aria-label')).toBe('Fruit');
@@ -208,7 +225,7 @@ describe('AutocompleteComponent', () => {
       expect(getInput().getAttribute('aria-label')).toBeNull();
     });
 
-    it('names the listbox popup from the label or ariaLabel', () => {
+    it('names the listbox popup from the label or aria-label', () => {
       host.ariaLabel.set('Fruit');
       fixture.detectChanges();
 
@@ -221,7 +238,7 @@ describe('AutocompleteComponent', () => {
       expect(surface?.getAttribute('aria-label')).toBe('Fruit');
     });
 
-    it('names the input from aria-labelledby ahead of the label and ariaLabel', () => {
+    it('names the input from aria-labelledby ahead of the label and aria-label', () => {
       host.ariaLabelledby.set('fruit-heading');
       host.ariaLabel.set('Fruit search');
       host.label.set('Fruit');

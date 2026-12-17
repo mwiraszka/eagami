@@ -102,6 +102,7 @@ const MAX_BAR_RATIO = 0.6;
   styleUrl: './waterfall-chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   encapsulation: ViewEncapsulation.None,

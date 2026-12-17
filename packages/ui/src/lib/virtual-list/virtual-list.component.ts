@@ -6,6 +6,7 @@ import {
   type TemplateRef,
   computed,
   contentChild,
+  effect,
   inject,
   input,
   output,
@@ -56,12 +57,13 @@ export interface VirtualListItemContext<T = unknown> {
   imports: [NgTemplateOutlet],
 })
 export class VirtualListComponent {
+  private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   // A composite consumer (a role on the host, e.g. listbox or grid) manages
   // keyboard interaction and scrolling itself, and a focusable generic inside
   // it would break the pattern. Without one, the viewport must take focus so
   // keyboard users can scroll it.
-  private readonly hostRole: string | null =
-    inject(ElementRef).nativeElement.getAttribute('role');
+  private readonly hostRole = this.hostEl.getAttribute('role');
 
   protected readonly viewportTabindex = this.hostRole === null ? 0 : null;
 
@@ -83,10 +85,13 @@ export class VirtualListComponent {
   /**
    * Accessible name for the scrollable viewport. When set, the viewport gets
    * `role="region"` with this label so keyboard and screen-reader users can
-   * identify it. Leave unset when the consumer supplies its own ARIA
-   * semantics around the list (e.g. an outer `role="listbox"`).
+   * identify it. An `ea-virtual-list` given a role of its own (e.g.
+   * `role="listbox"`) takes the name itself instead.
    */
-  readonly ariaLabel = input<string | undefined>(undefined);
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+
+  /** @deprecated Use `aria-label`, which wins when both are set. */
+  readonly legacyAriaLabel = input<string | undefined>(undefined, { alias: 'ariaLabel' });
 
   /** Index of the first row currently visible at the top of the viewport. */
   readonly scrollIndexChange = output<number>();
@@ -98,6 +103,11 @@ export class VirtualListComponent {
   protected readonly viewportEl = viewChild<ElementRef<HTMLElement>>('viewport');
 
   private readonly scrollTop = signal<number>(0);
+
+  protected readonly regionLabel = computed(
+    () =>
+      (this.hostRole === null ? this.ariaLabel() : undefined) ?? this.legacyAriaLabel(),
+  );
 
   protected readonly totalHeight = computed(
     () => this.items().length * this.itemHeight(),
@@ -136,6 +146,21 @@ export class VirtualListComponent {
     }
     return out;
   });
+
+  constructor() {
+    if (this.hostRole === null) {
+      this.hostEl.removeAttribute('aria-label');
+      return;
+    }
+    // A host binding would also wipe a name the consumer sets with [attr.aria-label]
+    effect(onCleanup => {
+      const label = this.ariaLabel();
+      if (label !== undefined) {
+        this.hostEl.setAttribute('aria-label', label);
+        onCleanup(() => this.hostEl.removeAttribute('aria-label'));
+      }
+    });
+  }
 
   protected itemStyle(index: number): Record<string, string> {
     return {

@@ -25,6 +25,9 @@ export type ToggleChipSize = EaSize;
   templateUrl: './toggle-chip.component.html',
   styleUrl: './toggle-chip.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-label]': 'null',
+  },
 })
 export class ToggleChipComponent {
   /** Whether the chip is on, two-way bindable via [(selected)]. */

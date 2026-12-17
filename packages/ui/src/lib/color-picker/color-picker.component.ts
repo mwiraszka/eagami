@@ -106,6 +106,7 @@ const DEFAULT_PRESETS: readonly string[] = [
   styleUrl: './color-picker.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   providers: [

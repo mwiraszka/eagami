@@ -111,7 +111,12 @@ const byName = (a, b) => a.name.localeCompare(b.name);
 function buildEntry(entity) {
   const aliasMap = aliasMapFor(entity);
   const unalias = prop => ({ ...prop, name: aliasMap[prop.name] ?? prop.name });
-  const inputs = (entity.inputsClass ?? []).map(unalias).sort(byName);
+  // A deprecated input keeps working but is left out of the reference, which
+  // only lists what new code should use
+  const inputs = (entity.inputsClass ?? [])
+    .filter(prop => !prop.deprecated)
+    .map(unalias)
+    .sort(byName);
   const outputs = (entity.outputsClass ?? []).map(unalias).sort(byName);
   const inputNames = new Set(inputs.map(i => i.name));
 

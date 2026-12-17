@@ -74,6 +74,7 @@ const MIN_BAR_PX = 1;
   styleUrl: './sparkline.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   encapsulation: ViewEncapsulation.None,

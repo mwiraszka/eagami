@@ -73,6 +73,9 @@ interface IndexedBreadcrumb {
   styleUrl: './breadcrumbs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  host: {
+    '[attr.aria-label]': 'null',
+  },
 })
 export class BreadcrumbsComponent {
   private readonly document = inject(DOCUMENT);

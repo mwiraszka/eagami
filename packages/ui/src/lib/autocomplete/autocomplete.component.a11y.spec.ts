@@ -23,7 +23,7 @@ const GROUPED_FRUITS: SelectOptions = [
   template: `
     <ea-autocomplete
       [label]="label"
-      [ariaLabel]="ariaLabel"
+      [aria-label]="ariaLabel"
       [options]="options"
       [size]="size"
       [disabled]="disabled"

@@ -43,6 +43,7 @@ export type MenuSize = EaSize;
   styleUrl: './menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '(document:keydown)': 'onKeydown($event)',
     '(document:keydown.escape)': 'onEscape($event)',
   },

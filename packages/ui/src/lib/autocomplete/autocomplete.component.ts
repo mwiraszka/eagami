@@ -56,6 +56,7 @@ export type AutocompleteSize = EaSize;
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The name belongs on the native input, which forwards it, not on the host element
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
   },
   providers: [
@@ -74,7 +75,9 @@ export class AutocompleteComponent
   private readonly i18n = inject(EagamiI18nService);
 
   /** Accessible name for the input and suggestion list when no visible label is provided. */
-  readonly ariaLabel = input<string | undefined>(undefined);
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** @deprecated Use `aria-label`, which wins when both are set. */
+  readonly legacyAriaLabel = input<string | undefined>(undefined, { alias: 'ariaLabel' });
   /** Space-separated ids of the elements whose text names the input and suggestion list, such as a label outside the component. */
   readonly ariaLabelledby = input<string | undefined>(undefined, {
     alias: 'aria-labelledby',
@@ -115,6 +118,10 @@ export class AutocompleteComponent
 
   private onChange: (value: string) => void = () => {};
   private onTouched: () => void = () => {};
+
+  protected readonly resolvedAriaLabel = computed(
+    () => this.ariaLabel() ?? this.legacyAriaLabel(),
+  );
 
   readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
 

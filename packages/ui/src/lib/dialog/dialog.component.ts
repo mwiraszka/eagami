@@ -72,6 +72,7 @@ const boundRefs = new WeakSet<DialogRef<unknown>>();
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
+    '[attr.aria-label]': 'null',
     '(document:click)': 'onDocumentClick($event)',
   },
 })

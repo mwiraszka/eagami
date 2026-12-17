@@ -21,7 +21,8 @@ const ROWS: Row[] = Array.from({ length: 1000 }, (_, i) => ({
       [itemHeight]="40"
       [viewportHeight]="200"
       [overscan]="2"
-      [ariaLabel]="ariaLabel()">
+      [aria-label]="ariaLabel()"
+      [ariaLabel]="legacyAriaLabel()">
       <ng-template
         #item
         let-row
@@ -39,6 +40,32 @@ class HostComponent {
   readonly list = viewChild.required(VirtualListComponent);
   items = signal<readonly Row[]>(ROWS);
   ariaLabel = signal<string | undefined>(undefined);
+  legacyAriaLabel = signal<string | undefined>(undefined);
+}
+
+@Component({
+  imports: [VirtualListComponent],
+  template: `
+    <ea-virtual-list
+      role="listbox"
+      [aria-label]="ariaLabel()"
+      [items]="[]"
+      [itemHeight]="40"
+      [viewportHeight]="200">
+      <ng-template #item />
+    </ea-virtual-list>
+    <ea-virtual-list
+      role="listbox"
+      [attr.aria-label]="'Bound name'"
+      [items]="[]"
+      [itemHeight]="40"
+      [viewportHeight]="200">
+      <ng-template #item />
+    </ea-virtual-list>
+  `,
+})
+class ListboxHostComponent {
+  ariaLabel = signal<string | undefined>('Search results');
 }
 
 describe('VirtualListComponent', () => {
@@ -153,7 +180,7 @@ describe('VirtualListComponent', () => {
       expect(getViewport().hasAttribute('aria-label')).toBe(false);
     });
 
-    it('names the viewport as a keyboard-focusable region when ariaLabel is set', () => {
+    it('names the viewport as a keyboard-focusable region when aria-label is set', () => {
       fixture.componentInstance.ariaLabel.set('Search results');
 
       fixture.detectChanges();
@@ -162,5 +189,64 @@ describe('VirtualListComponent', () => {
       expect(getViewport().getAttribute('role')).toBe('region');
       expect(getViewport().getAttribute('aria-label')).toBe('Search results');
     });
+
+    it('still names the viewport from the former ariaLabel input', () => {
+      fixture.componentInstance.legacyAriaLabel.set('Search results');
+
+      fixture.detectChanges();
+
+      expect(getViewport().getAttribute('role')).toBe('region');
+      expect(getViewport().getAttribute('aria-label')).toBe('Search results');
+    });
+
+    it('prefers aria-label over the former ariaLabel input', () => {
+      fixture.componentInstance.ariaLabel.set('Search results');
+      fixture.componentInstance.legacyAriaLabel.set('Old name');
+
+      fixture.detectChanges();
+
+      expect(getViewport().getAttribute('aria-label')).toBe('Search results');
+    });
+  });
+});
+
+describe('VirtualListComponent with a role of its own', () => {
+  let fixture: ComponentFixture<ListboxHostComponent>;
+
+  function getLists(): HTMLElement[] {
+    return Array.from(fixture.nativeElement.querySelectorAll('ea-virtual-list'));
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ListboxHostComponent],
+    }).compileComponents();
+    fixture = TestBed.createComponent(ListboxHostComponent);
+    fixture.detectChanges();
+  });
+
+  it('carries the name itself instead of its viewport', () => {
+    const [list] = getLists();
+    const viewport = list.querySelector('.ea-virtual-list__viewport');
+
+    expect(list.getAttribute('aria-label')).toBe('Search results');
+    expect(viewport?.hasAttribute('role')).toBe(false);
+    expect(viewport?.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('follows a name that changes or goes away', () => {
+    fixture.componentInstance.ariaLabel.set('Matches');
+    fixture.detectChanges();
+
+    expect(getLists()[0].getAttribute('aria-label')).toBe('Matches');
+
+    fixture.componentInstance.ariaLabel.set(undefined);
+    fixture.detectChanges();
+
+    expect(getLists()[0].hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('keeps a name bound straight to the host attribute', () => {
+    expect(getLists()[1].getAttribute('aria-label')).toBe('Bound name');
   });
 });

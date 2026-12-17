@@ -32,6 +32,7 @@ export type CheckboxSize = EaSize;
   styleUrl: './checkbox.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
     '[class.ea-checkbox-host--truncate]': 'truncate()',
   },

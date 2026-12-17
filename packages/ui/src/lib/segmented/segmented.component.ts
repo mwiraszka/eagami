@@ -37,6 +37,7 @@ export type SegmentedSize = EaSize;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     // The name belongs on the inner element that forwards it, not on the host element
+    '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
     '[class.ea-segmented-host--full-width]': 'fullWidth()',
   },

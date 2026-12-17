@@ -38,6 +38,9 @@ interface CopyAnnouncement {
   templateUrl: './copy-button.component.html',
   styleUrl: './copy-button.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.aria-label]': 'null',
+  },
 })
 export class CopyButtonComponent {
   private readonly i18n = inject(EagamiI18nService);
