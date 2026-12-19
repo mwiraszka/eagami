@@ -1,0 +1,50 @@
+// A wide table scrolls on its own, so the rest of the controls stay in view
+.demo-rows {
+  overflow-x: auto;
+  // Room for a focused input's ring, which the scroll container would clip
+  padding: 4px;
+}
+
+.demo-rows__table {
+  width: 100%;
+  border-spacing: 0;
+
+  th,
+  td {
+    vertical-align: middle;
+    padding: 0 8px 8px 0;
+    text-align: start;
+  }
+}
+
+.demo-rows__heading {
+  font-size: 14px;
+  font-weight: inherit;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+// The wide fields share the room the others leave
+.demo-rows__cell {
+  width: 1px;
+  min-width: 8rem;
+}
+
+.demo-rows__cell--wide {
+  min-width: 8rem;
+}
+
+// One width whichever choice a row shows, so the rows stay aligned
+.demo-rows__cell--select {
+  width: 10rem;
+  min-width: 10rem;
+}
+
+.demo-rows__cell--checkbox,
+.demo-rows__action {
+  width: 1px;
+}
+
+.demo-rows__checkbox {
+  display: block;
+}
