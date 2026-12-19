@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.118.1',
+    date: '2026-12-19',
+    sections: [
+      {
+        heading: 'Fixed',
+        entries: [
+          'Send focus back to the button inside an `ea-button` that opened a menu, once the menu closes.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.118.0',
     date: '2026-12-19',
     sections: [
