@@ -15,48 +15,9 @@
       [align]="state().align"
       [size]="state().size" />
 
-    <div
+    <web-demo-rows-editor
       customControls
-      class="demo-items-editor">
-      @for (item of items(); track item.id) {
-        <div class="demo-item-row">
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.common.heading"
-            [value]="item.heading"
-            (valueChange)="updateItem(item.id, { heading: $event })" />
-          <ea-input
-            [placeholder]="messages().ui.component.common.time"
-            [value]="item.time"
-            (valueChange)="updateItem(item.id, { time: $event })" />
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.common.description"
-            [value]="item.description"
-            (valueChange)="updateItem(item.id, { description: $event })" />
-          <ea-checkbox
-            [label]="messages().ui.component.common.current"
-            [checked]="item.current"
-            (changed)="setCurrent(item.id, $event)" />
-          <ea-button
-            variant="ghost"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.deleteItem"
-            [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeItem(item.id)">
-            <ea-icon-trash class="demo-item-row__delete-icon" />
-          </ea-button>
-        </div>
-      }
-      <ea-button
-        class="demo-items-editor__add"
-        variant="secondary"
-        size="sm"
-        [eaTooltip]="messages().ui.component.common.addItem"
-        [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addItem()">
-        <ea-icon-plus />
-      </ea-button>
-    </div>
+      [rows]="rows"
+      [fields]="fields()" />
   </web-component-playground>
 </web-ui-component-demo-layout>

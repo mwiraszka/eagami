@@ -29,12 +29,18 @@ export type MenuPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-e
 /** Visual size of the menu, shared by all of its items. */
 export type MenuSize = EaSize;
 
+const ITEM_SELECTOR = ['menuitem', 'menuitemcheckbox', 'menuitemradio']
+  .map(role => `[role="${role}"]:not([disabled])`)
+  .join(', ');
+
 /**
  * Popup action menu attached to any focusable element via the
- * `[eaMenuTrigger]` directive. Supports keyboard navigation
- * (arrow keys, Home/End, typeahead on item labels), closes on outside click
- * or Escape, and restores focus to the trigger on close. Positioning,
- * dismissal, and SSR-safe scroll handling are provided by `<ea-popover>`.
+ * `[eaMenuTrigger]` directive. Holds `ea-menu-item`s, which can be actions,
+ * checkboxes or radios, split up by `ea-menu-separator` and gathered into
+ * labelled `ea-menu-group`s. Supports keyboard navigation (arrow keys,
+ * Home/End, typeahead on item labels), closes on outside click or Escape, and
+ * restores focus to the trigger on close. Positioning, dismissal, and SSR-safe
+ * scroll handling are provided by `<ea-popover>`.
  */
 @Component({
   selector: 'ea-menu',
@@ -200,14 +206,18 @@ export class MenuComponent {
     this.close();
   }
 
+  // Lets an item leave a key that extends the typeahead query to the menu
+  isTypeaheadKey(event: KeyboardEvent): boolean {
+    return this.typeahead.accepts(event);
+  }
+
+  // Separators and group labels are not items, so arrow keys and typeahead pass them by
   private getEnabledItems(): HTMLButtonElement[] {
     const list = this.listEl()?.nativeElement;
     if (!list) {
       return [];
     }
-    return Array.from(
-      list.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([disabled])'),
-    );
+    return Array.from(list.querySelectorAll<HTMLButtonElement>(ITEM_SELECTOR));
   }
 
   /**

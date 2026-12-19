@@ -114,13 +114,6 @@
   min-width: 8rem;
 }
 
-// One width whichever choice a row shows, so the rows stay aligned
-.demo-item-row__select {
-  display: block;
-  flex: none;
-  width: 10rem;
-}
-
 .demo-item-row__delete-icon {
   color: var(--color-error-default);
 }

@@ -4,7 +4,9 @@ import { Component, signal, viewChild } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { revealPopoverSurfaces } from '../../test-setup';
+import { MenuGroupComponent } from './menu-group.component';
 import { MenuItemComponent } from './menu-item.component';
+import { MenuSeparatorComponent } from './menu-separator.component';
 import { MenuTriggerDirective } from './menu-trigger.directive';
 import { MenuComponent } from './menu.component';
 
@@ -25,6 +27,47 @@ class HostComponent {
   readonly menu = viewChild.required(MenuComponent);
   isOpen = signal(false);
 }
+
+@Component({
+  imports: [
+    MenuComponent,
+    MenuGroupComponent,
+    MenuItemComponent,
+    MenuSeparatorComponent,
+    MenuTriggerDirective,
+  ],
+  template: `
+    <button [eaMenuTrigger]="menu">View</button>
+    <ea-menu #menu>
+      <ea-menu-item>Refresh</ea-menu-item>
+      <ea-menu-separator />
+      <ea-menu-group label="Show">
+        <ea-menu-item
+          type="checkbox"
+          [checked]="true">
+          Grid
+        </ea-menu-item>
+        <ea-menu-item type="checkbox">Rulers</ea-menu-item>
+      </ea-menu-group>
+      <ea-menu-separator />
+      <ea-menu-group
+        label="Sort by"
+        value="name">
+        <ea-menu-item
+          type="radio"
+          value="name">
+          Name
+        </ea-menu-item>
+        <ea-menu-item
+          type="radio"
+          value="date">
+          Date
+        </ea-menu-item>
+      </ea-menu-group>
+    </ea-menu>
+  `,
+})
+class GroupedHostComponent {}
 
 describe('MenuComponent a11y', () => {
   async function render(setup?: (host: HostComponent) => void) {
@@ -89,6 +132,21 @@ describe('MenuComponent a11y', () => {
     const { fixture, el } = await render();
 
     const results = await axe(openMenu(fixture, el));
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with separators, groups and checkable items open', async () => {
+    await TestBed.configureTestingModule({
+      imports: [GroupedHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(GroupedHostComponent);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('button').click();
+    fixture.detectChanges();
+    const [surface] = revealPopoverSurfaces();
+
+    const results = await axe(surface);
 
     expect(results).toHaveNoViolations();
   });

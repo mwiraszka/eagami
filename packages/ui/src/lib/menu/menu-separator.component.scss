@@ -1,0 +1,12 @@
+@use '../../styles/mixins' as ea;
+
+:host {
+  position: relative;
+  display: block;
+  height: var(--border-width-thin);
+  margin: 0.25em 0;
+
+  &::before {
+    @include ea.divider-rule;
+  }
+}

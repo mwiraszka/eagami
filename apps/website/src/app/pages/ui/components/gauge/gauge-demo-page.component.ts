@@ -1,13 +1,8 @@
 import {
-  ButtonComponent,
   type ChartSize,
   type GaugeAnimation,
   type GaugeBand,
   GaugeComponent,
-  InputComponent,
-  PlusIconComponent,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -27,7 +22,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState } from '../_playground/demo-state';
+import { cellNumber } from '../_playground/demo-grid';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface GaugeKnobState {
@@ -48,10 +45,9 @@ interface GaugeKnobState {
 
 const SLUG = 'gauge';
 
-interface DemoBand {
-  id: number;
-  from: number;
-  to: number;
+interface BandRow {
+  from: string;
+  to: string;
   label: string;
   color?: string;
 }
@@ -61,14 +57,10 @@ interface DemoBand {
   templateUrl: './gauge-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ButtonComponent,
     GaugeComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class GaugeDemoPageComponent {
@@ -89,11 +81,33 @@ export class GaugeDemoPageComponent {
     return (value: number) => `${number.format(value)} ${unit}`;
   });
 
-  private nextId = 1;
-  protected readonly bandRows = demoState<DemoBand[]>(() => this.seedBands());
+  // A new band carries on from the last one to the end of the scale
+  protected readonly bandRows: DemoRows<BandRow> = new DemoRows(
+    () => this.seedBands(),
+    () => {
+      const { min, max } = this.state();
+      const from = cellNumber(this.bandRows.items().at(-1)?.to) ?? min;
+      return { from: String(from), to: String(Math.max(from, max)), label: '' };
+    },
+  );
+
+  protected readonly bandFields = computed<readonly DemoRowField<BandRow>[]>(() => {
+    const m = this.messages().ui.component.demos.gauge;
+    return [
+      { key: 'from', label: m.from },
+      { key: 'to', label: m.to },
+      { key: 'label', label: this.messages().ui.component.common.label, wide: true },
+    ];
+  });
 
   protected readonly bands = computed<GaugeBand[]>(() =>
-    this.bandRows().map(({ from, to, label, color }) => ({ from, to, label, color })),
+    this.bandRows.items().flatMap(({ from, to, label, color }) => {
+      const start = cellNumber(from);
+      const end = cellNumber(to);
+      return start === null || end === null
+        ? []
+        : [{ from: start, to: end, label, color }];
+    }),
   );
 
   protected onKnob({ name, value }: KnobChange): void {
@@ -107,53 +121,24 @@ export class GaugeDemoPageComponent {
     this.bandRows.reset();
   }
 
-  // Blank or partly typed numbers keep the last valid value until the input reads as one
-  protected toNumber(text: string, fallback: number): number {
-    const value = Number(text);
-    return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected updateBand(id: number, patch: Partial<DemoBand>): void {
-    this.bandRows.update(bands =>
-      bands.map(band => (band.id === id ? { ...band, ...patch } : band)),
-    );
-  }
-
-  // A new band carries on from the last one to the end of the scale
-  protected addBand(): void {
-    const from = this.bandRows().at(-1)?.to ?? this.state().min;
-    this.bandRows.update(bands => [
-      ...bands,
-      { id: this.nextId++, from, to: Math.max(from, this.state().max), label: '' },
-    ]);
-  }
-
-  protected removeBand(id: number): void {
-    this.bandRows.update(bands => bands.filter(band => band.id !== id));
-  }
-
-  private seedBands(): DemoBand[] {
-    this.nextId = 1;
+  private seedBands(): BandRow[] {
     const messages = this.messages().ui.component.demos.gauge;
     return [
       {
-        id: this.nextId++,
-        from: 0,
-        to: 40,
+        from: '0',
+        to: '40',
         label: messages.low,
         color: 'var(--color-success-default)',
       },
       {
-        id: this.nextId++,
-        from: 40,
-        to: 70,
+        from: '40',
+        to: '70',
         label: messages.medium,
         color: 'var(--color-warning-default)',
       },
       {
-        id: this.nextId++,
-        from: 70,
-        to: 100,
+        from: '70',
+        to: '100',
         label: messages.high,
         color: 'var(--color-error-default)',
       },

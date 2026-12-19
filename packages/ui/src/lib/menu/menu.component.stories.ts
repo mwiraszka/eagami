@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { ButtonComponent } from '../button/button.component';
 import { CardComponent } from '../card/card.component';
 import { ContextMenuTriggerDirective } from '../context-menu/context-menu-trigger.directive';
+import { MenuGroupComponent } from './menu-group.component';
 import { MenuItemComponent } from './menu-item.component';
+import { MenuSeparatorComponent } from './menu-separator.component';
 import { MenuTriggerDirective } from './menu-trigger.directive';
 import { MenuComponent } from './menu.component';
 import { MENU_KNOBS } from './menu.component.knobs';
@@ -67,6 +69,47 @@ export const ContextMenu: Story = {
         <ea-menu-item>Duplicate</ea-menu-item>
         <ea-menu-item>Archive</ea-menu-item>
         <ea-menu-item variant="danger">Delete</ea-menu-item>
+      </ea-menu>
+    `,
+  }),
+};
+
+/**
+ * `ea-menu-separator` splits the items into sets, and `ea-menu-group` gathers them
+ * under a label that also names the group for screen readers. `checkbox` items
+ * turn an option on or off, and `radio` items pick one value of their group. Space
+ * changes a checkable item without closing the menu; a click or Enter closes it.
+ */
+export const GroupsAndCheckableItems: Story = {
+  render: args => ({
+    props: { ...args, showGrid: true, showRulers: false, sortBy: 'name' },
+    moduleMetadata: {
+      imports: [
+        MenuComponent,
+        MenuTriggerDirective,
+        MenuGroupComponent,
+        MenuItemComponent,
+        MenuSeparatorComponent,
+        ButtonComponent,
+      ],
+    },
+    template: `
+      <ea-button [eaMenuTrigger]="m" variant="secondary">View</ea-button>
+      <ea-menu #m [placement]="placement" [size]="size" [disabled]="disabled">
+        <ea-menu-item>Refresh</ea-menu-item>
+        <ea-menu-separator />
+        <ea-menu-group label="Show">
+          <ea-menu-item type="checkbox" [(checked)]="showGrid">Grid</ea-menu-item>
+          <ea-menu-item type="checkbox" [(checked)]="showRulers">Rulers</ea-menu-item>
+        </ea-menu-group>
+        <ea-menu-separator />
+        <ea-menu-group label="Sort by" [(value)]="sortBy">
+          <ea-menu-item type="radio" value="name">Name</ea-menu-item>
+          <ea-menu-item type="radio" value="date">Date modified</ea-menu-item>
+          <ea-menu-item type="radio" value="size">Size</ea-menu-item>
+        </ea-menu-group>
+        <ea-menu-separator />
+        <ea-menu-item variant="danger">Clear history</ea-menu-item>
       </ea-menu>
     `,
   }),

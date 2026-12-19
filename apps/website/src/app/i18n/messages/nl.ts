@@ -1075,6 +1075,14 @@ export const nl: WebMessages = {
           saveUnavailable: 'Opslaan (niet beschikbaar)',
           saveAs: 'Opslaan als',
           chosenToast: item => `Je hebt ${item} gekozen.`,
+          sortBy: 'Sorteren op',
+          sortName: 'Naam',
+          sortDate: 'Wijzigingsdatum',
+          sortSize: 'Grootte',
+          showHidden: 'Verborgen bestanden tonen',
+          typeField: 'Type',
+          checkedField: 'Aangevinkt',
+          separatorField: 'Scheiding erna',
         },
         popover: {
           openLabel: 'Popover openen',
@@ -3302,7 +3310,19 @@ export const nl: WebMessages = {
               'Visuele stijl van het item; gebruik danger voor destructieve acties.',
             clicked:
               'Wordt geactiveerd wanneer het item wordt geactiveerd; het bovenliggende menu sluit onmiddellijk daarna.',
+            type: 'Wat het item doet: action voert een opdracht uit, checkbox zet een optie aan of uit en radio kiest één optie van zijn ea-menu-group.',
+            checked:
+              'Of een checkbox-item aan staat, in twee richtingen te binden via [(checked)].',
+            value:
+              'De waarde die een radio-item aan zijn ea-menu-group geeft wanneer het wordt gekozen.',
           },
+          'menu-group': {
+            label:
+              'Kop boven de items van de groep, die de groep ook een naam geeft voor schermlezers.',
+            value:
+              'Waarde van het aangevinkte radio-item in de groep, in twee richtingen te binden via [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created:
               'Wordt met de getypte tekst gemeld wanneer de aanmaakrij wordt gekozen.',

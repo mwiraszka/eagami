@@ -1,13 +1,8 @@
 import {
   AutocompleteComponent,
   type AutocompleteSize,
-  ButtonComponent,
-  InputComponent,
-  PlusIconComponent,
   type SelectOption,
   type SelectOptions,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -28,13 +23,14 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState, injectKnobState } from '../_playground/demo-state';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { demoOptionGroups, optionsAttribute } from '../_playground/option-groups';
 
-interface OptionModel {
-  id: number;
+interface OptionRow {
   label: string;
 }
 
@@ -80,13 +76,9 @@ function slugify(label: string): string {
   imports: [
     ReactiveFormsModule,
     AutocompleteComponent,
-    ButtonComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class AutocompleteDemoPageComponent {
@@ -102,11 +94,28 @@ export class AutocompleteDemoPageComponent {
     PLAYGROUND_KNOBS.autocomplete,
   );
 
-  private nextId = 1;
-  protected readonly optionItems = demoState<OptionModel[]>(() => this.seedOptions());
+  protected readonly optionItems = new DemoRows<OptionRow>(
+    () => {
+      const m = this.messages().ui.component.demos.autocomplete;
+      return [
+        m.goldenRetriever,
+        m.germanShepherd,
+        m.beagle,
+        m.poodle,
+        m.boxer,
+        m.dachshund,
+      ].map(label => ({ label }));
+    },
+    () => ({ label: this.messages().ui.component.demos.autocomplete.newBreed }),
+  );
+
+  protected readonly optionFields = computed<readonly DemoRowField<OptionRow>[]>(() => [
+    { key: 'label', label: this.messages().ui.component.common.optionLabel, wide: true },
+  ]);
 
   private readonly breeds = computed<SelectOption[]>(() =>
-    this.optionItems()
+    this.optionItems
+      .items()
       .filter(item => item.label.trim() !== '')
       .map(item => ({
         value: slugify(item.label) || `option-${item.id}`,
@@ -156,38 +165,5 @@ export class AutocompleteDemoPageComponent {
   protected reset(): void {
     this.state.reset();
     this.optionItems.reset();
-  }
-
-  protected addOption(): void {
-    this.optionItems.update(items => [
-      ...items,
-      {
-        id: this.nextId++,
-        label: this.messages().ui.component.demos.autocomplete.newBreed,
-      },
-    ]);
-  }
-
-  protected removeOption(id: number): void {
-    this.optionItems.update(items => items.filter(item => item.id !== id));
-  }
-
-  protected updateOption(id: number, label: string): void {
-    this.optionItems.update(items =>
-      items.map(item => (item.id === id ? { ...item, label } : item)),
-    );
-  }
-
-  private seedOptions(): OptionModel[] {
-    this.nextId = 1;
-    const m = this.messages().ui.component.demos.autocomplete;
-    return [
-      m.goldenRetriever,
-      m.germanShepherd,
-      m.beagle,
-      m.poodle,
-      m.boxer,
-      m.dachshund,
-    ].map(label => ({ id: this.nextId++, label }));
   }
 }

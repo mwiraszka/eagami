@@ -24,48 +24,10 @@
       [animationDuration]="state().animationDuration"
       [color]="state().color || undefined" />
 
-    <div
+    <web-demo-rows-editor
       customControls
-      class="demo-items-editor">
-      <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.gauge.bands }}
-      </h3>
-      @for (band of bandRows(); track band.id) {
-        <div class="demo-item-row">
-          <ea-input
-            [placeholder]="messages().ui.component.demos.gauge.from"
-            [aria-label]="messages().ui.component.demos.gauge.from"
-            [value]="'' + band.from"
-            (valueChange)="updateBand(band.id, { from: toNumber($event, band.from) })" />
-          <ea-input
-            [placeholder]="messages().ui.component.demos.gauge.to"
-            [aria-label]="messages().ui.component.demos.gauge.to"
-            [value]="'' + band.to"
-            (valueChange)="updateBand(band.id, { to: toNumber($event, band.to) })" />
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.common.label"
-            [value]="band.label"
-            (valueChange)="updateBand(band.id, { label: $event })" />
-          <ea-button
-            variant="ghost"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.deleteItem"
-            [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeBand(band.id)">
-            <ea-icon-trash class="demo-item-row__delete-icon" />
-          </ea-button>
-        </div>
-      }
-      <ea-button
-        class="demo-items-editor__add"
-        variant="secondary"
-        size="sm"
-        [eaTooltip]="messages().ui.component.common.addItem"
-        [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addBand()">
-        <ea-icon-plus />
-      </ea-button>
-    </div>
+      [rows]="bandRows"
+      [fields]="bandFields()"
+      [heading]="messages().ui.component.demos.gauge.bands" />
   </web-component-playground>
 </web-ui-component-demo-layout>

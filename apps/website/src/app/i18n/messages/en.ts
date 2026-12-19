@@ -1046,6 +1046,14 @@ export const en: WebMessages = {
           saveUnavailable: 'Save (unavailable)',
           saveAs: 'Save As',
           chosenToast: item => `You chose ${item}.`,
+          sortBy: 'Sort by',
+          sortName: 'Name',
+          sortDate: 'Date modified',
+          sortSize: 'Size',
+          showHidden: 'Show hidden files',
+          typeField: 'Type',
+          checkedField: 'Checked',
+          separatorField: 'Separator after',
         },
         popover: {
           openLabel: 'Open popover',
@@ -3192,7 +3200,17 @@ export const en: WebMessages = {
             variant: 'Visual style of the item; use danger for destructive actions.',
             clicked:
               'Fires when the item is activated; the parent menu closes immediately afterwards.',
+            type: 'What the item does: action runs a command, checkbox turns an option on or off, and radio picks one option of its ea-menu-group.',
+            checked: 'Whether a checkbox item is on, two-way bindable via [(checked)].',
+            value: 'The value a radio item gives its ea-menu-group when picked.',
           },
+          'menu-group': {
+            label:
+              "Heading shown above the group's items, which also names the group for screen readers.",
+            value:
+              'Value of the checked radio item in the group, two-way bindable via [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created: 'Fires with the typed text when the user takes the Create row.',
             allowCreate: 'Offers a Create row when the search text matches no option.',

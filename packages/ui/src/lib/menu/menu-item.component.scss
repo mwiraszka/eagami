@@ -23,6 +23,39 @@
     cursor: default;
   }
 
+  // Holds its room while unchecked, so checkable labels line up
+  &__mark {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+
+    > ea-icon-check {
+      display: block;
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  // A plain item keeps the column only in a menu with checkable items, so every label lines up
+  &__mark--spacer {
+    display: none;
+  }
+
+  &__dot {
+    width: 0.375em;
+    height: 0.375em;
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+
+    // Forced colours would blank the fill, so it keeps following the row's text
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+    }
+  }
+
   &__icon {
     display: flex;
     flex-shrink: 0;
@@ -49,4 +82,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+}
+
+:host-context(.ea-menu__list:has([role='menuitemcheckbox'], [role='menuitemradio']))
+  .ea-menu-item__mark--spacer {
+  display: flex;
 }

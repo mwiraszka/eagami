@@ -4,13 +4,6 @@ import {
   AccordionItemComponent,
   type AccordionSize,
   BadgeComponent,
-  ButtonComponent,
-  CheckboxComponent,
-  DropdownComponent,
-  InputComponent,
-  PlusIconComponent,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -19,13 +12,11 @@ import {
   Component,
   computed,
   inject,
-  linkedSignal,
   signal,
 } from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
-import type { WebMessages } from '@app/i18n/web-messages.types';
 
 import { UiComponentDemoLayoutComponent } from '../_layout/ui-component-demo-layout.component';
 import {
@@ -33,18 +24,19 @@ import {
   type KnobChange,
 } from '../_playground/component-playground.component';
 import type { DemoIconSlug } from '../_playground/demo-icons';
-import { demoState } from '../_playground/demo-state';
+import { type DemoRowField, DemoRows, valueOptions } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { ICON_NONE, iconComponentForSlug } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 import { iconComponentName } from '../_playground/snippet';
 
-interface AccordionItemModel {
-  id: number;
+interface AccordionRow {
   heading: string;
   content: string;
-  disabled: boolean;
   icon: string;
   badge: string;
+  disabled: boolean;
+  expanded: boolean;
 }
 
 interface AccordionKnobState {
@@ -69,9 +61,6 @@ const ITEM_ICONS: readonly (DemoIconSlug | typeof ICON_NONE)[] = [
   'palette',
 ];
 
-// The value of the first sample item
-const SEED_EXPANDED: readonly string[] = ['item-1'];
-
 @Component({
   selector: 'web-accordion-demo-page',
   templateUrl: './accordion-demo-page.component.html',
@@ -80,37 +69,68 @@ const SEED_EXPANDED: readonly string[] = ['item-1'];
     AccordionComponent,
     AccordionItemComponent,
     BadgeComponent,
-    ButtonComponent,
-    CheckboxComponent,
-    DropdownComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class AccordionDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
   protected readonly slug = SLUG;
   protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS.accordion, UI_API[SLUG]);
-  protected readonly iconOptions = ITEM_ICONS.map(slug => ({ value: slug, label: slug }));
   protected readonly iconFor = iconComponentForSlug;
   protected readonly state = signal<AccordionKnobState>(
     initialKnobState(this.knobs, PLAYGROUND_KNOBS.accordion) as AccordionKnobState,
   );
 
-  private nextId = 1;
-  protected readonly items = demoState<AccordionItemModel[]>(() => this.seedItems());
-  protected readonly expanded = linkedSignal<WebMessages, readonly string[]>({
-    source: this.messages,
-    computation: () => SEED_EXPANDED,
+  protected readonly items = new DemoRows<AccordionRow>(
+    () => this.seedItems(),
+    () => {
+      const m = this.messages().ui.component.demos.accordion;
+      return {
+        heading: m.newSectionHeading,
+        content: m.newSectionContent,
+        icon: ICON_NONE,
+        badge: '',
+        disabled: false,
+        expanded: false,
+      };
+    },
+  );
+
+  // Without multi, opening one item closes the rest, as a header click would
+  protected readonly fields = computed<readonly DemoRowField<AccordionRow>[]>(() => {
+    const common = this.messages().ui.component.common;
+    return [
+      { key: 'heading', label: common.heading, wide: true },
+      { key: 'content', label: common.content, wide: true },
+      {
+        key: 'icon',
+        label: common.icon,
+        control: 'select',
+        options: valueOptions(ITEM_ICONS),
+      },
+      { key: 'disabled', label: common.disabled, control: 'checkbox' },
+      {
+        key: 'expanded',
+        label: this.messages().ui.component.demos.accordion.expanded,
+        control: 'checkbox',
+        exclusive: !this.state().multi,
+      },
+    ];
   });
+
+  protected readonly expanded = computed(() =>
+    this.items
+      .items()
+      .filter(item => item.expanded)
+      .map(item => this.valueFor(item.id)),
+  );
 
   /** Snippet children for the playground's generated code, mirroring the live items. */
   protected readonly childMarkup = computed(() =>
-    this.items()
+    this.items
+      .items()
       .map(item => {
         const attrs = [`value="${this.valueFor(item.id)}"`];
         if (!item.badge) {
@@ -160,61 +180,29 @@ export class AccordionDemoPageComponent {
       initialKnobState(this.knobs, PLAYGROUND_KNOBS.accordion) as AccordionKnobState,
     );
     this.items.reset();
-    this.expanded.set(SEED_EXPANDED);
   }
 
   protected valueFor(id: number): string {
     return `item-${id}`;
   }
 
-  protected isExpanded(id: number): boolean {
-    return this.expanded().includes(this.valueFor(id));
-  }
-
-  // Without multi, opening one item closes the rest, as a header click would
-  protected setExpanded(id: number, open: boolean): void {
-    const value = this.valueFor(id);
-    this.expanded.update(current => {
-      const others = current.filter(v => v !== value);
-      if (!open) {
-        return others;
+  // Keeps the rows in step with the items opened and closed in the preview
+  protected onExpandedChange(values: readonly string[]): void {
+    for (const item of this.items.items()) {
+      const expanded = values.includes(this.valueFor(item.id));
+      if (item.expanded !== expanded) {
+        this.items.update(item.id, { expanded });
       }
-      return this.state().multi ? [...others, value] : [value];
-    });
+    }
   }
 
-  protected addItem(): void {
-    this.items.update(items => [
-      ...items,
-      {
-        id: this.nextId++,
-        heading: this.messages().ui.component.demos.accordion.newSectionHeading,
-        content: this.messages().ui.component.demos.accordion.newSectionContent,
-        disabled: false,
-        icon: ICON_NONE,
-        badge: '',
-      },
-    ]);
-  }
-
-  protected removeItem(id: number): void {
-    this.items.update(items => items.filter(item => item.id !== id));
-    this.setExpanded(id, false);
-  }
-
-  protected updateItem(id: number, patch: Partial<AccordionItemModel>): void {
-    this.items.update(items =>
-      items.map(item => (item.id === id ? { ...item, ...patch } : item)),
-    );
-  }
-
-  private seedItems(): AccordionItemModel[] {
-    this.nextId = 1;
+  // The first item starts open
+  private seedItems(): AccordionRow[] {
     const m = this.messages().ui.component.demos.accordion;
     return [
       { heading: m.whatLabel, content: m.whatBody, icon: 'info', badge: '' },
       { heading: m.installLabel, content: m.installBody, icon: 'package', badge: '' },
       { heading: m.themeLabel, content: m.themeBody, icon: 'palette', badge: m.newBadge },
-    ].map(item => ({ ...item, disabled: false, id: this.nextId++ }));
+    ].map((item, index) => ({ ...item, disabled: false, expanded: index === 0 }));
   }
 }

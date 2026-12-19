@@ -1076,6 +1076,14 @@ export const is: WebMessages = {
           saveUnavailable: 'Vista (ekki í boði)',
           saveAs: 'Vista sem',
           chosenToast: item => `Þú valdir ${item}.`,
+          sortBy: 'Raða eftir',
+          sortName: 'Nafn',
+          sortDate: 'Breytingardagur',
+          sortSize: 'Stærð',
+          showHidden: 'Sýna faldar skrár',
+          typeField: 'Tegund',
+          checkedField: 'Valið',
+          separatorField: 'Skil á eftir',
         },
         popover: {
           openLabel: 'Opna sprettiglugga',
@@ -3268,7 +3276,19 @@ export const is: WebMessages = {
               'Sjónrænn stíll atriðisins; notaðu danger fyrir eyðileggjandi aðgerðir.',
             clicked:
               'Kviknar þegar atriðið er virkjað; foreldravalmyndin lokast strax á eftir.',
+            type: 'Hvað atriðið gerir: action keyrir skipun, checkbox kveikir eða slekkur á valkosti og radio velur einn valkost í ea-menu-group sinni.',
+            checked:
+              'Hvort checkbox-atriði er virkt, tvíátta bindanlegt með [(checked)].',
+            value:
+              'Gildið sem radio-atriði gefur ea-menu-group sinni þegar það er valið.',
           },
+          'menu-group': {
+            label:
+              'Fyrirsögn fyrir ofan atriði hópsins, sem nefnir hópinn líka fyrir skjálesara.',
+            value:
+              'Gildi valda radio-atriðisins í hópnum, tvíátta bindanlegt með [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created: 'Kviknar með innslegnum texta þegar stofnlínan er valin.',
             allowCreate:

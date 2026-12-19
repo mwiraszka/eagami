@@ -1,13 +1,8 @@
 import {
   ButtonComponent,
-  CheckboxComponent,
   CommandPaletteComponent,
   type CommandPaletteItem,
-  InputComponent,
-  PlusIconComponent,
   ToastService,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -28,12 +23,13 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState, injectKnobState } from '../_playground/demo-state';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { quoted } from '../_playground/snippet';
 
-interface CommandModel {
-  id: number;
+interface CommandRow {
   label: string;
   description: string;
   shortcut: string;
@@ -74,14 +70,10 @@ function itemLiteral(item: CommandPaletteItem): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ButtonComponent,
-    CheckboxComponent,
     CommandPaletteComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class CommandPaletteDemoPageComponent {
@@ -107,11 +99,30 @@ export class CommandPaletteDemoPageComponent {
     PLAYGROUND_KNOBS['command-palette'],
   );
 
-  private nextId = 1;
-  protected readonly items = demoState<CommandModel[]>(() => this.seedItems());
+  protected readonly items = new DemoRows<CommandRow>(
+    () => this.seedItems(),
+    () => ({
+      label: this.messages().ui.component.demos.commandPalette.newCommand,
+      description: '',
+      shortcut: '',
+      group: '',
+      disabled: false,
+    }),
+  );
+
+  protected readonly fields = computed<readonly DemoRowField<CommandRow>[]>(() => {
+    const common = this.messages().ui.component.common;
+    return [
+      { key: 'label', label: common.label, wide: true },
+      { key: 'description', label: common.description, wide: true },
+      { key: 'shortcut', label: common.shortcut },
+      { key: 'group', label: common.group, wide: true },
+      { key: 'disabled', label: common.disabled, control: 'checkbox' },
+    ];
+  });
 
   protected readonly commands = computed<CommandPaletteItem[]>(() =>
-    this.items().map(item => ({
+    this.items.items().map(item => ({
       id: `command-${item.id}`,
       label: item.label,
       description: item.description || undefined,
@@ -146,32 +157,7 @@ export class CommandPaletteDemoPageComponent {
     this.items.reset();
   }
 
-  protected addItem(): void {
-    this.items.update(items => [
-      ...items,
-      {
-        id: this.nextId++,
-        label: this.messages().ui.component.demos.commandPalette.newCommand,
-        description: '',
-        shortcut: '',
-        group: '',
-        disabled: false,
-      },
-    ]);
-  }
-
-  protected removeItem(id: number): void {
-    this.items.update(items => items.filter(item => item.id !== id));
-  }
-
-  protected updateItem(id: number, patch: Partial<CommandModel>): void {
-    this.items.update(items =>
-      items.map(item => (item.id === id ? { ...item, ...patch } : item)),
-    );
-  }
-
-  private seedItems(): CommandModel[] {
-    this.nextId = 1;
+  private seedItems(): CommandRow[] {
     const m = this.messages().ui.component.demos.commandPalette;
     return [
       { label: m.newFile, description: '', shortcut: 'Ctrl+N', group: m.fileGroup },
@@ -193,6 +179,6 @@ export class CommandPaletteDemoPageComponent {
         group: '',
         disabled: true,
       },
-    ].map(item => ({ disabled: false, ...item, id: this.nextId++ }));
+    ].map(item => ({ disabled: false, ...item }));
   }
 }
