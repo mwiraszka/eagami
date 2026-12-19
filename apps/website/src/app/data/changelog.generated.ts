@@ -14,6 +14,20 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.118.0',
+    date: '2026-12-19',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add separators to the menu with `ea-menu-separator`.',
+          'Add labelled groups to the menu with `ea-menu-group`.',
+          'Add checkbox and radio items to the menu, which Space toggles without closing it.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.117.0',
     date: '2026-12-17',
     sections: [

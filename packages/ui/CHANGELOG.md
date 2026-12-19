@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.118.0] - 2026-12-19
+
+### Added
+
+- Add separators to the menu with `ea-menu-separator`.
+- Add labelled groups to the menu with `ea-menu-group`.
+- Add checkbox and radio items to the menu, which Space toggles without closing it.
+
 ## [5.117.0] - 2026-12-17
 
 ### Added
@@ -2494,6 +2502,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.118.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.117.0...ui-v5.118.0
 [5.117.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.116.0...ui-v5.117.0
 [5.116.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.115.0...ui-v5.116.0
 [5.115.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.114.0...ui-v5.115.0
