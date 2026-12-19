@@ -15,6 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { resolveAriaTarget } from '../aria-target';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { focusOnReveal } from '../popover/focus-on-reveal';
 import { type PopoverAnchorPoint } from '../popover/popover-positioning';
@@ -196,8 +197,10 @@ export class MenuComponent {
     const focusTrigger = restoreFocus && !this.asContextMenu();
     this.open.set(false);
     this.closed.emit();
-    if (focusTrigger) {
-      this.triggerEl()?.focus({ preventScroll: true });
+    const trigger = this.triggerEl();
+    if (focusTrigger && trigger) {
+      // A component trigger such as <ea-button> takes focus on the control inside it
+      resolveAriaTarget(trigger).focus({ preventScroll: true });
     }
   }
 

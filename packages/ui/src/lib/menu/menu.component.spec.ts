@@ -1,6 +1,7 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { ButtonComponent } from '../button/button.component';
 import { MenuGroupComponent } from './menu-group.component';
 import { MenuItemComponent } from './menu-item.component';
 import { MenuSeparatorComponent } from './menu-separator.component';
@@ -981,5 +982,77 @@ describe('MenuComponent separators, groups and checkable items', () => {
 
       expect(focusedLabel()).toBe('Size');
     });
+  });
+});
+
+@Component({
+  selector: 'ea-button-trigger-test-host',
+  imports: [ButtonComponent, MenuComponent, MenuTriggerDirective, MenuItemComponent],
+  template: `
+    <ea-button [eaMenuTrigger]="menu">Actions</ea-button>
+    <ea-menu #menu>
+      <ea-menu-item>Edit</ea-menu-item>
+    </ea-menu>
+  `,
+})
+class ButtonTriggerHostComponent {}
+
+describe('MenuComponent opened from an ea-button', () => {
+  let fixture: ComponentFixture<ButtonTriggerHostComponent>;
+
+  function innerButton(): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('ea-button button');
+  }
+
+  function getItem(): HTMLButtonElement | null {
+    return document.body.querySelector('.ea-popover__surface .ea-menu-item');
+  }
+
+  // The popover reveals its surface on the frame after opening, and focus follows it in
+  async function openFromKeyboard(): Promise<void> {
+    innerButton().focus();
+    innerButton().dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+    );
+    fixture.detectChanges();
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    fixture.detectChanges();
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ButtonTriggerHostComponent],
+    }).compileComponents();
+    fixture = TestBed.createComponent(ButtonTriggerHostComponent);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    fixture.nativeElement.remove();
+    fixture.destroy();
+    document.querySelectorAll('.ea-popover__surface').forEach(node => node.remove());
+  });
+
+  it('returns focus to the button inside once an item is chosen', async () => {
+    await openFromKeyboard();
+    const focusedOnOpen = document.activeElement;
+
+    getItem()!.click();
+    fixture.detectChanges();
+
+    expect(focusedOnOpen).toBe(getItem());
+    expect(document.activeElement).toBe(innerButton());
+  });
+
+  it('returns focus to the button inside when Escape closes the menu', async () => {
+    await openFromKeyboard();
+
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    );
+    fixture.detectChanges();
+
+    expect(document.activeElement).toBe(innerButton());
   });
 });
