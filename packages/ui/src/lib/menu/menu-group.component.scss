@@ -1,0 +1,9 @@
+@use '../../styles/mixins' as ea;
+
+:host {
+  display: block;
+}
+
+.ea-menu-group__label {
+  @include ea.option-group-label;
+}

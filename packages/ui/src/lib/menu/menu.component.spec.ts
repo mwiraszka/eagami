@@ -1,7 +1,9 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { MenuGroupComponent } from './menu-group.component';
 import { MenuItemComponent } from './menu-item.component';
+import { MenuSeparatorComponent } from './menu-separator.component';
 import { MenuTriggerDirective } from './menu-trigger.directive';
 import { MenuComponent, type MenuPlacement } from './menu.component';
 
@@ -58,6 +60,66 @@ class TestHostComponent {
   `,
 })
 class TypeaheadHostComponent {}
+
+@Component({
+  selector: 'ea-checkable-test-host',
+  imports: [
+    MenuComponent,
+    MenuTriggerDirective,
+    MenuItemComponent,
+    MenuGroupComponent,
+    MenuSeparatorComponent,
+  ],
+  template: `
+    <button [eaMenuTrigger]="menu">View</button>
+    <ea-menu
+      #menu
+      [(open)]="isOpen">
+      <ea-menu-item>Refresh</ea-menu-item>
+      <ea-menu-separator />
+      <ea-menu-group label="Show">
+        <ea-menu-item
+          type="checkbox"
+          [(checked)]="showGrid">
+          Grid
+        </ea-menu-item>
+        <ea-menu-item
+          type="checkbox"
+          [disabled]="rulersDisabled()"
+          [(checked)]="showRulers">
+          Rulers
+        </ea-menu-item>
+      </ea-menu-group>
+      <ea-menu-separator />
+      <ea-menu-group
+        label="Sort by"
+        [(value)]="sortBy">
+        <ea-menu-item
+          type="radio"
+          value="name">
+          Name
+        </ea-menu-item>
+        <ea-menu-item
+          type="radio"
+          value="date">
+          Date
+        </ea-menu-item>
+        <ea-menu-item
+          type="radio"
+          value="size">
+          Size
+        </ea-menu-item>
+      </ea-menu-group>
+    </ea-menu>
+  `,
+})
+class CheckableHostComponent {
+  readonly isOpen = signal(false);
+  readonly showGrid = signal(true);
+  readonly showRulers = signal(false);
+  readonly rulersDisabled = signal(false);
+  readonly sortBy = signal<string | null>('name');
+}
 
 describe('MenuComponent', () => {
   let fixture: ComponentFixture<TestHostComponent>;
@@ -712,5 +774,212 @@ describe('MenuComponent typeahead', () => {
     type('a');
 
     expect(focusedLabel()).toBe('New');
+  });
+});
+
+describe('MenuComponent separators, groups and checkable items', () => {
+  let fixture: ComponentFixture<CheckableHostComponent>;
+  let host: CheckableHostComponent;
+
+  function surface(): HTMLElement {
+    return document.body.querySelector<HTMLElement>('.ea-popover__surface')!;
+  }
+
+  function item(label: string): HTMLButtonElement {
+    return Array.from(
+      surface().querySelectorAll<HTMLButtonElement>('.ea-menu-item'),
+    ).find(button => button.textContent?.trim() === label)!;
+  }
+
+  function focusedLabel(): string | undefined {
+    return document.activeElement?.textContent?.trim();
+  }
+
+  function press(key: string): KeyboardEvent {
+    const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+    (document.activeElement ?? document).dispatchEvent(event);
+    fixture.detectChanges();
+    return event;
+  }
+
+  async function openMenu(): Promise<void> {
+    fixture.nativeElement.querySelector('button').click();
+    fixture.detectChanges();
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    fixture.detectChanges();
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CheckableHostComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(CheckableHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
+    await openMenu();
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    document.querySelectorAll('.ea-popover__surface').forEach(node => node.remove());
+  });
+
+  describe('Structure', () => {
+    it('renders a separator between sets of items', () => {
+      const separators = surface().querySelectorAll('[role="separator"]');
+
+      expect(separators).toHaveLength(2);
+    });
+
+    it('names each group by its visible label', () => {
+      const groups = Array.from(surface().querySelectorAll('[role="group"]'));
+
+      expect(groups.map(group => group.getAttribute('aria-label'))).toEqual([
+        'Show',
+        'Sort by',
+      ]);
+    });
+
+    it('hides the visible label from screen readers, which read the group name instead', () => {
+      const label = surface().querySelector('.ea-menu-group__label');
+
+      expect(label?.textContent?.trim()).toBe('Show');
+      expect(label?.getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('leaves the role and aria-checked of an action item as they were', () => {
+      const refresh = item('Refresh');
+
+      expect(refresh.getAttribute('role')).toBe('menuitem');
+      expect(refresh.hasAttribute('aria-checked')).toBe(false);
+    });
+
+    it('gives checkbox items the menuitemcheckbox role and their checked state', () => {
+      expect(item('Grid').getAttribute('role')).toBe('menuitemcheckbox');
+      expect(item('Grid').getAttribute('aria-checked')).toBe('true');
+      expect(item('Rulers').getAttribute('aria-checked')).toBe('false');
+    });
+
+    it('checks the radio item whose value is its group value', () => {
+      expect(item('Name').getAttribute('role')).toBe('menuitemradio');
+      expect(item('Name').getAttribute('aria-checked')).toBe('true');
+      expect(item('Date').getAttribute('aria-checked')).toBe('false');
+    });
+
+    it('marks a checked checkbox with a check and a checked radio with a dot', () => {
+      expect(
+        item('Grid').querySelector('.ea-menu-item__mark ea-icon-check'),
+      ).not.toBeNull();
+      expect(
+        item('Name').querySelector('.ea-menu-item__mark .ea-menu-item__dot'),
+      ).not.toBeNull();
+      expect(item('Rulers').querySelector('.ea-menu-item__mark')?.children).toHaveLength(
+        0,
+      );
+    });
+  });
+
+  describe('Activation', () => {
+    it('toggles a checkbox item on click and closes the menu', () => {
+      item('Rulers').click();
+      fixture.detectChanges();
+
+      expect(host.showRulers()).toBe(true);
+      expect(host.isOpen()).toBe(false);
+    });
+
+    it('picks a radio item on click and closes the menu', () => {
+      item('Date').click();
+      fixture.detectChanges();
+
+      expect(host.sortBy()).toBe('date');
+      expect(host.isOpen()).toBe(false);
+    });
+
+    it('leaves a disabled checkbox item unchanged on click', () => {
+      host.rulersDisabled.set(true);
+      fixture.detectChanges();
+
+      item('Rulers').click();
+      fixture.detectChanges();
+
+      expect(host.showRulers()).toBe(false);
+      expect(host.isOpen()).toBe(true);
+    });
+
+    it('toggles a checkbox item with Space and keeps the menu open', () => {
+      item('Grid').focus();
+
+      const event = press(' ');
+
+      expect(host.showGrid()).toBe(false);
+      expect(item('Grid').getAttribute('aria-checked')).toBe('false');
+      expect(event.defaultPrevented).toBe(true);
+      expect(host.isOpen()).toBe(true);
+    });
+
+    it('picks a radio item with Space, unchecks the rest of its group and keeps the menu open', () => {
+      item('Size').focus();
+
+      press(' ');
+
+      expect(host.sortBy()).toBe('size');
+      expect(item('Size').getAttribute('aria-checked')).toBe('true');
+      expect(item('Name').getAttribute('aria-checked')).toBe('false');
+      expect(host.isOpen()).toBe(true);
+    });
+
+    it('leaves Space to a typeahead query in progress on a checkable item', () => {
+      press('s');
+
+      press(' ');
+
+      expect(focusedLabel()).toBe('Size');
+      expect(host.sortBy()).toBe('name');
+    });
+
+    it('reflects a checked value set from outside', () => {
+      host.sortBy.set('date');
+      host.showGrid.set(false);
+      fixture.detectChanges();
+
+      expect(item('Date').getAttribute('aria-checked')).toBe('true');
+      expect(item('Grid').getAttribute('aria-checked')).toBe('false');
+    });
+  });
+
+  describe('Keyboard navigation', () => {
+    it('focuses the first item, an action, on open', () => {
+      expect(focusedLabel()).toBe('Refresh');
+    });
+
+    it('moves past a separator and a group label with ArrowDown', () => {
+      press('ArrowDown');
+
+      expect(focusedLabel()).toBe('Grid');
+    });
+
+    it('moves past a separator and a group label with ArrowUp', () => {
+      item('Name').focus();
+
+      press('ArrowUp');
+
+      expect(focusedLabel()).toBe('Rulers');
+    });
+
+    it('wraps from the last radio item back to the first item', () => {
+      press('End');
+
+      press('ArrowDown');
+
+      expect(focusedLabel()).toBe('Refresh');
+    });
+
+    it('never lands on a group label when typing', () => {
+      press('s');
+
+      expect(focusedLabel()).toBe('Size');
+    });
   });
 });

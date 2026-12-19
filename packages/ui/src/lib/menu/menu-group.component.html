@@ -1,0 +1,13 @@
+<div
+  class="ea-menu-group"
+  role="group"
+  [attr.aria-label]="label() || null">
+  @if (label()) {
+    <div
+      class="ea-menu-group__label"
+      aria-hidden="true">
+      {{ label() }}
+    </div>
+  }
+  <ng-content />
+</div>

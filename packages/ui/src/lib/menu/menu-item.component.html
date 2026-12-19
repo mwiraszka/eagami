@@ -1,13 +1,27 @@
 <button
   type="button"
   class="ea-menu-item"
-  role="menuitem"
+  [attr.role]="role()"
+  [attr.aria-checked]="type() === 'action' ? null : isChecked()"
   [id]="itemId"
   [attr.tabindex]="tabIndex()"
   [class.ea-menu-item--disabled]="disabled()"
   [class.ea-menu-item--danger]="variant() === 'danger'"
   [disabled]="disabled()"
-  (click)="handleClick($event)">
+  (click)="handleClick($event)"
+  (keydown)="handleKeydown($event)">
+  <span
+    class="ea-menu-item__mark"
+    aria-hidden="true"
+    [class.ea-menu-item__mark--spacer]="type() === 'action'">
+    @if (isChecked()) {
+      @if (type() === 'checkbox') {
+        <ea-icon-check />
+      } @else {
+        <span class="ea-menu-item__dot"></span>
+      }
+    }
+  </span>
   <span class="ea-menu-item__icon">
     <ng-content select="[slot=icon]" />
   </span>
