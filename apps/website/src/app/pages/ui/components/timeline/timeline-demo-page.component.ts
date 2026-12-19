@@ -1,19 +1,19 @@
 import {
-  ButtonComponent,
-  CheckboxComponent,
-  InputComponent,
-  PlusIconComponent,
   type TimelineAlign,
   TimelineComponent,
   type TimelineItemColor,
   type TimelineOrientation,
   type TimelineSize,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -23,11 +23,11 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState } from '../_playground/demo-state';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
-interface TimelineItemModel {
-  id: number;
+interface TimelineRow {
   heading: string;
   time: string;
   description: string;
@@ -51,15 +51,10 @@ const SLUG = 'timeline';
   templateUrl: './timeline-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ButtonComponent,
-    CheckboxComponent,
-    InputComponent,
-    PlusIconComponent,
     TimelineComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class TimelineDemoPageComponent {
@@ -72,8 +67,33 @@ export class TimelineDemoPageComponent {
 
   protected readonly extraAttributes = ['[items]="items"'];
 
-  private nextId = 1;
-  protected readonly items = demoState<TimelineItemModel[]>(() => this.seedItems());
+  protected readonly rows = new DemoRows<TimelineRow>(
+    () => this.seedItems(),
+    () => {
+      const m = this.messages().ui.component.demos.timeline;
+      return {
+        heading: m.newEvent,
+        time: '',
+        description: m.newEventDescription,
+        color: 'default',
+        current: false,
+      };
+    },
+  );
+
+  // Only one item can mark the current point in time
+  // The timeline takes a mutable array
+  protected readonly items = computed(() => [...this.rows.items()]);
+
+  protected readonly fields = computed<readonly DemoRowField<TimelineRow>[]>(() => {
+    const common = this.messages().ui.component.common;
+    return [
+      { key: 'heading', label: common.heading, wide: true },
+      { key: 'time', label: common.time },
+      { key: 'description', label: common.description, wide: true },
+      { key: 'current', label: common.current, control: 'checkbox', exclusive: true },
+    ];
+  });
 
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }) as TimelineKnobState);
@@ -83,42 +103,10 @@ export class TimelineDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['timeline']) as TimelineKnobState,
     );
-    this.items.reset();
+    this.rows.reset();
   }
 
-  protected addItem(): void {
-    this.items.update(items => [
-      ...items,
-      {
-        id: this.nextId++,
-        heading: this.messages().ui.component.demos.timeline.newEvent,
-        time: '',
-        description: this.messages().ui.component.demos.timeline.newEventDescription,
-        color: 'default',
-        current: false,
-      },
-    ]);
-  }
-
-  protected removeItem(id: number): void {
-    this.items.update(items => items.filter(item => item.id !== id));
-  }
-
-  protected updateItem(id: number, patch: Partial<TimelineItemModel>): void {
-    this.items.update(items =>
-      items.map(item => (item.id === id ? { ...item, ...patch } : item)),
-    );
-  }
-
-  // Only one item can mark the current point in time, so setting it clears the rest
-  protected setCurrent(id: number, current: boolean): void {
-    this.items.update(items =>
-      items.map(item => ({ ...item, current: current && item.id === id })),
-    );
-  }
-
-  private seedItems(): TimelineItemModel[] {
-    this.nextId = 1;
+  private seedItems(): TimelineRow[] {
     const m = this.messages().ui.component.demos.timeline;
     return [
       {
@@ -149,6 +137,6 @@ export class TimelineDemoPageComponent {
         color: 'default' as const,
         current: false,
       },
-    ].map(item => ({ ...item, id: this.nextId++ }));
+    ];
   }
 }

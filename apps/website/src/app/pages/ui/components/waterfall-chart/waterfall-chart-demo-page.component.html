@@ -20,86 +20,18 @@
       [showConnectors]="state().showConnectors"
       [showGrid]="state().showGrid"
       [xLabelOrientation]="state().xLabelOrientation"
-      [referenceLines]="referenceLines()" />
+      [referenceLines]="references.lines()" />
 
-    <div
+    <web-demo-rows-editor
       customControls
-      class="demo-items-editor">
-      <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.waterfallChart.steps }}
-      </h3>
-      @for (step of steps(); track step.id) {
-        <div class="demo-item-row">
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.common.label"
-            [value]="step.label"
-            (valueChange)="updateStep(step.id, { label: $event })" />
-          <ea-input
-            [placeholder]="messages().ui.component.demos.waterfallChart.value"
-            [aria-label]="messages().ui.component.demos.waterfallChart.value"
-            [value]="step.value === null ? '' : '' + step.value"
-            (valueChange)="updateValue(step.id, $event)" />
-          <ea-checkbox
-            [label]="messages().ui.component.demos.waterfallChart.total"
-            [checked]="step.total"
-            (changed)="updateStep(step.id, { total: $event })" />
-          <ea-button
-            variant="ghost"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.deleteItem"
-            [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeStep(step.id)">
-            <ea-icon-trash class="demo-item-row__delete-icon" />
-          </ea-button>
-        </div>
-      }
-      <ea-button
-        class="demo-items-editor__add"
-        variant="secondary"
-        size="sm"
-        [eaTooltip]="messages().ui.component.common.addItem"
-        [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addStep()">
-        <ea-icon-plus />
-      </ea-button>
+      [rows]="steps"
+      [fields]="stepFields()"
+      [heading]="messages().ui.component.demos.waterfallChart.steps" />
 
-      <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.waterfallChart.referenceLines }}
-      </h3>
-      @for (line of referenceRows(); track line.id) {
-        <div class="demo-item-row">
-          <ea-input
-            [placeholder]="messages().ui.component.demos.waterfallChart.value"
-            [aria-label]="messages().ui.component.demos.waterfallChart.value"
-            [value]="'' + line.value"
-            (valueChange)="
-              updateReferenceLine(line.id, { value: toNumber($event, line.value) })
-            " />
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.common.label"
-            [value]="line.label"
-            (valueChange)="updateReferenceLine(line.id, { label: $event })" />
-          <ea-button
-            variant="ghost"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.deleteItem"
-            [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeReferenceLine(line.id)">
-            <ea-icon-trash class="demo-item-row__delete-icon" />
-          </ea-button>
-        </div>
-      }
-      <ea-button
-        class="demo-items-editor__add"
-        variant="secondary"
-        size="sm"
-        [eaTooltip]="messages().ui.component.common.addItem"
-        [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addReferenceLine()">
-        <ea-icon-plus />
-      </ea-button>
-    </div>
+    <web-demo-rows-editor
+      customControls
+      [rows]="references.rows"
+      [fields]="references.fields()"
+      [heading]="messages().ui.component.demos.waterfallChart.referenceLines" />
   </web-component-playground>
 </web-ui-component-demo-layout>
