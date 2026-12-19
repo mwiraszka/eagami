@@ -1,6 +1,5 @@
 import {
   ButtonComponent,
-  type ChartReferenceLine,
   type ChartSize,
   InputComponent,
   PlusIconComponent,
@@ -28,9 +27,12 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { cellNumber } from '../_playground/demo-grid';
 import { DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { demoState, injectKnobState } from '../_playground/demo-state';
 import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
+import { injectReferenceLineRows } from '../_playground/reference-line-rows';
 
 interface ScatterChartKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -55,15 +57,9 @@ interface DemoPoint {
   /** Id of the series the point belongs to. */
   series: number;
   label: string;
-  x: number;
-  y: number;
-  size: number | null;
-}
-
-interface DemoReferenceLine {
-  id: number;
-  label: string;
-  value: number;
+  x: string;
+  y: string;
+  size: string;
 }
 
 type TrailKey =
@@ -115,6 +111,7 @@ const TITLE_KNOBS = ['xTitle', 'yTitle', 'sizeTitle'].map((name): PlaygroundKnob
     TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class ScatterChartDemoPageComponent {
@@ -153,26 +150,32 @@ export class ScatterChartDemoPageComponent {
     id => ({ name: `${this.messages().ui.component.common.series} ${id}` }),
   );
   protected readonly points = demoState<DemoPoint[]>(() => this.seedPoints());
-  protected readonly climbLines = demoState<DemoReferenceLine[]>(() =>
-    this.seedClimbLines(),
+  protected readonly climbLines = injectReferenceLineRows(
+    ({ ui }) => [
+      { label: ui.component.demos.scatterChart.steep, value: SEED_STEEP_CLIMB },
+    ],
+    ({ ui }) => ui.component.demos.scatterChart.climb,
   );
-  protected readonly distanceLines = demoState<DemoReferenceLine[]>(() =>
-    this.seedDistanceLines(),
+  protected readonly distanceLines = injectReferenceLineRows(
+    ({ ui }) => [
+      { label: ui.component.demos.scatterChart.dayLimit, value: SEED_DAY_DISTANCE },
+    ],
+    ({ ui }) => ui.component.demos.scatterChart.distance,
   );
 
+  // A point is plotted once both its distance and climb read as numbers, and a blank
+  // duration leaves it at the plain point size
   protected readonly series = computed<ScatterChartSeries[]>(() =>
     this.seriesRows.items().map(({ id, name }) => ({
       name,
-      points: this.pointsIn(id).map(({ label, x, y, size }) => ({ label, x, y, size })),
+      points: this.pointsIn(id).flatMap(({ label, x, y, size }) => {
+        const distance = cellNumber(x);
+        const climb = cellNumber(y);
+        return distance === null || climb === null
+          ? []
+          : [{ label, x: distance, y: climb, size: cellNumber(size) }];
+      }),
     })),
-  );
-
-  protected readonly referenceLines = computed<ChartReferenceLine[]>(() =>
-    this.climbLines().map(({ label, value }) => ({ label, value })),
-  );
-
-  protected readonly xReferenceLines = computed<ChartReferenceLine[]>(() =>
-    this.distanceLines().map(({ label, value }) => ({ label, value })),
   );
 
   protected readonly formatDistance = this.unitFormat('kilometer');
@@ -190,18 +193,12 @@ export class ScatterChartDemoPageComponent {
     this.seriesRows.reset();
     this.nextId = 1;
     this.points.reset();
-    this.climbLines.reset();
-    this.distanceLines.reset();
+    this.climbLines.rows.reset();
+    this.distanceLines.rows.reset();
   }
 
   protected pointsIn(series: number): DemoPoint[] {
     return this.points().filter(point => point.series === series);
-  }
-
-  // Blank or partly typed numbers keep the last valid value until the input reads as one
-  protected toNumber(text: string, fallback: number): number {
-    const value = Number(text);
-    return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
   }
 
   // Starts with a point of its own, so it shows up in the chart straight away
@@ -219,28 +216,20 @@ export class ScatterChartDemoPageComponent {
     this.points.update(points => points.map(p => (p.id === id ? { ...p, ...patch } : p)));
   }
 
-  // A blank size leaves the point at the plain point size
-  protected updateSize(id: number, text: string): void {
-    this.points.update(points =>
-      points.map(p =>
-        p.id === id
-          ? { ...p, size: text.trim() === '' ? null : this.toNumber(text, p.size ?? 0) }
-          : p,
-      ),
-    );
-  }
-
+  // A new point lands a little further and higher than the series' last one
   protected addPoint(series: number): void {
     const last = this.pointsIn(series).at(-1);
+    const x = cellNumber(last?.x);
+    const y = cellNumber(last?.y);
     this.points.update(points => [
       ...points,
       {
         id: this.nextId++,
         series,
         label: `${this.messages().ui.component.demos.scatterChart.trail} ${points.length + 1}`,
-        x: last ? last.x + 2 : 10,
-        y: last ? last.y + 100 : 500,
-        size: last?.size ?? null,
+        x: String(x === null ? 10 : x + 2),
+        y: String(y === null ? 500 : y + 100),
+        size: last?.size ?? '',
       },
     ]);
   }
@@ -249,72 +238,16 @@ export class ScatterChartDemoPageComponent {
     this.points.update(points => points.filter(p => p.id !== id));
   }
 
-  protected updateClimbLine(id: number, patch: Partial<DemoReferenceLine>): void {
-    this.climbLines.update(lines =>
-      lines.map(line => (line.id === id ? { ...line, ...patch } : line)),
-    );
-  }
-
-  protected addClimbLine(): void {
-    const last = this.climbLines().at(-1);
-    this.climbLines.update(lines => [
-      ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? SEED_STEEP_CLIMB },
-    ]);
-  }
-
-  protected removeClimbLine(id: number): void {
-    this.climbLines.update(lines => lines.filter(line => line.id !== id));
-  }
-
-  protected updateDistanceLine(id: number, patch: Partial<DemoReferenceLine>): void {
-    this.distanceLines.update(lines =>
-      lines.map(line => (line.id === id ? { ...line, ...patch } : line)),
-    );
-  }
-
-  protected addDistanceLine(): void {
-    const last = this.distanceLines().at(-1);
-    this.distanceLines.update(lines => [
-      ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? SEED_DAY_DISTANCE },
-    ]);
-  }
-
-  protected removeDistanceLine(id: number): void {
-    this.distanceLines.update(lines => lines.filter(line => line.id !== id));
-  }
-
   private seedPoints(): DemoPoint[] {
     const messages = this.messages().ui.component.demos.scatterChart;
     return SEED.map(({ series, key, x, y, size }) => ({
       id: this.nextId++,
       series,
       label: messages[key],
-      x,
-      y,
-      size,
+      x: String(x),
+      y: String(y),
+      size: String(size),
     }));
-  }
-
-  private seedClimbLines(): DemoReferenceLine[] {
-    return [
-      {
-        id: this.nextId++,
-        label: this.messages().ui.component.demos.scatterChart.steep,
-        value: SEED_STEEP_CLIMB,
-      },
-    ];
-  }
-
-  private seedDistanceLines(): DemoReferenceLine[] {
-    return [
-      {
-        id: this.nextId++,
-        label: this.messages().ui.component.demos.scatterChart.dayLimit,
-        value: SEED_DAY_DISTANCE,
-      },
-    ];
   }
 
   private unitFormat(unit: string): Signal<(value: number) => string> {

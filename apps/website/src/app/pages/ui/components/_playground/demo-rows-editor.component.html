@@ -1,52 +1,75 @@
 @if (heading()) {
   <h3 class="demo-items-editor__heading">{{ heading() }}</h3>
 }
-@for (row of rows().items(); track row.id; let index = $index) {
-  <div class="demo-item-row">
-    @for (field of fields(); track field.key) {
-      @switch (field.control) {
-        @case ('checkbox') {
-          <ea-checkbox
-            [label]="field.label"
-            [checked]="checked(row, field)"
-            (changed)="set(row.id, field, $event)" />
+@if (rows().items().length) {
+  <div class="demo-rows">
+    <table class="demo-rows__table">
+      <thead>
+        <tr>
+          @for (field of fields(); track field.key) {
+            <th
+              class="demo-rows__heading"
+              scope="col"
+              [class]="columnClass(field)">
+              {{ field.label }}
+            </th>
+          }
+          <td class="demo-rows__action"></td>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows().items(); track row.id; let index = $index) {
+          <tr>
+            @for (field of fields(); track field.key) {
+              <td [class]="columnClass(field)">
+                @switch (field.control) {
+                  @case ('checkbox') {
+                    <ea-checkbox
+                      class="demo-rows__checkbox"
+                      [aria-label]="field.label + ' ' + (index + 1)"
+                      [checked]="checked(row, field)"
+                      (changed)="set(row.id, field, $event)" />
+                  }
+                  @case ('select') {
+                    <ea-dropdown
+                      [aria-label]="field.label + ' ' + (index + 1)"
+                      [options]="field.options ?? []"
+                      [value]="text(row, field)"
+                      (changed)="set(row.id, field, $event)" />
+                  }
+                  @default {
+                    <ea-input
+                      autocomplete="off"
+                      [aria-label]="field.label + ' ' + (index + 1)"
+                      [value]="text(row, field)"
+                      (valueChange)="set(row.id, field, $event)" />
+                  }
+                }
+              </td>
+            }
+            <td class="demo-rows__action">
+              <ea-button
+                variant="ghost"
+                size="sm"
+                [disabled]="rows().items().length <= minRows()"
+                [eaTooltip]="deleteText()"
+                [aria-label]="deleteText()"
+                (clicked)="rows().remove(row.id)">
+                <ea-icon-trash class="demo-item-row__delete-icon" />
+              </ea-button>
+            </td>
+          </tr>
         }
-        @case ('select') {
-          <ea-dropdown
-            class="demo-item-row__select"
-            [aria-label]="field.label + ' ' + (index + 1)"
-            [options]="field.options ?? []"
-            [value]="text(row, field)"
-            (changed)="set(row.id, field, $event)" />
-        }
-        @default {
-          <ea-input
-            autocomplete="off"
-            [class.demo-item-row__grow]="field.wide"
-            [aria-label]="field.label + ' ' + (index + 1)"
-            [placeholder]="field.label"
-            [value]="text(row, field)"
-            (valueChange)="set(row.id, field, $event)" />
-        }
-      }
-    }
-    <ea-button
-      variant="ghost"
-      size="sm"
-      [disabled]="rows().items().length <= minRows()"
-      [eaTooltip]="messages().ui.component.common.deleteItem"
-      [aria-label]="messages().ui.component.common.deleteItem"
-      (clicked)="rows().remove(row.id)">
-      <ea-icon-trash class="demo-item-row__delete-icon" />
-    </ea-button>
+      </tbody>
+    </table>
   </div>
 }
 <ea-button
   class="demo-items-editor__add"
   variant="secondary"
   size="sm"
-  [eaTooltip]="messages().ui.component.common.addItem"
-  [aria-label]="messages().ui.component.common.addItem"
+  [eaTooltip]="addText()"
+  [aria-label]="addText()"
   (clicked)="rows().add()">
   <ea-icon-plus />
 </ea-button>

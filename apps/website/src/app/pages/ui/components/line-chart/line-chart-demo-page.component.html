@@ -27,7 +27,7 @@
       [showLegend]="state().showLegend"
       [showAxisBreak]="state().showAxisBreak"
       [xLabelOrientation]="state().xLabelOrientation"
-      [referenceLines]="referenceLines()" />
+      [referenceLines]="references.lines()" />
 
     <web-demo-grid-editor
       customControls
@@ -36,80 +36,16 @@
       [rowLabel]="messages().ui.component.demos.lineChart.tooltipTitle"
       [fixedColumns]="1" />
 
-    <div
+    <web-demo-rows-editor
       customControls
-      class="demo-items-editor">
-      <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.lineChart.ticks }}
-      </h3>
-      @for (tick of ticks(); track tick.id) {
-        <div class="demo-item-row">
-          <ea-input
-            [placeholder]="messages().ui.component.demos.lineChart.xPosition"
-            [value]="'' + tick.value"
-            (valueChange)="
-              updateTick(tick.id, { value: toNumber($event, tick.value) })
-            " />
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.common.label"
-            [value]="tick.label"
-            (valueChange)="updateTick(tick.id, { label: $event })" />
-          <ea-button
-            variant="ghost"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.deleteItem"
-            [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeTick(tick.id)">
-            <ea-icon-trash class="demo-item-row__delete-icon" />
-          </ea-button>
-        </div>
-      }
-      <ea-button
-        class="demo-items-editor__add"
-        variant="secondary"
-        size="sm"
-        [eaTooltip]="messages().ui.component.common.addItem"
-        [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addTick()">
-        <ea-icon-plus />
-      </ea-button>
+      [rows]="ticks"
+      [fields]="tickFields()"
+      [heading]="messages().ui.component.demos.lineChart.ticks" />
 
-      <h3 class="demo-items-editor__heading">
-        {{ messages().ui.component.demos.lineChart.referenceLines }}
-      </h3>
-      @for (line of referenceRows(); track line.id) {
-        <div class="demo-item-row">
-          <ea-input
-            [placeholder]="messages().ui.component.demos.lineChart.value"
-            [value]="'' + line.value"
-            (valueChange)="
-              updateReferenceLine(line.id, { value: toNumber($event, line.value) })
-            " />
-          <ea-input
-            class="demo-item-row__grow"
-            [placeholder]="messages().ui.component.common.label"
-            [value]="line.label"
-            (valueChange)="updateReferenceLine(line.id, { label: $event })" />
-          <ea-button
-            variant="ghost"
-            size="sm"
-            [eaTooltip]="messages().ui.component.common.deleteItem"
-            [aria-label]="messages().ui.component.common.deleteItem"
-            (clicked)="removeReferenceLine(line.id)">
-            <ea-icon-trash class="demo-item-row__delete-icon" />
-          </ea-button>
-        </div>
-      }
-      <ea-button
-        class="demo-items-editor__add"
-        variant="secondary"
-        size="sm"
-        [eaTooltip]="messages().ui.component.common.addItem"
-        [aria-label]="messages().ui.component.common.addItem"
-        (clicked)="addReferenceLine()">
-        <ea-icon-plus />
-      </ea-button>
-    </div>
+    <web-demo-rows-editor
+      customControls
+      [rows]="references.rows"
+      [fields]="references.fields()"
+      [heading]="messages().ui.component.demos.lineChart.referenceLines" />
   </web-component-playground>
 </web-ui-component-demo-layout>

@@ -1,16 +1,10 @@
 import {
-  ButtonComponent,
   type ChartLabelOrientation,
-  type ChartReferenceLine,
   type ChartSeries,
   type ChartSize,
-  InputComponent,
   type LineChartAnimation,
   LineChartComponent,
   type LineChartCurve,
-  PlusIconComponent,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -32,8 +26,10 @@ import {
 } from '../_playground/component-playground.component';
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
-import { demoState } from '../_playground/demo-state';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { injectReferenceLineRows } from '../_playground/reference-line-rows';
 
 interface LineChartKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -55,16 +51,9 @@ interface LineChartKnobState {
 
 const SLUG = 'line-chart';
 
-interface DemoTick {
-  id: number;
-  value: number;
+interface TickRow {
+  value: string;
   label: string;
-}
-
-interface DemoReferenceLine {
-  id: number;
-  label: string;
-  value: number;
 }
 
 // Daily visitors on irregular days, placed by day of the year against a tick at the
@@ -92,15 +81,11 @@ function dateOfDay(day: number): Date {
   templateUrl: './line-chart-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ButtonComponent,
-    InputComponent,
     LineChartComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
     DemoGridEditorComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class LineChartDemoPageComponent {
@@ -120,7 +105,6 @@ export class LineChartDemoPageComponent {
     '[referenceLines]="referenceLines"',
   ];
 
-  private nextId = 1;
   // The first column places each point along the x-axis, and every other one is a series
   protected readonly grid = new DemoGrid({
     seed: () => {
@@ -144,9 +128,26 @@ export class LineChartDemoPageComponent {
     },
     newCell: row => row.cells.at(-1) ?? '300',
   });
-  protected readonly ticks = demoState<DemoTick[]>(() => this.seedTicks());
-  protected readonly referenceRows = demoState<DemoReferenceLine[]>(() =>
-    this.seedReferenceLines(),
+
+  // A new tick falls a month after the last one
+  protected readonly ticks: DemoRows<TickRow> = new DemoRows(
+    () =>
+      SEED_TICK_DAYS.map(day => ({ value: String(day), label: this.monthLabel(day) })),
+    () => {
+      const last = cellNumber(this.ticks.items().at(-1)?.value) ?? 0;
+      const day = last + DAYS_BETWEEN_TICKS;
+      return { value: String(day), label: this.monthLabel(day) };
+    },
+  );
+
+  protected readonly tickFields = computed<readonly DemoRowField<TickRow>[]>(() => [
+    { key: 'value', label: this.messages().ui.component.demos.lineChart.xPosition },
+    { key: 'label', label: this.messages().ui.component.common.label, wide: true },
+  ]);
+
+  protected readonly references = injectReferenceLineRows(
+    ({ ui }) => [{ label: ui.component.demos.lineChart.average, value: SEED_AVERAGE }],
+    ({ ui }) => ui.component.demos.lineChart.value,
   );
 
   // Plotted in order of their x position, whatever order they were entered in
@@ -172,13 +173,12 @@ export class LineChartDemoPageComponent {
       })),
   );
 
-  protected readonly referenceLines = computed<ChartReferenceLine[]>(() =>
-    this.referenceRows().map(({ label, value }) => ({ label, value })),
-  );
-
   protected readonly xValues = computed(() => this.points().map(point => point.x));
   protected readonly xTicks = computed(() =>
-    this.ticks().map(({ value, label }) => ({ value, label })),
+    this.ticks.items().flatMap(({ value, label }) => {
+      const x = cellNumber(value);
+      return x === null ? [] : [{ value: x, label }];
+    }),
   );
 
   protected onKnob({ name, value }: KnobChange): void {
@@ -189,71 +189,9 @@ export class LineChartDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['line-chart']) as LineChartKnobState,
     );
-    this.nextId = 1;
     this.grid.reset();
     this.ticks.reset();
-    this.referenceRows.reset();
-  }
-
-  // Blank or partly typed numbers keep the last valid value until the input reads as one
-  protected toNumber(text: string, fallback: number): number {
-    const value = Number(text);
-    return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected updateTick(id: number, patch: Partial<DemoTick>): void {
-    this.ticks.update(ticks =>
-      ticks.map(tick => (tick.id === id ? { ...tick, ...patch } : tick)),
-    );
-  }
-
-  protected addTick(): void {
-    const last = this.ticks().at(-1);
-    const value = (last?.value ?? 0) + DAYS_BETWEEN_TICKS;
-    this.ticks.update(ticks => [
-      ...ticks,
-      { id: this.nextId++, value, label: this.monthLabel(value) },
-    ]);
-  }
-
-  protected removeTick(id: number): void {
-    this.ticks.update(ticks => ticks.filter(tick => tick.id !== id));
-  }
-
-  protected updateReferenceLine(id: number, patch: Partial<DemoReferenceLine>): void {
-    this.referenceRows.update(lines =>
-      lines.map(line => (line.id === id ? { ...line, ...patch } : line)),
-    );
-  }
-
-  protected addReferenceLine(): void {
-    const last = this.referenceRows().at(-1);
-    this.referenceRows.update(lines => [
-      ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? 500 },
-    ]);
-  }
-
-  protected removeReferenceLine(id: number): void {
-    this.referenceRows.update(lines => lines.filter(line => line.id !== id));
-  }
-
-  private seedTicks(): DemoTick[] {
-    return SEED_TICK_DAYS.map(value => ({
-      id: this.nextId++,
-      value,
-      label: this.monthLabel(value),
-    }));
-  }
-
-  private seedReferenceLines(): DemoReferenceLine[] {
-    return [
-      {
-        id: this.nextId++,
-        label: this.messages().ui.component.demos.lineChart.average,
-        value: SEED_AVERAGE,
-      },
-    ];
+    this.references.rows.reset();
   }
 
   private dayTitle(day: number): string {

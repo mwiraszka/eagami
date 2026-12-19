@@ -1,15 +1,10 @@
 import {
   ButtonComponent,
-  CheckboxComponent,
-  InputComponent,
-  PlusIconComponent,
   type ToastPosition,
   ToastService,
   type ToastSize,
   type ToastText,
   type ToastVariant,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -31,7 +26,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState, injectKnobState } from '../_playground/demo-state';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
+import { injectKnobState } from '../_playground/demo-state';
 import { ICON_NONE, iconComponentForSlug, iconKnob } from '../_playground/icon-knob';
 import { type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 import { quoted } from '../_playground/snippet';
@@ -42,8 +39,7 @@ const SLUG = 'toast';
 // Sentinel that keeps each variant's own icon (the service's default behaviour)
 const VARIANT_ICON = 'variant-default';
 
-interface MessageSegmentModel {
-  id: number;
+interface SegmentRow {
   text: string;
   strong: boolean;
 }
@@ -54,13 +50,9 @@ interface MessageSegmentModel {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ButtonComponent,
-    CheckboxComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class ToastDemoPageComponent implements OnDestroy {
@@ -101,14 +93,31 @@ export class ToastDemoPageComponent implements OnDestroy {
     }),
   );
 
-  private nextId = 1;
-  protected readonly segments = demoState<MessageSegmentModel[]>(() =>
-    this.seedSegments(),
+  protected readonly segments = new DemoRows<SegmentRow>(
+    () => {
+      const m = this.messages().ui.component.demos.toast;
+      return [
+        { text: m.movedSegment, strong: false },
+        { text: m.roadmapSegment, strong: true },
+        { text: m.toSegment, strong: false },
+        { text: m.archivedSegment, strong: true },
+      ];
+    },
+    () => ({ text: this.messages().ui.component.demos.toast.newSegment, strong: false }),
   );
+
+  protected readonly segmentFields = computed<readonly DemoRowField<SegmentRow>[]>(() => {
+    const common = this.messages().ui.component.common;
+    return [
+      { key: 'text', label: common.segmentText, wide: true },
+      { key: 'strong', label: common.emphasized, control: 'checkbox' },
+    ];
+  });
 
   /** The `show()` call behind the preview; the outlet markup alone never shows a toast. */
   protected readonly serviceSnippet = computed(() => {
-    const rows = this.segments()
+    const rows = this.segments
+      .items()
       .map(
         ({ text, strong }) =>
           `    { text: ${quoted(text)}${strong ? ', strong: true' : ''} },`,
@@ -177,41 +186,9 @@ export class ToastDemoPageComponent implements OnDestroy {
     this.segments.reset();
   }
 
-  protected addSegment(): void {
-    this.segments.update(segments => [
-      ...segments,
-      {
-        id: this.nextId++,
-        text: this.messages().ui.component.demos.toast.newSegment,
-        strong: false,
-      },
-    ]);
-  }
-
-  protected removeSegment(id: number): void {
-    this.segments.update(segments => segments.filter(segment => segment.id !== id));
-  }
-
-  protected updateSegment(id: number, patch: Partial<MessageSegmentModel>): void {
-    this.segments.update(segments =>
-      segments.map(segment => (segment.id === id ? { ...segment, ...patch } : segment)),
-    );
-  }
-
   // Segments run together with nothing between them, so any spacing is part of
   // a segment's own text
   private messageText(): ToastText {
-    return this.segments().map(({ text, strong }) => ({ text, strong }));
-  }
-
-  private seedSegments(): MessageSegmentModel[] {
-    this.nextId = 1;
-    const m = this.messages().ui.component.demos.toast;
-    return [
-      { text: m.movedSegment, strong: false },
-      { text: m.roadmapSegment, strong: true },
-      { text: m.toSegment, strong: false },
-      { text: m.archivedSegment, strong: true },
-    ].map(segment => ({ ...segment, id: this.nextId++ }));
+    return this.segments.items().map(({ text, strong }) => ({ text, strong }));
   }
 }

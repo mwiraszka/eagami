@@ -1,13 +1,6 @@
 import {
-  ButtonComponent,
   type ChartLabelOrientation,
-  type ChartReferenceLine,
   type ChartSize,
-  CheckboxComponent,
-  InputComponent,
-  PlusIconComponent,
-  TooltipDirective,
-  TrashIconComponent,
   type WaterfallChartAnimation,
   WaterfallChartComponent,
   type WaterfallChartStep,
@@ -30,8 +23,11 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState } from '../_playground/demo-state';
+import { cellNumber } from '../_playground/demo-grid';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import { injectReferenceLineRows } from '../_playground/reference-line-rows';
 
 interface WaterfallChartKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -49,17 +45,10 @@ interface WaterfallChartKnobState {
 
 const SLUG = 'waterfall-chart';
 
-interface DemoStep {
-  id: number;
+interface StepRow {
   label: string;
-  value: number | null;
+  value: string;
   total: boolean;
-}
-
-interface DemoReferenceLine {
-  id: number;
-  label: string;
-  value: number;
 }
 
 // A newsletter's subscribers over a year, with what each kind of change added or took away
@@ -71,15 +60,10 @@ const SEED_GOAL = 2000;
   templateUrl: './waterfall-chart-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ButtonComponent,
-    CheckboxComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     WaterfallChartComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class WaterfallChartDemoPageComponent {
@@ -95,18 +79,34 @@ export class WaterfallChartDemoPageComponent {
     '[referenceLines]="referenceLines"',
   ];
 
-  private nextId = 1;
-  protected readonly steps = demoState<DemoStep[]>(() => this.seedSteps());
-  protected readonly referenceRows = demoState<DemoReferenceLine[]>(() =>
-    this.seedReferenceLines(),
+  protected readonly steps: DemoRows<StepRow> = new DemoRows(
+    () => this.seedSteps(),
+    () => ({
+      label: `${this.messages().ui.component.demos.waterfallChart.step} ${this.steps.items().length + 1}`,
+      value: '100',
+      total: false,
+    }),
   );
 
+  protected readonly stepFields = computed<readonly DemoRowField<StepRow>[]>(() => {
+    const m = this.messages().ui.component.demos.waterfallChart;
+    return [
+      { key: 'label', label: this.messages().ui.component.common.label, wide: true },
+      { key: 'value', label: m.value },
+      { key: 'total', label: m.total, control: 'checkbox' },
+    ];
+  });
+
+  protected readonly references = injectReferenceLineRows(
+    ({ ui }) => [{ label: ui.component.demos.waterfallChart.goal, value: SEED_GOAL }],
+    ({ ui }) => ui.component.demos.waterfallChart.value,
+  );
+
+  // A blank value leaves a change as a gap and shows a total's running total
   protected readonly data = computed<WaterfallChartStep[]>(() =>
-    this.steps().map(({ label, value, total }) => ({ label, value, total })),
-  );
-
-  protected readonly referenceLines = computed<ChartReferenceLine[]>(() =>
-    this.referenceRows().map(({ label, value }) => ({ label, value })),
+    this.steps
+      .items()
+      .map(({ label, value, total }) => ({ label, value: cellNumber(value), total })),
   );
 
   protected onKnob({ name, value }: KnobChange): void {
@@ -119,77 +119,11 @@ export class WaterfallChartDemoPageComponent {
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as WaterfallChartKnobState,
     );
-    this.nextId = 1;
     this.steps.reset();
-    this.referenceRows.reset();
+    this.references.rows.reset();
   }
 
-  // Blank or partly typed numbers keep the last valid value until the input reads as one
-  protected toNumber(text: string, fallback: number): number {
-    const value = Number(text);
-    return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected updateStep(id: number, patch: Partial<DemoStep>): void {
-    this.steps.update(steps => steps.map(s => (s.id === id ? { ...s, ...patch } : s)));
-  }
-
-  // A blank value leaves a change as a gap and shows a total's running total
-  protected updateValue(id: number, text: string): void {
-    this.steps.update(steps =>
-      steps.map(s =>
-        s.id === id
-          ? { ...s, value: text.trim() === '' ? null : this.toNumber(text, s.value ?? 0) }
-          : s,
-      ),
-    );
-  }
-
-  protected addStep(): void {
-    this.steps.update(steps => [
-      ...steps,
-      {
-        id: this.nextId++,
-        label: `${this.messages().ui.component.demos.waterfallChart.step} ${steps.length + 1}`,
-        value: 100,
-        total: false,
-      },
-    ]);
-  }
-
-  protected removeStep(id: number): void {
-    this.steps.update(steps => steps.filter(s => s.id !== id));
-  }
-
-  protected updateReferenceLine(id: number, patch: Partial<DemoReferenceLine>): void {
-    this.referenceRows.update(lines =>
-      lines.map(line => (line.id === id ? { ...line, ...patch } : line)),
-    );
-  }
-
-  protected addReferenceLine(): void {
-    const last = this.referenceRows().at(-1);
-    this.referenceRows.update(lines => [
-      ...lines,
-      { id: this.nextId++, label: '', value: last?.value ?? SEED_GOAL },
-    ]);
-  }
-
-  protected removeReferenceLine(id: number): void {
-    this.referenceRows.update(lines => lines.filter(line => line.id !== id));
-  }
-
-  private seedReferenceLines(): DemoReferenceLine[] {
-    return [
-      {
-        id: this.nextId++,
-        label: this.messages().ui.component.demos.waterfallChart.goal,
-        value: SEED_GOAL,
-      },
-    ];
-  }
-
-  private seedSteps(): DemoStep[] {
+  private seedSteps(): StepRow[] {
     const messages = this.messages().ui.component.demos.waterfallChart;
     const changes = [
       { label: messages.signUps, value: 860 },
@@ -199,9 +133,13 @@ export class WaterfallChartDemoPageComponent {
       { label: messages.inactive, value: -130 },
     ];
     return [
-      { id: this.nextId++, label: messages.opening, value: SEED_OPENING, total: true },
-      ...changes.map(change => ({ ...change, id: this.nextId++, total: false })),
-      { id: this.nextId++, label: messages.closing, value: null, total: true },
+      { label: messages.opening, value: String(SEED_OPENING), total: true },
+      ...changes.map(({ label, value }) => ({
+        label,
+        value: String(value),
+        total: false,
+      })),
+      { label: messages.closing, value: '', total: true },
     ];
   }
 }

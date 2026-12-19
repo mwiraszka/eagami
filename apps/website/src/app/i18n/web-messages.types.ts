@@ -831,6 +831,14 @@ export interface WebMessages {
           saveUnavailable: string;
           saveAs: string;
           chosenToast: (item: string) => string;
+          sortBy: string;
+          sortName: string;
+          sortDate: string;
+          sortSize: string;
+          showHidden: string;
+          typeField: string;
+          checkedField: string;
+          separatorField: string;
         };
         popover: {
           openLabel: string;

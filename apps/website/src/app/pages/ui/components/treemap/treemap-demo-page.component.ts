@@ -1,10 +1,5 @@
 import {
-  ButtonComponent,
   type ChartSize,
-  InputComponent,
-  PlusIconComponent,
-  TooltipDirective,
-  TrashIconComponent,
   type TreemapAnimation,
   TreemapComponent,
   type TreemapItem,
@@ -27,7 +22,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState } from '../_playground/demo-state';
+import { cellNumber } from '../_playground/demo-grid';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface TreemapKnobState {
@@ -44,11 +41,10 @@ interface TreemapKnobState {
 
 const SLUG = 'treemap';
 
-interface DemoItem {
-  id: number;
+interface FolderRow {
   label: string;
-  value: number;
-  change: number | null;
+  value: string;
+  change: string;
 }
 
 type FolderKey =
@@ -78,14 +74,10 @@ const SEED: readonly { key: FolderKey; value: number; change: number }[] = [
   templateUrl: './treemap-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ButtonComponent,
-    InputComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     TreemapComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class TreemapDemoPageComponent {
@@ -103,11 +95,37 @@ export class TreemapDemoPageComponent {
     '[formatChange]="formatChange"',
   ];
 
-  private nextId = 1;
-  protected readonly items = demoState<DemoItem[]>(() => this.seedItems());
+  protected readonly items: DemoRows<FolderRow> = new DemoRows(
+    () => {
+      const messages = this.messages().ui.component.demos.treemap;
+      return SEED.map(({ key, value, change }) => ({
+        label: messages[key],
+        value: String(value),
+        change: String(change),
+      }));
+    },
+    () => ({
+      label: `${this.messages().ui.component.demos.treemap.folder} ${this.items.items().length + 1}`,
+      value: '20',
+      change: '',
+    }),
+  );
 
+  protected readonly fields = computed<readonly DemoRowField<FolderRow>[]>(() => {
+    const m = this.messages().ui.component.demos.treemap;
+    return [
+      { key: 'label', label: this.messages().ui.component.common.label, wide: true },
+      { key: 'value', label: m.value },
+      { key: 'change', label: m.change },
+    ];
+  });
+
+  // A blank change leaves the tile neutral when colored by change
   protected readonly data = computed<TreemapItem[]>(() =>
-    this.items().map(({ label, value, change }) => ({ label, value, change })),
+    this.items.items().flatMap(({ label, value, change }) => {
+      const size = cellNumber(value);
+      return size === null ? [] : [{ label, value: size, change: cellNumber(change) }];
+    }),
   );
 
   protected readonly formatValue = computed(() => {
@@ -136,56 +154,5 @@ export class TreemapDemoPageComponent {
       initialKnobState(this.knobs, PLAYGROUND_KNOBS[SLUG]) as TreemapKnobState,
     );
     this.items.reset();
-  }
-
-  // Blank or partly typed numbers keep the last valid value until the input reads as one
-  protected toNumber(text: string, fallback: number): number {
-    const value = Number(text);
-    return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected updateItem(id: number, patch: Partial<DemoItem>): void {
-    this.items.update(items => items.map(i => (i.id === id ? { ...i, ...patch } : i)));
-  }
-
-  // A blank change leaves the tile neutral when colored by change
-  protected updateChange(id: number, text: string): void {
-    this.items.update(items =>
-      items.map(i =>
-        i.id === id
-          ? {
-              ...i,
-              change: text.trim() === '' ? null : this.toNumber(text, i.change ?? 0),
-            }
-          : i,
-      ),
-    );
-  }
-
-  protected addItem(): void {
-    this.items.update(items => [
-      ...items,
-      {
-        id: this.nextId++,
-        label: `${this.messages().ui.component.demos.treemap.folder} ${items.length + 1}`,
-        value: 20,
-        change: null,
-      },
-    ]);
-  }
-
-  protected removeItem(id: number): void {
-    this.items.update(items => items.filter(i => i.id !== id));
-  }
-
-  private seedItems(): DemoItem[] {
-    this.nextId = 1;
-    const messages = this.messages().ui.component.demos.treemap;
-    return SEED.map(({ key, value, change }) => ({
-      id: this.nextId++,
-      label: messages[key],
-      value,
-      change,
-    }));
   }
 }

@@ -14,6 +14,8 @@ export interface DemoRowField<T extends object> {
   options?: SelectOption[];
   /** Lets the control take the room the others leave. */
   wide?: boolean;
+  /** Lets one row at most be ticked, so ticking a `checkbox` clears the others. */
+  exclusive?: boolean;
 }
 
 /** Select choices whose labels are the values a component's input takes. */
@@ -52,6 +54,11 @@ export class DemoRows<T extends object> {
     this.rows.update(rows =>
       rows.map(row => (row.id === id ? { ...row, ...patch } : row)),
     );
+  }
+
+  /** Ticks `key` on the row with `id` and clears it on every other row. */
+  updateOnly(id: number, key: Extract<keyof T, string>): void {
+    this.rows.update(rows => rows.map(row => ({ ...row, [key]: row.id === id })));
   }
 
   remove(id: number): void {

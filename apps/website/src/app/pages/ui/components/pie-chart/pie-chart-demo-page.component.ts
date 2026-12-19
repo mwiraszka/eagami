@@ -1,14 +1,9 @@
 import {
-  ButtonComponent,
   type ChartSize,
-  InputComponent,
   type PieChartAnimation,
   PieChartComponent,
   type PieChartSlice,
   type PieChartVariant,
-  PlusIconComponent,
-  TooltipDirective,
-  TrashIconComponent,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
@@ -28,7 +23,9 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
-import { demoState } from '../_playground/demo-state';
+import { cellNumber } from '../_playground/demo-grid';
+import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface PieChartKnobState {
@@ -48,10 +45,9 @@ interface PieChartKnobState {
 
 const SLUG = 'pie-chart';
 
-interface DemoSlice {
-  id: number;
+interface SliceRow {
   label: string;
-  value: number;
+  value: string;
 }
 
 @Component({
@@ -59,14 +55,10 @@ interface DemoSlice {
   templateUrl: './pie-chart-demo-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ButtonComponent,
-    InputComponent,
     PieChartComponent,
-    PlusIconComponent,
-    TooltipDirective,
-    TrashIconComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class PieChartDemoPageComponent {
@@ -79,11 +71,35 @@ export class PieChartDemoPageComponent {
 
   protected readonly extraAttributes = ['[data]="data"'];
 
-  private nextId = 1;
-  protected readonly slices = demoState<DemoSlice[]>(() => this.seedSlices());
+  protected readonly slices: DemoRows<SliceRow> = new DemoRows(
+    () => {
+      const m = this.messages().ui.component.demos.pieChart;
+      return [
+        { label: m.desktop, value: '5480' },
+        { label: m.mobile, value: '3920' },
+        { label: m.tablet, value: '1140' },
+        { label: m.other, value: '460' },
+      ];
+    },
+    () => {
+      const slices = this.slices.items();
+      return {
+        label: `${this.messages().ui.component.demos.pieChart.slice} ${slices.length + 1}`,
+        value: slices.at(-1)?.value ?? '500',
+      };
+    },
+  );
+
+  protected readonly sliceFields = computed<readonly DemoRowField<SliceRow>[]>(() => [
+    { key: 'label', label: this.messages().ui.component.common.label, wide: true },
+    { key: 'value', label: this.messages().ui.component.demos.pieChart.value },
+  ]);
 
   protected readonly data = computed<PieChartSlice[]>(() =>
-    this.slices().map(({ label, value }) => ({ label, value })),
+    this.slices.items().flatMap(({ label, value }) => {
+      const number = cellNumber(value);
+      return number === null ? [] : [{ label, value: number }];
+    }),
   );
 
   protected onKnob({ name, value }: KnobChange): void {
@@ -95,44 +111,5 @@ export class PieChartDemoPageComponent {
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['pie-chart']) as PieChartKnobState,
     );
     this.slices.reset();
-  }
-
-  // Blank or partly typed numbers keep the last valid value until the input reads as one
-  protected toNumber(text: string, fallback: number): number {
-    const value = Number(text);
-    return text.trim() !== '' && Number.isFinite(value) ? value : fallback;
-  }
-
-  protected updateSlice(id: number, patch: Partial<DemoSlice>): void {
-    this.slices.update(slices =>
-      slices.map(slice => (slice.id === id ? { ...slice, ...patch } : slice)),
-    );
-  }
-
-  protected addSlice(): void {
-    const last = this.slices().at(-1);
-    this.slices.update(slices => [
-      ...slices,
-      {
-        id: this.nextId++,
-        label: `${this.messages().ui.component.demos.pieChart.slice} ${slices.length + 1}`,
-        value: last?.value ?? 500,
-      },
-    ]);
-  }
-
-  protected removeSlice(id: number): void {
-    this.slices.update(slices => slices.filter(slice => slice.id !== id));
-  }
-
-  private seedSlices(): DemoSlice[] {
-    this.nextId = 1;
-    const m = this.messages().ui.component.demos.pieChart;
-    return [
-      { label: m.desktop, value: 5480 },
-      { label: m.mobile, value: 3920 },
-      { label: m.tablet, value: 1140 },
-      { label: m.other, value: 460 },
-    ].map(slice => ({ ...slice, id: this.nextId++ }));
   }
 }

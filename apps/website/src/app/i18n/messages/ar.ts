@@ -1046,6 +1046,14 @@ export const ar: WebMessages = {
           saveUnavailable: 'حفظ (غير متاح)',
           saveAs: 'حفظ باسم',
           chosenToast: item => `اخترت «${item}».`,
+          sortBy: 'ترتيب حسب',
+          sortName: 'الاسم',
+          sortDate: 'تاريخ التعديل',
+          sortSize: 'الحجم',
+          showHidden: 'إظهار الملفات المخفية',
+          typeField: 'النوع',
+          checkedField: 'محدَّد',
+          separatorField: 'فاصل بعده',
         },
         popover: {
           openLabel: 'فتح المنبثقة',
@@ -3105,7 +3113,18 @@ export const ar: WebMessages = {
             disabled: 'يعطّل العنصر ويكبت أحداث النقر.',
             variant: 'النمط البصري للعنصر؛ استخدم danger للإجراءات التدميرية.',
             clicked: 'يُطلَق عند تنشيط العنصر؛ تُغلق القائمة الأم مباشرةً بعد ذلك.',
+            type: 'ما يفعله العنصر: action ينفّذ أمرًا، وcheckbox يشغّل خيارًا أو يوقفه، وradio يختار خيارًا واحدًا من ea-menu-group الخاصة به.',
+            checked:
+              'ما إذا كان عنصر checkbox مفعّلًا، قابل للربط الثنائي عبر [(checked)].',
+            value:
+              'القيمة التي يمنحها عنصر radio لـ ea-menu-group الخاصة به عند اختياره.',
           },
+          'menu-group': {
+            label: 'عنوان يظهر فوق عناصر المجموعة، ويسمّي المجموعة أيضًا لقارئات الشاشة.',
+            value:
+              'قيمة عنصر radio المحدد في المجموعة، قابلة للربط الثنائي عبر [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created: 'يُطلق مع النص المكتوب عند اختيار صف الإنشاء.',
             allowCreate: 'يعرض صف إنشاء عندما لا يطابق نص البحث أي خيار.',
