@@ -1031,6 +1031,14 @@ export const he: WebMessages = {
           saveUnavailable: 'שמירה (לא זמין)',
           saveAs: 'שמירה בשם',
           chosenToast: item => `נבחר „${item}“.`,
+          sortBy: 'מיון לפי',
+          sortName: 'שם',
+          sortDate: 'תאריך שינוי',
+          sortSize: 'גודל',
+          showHidden: 'הצגת קבצים מוסתרים',
+          typeField: 'סוג',
+          checkedField: 'מסומן',
+          separatorField: 'מפריד אחרי',
         },
         popover: {
           openLabel: 'פתח פופאובר',
@@ -3089,7 +3097,17 @@ export const he: WebMessages = {
             disabled: 'משבית את הפריט ומונע אירועי קליק.',
             variant: 'הסגנון הוויזואלי של הפריט; השתמשו ב-danger עבור פעולות הרסניות.',
             clicked: 'נורה כשהפריט מופעל; תפריט האב נסגר מיד לאחר מכן.',
+            type: 'מה הפריט עושה: action מריץ פקודה, checkbox מפעיל או מכבה אפשרות, ו-radio בוחר אפשרות אחת מה-ea-menu-group שלו.',
+            checked:
+              'האם פריט checkbox מופעל, ניתן לקישור דו-כיווני באמצעות [(checked)].',
+            value: 'הערך שפריט radio נותן ל-ea-menu-group שלו כשהוא נבחר.',
           },
+          'menu-group': {
+            label: 'כותרת שמוצגת מעל פריטי הקבוצה, ומשמשת גם כשם הקבוצה עבור קוראי מסך.',
+            value:
+              'הערך של פריט ה-radio המסומן בקבוצה, ניתן לקישור דו-כיווני באמצעות [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created: 'נפלט עם הטקסט שהוקלד כשנבחרת שורת היצירה.',
             allowCreate: 'מציע שורת יצירה כשטקסט החיפוש אינו תואם לאף אפשרות.',

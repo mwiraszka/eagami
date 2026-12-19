@@ -4035,13 +4035,55 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
   },
+  'menu-group': {
+    selector: 'ea-menu-group',
+    inputs: [
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'value',
+        type: 'string | null',
+        default: 'null',
+        required: false,
+        twoWay: true,
+      },
+    ],
+    outputs: [],
+    methods: [],
+  },
   'menu-item': {
     selector: 'ea-menu-item',
     inputs: [
       {
+        name: 'checked',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: true,
+      },
+      {
         name: 'disabled',
         type: 'boolean',
         default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'type',
+        type: 'MenuItemType',
+        default: "'action'",
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'value',
+        type: 'string',
+        default: "''",
         required: false,
         twoWay: false,
       },
@@ -4062,6 +4104,12 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
+    methods: [],
+  },
+  'menu-separator': {
+    selector: 'ea-menu-separator',
+    inputs: [],
+    outputs: [],
     methods: [],
   },
   'menu-trigger': {

@@ -1080,6 +1080,14 @@ export const de: WebMessages = {
           saveUnavailable: 'Speichern (nicht verfügbar)',
           saveAs: 'Speichern unter',
           chosenToast: item => `„${item}“ wurde ausgewählt.`,
+          sortBy: 'Sortieren nach',
+          sortName: 'Name',
+          sortDate: 'Änderungsdatum',
+          sortSize: 'Größe',
+          showHidden: 'Versteckte Dateien anzeigen',
+          typeField: 'Typ',
+          checkedField: 'Aktiviert',
+          separatorField: 'Trennlinie danach',
         },
         popover: {
           openLabel: 'Popover öffnen',
@@ -3332,7 +3340,19 @@ export const de: WebMessages = {
               'Visueller Stil des Eintrags; verwenden Sie danger für destruktive Aktionen.',
             clicked:
               'Wird ausgelöst, wenn der Eintrag aktiviert wird; das übergeordnete Menü schließt sich unmittelbar danach.',
+            type: 'Was der Eintrag tut: action führt einen Befehl aus, checkbox schaltet eine Option ein oder aus, und radio wählt eine Option seiner ea-menu-group.',
+            checked:
+              'Ob ein checkbox-Eintrag aktiv ist, bidirektional bindbar über [(checked)].',
+            value:
+              'Der Wert, den ein radio-Eintrag seiner ea-menu-group gibt, wenn er gewählt wird.',
           },
+          'menu-group': {
+            label:
+              'Überschrift über den Einträgen der Gruppe, die die Gruppe auch für Screenreader benennt.',
+            value:
+              'Wert des gewählten radio-Eintrags der Gruppe, bidirektional bindbar über [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created:
               'Wird mit dem eingegebenen Text ausgelöst, wenn die Anlegen-Zeile gewählt wird.',

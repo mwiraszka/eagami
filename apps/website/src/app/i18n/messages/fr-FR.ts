@@ -1102,6 +1102,14 @@ export const frFR: WebMessages = {
           saveUnavailable: 'Enregistrer (indisponible)',
           saveAs: 'Enregistrer sous',
           chosenToast: item => `Vous avez choisi « ${item} ».`,
+          sortBy: 'Trier par',
+          sortName: 'Nom',
+          sortDate: 'Date de modification',
+          sortSize: 'Taille',
+          showHidden: 'Afficher les fichiers masqués',
+          typeField: 'Type',
+          checkedField: 'Coché',
+          separatorField: 'Séparateur après',
         },
         popover: {
           openLabel: 'Ouvrir la popover',
@@ -3336,7 +3344,19 @@ export const frFR: WebMessages = {
               'Style visuel de l’élément ; utiliser danger pour les actions destructives.',
             clicked:
               'Émis lorsque l’élément est activé ; le menu parent se ferme immédiatement après.',
+            type: 'Ce que fait l’élément : action exécute une commande, checkbox active ou désactive une option, et radio choisit une option de son ea-menu-group.',
+            checked:
+              'Indique si un élément checkbox est activé, liable en deux sens via [(checked)].',
+            value:
+              'La valeur qu’un élément radio donne à son ea-menu-group lorsqu’il est choisi.',
           },
+          'menu-group': {
+            label:
+              'Titre affiché au-dessus des éléments du groupe, qui nomme aussi le groupe pour les lecteurs d’écran.',
+            value:
+              'Valeur de l’élément radio coché du groupe, liable en deux sens via [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created: 'Émis avec le texte saisi lorsque la ligne de création est choisie.',
             allowCreate:

@@ -32,13 +32,45 @@
       [disabled]="state().disabled"
       [maxHeight]="state().maxHeight"
       [aria-label]="state().ariaLabel">
-      @for (item of items.items(); track item.id) {
-        <ea-menu-item
-          [variant]="item.variant"
-          [disabled]="item.disabled"
-          (clicked)="choose(item.label)">
-          {{ item.label }}
-        </ea-menu-item>
+      @for (section of sections(); track section.id) {
+        @if (section.grouped) {
+          <ea-menu-group
+            [label]="section.label"
+            [value]="section.value"
+            (valueChange)="pick(section, $event)">
+            @for (item of section.rows; track item.id) {
+              <ea-menu-item
+                [type]="item.type"
+                [value]="item.label"
+                [checked]="item.checked"
+                [variant]="item.variant"
+                [disabled]="item.disabled"
+                (checkedChange)="setChecked(item.id, $event)"
+                (clicked)="item.type === 'action' && choose(item.label)">
+                {{ item.label }}
+              </ea-menu-item>
+              @if (item.separator) {
+                <ea-menu-separator />
+              }
+            }
+          </ea-menu-group>
+        } @else {
+          @for (item of section.rows; track item.id) {
+            <ea-menu-item
+              [type]="item.type"
+              [value]="item.label"
+              [checked]="item.checked"
+              [variant]="item.variant"
+              [disabled]="item.disabled"
+              (checkedChange)="setChecked(item.id, $event)"
+              (clicked)="item.type === 'action' && choose(item.label)">
+              {{ item.label }}
+            </ea-menu-item>
+            @if (item.separator) {
+              <ea-menu-separator />
+            }
+          }
+        }
       }
     </ea-menu>
 

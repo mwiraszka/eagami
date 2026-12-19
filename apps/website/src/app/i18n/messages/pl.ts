@@ -1074,6 +1074,14 @@ export const pl: WebMessages = {
           saveUnavailable: 'Zapisz (niedostępne)',
           saveAs: 'Zapisz jako',
           chosenToast: item => `Wybrano „${item}”.`,
+          sortBy: 'Sortuj według',
+          sortName: 'Nazwa',
+          sortDate: 'Data modyfikacji',
+          sortSize: 'Rozmiar',
+          showHidden: 'Pokaż ukryte pliki',
+          typeField: 'Typ',
+          checkedField: 'Zaznaczone',
+          separatorField: 'Separator po',
         },
         popover: {
           openLabel: 'Otwórz popover',
@@ -3271,7 +3279,19 @@ export const pl: WebMessages = {
             variant: 'Wizualny styl elementu; użyj danger dla destrukcyjnych akcji.',
             clicked:
               'Emitowane po aktywacji elementu; menu nadrzędne zamyka się natychmiast po tym.',
+            type: 'Co robi element: action wykonuje polecenie, checkbox włącza lub wyłącza opcję, a radio wybiera jedną opcję swojej ea-menu-group.',
+            checked:
+              'Określa, czy element checkbox jest włączony, dwukierunkowo wiązalne przez [(checked)].',
+            value:
+              'Wartość, którą element radio przekazuje swojej ea-menu-group po wybraniu.',
           },
+          'menu-group': {
+            label:
+              'Nagłówek nad elementami grupy, który nazywa też grupę dla czytników ekranu.',
+            value:
+              'Wartość zaznaczonego elementu radio w grupie, dwukierunkowo wiązalna przez [(value)].',
+          },
+          'menu-separator': {},
           'multi-select': {
             created:
               'Zgłaszane z wpisanym tekstem, gdy użytkownik wybierze wiersz tworzenia.',
