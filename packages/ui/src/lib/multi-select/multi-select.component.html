@@ -165,6 +165,19 @@
                     role="option"
                     [attr.aria-selected]="selectedSet().has(entry.option.value)"
                     [attr.aria-disabled]="entry.option.disabled || null"
+                    [attr.aria-labelledby]="
+                      entry.option.description
+                        ? id() + '-opt-' + (entry.index + selectAllOffset()) + '-label'
+                        : null
+                    "
+                    [attr.aria-describedby]="
+                      entry.option.description
+                        ? id() +
+                          '-opt-' +
+                          (entry.index + selectAllOffset()) +
+                          '-description'
+                        : null
+                    "
                     (click)="onOptionClick(entry.option, entry.index)">
                     <ea-checkbox
                       size="sm"
@@ -172,14 +185,40 @@
                       aria-hidden="true"
                       [checked]="selectedSet().has(entry.option.value)"
                       [disabled]="!!entry.option.disabled" />
-                    <span
-                      #optionLabelEl
-                      class="ea-multi-select__option-label"
-                      [attr.data-value]="entry.option.value"
-                      [eaTooltip]="
-                        clippedOptions().has(entry.option.value) ? entry.option.label : ''
-                      ">
-                      {{ entry.option.label }}
+                    @if (entry.option.icon; as icon) {
+                      <span
+                        class="ea-multi-select__option-icon"
+                        aria-hidden="true">
+                        <ng-container *ngComponentOutlet="icon" />
+                      </span>
+                    }
+                    <span class="ea-multi-select__option-text">
+                      <span
+                        #optionLabelEl
+                        class="ea-multi-select__option-label"
+                        [id]="
+                          id() + '-opt-' + (entry.index + selectAllOffset()) + '-label'
+                        "
+                        [attr.data-value]="entry.option.value"
+                        [eaTooltip]="
+                          clippedOptions().has(entry.option.value)
+                            ? entry.option.label
+                            : ''
+                        ">
+                        {{ entry.option.label }}
+                      </span>
+                      @if (entry.option.description; as description) {
+                        <span
+                          class="ea-multi-select__option-description"
+                          [id]="
+                            id() +
+                            '-opt-' +
+                            (entry.index + selectAllOffset()) +
+                            '-description'
+                          ">
+                          {{ description }}
+                        </span>
+                      }
                     </span>
                   </li>
                 }

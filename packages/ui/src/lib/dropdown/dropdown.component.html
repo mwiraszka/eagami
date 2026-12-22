@@ -32,6 +32,13 @@
       "
       (click)="toggle()"
       (keydown)="handleKeydown($event)">
+      @if (selectedIcon(); as icon) {
+        <span
+          class="ea-dropdown__value-icon"
+          aria-hidden="true">
+          <ng-container *ngComponentOutlet="icon" />
+        </span>
+      }
       <span
         class="ea-dropdown__value"
         [class.ea-dropdown__value--placeholder]="!selectedLabel()">
@@ -118,9 +125,37 @@
                   role="option"
                   [attr.aria-selected]="entry.index === selectedIndex()"
                   [attr.aria-disabled]="entry.option.disabled || null"
+                  [attr.aria-labelledby]="
+                    entry.option.description
+                      ? id() + '-option-' + entry.index + '-label'
+                      : null
+                  "
+                  [attr.aria-describedby]="
+                    entry.option.description
+                      ? id() + '-option-' + entry.index + '-description'
+                      : null
+                  "
                   (click)="select(entry.option)"
                   (mouseenter)="focusedIndex.set(entry.index)">
-                  {{ entry.option.label }}
+                  @if (entry.option.icon; as icon) {
+                    <span
+                      class="ea-dropdown__option-icon"
+                      aria-hidden="true">
+                      <ng-container *ngComponentOutlet="icon" />
+                    </span>
+                  }
+                  <span class="ea-dropdown__option-text">
+                    <span [id]="id() + '-option-' + entry.index + '-label'">
+                      {{ entry.option.label }}
+                    </span>
+                    @if (entry.option.description; as description) {
+                      <span
+                        class="ea-dropdown__option-description"
+                        [id]="id() + '-option-' + entry.index + '-description'">
+                        {{ description }}
+                      </span>
+                    }
+                  </span>
                 </div>
               }
             </div>

@@ -1,3 +1,4 @@
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -56,6 +57,7 @@ const LIST_KEYS = new Set(['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', 'Esca
 @Component({
   selector: 'ea-dropdown',
   imports: [
+    NgComponentOutlet,
     ChevronDownIconComponent,
     FieldLabelComponent,
     FieldMessagesComponent,
@@ -180,10 +182,13 @@ export class DropdownComponent
     this.filteredOptions().findIndex(o => o.value === this.value()),
   );
 
-  readonly selectedLabel = computed(() => {
-    const opt = this.flatOptions().find(o => o.value === this.value());
-    return opt?.label ?? '';
-  });
+  private readonly selectedOption = computed(() =>
+    this.flatOptions().find(o => o.value === this.value()),
+  );
+
+  readonly selectedLabel = computed(() => this.selectedOption()?.label ?? '');
+
+  protected readonly selectedIcon = computed(() => this.selectedOption()?.icon);
 
   /** Placeholder text, falling back to the active locale's translation. */
   readonly resolvedPlaceholder = computed(

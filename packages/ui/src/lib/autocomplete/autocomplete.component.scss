@@ -155,6 +155,9 @@
   }
 
   &__option {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
     padding: 0.5em 0.75em;
     font-size: inherit;
     font-family: var(--font-family-sans);
@@ -179,6 +182,22 @@
         color: GrayText;
       }
     }
+  }
+
+  &__option-icon {
+    @include ea.option-icon;
+  }
+
+  &__option-text {
+    @include ea.option-text;
+  }
+
+  &__option-description {
+    @include ea.option-description;
+  }
+
+  &__option--disabled &__option-description {
+    color: inherit;
   }
 
   &__loading {

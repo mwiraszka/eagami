@@ -1,6 +1,9 @@
 import { type Meta, type StoryObj, argsToTemplate } from '@storybook/angular';
 
 import { LABEL_ICON_STORY_ARGTYPE } from '../../label-icon-story';
+import { MoonIconComponent } from '../icons/moon.component';
+import { SunIconComponent } from '../icons/sun.component';
+import { ZapIconComponent } from '../icons/zap.component';
 import { DropdownComponent } from './dropdown.component';
 import { DROPDOWN_KNOBS } from './dropdown.component.knobs';
 
@@ -51,6 +54,33 @@ export const Grouped: Story = {
     options: [
       { label: 'Recently used', options: [fruitOptions[2]] },
       { label: 'All fruits', options: fruitOptions },
+    ],
+  },
+};
+
+export const IconsAndDescriptions: Story = {
+  args: {
+    label: 'Theme',
+    value: 'system',
+    options: [
+      {
+        value: 'light',
+        label: 'Light',
+        icon: SunIconComponent,
+        description: 'Bright surfaces all day',
+      },
+      {
+        value: 'dark',
+        label: 'Dark',
+        icon: MoonIconComponent,
+        description: 'Easier on the eyes at night',
+      },
+      {
+        value: 'system',
+        label: 'System',
+        icon: ZapIconComponent,
+        description: 'Follows the device setting',
+      },
     ],
   },
 };
