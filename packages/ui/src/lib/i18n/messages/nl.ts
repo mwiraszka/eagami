@@ -116,6 +116,8 @@ const messages: EagamiMessages = {
     noData: 'Geen gegevens beschikbaar',
     selectAllRows: 'Alle zichtbare rijen selecteren',
     selectRow: label => `${label} selecteren`,
+    detailsColumn: 'Details',
+    rowDetails: label => `Details van ${label}`,
   },
   numberFormat: {
     decimal: ',',

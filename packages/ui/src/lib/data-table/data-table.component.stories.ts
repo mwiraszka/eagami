@@ -181,3 +181,27 @@ export const RowContextMenu: Story = {
   }),
   args: { navigable: true },
 };
+
+/**
+ * A `#rowDetail` template adds a toggle to each row that shows the detail below it.
+ * `expanded` holds the `trackBy` values of the open rows, and `expandOne` keeps one open.
+ */
+export const RowDetails: Story = {
+  render: args => ({
+    props: args,
+    moduleMetadata: { imports: [DataTableComponent] },
+    template: `
+      <ea-data-table
+        trackBy="id"
+        [columns]="columns"
+        [data]="data"
+        [navigable]="navigable"
+        [expandOne]="expandOne"
+        [expanded]="[2]">
+        <ng-template #rowDetail let-user>
+          {{ user.firstName }} has written {{ user.posts }} posts.
+        </ng-template>
+      </ea-data-table>
+    `,
+  }),
+};

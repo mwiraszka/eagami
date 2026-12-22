@@ -29,10 +29,12 @@ import { isRtl } from '../direction';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { ArrowDownIconComponent } from '../icons/arrow-down.component';
 import { ArrowUpIconComponent } from '../icons/arrow-up.component';
+import { ChevronRightIconComponent } from '../icons/chevron-right.component';
 import { ChevronsUpDownIconComponent } from '../icons/chevrons-up-down.component';
 import { type PopoverAnchorPoint } from '../popover/popover-positioning';
 import { type EaSize } from '../sizes';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
+import { uniqueId } from '../unique-id';
 
 /** Vertical density preset for table rows and header cells. */
 export type DataTableDensity = 'compact' | 'comfortable' | 'spacious';
@@ -109,6 +111,8 @@ export interface DataTableRowContextMenuEvent<T = Record<string, unknown>> {
 
 const SELECTION_NEEDS_TRACK_BY =
   'ea-data-table: `selectable` needs `trackBy`, whose values key the selection';
+const DETAILS_NEED_TRACK_BY =
+  'ea-data-table: a `rowDetail` template needs `trackBy`, whose values key the expanded rows';
 
 /** How many of the rows shown are selected. */
 type VisibleSelection = 'none' | 'some' | 'all';
@@ -131,6 +135,7 @@ export interface DataTableSortState {
     ArrowDownIconComponent,
     ArrowUpIconComponent,
     CheckboxComponent,
+    ChevronRightIconComponent,
     ChevronsUpDownIconComponent,
     NgTemplateOutlet,
     SkeletonComponent,
@@ -232,6 +237,13 @@ export class DataTableComponent<T = Record<string, unknown>> {
    * Rows that leave `data`, such as those on another page, stay selected.
    */
   readonly selection = model<readonly T[keyof T][]>([]);
+  /**
+   * The `trackBy` values of the rows whose `rowDetail` is showing, two-way bindable
+   * via `[(expanded)]`.
+   */
+  readonly expanded = model<readonly T[keyof T][]>([]);
+  /** Keeps one row's detail open at a time; opening another closes the one before. */
+  readonly expandOne = input<boolean>(false);
 
   /** Fires whenever the sort column or direction changes via header click. */
   readonly sorted = output<DataTableSortState>();
@@ -247,6 +259,8 @@ export class DataTableComponent<T = Record<string, unknown>> {
   readonly rowContextMenu = output<DataTableRowContextMenuEvent<T>>();
 
   readonly noDataTemplate = contentChild<TemplateRef<unknown>>('noData');
+  /** Detail shown below a row behind its toggle button, from an `ng-template #rowDetail let-row`. */
+  readonly rowDetailTemplate = contentChild<TemplateRef<{ $implicit: T }>>('rowDetail');
 
   /** Empty-state text, falling back to the active locale's translation. */
   readonly resolvedNoDataText = computed(
@@ -262,9 +276,33 @@ export class DataTableComponent<T = Record<string, unknown>> {
     Array.from({ length: Math.max(0, Math.floor(this.loadingRowCount())) }, (_, i) => i),
   );
 
+  protected readonly detailColumn = computed(() => {
+    if (this.rowDetailTemplate() && this.trackBy() === undefined) {
+      throw new Error(DETAILS_NEED_TRACK_BY);
+    }
+    return !!this.rowDetailTemplate();
+  });
+
+  private readonly expandedKeys = computed(() => new Set<unknown>(this.expanded()));
+
+  // A row's open detail is a grid row of its own, so the rows after it move down one
+  protected readonly gridRows = computed(() => {
+    let next = 1;
+    return this.sortedData().map(row => {
+      const gridRow = next;
+      next += this.detailColumn() && this.isExpanded(row) ? 2 : 1;
+      return gridRow;
+    });
+  });
+
   // Placeholder rows hold nothing to navigate to, so a loading grid is its header alone
   private readonly bodyRowCount = computed(() =>
-    this.loading() ? 0 : this.sortedData().length,
+    this.loading()
+      ? 0
+      : this.sortedData().length +
+        (this.detailColumn()
+          ? this.sortedData().filter(row => this.isExpanded(row)).length
+          : 0),
   );
 
   protected readonly selectionColumn = computed(() => {
@@ -274,8 +312,13 @@ export class DataTableComponent<T = Record<string, unknown>> {
     return this.selectable();
   });
 
-  // The selection column leads the grid, so data columns start one cell along
-  protected readonly dataColumnOffset = computed(() => (this.selectionColumn() ? 1 : 0));
+  // The detail toggles lead the grid, then the selection boxes, then the data columns
+  protected readonly selectColumnIndex = computed(() => (this.detailColumn() ? 1 : 0));
+  protected readonly dataColumnOffset = computed(
+    () => this.selectColumnIndex() + (this.selectionColumn() ? 1 : 0),
+  );
+
+  private readonly detailIdPrefix = uniqueId('ea-data-table-detail');
 
   protected readonly gridColumnCount = computed(
     () => this.columns().length + this.dataColumnOffset(),
@@ -300,6 +343,10 @@ export class DataTableComponent<T = Record<string, unknown>> {
 
   protected readonly selectAllLabel = computed(
     () => this.i18n.messages().dataTable.selectAllRows,
+  );
+
+  protected readonly detailsLabel = computed(
+    () => this.i18n.messages().dataTable.detailsColumn,
   );
 
   readonly hostClasses = computed(() => ({
@@ -522,6 +569,41 @@ export class DataTableComponent<T = Record<string, unknown>> {
     this.keyboardRequestPending = false;
   }
 
+  protected isExpanded(row: T): boolean {
+    return this.expandedKeys().has(this.detailKey(row));
+  }
+
+  protected rowDetailLabel(row: T): string {
+    return this.i18n
+      .messages()
+      .dataTable.rowDetails(this.rowLabel()?.(row) ?? this.firstColumnText(row));
+  }
+
+  protected detailId(rowIndex: number): string {
+    return `${this.detailIdPrefix}-${rowIndex}`;
+  }
+
+  // The detail cell spans every column, so it is the tab stop whichever column is active
+  protected detailTabindex(gridRow: number): number | null {
+    if (!this.navigable()) {
+      return null;
+    }
+    return this.activeCell().row === gridRow ? 0 : -1;
+  }
+
+  protected onDetailFocus(gridRow: number): void {
+    this.onCellFocus(gridRow, this.activeCell().col);
+  }
+
+  protected toggleDetail(row: T): void {
+    const key = this.detailKey(row);
+    if (this.expandedKeys().has(key)) {
+      this.expanded.set(this.expanded().filter(k => k !== key));
+    } else {
+      this.expanded.set(this.expandOne() ? [key] : [...this.expanded(), key]);
+    }
+  }
+
   protected isSelected(row: T): boolean {
     return this.selectedKeys().has(this.rowKey(row));
   }
@@ -569,6 +651,14 @@ export class DataTableComponent<T = Record<string, unknown>> {
     }
     event.preventDefault();
     this.toggleRow(row);
+  }
+
+  private detailKey(row: T): T[keyof T] {
+    const key = this.trackBy();
+    if (key === undefined) {
+      throw new Error(DETAILS_NEED_TRACK_BY);
+    }
+    return row[key];
   }
 
   private rowKey(row: T): T[keyof T] {
@@ -655,10 +745,14 @@ export class DataTableComponent<T = Record<string, unknown>> {
     }
   }
 
+  // A row's detail is one cell across the grid, which takes focus whichever column
+  // the arrow keys come from; the column is kept for the rows either side of it
   private focusCell(row: number, col: number): void {
     this.activeCell.set({ row, col });
-    this.host.nativeElement
-      .querySelector<HTMLElement>(`[data-ea-cell="${row}-${col}"]`)
-      ?.focus();
+    const host = this.host.nativeElement;
+    (
+      host.querySelector<HTMLElement>(`[data-ea-cell="${row}-${col}"]`) ??
+      host.querySelector<HTMLElement>(`[data-ea-cell="${row}-detail"]`)
+    )?.focus();
   }
 }

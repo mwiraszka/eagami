@@ -180,3 +180,42 @@ describe('DataTableComponent a11y', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+@Component({
+  imports: [DataTableComponent],
+  template: `
+    <ea-data-table
+      trackBy="id"
+      [columns]="columns"
+      [data]="data"
+      [navigable]="navigable"
+      [selectable]="true"
+      [expanded]="[2]">
+      <ng-template
+        #rowDetail
+        let-row>
+        {{ row.name }} joined last spring.
+      </ng-template>
+    </ea-data-table>
+  `,
+})
+class DetailHostComponent {
+  columns = TEST_COLUMNS;
+  data = TEST_DATA;
+  navigable = false;
+}
+
+describe('DataTableComponent a11y with row details', () => {
+  it.each([false, true])(
+    'has no detectable violations with a detail open, navigable %s',
+    async navigable => {
+      const fixture = TestBed.createComponent(DetailHostComponent);
+      fixture.componentInstance.navigable = navigable;
+      fixture.detectChanges();
+
+      const results = await axe(fixture.nativeElement as HTMLElement);
+
+      expect(results).toHaveNoViolations();
+    },
+  );
+});

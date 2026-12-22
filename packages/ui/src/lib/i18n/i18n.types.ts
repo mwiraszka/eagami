@@ -232,6 +232,10 @@ export interface EagamiMessages {
     noData: string;
     selectAllRows: string;
     selectRow: (label: string) => string;
+    /** Hidden heading of the column of detail toggles. */
+    detailsColumn: string;
+    /** Name of the button that shows or hides a row's detail. */
+    rowDetails: (label: string) => string;
   };
   /** Locale numeric formatting rules, used to group numbers even when the
    *  runtime's `Intl` lacks this locale's data (some browsers ship a reduced
