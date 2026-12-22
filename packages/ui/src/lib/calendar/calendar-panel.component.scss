@@ -137,11 +137,11 @@
     align-items: center;
     justify-content: center;
     padding: 0;
+    font-family: var(--font-family-sans);
+    font-size: 0.875em;
     border: none;
     border-radius: var(--radius-sm);
     background: none;
-    font-family: var(--font-family-sans);
-    font-size: 0.875em;
     color: var(--color-text-primary);
     cursor: pointer;
     transition: var(--transition-colors);
@@ -176,9 +176,9 @@
     }
 
     &--selected {
+      font-weight: var(--font-weight-medium);
       background-color: var(--color-brand-default);
       color: var(--color-text-inverse);
-      font-weight: var(--font-weight-medium);
 
       &:hover {
         background-color: var(--color-brand-hover);
@@ -232,12 +232,12 @@
 
   &__today-btn {
     padding: 0.25em 0.5em;
-    border: none;
-    border-radius: var(--radius-sm);
-    background: none;
     font-family: var(--font-family-sans);
     font-size: 0.875em;
     font-weight: var(--font-weight-medium);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
     // Matches the today cell's secondary marker, distinct from the primary
     // selected day.
     color: var(--color-brand-secondary-text);

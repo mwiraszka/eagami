@@ -76,13 +76,13 @@
     cursor: pointer;
 
     &::before {
-      content: '';
       box-sizing: border-box;
       width: 0.625em;
       height: 0.625em;
       border: var(--border-width-medium) solid var(--color-text-secondary);
       border-radius: var(--radius-full);
       transition: var(--transition-colors);
+      content: '';
     }
 
     &:hover::before {
