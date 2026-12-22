@@ -112,6 +112,17 @@ const messages: EagamiMessages = {
     copied: 'Αντιγράφηκε',
     failed: 'Δεν ήταν δυνατή η αντιγραφή',
   },
+  carousel: {
+    carousel: 'καρουζέλ',
+    slide: 'διαφάνεια',
+    position: (n, total) => `${n} από ${total}`,
+    previous: 'Προηγούμενη διαφάνεια',
+    next: 'Επόμενη διαφάνεια',
+    choose: 'Επιλογή διαφάνειας',
+    goTo: n => `Μετάβαση στη διαφάνεια ${n}`,
+    pause: 'Παύση διαφανειών',
+    play: 'Αναπαραγωγή διαφανειών',
+  },
   dataTable: {
     noData: 'Δεν υπάρχουν διαθέσιμα δεδομένα',
     selectAllRows: 'Επιλογή όλων των ορατών γραμμών',

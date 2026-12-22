@@ -110,6 +110,17 @@ const messages: EagamiMessages = {
     copied: '已复制',
     failed: '无法复制',
   },
+  carousel: {
+    carousel: '轮播',
+    slide: '幻灯片',
+    position: (n, total) => `第 ${n} 张，共 ${total} 张`,
+    previous: '上一张幻灯片',
+    next: '下一张幻灯片',
+    choose: '选择幻灯片',
+    goTo: n => `转到第 ${n} 张幻灯片`,
+    pause: '暂停幻灯片',
+    play: '播放幻灯片',
+  },
   dataTable: {
     noData: '暂无数据',
     selectAllRows: '选择所有可见行',

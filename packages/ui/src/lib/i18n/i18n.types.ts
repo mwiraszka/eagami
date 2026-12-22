@@ -228,6 +228,18 @@ export interface EagamiMessages {
     /** Announced when the clipboard refuses the value. */
     failed: string;
   };
+  carousel: {
+    /** Role descriptions read out in place of "region" and "group". */
+    carousel: string;
+    slide: string;
+    position: (n: number, total: number) => string;
+    previous: string;
+    next: string;
+    choose: string;
+    goTo: (n: number) => string;
+    pause: string;
+    play: string;
+  };
   dataTable: {
     noData: string;
     selectAllRows: string;

@@ -1,0 +1,111 @@
+@use '../../styles/mixins' as ea;
+
+:host {
+  display: block;
+}
+
+.ea-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+
+  // Size sets only the font-size; the controls are em-based and scale from it
+  @each $size in (2xs, xs, sm, md, lg, xl) {
+    &--#{$size} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
+
+  &__viewport {
+    overflow-x: auto;
+    display: flex;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    border-radius: var(--ea-carousel-border-radius, var(--radius-md));
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      @include ea.focus-ring;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+  }
+
+  &__button {
+    @include ea.icon-button;
+
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      cursor: default;
+
+      &:hover {
+        background: none;
+        color: var(--color-text-secondary);
+      }
+    }
+  }
+
+  &__picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  // The dot is drawn small inside a target that meets the minimum size
+  &__dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    min-width: ea.$target-size-min;
+    height: 1.5em;
+    min-height: ea.$target-size-min;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      box-sizing: border-box;
+      width: 0.625em;
+      height: 0.625em;
+      border: var(--border-width-medium) solid var(--color-text-secondary);
+      border-radius: var(--radius-full);
+      transition: var(--transition-colors);
+    }
+
+    &:hover::before {
+      border-color: var(--color-text-primary);
+    }
+
+    &--active::before,
+    &--active:hover::before {
+      border-color: var(--color-brand-text);
+      background-color: var(--color-brand-text);
+
+      @media (forced-colors: active) {
+        border-color: Highlight;
+        background-color: Highlight;
+      }
+    }
+
+    &:focus-visible {
+      @include ea.focus-ring;
+    }
+  }
+
+  &__status {
+    @include ea.visually-hidden;
+  }
+}

@@ -111,6 +111,17 @@ const messages: EagamiMessages = {
     copied: 'הועתק',
     failed: 'ההעתקה נכשלה',
   },
+  carousel: {
+    carousel: 'קרוסלה',
+    slide: 'שקופית',
+    position: (n, total) => `${n} מתוך ${total}`,
+    previous: 'השקופית הקודמת',
+    next: 'השקופית הבאה',
+    choose: 'בחירת שקופית',
+    goTo: n => `מעבר לשקופית ${n}`,
+    pause: 'השהיית השקופיות',
+    play: 'הפעלת השקופיות',
+  },
   dataTable: {
     noData: 'אין נתונים זמינים',
     selectAllRows: 'בחירת כל השורות המוצגות',

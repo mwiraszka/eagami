@@ -112,6 +112,17 @@ const messages: EagamiMessages = {
     copied: 'Gekopieerd',
     failed: 'Kopiëren mislukt',
   },
+  carousel: {
+    carousel: 'carrousel',
+    slide: 'dia',
+    position: (n, total) => `${n} van ${total}`,
+    previous: 'Vorige dia',
+    next: 'Volgende dia',
+    choose: 'Kies een dia',
+    goTo: n => `Naar dia ${n}`,
+    pause: 'Dia’s pauzeren',
+    play: 'Dia’s afspelen',
+  },
   dataTable: {
     noData: 'Geen gegevens beschikbaar',
     selectAllRows: 'Alle zichtbare rijen selecteren',

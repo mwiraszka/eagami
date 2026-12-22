@@ -112,6 +112,17 @@ const messages: EagamiMessages = {
     copied: 'Afritað',
     failed: 'Ekki tókst að afrita',
   },
+  carousel: {
+    carousel: 'hringekja',
+    slide: 'skyggna',
+    position: (n, total) => `${n} af ${total}`,
+    previous: 'Fyrri skyggna',
+    next: 'Næsta skyggna',
+    choose: 'Veldu skyggnu',
+    goTo: n => `Fara á skyggnu ${n}`,
+    pause: 'Gera hlé á skyggnum',
+    play: 'Spila skyggnur',
+  },
   dataTable: {
     noData: 'Engin gögn til staðar',
     selectAllRows: 'Velja allar sýnilegar línur',
