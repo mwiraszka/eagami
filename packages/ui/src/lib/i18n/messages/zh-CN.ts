@@ -114,6 +114,8 @@ const messages: EagamiMessages = {
     noData: '暂无数据',
     selectAllRows: '选择所有可见行',
     selectRow: label => `选择 ${label}`,
+    detailsColumn: '详情',
+    rowDetails: label => `${label}的详情`,
   },
   numberFormat: {
     decimal: '.',

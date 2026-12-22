@@ -207,6 +207,31 @@ $target-size-min: 24px;
   content: '';
 }
 
+// The parts of an option in a select-like list: a leading icon, then the label
+// with an optional description below it
+@mixin option-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 1.125em;
+}
+
+@mixin option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@mixin option-description {
+  font-size: 0.875em;
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
+
+  @media (forced-colors: active) {
+    color: inherit;
+  }
+}
+
 // Section wrapper in a grouped select-like option list, and the rule an
 // unlabelled section carries in place of a heading. The rule stays out of the
 // option list entirely.

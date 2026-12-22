@@ -904,8 +904,10 @@ export const nl: WebMessages = {
           minMaxLabel: 'Min. 2 tekens, max. 3 resultaten',
           minMaxPlaceholder: 'Typ minstens 2 tekens…',
           goldenRetriever: 'Golden retriever',
+          goldenRetrieverDescription: 'Lief voor kinderen',
           germanShepherd: 'Duitse herder',
           beagle: 'Beagle',
+          beagleDescription: 'Volgt elk spoor',
           poodle: 'Poedel',
           boxer: 'Boxer',
           dachshund: 'Teckel',
@@ -1959,6 +1961,8 @@ export const nl: WebMessages = {
             emptyMessage: 'Melding zonder resultaten',
           },
           'data-table': {
+            rowDetails: 'Rijdetails',
+            expandOne: 'Eén tegelijk open',
             caption: 'Bijschrift',
             density: 'Dichtheid',
             size: 'Grootte',
@@ -3555,6 +3559,10 @@ export const nl: WebMessages = {
             opened: 'Wordt geactiveerd zodra de lade is getoond.',
           },
           'data-table': {
+            expanded:
+              'De trackBy-waarden van de rijen waarvan het #rowDetail-sjabloon wordt getoond, tweerichtings te binden via [(expanded)].',
+            expandOne:
+              'Houdt de details van één rij tegelijk open; een andere openen sluit de vorige.',
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             selectable:
@@ -3949,6 +3957,8 @@ export const nl: WebMessages = {
           { value: 'cherry', label: 'Kers' },
           { value: 'date', label: 'Dadel' },
         ],
+        appleDescription: 'Knapperig en zoet',
+        bananaDescription: 'Zacht en rijp',
         viewOptions: [
           { value: 'day', label: 'Dag' },
           { value: 'week', label: 'Week' },

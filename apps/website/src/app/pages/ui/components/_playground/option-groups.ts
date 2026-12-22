@@ -5,7 +5,8 @@ import {
   isGrouped,
 } from '@eagami/ui';
 
-import { literal, quoted } from './snippet';
+import { DEMO_ICONS } from './demo-icons';
+import { iconComponentName, literal, quoted, raw } from './snippet';
 
 /** The option-group knobs shared by the select-like demos. */
 export interface OptionGroupState {
@@ -16,8 +17,14 @@ export interface OptionGroupState {
   secondGroupLabel: string;
 }
 
+// An option's icon is a component class, which the snippet names
+function optionLiteral(option: SelectOption): string {
+  const slug = DEMO_ICONS.find(icon => icon === option.icon)?.slug;
+  return literal({ ...option, icon: slug && raw(iconComponentName(slug)) });
+}
+
 function groupLiteral(group: SelectOptionGroup): string {
-  const options = `options: [${group.options.map(option => literal(option)).join(', ')}]`;
+  const options = `options: [${group.options.map(optionLiteral).join(', ')}]`;
   return group.label ? `{ label: ${quoted(group.label)}, ${options} }` : `{ ${options} }`;
 }
 
@@ -46,6 +53,6 @@ export function demoOptionGroups(
 export function optionsAttribute(options: SelectOptions): string {
   const list = isGrouped(options)
     ? options.map(groupLiteral).join(', ')
-    : options.map(option => literal(option)).join(', ');
+    : options.map(optionLiteral).join(', ');
   return `[options]="[${list}]"`;
 }

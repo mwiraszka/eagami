@@ -904,8 +904,10 @@ export const ru: WebMessages = {
           minMaxLabel: 'Мин. 2 символа, макс. 3 результата',
           minMaxPlaceholder: 'Введите не менее 2 символов…',
           goldenRetriever: 'Золотистый ретривер',
+          goldenRetrieverDescription: 'Ласков с детьми',
           germanShepherd: 'Немецкая овчарка',
           beagle: 'Бигль',
+          beagleDescription: 'Идёт по любому следу',
           poodle: 'Пудель',
           boxer: 'Боксёр',
           dachshund: 'Такса',
@@ -1957,6 +1959,8 @@ export const ru: WebMessages = {
             emptyMessage: 'Сообщение без результатов',
           },
           'data-table': {
+            rowDetails: 'Подробности строк',
+            expandOne: 'Только одна открыта',
             caption: 'Подпись',
             density: 'Плотность',
             size: 'Размер',
@@ -3525,6 +3529,10 @@ export const ru: WebMessages = {
             opened: 'Срабатывает, как только панель показана.',
           },
           'data-table': {
+            expanded:
+              'Значения trackBy строк, у которых показан шаблон #rowDetail, с двусторонней привязкой через [(expanded)].',
+            expandOne:
+              'Оставляет открытыми подробности только одной строки; открытие другой закрывает предыдущую.',
             ariaLabelledby:
               'Идентификаторы элементов, текст которых задаёт имя компонента, например заголовка, используются вместо ariaLabel.',
             selectable:
@@ -3914,6 +3922,8 @@ export const ru: WebMessages = {
           { value: 'cherry', label: 'Вишня' },
           { value: 'date', label: 'Финик' },
         ],
+        appleDescription: 'Хрустящее и сладкое',
+        bananaDescription: 'Мягкий и спелый',
         viewOptions: [
           { value: 'day', label: 'День' },
           { value: 'week', label: 'Неделя' },

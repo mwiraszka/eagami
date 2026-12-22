@@ -906,8 +906,10 @@ export const is: WebMessages = {
           minMaxLabel: 'Lágm. 2 stafir, hám. 3 niðurstöður',
           minMaxPlaceholder: 'Sláðu inn að minnsta kosti 2 stafi…',
           goldenRetriever: 'Golden retriever',
+          goldenRetrieverDescription: 'Blíður við börn',
           germanShepherd: 'Þýskur fjárhundur',
           beagle: 'Beagle',
+          beagleDescription: 'Fylgir hverri lykt',
           poodle: 'Púðluhundur',
           boxer: 'Boxer',
           dachshund: 'Dachshund',
@@ -1970,6 +1972,8 @@ export const is: WebMessages = {
             emptyMessage: 'Skilaboð þegar ekkert finnst',
           },
           'data-table': {
+            rowDetails: 'Nánar um línur',
+            expandOne: 'Ein opin í einu',
             caption: 'Skýringartexti',
             density: 'Þéttleiki',
             size: 'Stærð',
@@ -3509,6 +3513,10 @@ export const is: WebMessages = {
             opened: 'Kviknar þegar skúffan hefur verið sýnd.',
           },
           'data-table': {
+            expanded:
+              'trackBy-gildi línanna sem sýna #rowDetail-sniðmátið sitt, tvíátta bindanlegt með [(expanded)].',
+            expandOne:
+              'Heldur nánari upplýsingum einnar línu opnum í einu; ef önnur er opnuð lokast sú fyrri.',
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             selectable:
@@ -3891,6 +3899,8 @@ export const is: WebMessages = {
           { value: 'cherry', label: 'Kirsuber' },
           { value: 'date', label: 'Döðlur' },
         ],
+        appleDescription: 'Stökkt og sætt',
+        bananaDescription: 'Mjúkur og þroskaður',
         viewOptions: [
           { value: 'day', label: 'Dagur' },
           { value: 'week', label: 'Vika' },

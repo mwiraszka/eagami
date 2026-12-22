@@ -847,8 +847,10 @@ export const zhCN: WebMessages = {
           minMaxLabel: '最少 2 个字符，最多 3 个结果',
           minMaxPlaceholder: '至少输入 2 个字符…',
           goldenRetriever: '金毛寻回犬',
+          goldenRetrieverDescription: '对孩子很温柔',
           germanShepherd: '德国牧羊犬',
           beagle: '比格犬',
+          beagleDescription: '循着每一种气味',
           poodle: '贵宾犬',
           boxer: '拳师犬',
           dachshund: '腊肠犬',
@@ -1894,6 +1896,8 @@ export const zhCN: WebMessages = {
             emptyMessage: '无结果消息',
           },
           'data-table': {
+            rowDetails: '行详情',
+            expandOne: '一次只展开一行',
             caption: '说明文字',
             density: '密度',
             size: '尺寸',
@@ -3153,6 +3157,9 @@ export const zhCN: WebMessages = {
             opened: '当抽屉显示后触发一次。',
           },
           'data-table': {
+            expanded:
+              '显示了 #rowDetail 模板的行的 trackBy 值，可通过 [(expanded)] 双向绑定。',
+            expandOne: '一次只展开一行的详情；展开另一行会收起上一行。',
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             selectable:
               '在最前面添加一列复选框用于选择行，表头的复选框可选中或取消选中所有显示的行。需要 trackBy，其值作为选择的键。',
@@ -3473,6 +3480,8 @@ export const zhCN: WebMessages = {
           { value: 'cherry', label: '樱桃' },
           { value: 'date', label: '枣' },
         ],
+        appleDescription: '清脆香甜',
+        bananaDescription: '软糯熟透',
         viewOptions: [
           { value: 'day', label: '日' },
           { value: 'week', label: '周' },

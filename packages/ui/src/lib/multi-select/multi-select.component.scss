@@ -332,6 +332,22 @@
     }
   }
 
+  &__option-icon {
+    @include ea.option-icon;
+  }
+
+  &__option-text {
+    @include ea.option-text;
+  }
+
+  &__option-description {
+    @include ea.option-description;
+  }
+
+  &__option--disabled &__option-description {
+    color: inherit;
+  }
+
   &__create-icon {
     flex-shrink: 0;
     width: 1em;

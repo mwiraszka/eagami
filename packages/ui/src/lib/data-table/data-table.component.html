@@ -36,6 +36,17 @@
         <tr
           class="ea-data-table__row ea-data-table__row--header"
           [attr.role]="navigable() ? 'row' : null">
+          @if (detailColumn()) {
+            <th
+              scope="col"
+              class="ea-data-table__cell ea-data-table__cell--header ea-data-table__cell--toggle"
+              [attr.role]="navigable() ? 'columnheader' : null"
+              [attr.data-ea-cell]="navigable() ? '0-0' : null"
+              [attr.tabindex]="headerTabindex(0)"
+              (focus)="onCellFocus(0, 0)">
+              <span class="ea-data-table__hidden-label">{{ detailsLabel() }}</span>
+            </th>
+          }
           @if (selectionColumn()) {
             <th
               scope="col"
@@ -49,9 +60,9 @@
                   [indeterminate]="visibleSelection() === 'some'"
                   [attr.aria-label]="selectAllLabel()"
                   [attr.aria-disabled]="noRowsToSelect() || null"
-                  [attr.data-ea-cell]="navigable() ? '0-0' : null"
-                  [attr.tabindex]="headerTabindex(0)"
-                  (focus)="onCellFocus(0, 0)"
+                  [attr.data-ea-cell]="navigable() ? '0-' + selectColumnIndex() : null"
+                  [attr.tabindex]="headerTabindex(selectColumnIndex())"
+                  (focus)="onCellFocus(0, selectColumnIndex())"
                   (click)="onSelectAllClick($event)"
                   (change)="toggleVisibleRows()" />
                 <ea-checkbox
@@ -133,6 +144,11 @@
           aria-hidden="true">
           @for (row of sizingRows(); track $index) {
             <tr class="ea-data-table__row ea-data-table__row--sizing">
+              @if (detailColumn()) {
+                <td
+                  class="ea-data-table__cell ea-data-table__cell--sizing ea-data-table__cell--toggle">
+                </td>
+              }
               @if (selectionColumn()) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--sizing ea-data-table__cell--select">
@@ -160,6 +176,12 @@
               class="ea-data-table__row ea-data-table__row--placeholder"
               aria-hidden="true"
               [attr.role]="navigable() ? 'row' : null">
+              @if (detailColumn()) {
+                <td
+                  class="ea-data-table__cell ea-data-table__cell--toggle"
+                  [attr.role]="navigable() ? 'gridcell' : null">
+                </td>
+              }
               @if (selectionColumn()) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--select"
@@ -214,6 +236,8 @@
               class="ea-data-table__row"
               [class.ea-data-table__row--inert]="isInert(row)"
               [class.ea-data-table__row--selected]="selectionColumn() && isSelected(row)"
+              [class.ea-data-table__row--even]="rowIndex % 2 === 1"
+              [class.ea-data-table__row--expanded]="detailColumn() && isExpanded(row)"
               [attr.role]="navigable() ? 'row' : null"
               [attr.aria-selected]="
                 navigable() && selectionColumn() ? isSelected(row) : null
@@ -225,6 +249,25 @@
               (keydown.shift.space)="onRowSelectKey(row, $event)"
               (keydown)="onRowContextMenu(row, rowEl, $event)"
               (contextmenu)="onRowContextMenu(row, rowEl, $event)">
+              @if (detailColumn()) {
+                <td
+                  class="ea-data-table__cell ea-data-table__cell--toggle"
+                  [attr.role]="navigable() ? 'gridcell' : null">
+                  <button
+                    type="button"
+                    class="ea-data-table__toggle"
+                    [class.ea-data-table__toggle--open]="isExpanded(row)"
+                    [attr.aria-expanded]="isExpanded(row)"
+                    [attr.aria-controls]="isExpanded(row) ? detailId(rowIndex) : null"
+                    [attr.aria-label]="rowDetailLabel(row)"
+                    [attr.data-ea-cell]="navigable() ? gridRows()[rowIndex] + '-0' : null"
+                    [attr.tabindex]="bodyCellTabindex(gridRows()[rowIndex], 0)"
+                    (focus)="onCellFocus(gridRows()[rowIndex], 0)"
+                    (click)="toggleDetail(row)">
+                    <ea-icon-chevron-right aria-hidden="true" />
+                  </button>
+                </td>
+              }
               @if (selectionColumn()) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--select"
@@ -235,9 +278,15 @@
                       class="ea-data-table__select-input"
                       [checked]="isSelected(row)"
                       [attr.aria-label]="rowSelectLabel(row)"
-                      [attr.data-ea-cell]="navigable() ? rowIndex + 1 + '-0' : null"
-                      [attr.tabindex]="bodyCellTabindex(rowIndex + 1, 0)"
-                      (focus)="onCellFocus(rowIndex + 1, 0)"
+                      [attr.data-ea-cell]="
+                        navigable()
+                          ? gridRows()[rowIndex] + '-' + selectColumnIndex()
+                          : null
+                      "
+                      [attr.tabindex]="
+                        bodyCellTabindex(gridRows()[rowIndex], selectColumnIndex())
+                      "
+                      (focus)="onCellFocus(gridRows()[rowIndex], selectColumnIndex())"
                       (change)="toggleRow(row)" />
                     <ea-checkbox
                       inert
@@ -256,13 +305,15 @@
                   [attr.role]="navigable() ? 'gridcell' : null"
                   [attr.data-ea-cell]="
                     navigable()
-                      ? rowIndex + 1 + '-' + (colIndex + dataColumnOffset())
+                      ? gridRows()[rowIndex] + '-' + (colIndex + dataColumnOffset())
                       : null
                   "
                   [attr.tabindex]="
-                    bodyCellTabindex(rowIndex + 1, colIndex + dataColumnOffset())
+                    bodyCellTabindex(gridRows()[rowIndex], colIndex + dataColumnOffset())
                   "
-                  (focus)="onCellFocus(rowIndex + 1, colIndex + dataColumnOffset())">
+                  (focus)="
+                    onCellFocus(gridRows()[rowIndex], colIndex + dataColumnOffset())
+                  ">
                   @if (col.rowLink !== false && rowHref()?.(row); as url) {
                     <a
                       class="ea-data-table__row-link"
@@ -283,6 +334,27 @@
                 </td>
               }
             </tr>
+            @if (detailColumn() && isExpanded(row)) {
+              <tr
+                class="ea-data-table__row ea-data-table__row--detail"
+                [class.ea-data-table__row--even]="rowIndex % 2 === 1"
+                [id]="detailId(rowIndex)"
+                [attr.role]="navigable() ? 'row' : null">
+                <td
+                  class="ea-data-table__cell ea-data-table__cell--detail"
+                  [attr.colspan]="gridColumnCount()"
+                  [attr.role]="navigable() ? 'gridcell' : null"
+                  [attr.data-ea-cell]="
+                    navigable() ? gridRows()[rowIndex] + 1 + '-detail' : null
+                  "
+                  [attr.tabindex]="detailTabindex(gridRows()[rowIndex] + 1)"
+                  (focus)="onDetailFocus(gridRows()[rowIndex] + 1)">
+                  <ng-container
+                    [ngTemplateOutlet]="rowDetailTemplate()!"
+                    [ngTemplateOutletContext]="{ $implicit: row }" />
+                </td>
+              </tr>
+            }
           }
         }
       </tbody>

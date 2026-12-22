@@ -902,8 +902,10 @@ export const ptBR: WebMessages = {
           minMaxLabel: 'Mín 2 caracteres, máx 3 resultados',
           minMaxPlaceholder: 'Digite ao menos 2 caracteres…',
           goldenRetriever: 'Golden retriever',
+          goldenRetrieverDescription: 'Gentil com crianças',
           germanShepherd: 'Pastor-alemão',
           beagle: 'Beagle',
+          beagleDescription: 'Segue todo cheiro',
           poodle: 'Poodle',
           boxer: 'Boxer',
           dachshund: 'Dachshund',
@@ -1956,6 +1958,8 @@ export const ptBR: WebMessages = {
             emptyMessage: 'Mensagem sem resultados',
           },
           'data-table': {
+            rowDetails: 'Detalhes das linhas',
+            expandOne: 'Um aberto por vez',
             caption: 'Legenda',
             density: 'Densidade',
             size: 'Tamanho',
@@ -3532,6 +3536,10 @@ export const ptBR: WebMessages = {
             opened: 'Dispara assim que a gaveta é exibida.',
           },
           'data-table': {
+            expanded:
+              'Os valores de trackBy das linhas cujo template #rowDetail está visível, vinculável nos dois sentidos via [(expanded)].',
+            expandOne:
+              'Mantém o detalhe de uma linha aberto por vez; abrir outra fecha a anterior.',
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             selectable:
@@ -3916,6 +3924,8 @@ export const ptBR: WebMessages = {
           { value: 'cherry', label: 'Cereja' },
           { value: 'date', label: 'Tâmara' },
         ],
+        appleDescription: 'Crocante e doce',
+        bananaDescription: 'Macia e madura',
         viewOptions: [
           { value: 'day', label: 'Dia' },
           { value: 'week', label: 'Semana' },

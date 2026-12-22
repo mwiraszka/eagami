@@ -1,3 +1,4 @@
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -46,6 +47,7 @@ export type AutocompleteSize = EaSize;
 @Component({
   selector: 'ea-autocomplete',
   imports: [
+    NgComponentOutlet,
     FieldLabelComponent,
     FieldMessagesComponent,
     PopoverComponent,

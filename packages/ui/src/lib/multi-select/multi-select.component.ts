@@ -1,3 +1,4 @@
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -72,6 +73,7 @@ export type MultiSelectSize = EaSize;
     '[attr.aria-labelledby]': 'null',
   },
   imports: [
+    NgComponentOutlet,
     CheckboxComponent,
     ChevronDownIconComponent,
     FieldLabelComponent,

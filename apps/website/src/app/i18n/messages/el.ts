@@ -926,8 +926,10 @@ export const el: WebMessages = {
           minMaxLabel: 'Ελάχ. 2 χαρακτήρες, μέγ. 3 αποτελέσματα',
           minMaxPlaceholder: 'Πληκτρολογήστε τουλάχιστον 2 χαρακτήρες…',
           goldenRetriever: 'Γκόλντεν Ριτρίβερ',
+          goldenRetrieverDescription: 'Ήπιος με τα παιδιά',
           germanShepherd: 'Γερμανικός ποιμενικός',
           beagle: 'Μπιγκλ',
+          beagleDescription: 'Ακολουθεί κάθε μυρωδιά',
           poodle: 'Κανίς',
           boxer: 'Μπόξερ',
           dachshund: 'Δαχσχούντ',
@@ -1995,6 +1997,8 @@ export const el: WebMessages = {
             emptyMessage: 'Μήνυμα χωρίς αποτελέσματα',
           },
           'data-table': {
+            rowDetails: 'Λεπτομέρειες γραμμών',
+            expandOne: 'Ένα ανοιχτό κάθε φορά',
             caption: 'Λεζάντα',
             density: 'Πυκνότητα',
             size: 'Μέγεθος',
@@ -3631,6 +3635,10 @@ export const el: WebMessages = {
             opened: 'Εκπέμπεται μόλις το συρτάρι εμφανιστεί.',
           },
           'data-table': {
+            expanded:
+              'Οι τιμές trackBy των γραμμών των οποίων εμφανίζεται το πρότυπο #rowDetail, με αμφίδρομη σύνδεση μέσω [(expanded)].',
+            expandOne:
+              'Κρατά ανοιχτές τις λεπτομέρειες μίας γραμμής κάθε φορά· το άνοιγμα άλλης κλείνει την προηγούμενη.',
             ariaLabelledby:
               'Αναγνωριστικά των στοιχείων των οποίων το κείμενο ονομάζει το συστατικό, όπως μια επικεφαλίδα, που χρησιμοποιούνται αντί για το ariaLabel.',
             selectable:
@@ -4022,6 +4030,8 @@ export const el: WebMessages = {
           { value: 'cherry', label: 'Κεράσι' },
           { value: 'date', label: 'Χουρμάς' },
         ],
+        appleDescription: 'Τραγανό και γλυκό',
+        bananaDescription: 'Μαλακή και ώριμη',
         viewOptions: [
           { value: 'day', label: 'Ημέρα' },
           { value: 'week', label: 'Εβδομάδα' },

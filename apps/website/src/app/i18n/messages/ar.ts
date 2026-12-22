@@ -876,8 +876,10 @@ export const ar: WebMessages = {
           minMaxLabel: 'حرفان كحد أدنى، 3 نتائج كحد أقصى',
           minMaxPlaceholder: 'أدخل حرفين على الأقل…',
           goldenRetriever: 'غولدن ريتريفر',
+          goldenRetrieverDescription: 'لطيف مع الأطفال',
           germanShepherd: 'الراعي الألماني',
           beagle: 'بيجل',
+          beagleDescription: 'يتبع كل رائحة',
           poodle: 'بودل',
           boxer: 'بوكسر',
           dachshund: 'داشهند',
@@ -1928,6 +1930,8 @@ export const ar: WebMessages = {
             emptyMessage: 'رسالة عدم وجود نتائج',
           },
           'data-table': {
+            rowDetails: 'تفاصيل الصفوف',
+            expandOne: 'واحد مفتوح في كل مرة',
             caption: 'الشرح',
             density: 'الكثافة',
             size: 'الحجم',
@@ -3322,6 +3326,9 @@ export const ar: WebMessages = {
             opened: 'يُطلَق بمجرد عرض الدرج.',
           },
           'data-table': {
+            expanded:
+              'قيم trackBy للصفوف التي يظهر قالب #rowDetail الخاص بها، قابلة للربط الثنائي عبر [(expanded)].',
+            expandOne: 'يُبقي تفاصيل صف واحد مفتوحة في كل مرة؛ فتح صف آخر يغلق السابق.',
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
             selectable:
@@ -3680,6 +3687,8 @@ export const ar: WebMessages = {
           { value: 'cherry', label: 'كرزة' },
           { value: 'date', label: 'تمرة' },
         ],
+        appleDescription: 'مقرمش وحلو',
+        bananaDescription: 'طري وناضج',
         viewOptions: [
           { value: 'day', label: 'يوم' },
           { value: 'week', label: 'أسبوع' },

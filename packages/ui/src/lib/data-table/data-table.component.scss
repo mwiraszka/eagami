@@ -269,7 +269,7 @@
     table-layout: fixed;
   }
 
-  &--striped &__body &__row:nth-child(even) {
+  &--striped &__body &__row--even {
     background-color: var(
       --ea-data-table-row-stripe-background-color,
       var(--color-bg-stripe-subtle)
@@ -278,7 +278,7 @@
 
   // A selected row keeps its tint over the stripes
   &__body &__row--selected,
-  &--striped &__body &__row--selected:nth-child(even) {
+  &--striped &__body &__row--selected.ea-data-table__row--even {
     background-color: var(
       --ea-data-table-row-selected-background-color,
       var(--color-brand-subtle)
@@ -287,7 +287,9 @@
 
   &--hoverable
     &__body
-    &__row:not(&__row--empty):not(&__row--inert):not(&__row--placeholder):hover {
+    &__row:not(&__row--empty):not(&__row--inert):not(&__row--placeholder):not(
+      &__row--detail
+    ):hover {
     background-color: var(
       --ea-data-table-row-hover-background-color,
       var(--color-state-hover)
@@ -306,7 +308,9 @@
 
   &--clickable
     &__body
-    &__row:not(&__row--empty):not(&__row--inert):not(&__row--placeholder) {
+    &__row:not(&__row--empty):not(&__row--inert):not(&__row--placeholder):not(
+      &__row--detail
+    ) {
     cursor: var(--ea-data-table-row-cursor, pointer);
   }
 
@@ -340,6 +344,41 @@
   &__cell--select {
     width: calc(var(--ea-data-table-font-size) * 1.25);
     line-height: 1;
+  }
+
+  // A row and its open detail read as one, with the rule below the detail
+  &__row--expanded {
+    border-bottom-color: transparent;
+  }
+
+  &__cell--toggle {
+    width: calc(var(--ea-data-table-font-size) * 1.75);
+    line-height: 1;
+  }
+
+  &__hidden-label {
+    @include ea.visually-hidden;
+  }
+
+  &__toggle {
+    @include ea.icon-button;
+
+    > ea-icon-chevron-right {
+      transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+    }
+
+    &:dir(rtl) > ea-icon-chevron-right {
+      transform: scaleX(-1);
+    }
+
+    &--open > ea-icon-chevron-right,
+    &--open:dir(rtl) > ea-icon-chevron-right {
+      transform: rotate(90deg);
+    }
+  }
+
+  &__cell--detail:focus-visible {
+    @include ea.focus-ring-inset;
   }
 
   // The native checkbox lies transparent over the drawn one, which only shows its state

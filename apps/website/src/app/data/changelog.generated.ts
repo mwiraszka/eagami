@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.119.0',
+    date: '2026-12-22',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add an `icon` and a `description` to select options, shown in the dropdown, autocomplete and multi-select.',
+          'Add expandable rows to the data table, with a `#rowDetail` template, a two-way `expanded` list and an `expandOne` option.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.118.1',
     date: '2026-12-19',
     sections: [

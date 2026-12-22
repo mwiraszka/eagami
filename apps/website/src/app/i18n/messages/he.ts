@@ -862,8 +862,10 @@ export const he: WebMessages = {
           minMaxLabel: 'מינ 2 תווים, מקס 3 תוצאות',
           minMaxPlaceholder: 'הקלידו לפחות 2 תווים…',
           goldenRetriever: 'גולדן רטריבר',
+          goldenRetrieverDescription: 'עדין עם ילדים',
           germanShepherd: 'רועה גרמני',
           beagle: 'ביגל',
+          beagleDescription: 'עוקב אחרי כל ריח',
           poodle: 'פודל',
           boxer: 'בוקסר',
           dachshund: 'תחש',
@@ -1912,6 +1914,8 @@ export const he: WebMessages = {
             emptyMessage: 'הודעה ללא תוצאות',
           },
           'data-table': {
+            rowDetails: 'פרטי שורות',
+            expandOne: 'אחד פתוח בכל פעם',
             caption: 'כיתוב',
             density: 'צפיפות',
             size: 'גודל',
@@ -3308,6 +3312,10 @@ export const he: WebMessages = {
             opened: 'נורה ברגע שהמגירה הוצגה.',
           },
           'data-table': {
+            expanded:
+              'ערכי trackBy של השורות שתבנית ה־#rowDetail שלהן מוצגת, ניתן לקישור דו־כיווני דרך [(expanded)].',
+            expandOne:
+              'משאיר פתוחים את הפרטים של שורה אחת בכל פעם; פתיחת שורה אחרת סוגרת את הקודמת.',
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
             selectable:
@@ -3663,6 +3671,8 @@ export const he: WebMessages = {
           { value: 'cherry', label: 'דובדבן' },
           { value: 'date', label: 'תמר' },
         ],
+        appleDescription: 'פריך ומתוק',
+        bananaDescription: 'רכה ובשלה',
         viewOptions: [
           { value: 'day', label: 'יום' },
           { value: 'week', label: 'שבוע' },

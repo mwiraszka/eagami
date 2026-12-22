@@ -930,8 +930,10 @@ export const frFR: WebMessages = {
           minMaxLabel: 'Min. 2 caractères, max. 3 résultats',
           minMaxPlaceholder: 'Saisissez au moins 2 caractères…',
           goldenRetriever: 'Golden retriever',
+          goldenRetrieverDescription: 'Doux avec les enfants',
           germanShepherd: 'Berger allemand',
           beagle: 'Beagle',
+          beagleDescription: 'Suit chaque piste',
           poodle: 'Caniche',
           boxer: 'Boxer',
           dachshund: 'Teckel',
@@ -1994,6 +1996,8 @@ export const frFR: WebMessages = {
             emptyMessage: 'Message sans résultat',
           },
           'data-table': {
+            rowDetails: 'Détails des lignes',
+            expandOne: 'Un seul ouvert à la fois',
             caption: 'Légende',
             density: 'Densité',
             size: 'Taille',
@@ -3584,6 +3588,10 @@ export const frFR: WebMessages = {
             opened: 'Émis une fois le tiroir affiché.',
           },
           'data-table': {
+            expanded:
+              'Les valeurs trackBy des lignes dont le modèle #rowDetail est affiché, liable en deux sens via [(expanded)].',
+            expandOne:
+              'Garde le détail d’une seule ligne ouvert à la fois ; en ouvrir une autre ferme la précédente.',
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             selectable:
@@ -3976,6 +3984,8 @@ export const frFR: WebMessages = {
           { value: 'cherry', label: 'Cerise' },
           { value: 'date', label: 'Datte' },
         ],
+        appleDescription: 'Croquante et sucrée',
+        bananaDescription: 'Tendre et mûre',
         viewOptions: [
           { value: 'day', label: 'Jour' },
           { value: 'week', label: 'Semaine' },

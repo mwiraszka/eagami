@@ -29,6 +29,7 @@ export const DATA_TABLE_KNOBS: ComponentKnobs = {
     navigable: { control: 'boolean' },
     clickable: { control: 'boolean' },
     selectable: { control: 'boolean' },
+    expandOne: { control: 'boolean' },
     loading: { control: 'boolean' },
     loadingRowCount: {
       control: 'number',
@@ -54,6 +55,7 @@ export const DATA_TABLE_KNOBS: ComponentKnobs = {
     navigable: false,
     clickable: false,
     selectable: false,
+    expandOne: false,
     loading: false,
     loadingRowCount: 5,
   },

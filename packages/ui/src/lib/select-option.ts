@@ -1,11 +1,17 @@
+import type { Type } from '@angular/core';
+
 /**
- * Common option shape used by single-select form controls
- * (autocomplete, dropdown, segmented).
+ * Common option shape used by the select-like form controls (dropdown,
+ * autocomplete, multi-select, segmented).
  */
 export interface SelectOption {
   value: string;
   label: string;
   disabled?: boolean;
+  /** Icon component shown before the label in a dropdown, autocomplete or multi-select. */
+  icon?: Type<unknown>;
+  /** Line of detail shown under the label, and read out after it, in a dropdown, autocomplete or multi-select. */
+  description?: string;
 }
 
 /**

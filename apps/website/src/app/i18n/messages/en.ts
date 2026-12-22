@@ -877,8 +877,10 @@ export const en: WebMessages = {
           minMaxLabel: 'Min 2 chars, max 3 results',
           minMaxPlaceholder: 'Type at least 2 characters…',
           goldenRetriever: 'Golden Retriever',
+          goldenRetrieverDescription: 'Gentle with children',
           germanShepherd: 'German Shepherd',
           beagle: 'Beagle',
+          beagleDescription: 'Follows every scent',
           poodle: 'Poodle',
           boxer: 'Boxer',
           dachshund: 'Dachshund',
@@ -1930,6 +1932,8 @@ export const en: WebMessages = {
             emptyMessage: 'Empty message',
           },
           'data-table': {
+            rowDetails: 'Row details',
+            expandOne: 'One open at a time',
             caption: 'Caption',
             density: 'Density',
             size: 'Size',
@@ -3423,6 +3427,10 @@ export const en: WebMessages = {
             opened: 'Fires once the drawer has been shown.',
           },
           'data-table': {
+            expanded:
+              'The trackBy values of the rows whose #rowDetail template is showing, two-way bindable via [(expanded)].',
+            expandOne:
+              "Keeps one row's detail open at a time; opening another closes the one before.",
             ariaLabelledby:
               'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             selectable:
@@ -3797,6 +3805,8 @@ export const en: WebMessages = {
           { value: 'cherry', label: 'Cherry' },
           { value: 'date', label: 'Date' },
         ],
+        appleDescription: 'Crisp and sweet',
+        bananaDescription: 'Soft and ripe',
         viewOptions: [
           { value: 'day', label: 'Day' },
           { value: 'week', label: 'Week' },

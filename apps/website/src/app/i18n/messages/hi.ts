@@ -871,8 +871,10 @@ export const hi: WebMessages = {
           minMaxLabel: 'न्यूनतम 2 अक्षर, अधिकतम 3 परिणाम',
           minMaxPlaceholder: 'कम से कम 2 अक्षर टाइप करें…',
           goldenRetriever: 'गोल्डन रिट्रीवर',
+          goldenRetrieverDescription: 'बच्चों के साथ नरम',
           germanShepherd: 'जर्मन शेफर्ड',
           beagle: 'बीगल',
+          beagleDescription: 'हर गंध का पीछा करता है',
           poodle: 'पूडल',
           boxer: 'बॉक्सर',
           dachshund: 'डछशुंड',
@@ -1922,6 +1924,8 @@ export const hi: WebMessages = {
             emptyMessage: 'कोई परिणाम न होने का संदेश',
           },
           'data-table': {
+            rowDetails: 'पंक्ति विवरण',
+            expandOne: 'एक बार में एक खुला',
             caption: 'कैप्शन',
             density: 'घनत्व',
             size: 'आकार',
@@ -3382,6 +3386,10 @@ export const hi: WebMessages = {
             opened: 'ड्रॉअर दिखने के बाद ट्रिगर होता है।',
           },
           'data-table': {
+            expanded:
+              'उन पंक्तियों के trackBy मान जिनका #rowDetail टेम्पलेट दिख रहा है, [(expanded)] के ज़रिए दो-तरफ़ा बाइंड करने योग्य।',
+            expandOne:
+              'एक बार में एक ही पंक्ति का विवरण खुला रखता है; दूसरी खोलने पर पिछली बंद हो जाती है।',
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
             selectable:
@@ -3748,6 +3756,8 @@ export const hi: WebMessages = {
           { value: 'cherry', label: 'चेरी' },
           { value: 'date', label: 'खजूर' },
         ],
+        appleDescription: 'कुरकुरा और मीठा',
+        bananaDescription: 'नरम और पका हुआ',
         viewOptions: [
           { value: 'day', label: 'दिन' },
           { value: 'week', label: 'सप्ताह' },

@@ -10,11 +10,29 @@ export function quoted(text: string): string {
   return `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
+const RAW = Symbol('raw');
+
+/** Code the snippet writes as it is, such as the name of a component class. */
+export interface RawCode {
+  readonly [RAW]: string;
+}
+
+export function raw(code: string): RawCode {
+  return { [RAW]: code };
+}
+
+function isRaw(value: unknown): value is RawCode {
+  return typeof value === 'object' && value !== null && RAW in value;
+}
+
 /**
  * Writes a demo's data as the TypeScript literal a consumer would, one object
  * or nested array per line; members left `undefined` are dropped.
  */
 export function literal(value: unknown, indent = ''): string {
+  if (isRaw(value)) {
+    return value[RAW];
+  }
   if (Array.isArray(value)) {
     if (!value.some(item => typeof item === 'object' && item !== null)) {
       return `[${value.map(item => literal(item)).join(', ')}]`;

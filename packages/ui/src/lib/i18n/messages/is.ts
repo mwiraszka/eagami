@@ -116,6 +116,8 @@ const messages: EagamiMessages = {
     noData: 'Engin gögn til staðar',
     selectAllRows: 'Velja allar sýnilegar línur',
     selectRow: label => `Velja ${label}`,
+    detailsColumn: 'Nánar',
+    rowDetails: label => `Nánar um ${label}`,
   },
   numberFormat: {
     decimal: ',',
