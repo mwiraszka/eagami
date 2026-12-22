@@ -9,11 +9,9 @@ import { DatePickerComponent } from './date-picker.component';
 function openAndRead() {
   const surface = document.body.querySelector('.ea-popover__surface')!;
   return {
-    today: (
-      surface.querySelector('.ea-date-picker__today-btn')?.textContent ?? ''
-    ).trim(),
-    month: (surface.querySelector('.ea-date-picker__heading')?.textContent ?? '').trim(),
-    weekdays: Array.from(surface.querySelectorAll('.ea-date-picker__weekday')).map(e =>
+    today: (surface.querySelector('.ea-calendar__today-btn')?.textContent ?? '').trim(),
+    month: (surface.querySelector('.ea-calendar__heading')?.textContent ?? '').trim(),
+    weekdays: Array.from(surface.querySelectorAll('.ea-calendar__weekday')).map(e =>
       (e.textContent ?? '').trim(),
     ),
   };

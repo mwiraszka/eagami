@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.ea-calendar {
+  box-sizing: border-box;
+  min-width: 19em;
+  padding: 0.75em;
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--ea-calendar-background-color, var(--color-bg-elevated));
+
+  // Size sets only the font-size; everything inside is em-based and scales from it
+  @each $size in (2xs, xs, sm, md, lg, xl) {
+    &--#{$size} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
+}

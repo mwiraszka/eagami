@@ -137,12 +137,12 @@ describe('DatePickerComponent a11y', () => {
     const surface = openCalendar(el);
 
     for (const view of ['months', 'years']) {
-      surface.querySelector<HTMLElement>('.ea-date-picker__heading')!.click();
+      surface.querySelector<HTMLElement>('.ea-calendar__heading')!.click();
       fixture.detectChanges();
 
       const results = await axe(surface);
 
-      expect(surface.querySelector('.ea-date-picker__period'), view).not.toBeNull();
+      expect(surface.querySelector('.ea-calendar__period'), view).not.toBeNull();
       expect(results).toHaveNoViolations();
     }
   });

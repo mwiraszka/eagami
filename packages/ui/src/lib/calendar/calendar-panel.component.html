@@ -1,0 +1,186 @@
+<div class="ea-calendar__header">
+  <button
+    type="button"
+    class="ea-calendar__nav-btn"
+    [disabled]="disabled()"
+    [attr.aria-label]="state().stepLabels().previous"
+    (click)="state().goToPrevYear()">
+    <ea-icon-chevron-left
+      class="ea-rtl-flip"
+      aria-hidden="true" />
+    <ea-icon-chevron-left
+      class="ea-rtl-flip"
+      aria-hidden="true" />
+  </button>
+  @if (state().view() === 'days') {
+    <button
+      type="button"
+      class="ea-calendar__nav-btn"
+      [disabled]="disabled()"
+      [attr.aria-label]="i18n.messages().datePicker.previousMonth"
+      (click)="state().goToPrevMonth()">
+      <ea-icon-chevron-left
+        class="ea-rtl-flip"
+        aria-hidden="true" />
+    </button>
+  }
+  @if (state().view() === 'years') {
+    <span
+      class="ea-calendar__heading"
+      aria-live="polite">
+      {{ state().headingText() }}
+    </span>
+  } @else {
+    <button
+      type="button"
+      class="ea-calendar__heading ea-calendar__heading--button"
+      [disabled]="disabled()"
+      [attr.aria-label]="state().headingText() + ', ' + state().nextViewLabel()"
+      (click)="openNextView()">
+      <span aria-live="polite">{{ state().headingText() }}</span>
+      <ea-icon-chevron-down aria-hidden="true" />
+    </button>
+  }
+  @if (state().view() === 'days') {
+    <button
+      type="button"
+      class="ea-calendar__nav-btn"
+      [disabled]="disabled()"
+      [attr.aria-label]="i18n.messages().datePicker.nextMonth"
+      (click)="state().goToNextMonth()">
+      <ea-icon-chevron-right
+        class="ea-rtl-flip"
+        aria-hidden="true" />
+    </button>
+  }
+  <button
+    type="button"
+    class="ea-calendar__nav-btn"
+    [disabled]="disabled()"
+    [attr.aria-label]="state().stepLabels().next"
+    (click)="state().goToNextYear()">
+    <ea-icon-chevron-right
+      class="ea-rtl-flip"
+      aria-hidden="true" />
+    <ea-icon-chevron-right
+      class="ea-rtl-flip"
+      aria-hidden="true" />
+  </button>
+</div>
+
+@if (state().view() === 'days') {
+  <div
+    class="ea-calendar__grid"
+    role="grid"
+    (keydown)="handleGridKeydown($event)"
+    (mouseleave)="state().hoveredDate.set(null)">
+    <div
+      class="ea-calendar__weekday-row"
+      role="row">
+      @for (label of state().weekdayLabels(); track label) {
+        <div
+          class="ea-calendar__weekday"
+          role="columnheader">
+          {{ label }}
+        </div>
+      }
+    </div>
+    @for (week of state().weeks(); track $index) {
+      <div
+        class="ea-calendar__week"
+        role="row">
+        @for (day of week; track day.date.getTime()) {
+          <div
+            class="ea-calendar__cell"
+            role="gridcell"
+            [attr.aria-selected]="day.isSelected || day.isInRange">
+            <button
+              type="button"
+              class="ea-calendar__day"
+              [class.ea-calendar__day--marked]="dayTemplate()"
+              [class.ea-calendar__day--outside]="!day.isCurrentMonth"
+              [class.ea-calendar__day--today]="day.isToday"
+              [class.ea-calendar__day--selected]="day.isSelected"
+              [class.ea-calendar__day--in-range]="day.isInRange"
+              [class.ea-calendar__day--focused]="day.isFocused"
+              [class.ea-calendar__day--disabled]="day.isDisabled"
+              [attr.aria-label]="dayTemplate() ? null : rangeDayLabel(day)"
+              [attr.aria-disabled]="day.isDisabled || null"
+              [attr.aria-current]="day.isToday ? 'date' : null"
+              [attr.tabindex]="day.isFocused ? 0 : -1"
+              (click)="state().pick(day.date)"
+              (mouseenter)="onDayHover(day)">
+              @if (dayTemplate(); as template) {
+                @if (rangeDayLabel(day); as rangeLabel) {
+                  <span aria-hidden="true">{{ day.day }}</span>
+                  <span class="ea-calendar__status">{{ rangeLabel + ' ' }}</span>
+                } @else {
+                  <span>{{ day.day + ' ' }}</span>
+                }
+                <span class="ea-calendar__mark">
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: day.date }" />
+                </span>
+              } @else {
+                {{ day.day }}
+              }
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <div
+    class="ea-calendar__grid ea-calendar__grid--periods"
+    role="grid"
+    [attr.aria-label]="state().periodsLabel()"
+    (keydown)="handlePeriodKeydown($event)">
+    @for (row of state().periods(); track $index) {
+      <div
+        class="ea-calendar__period-row"
+        role="row">
+        @for (period of row; track period.index) {
+          <div
+            class="ea-calendar__cell"
+            role="gridcell"
+            [attr.aria-selected]="period.isSelected">
+            <button
+              type="button"
+              class="ea-calendar__period"
+              [class.ea-calendar__period--current]="period.isCurrent"
+              [class.ea-calendar__period--selected]="period.isSelected"
+              [class.ea-calendar__period--focused]="period.isFocused"
+              [class.ea-calendar__period--disabled]="period.isDisabled"
+              [attr.aria-label]="period.label"
+              [attr.aria-disabled]="period.isDisabled || null"
+              [attr.aria-current]="period.isCurrent ? 'date' : null"
+              [attr.tabindex]="period.isFocused ? 0 : -1"
+              (click)="choosePeriod(period)">
+              {{ period.text }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}
+
+@if (state().isRange()) {
+  <span
+    class="ea-calendar__status"
+    role="status">
+    {{ state().rangeAnchor() ? i18n.messages().datePicker.chooseEndDate : '' }}
+  </span>
+}
+
+<div class="ea-calendar__footer">
+  <button
+    type="button"
+    class="ea-calendar__today-btn"
+    [disabled]="disabled()"
+    (click)="state().goToToday()">
+    {{ i18n.messages().datePicker.today }}
+  </button>
+</div>
