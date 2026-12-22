@@ -16,7 +16,7 @@ import { injectKnobState } from '../_playground/demo-state';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { demoOptionGroups, optionsAttribute } from '../_playground/option-groups';
-import { injectOptionRows } from '../_playground/option-rows';
+import { fruitSamples, injectOptionRows } from '../_playground/option-rows';
 
 interface DropdownKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -66,7 +66,7 @@ export class DropdownDemoPageComponent {
     PLAYGROUND_KNOBS[SLUG],
   );
 
-  protected readonly optionRows = injectOptionRows(shared => shared.fruitOptions);
+  protected readonly optionRows = injectOptionRows(fruitSamples, { details: true });
 
   protected readonly options = computed<SelectOptions>(() => {
     const state = this.state();

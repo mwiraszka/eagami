@@ -663,8 +663,10 @@ export interface WebMessages {
           minMaxLabel: string;
           minMaxPlaceholder: string;
           goldenRetriever: string;
+          goldenRetrieverDescription: string;
           germanShepherd: string;
           beagle: string;
+          beagleDescription: string;
           poodle: string;
           boxer: string;
           dachshund: string;
@@ -1181,6 +1183,8 @@ export interface WebMessages {
       };
       sharedOptions: {
         fruitOptions: ReadonlyArray<{ value: string; label: string }>;
+        appleDescription: string;
+        bananaDescription: string;
         viewOptions: ReadonlyArray<{ value: string; label: string }>;
         themeOptions: ReadonlyArray<{ value: string; label: string }>;
         monthOptions: ReadonlyArray<{ value: string; label: string }>;

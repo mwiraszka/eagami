@@ -17,10 +17,10 @@ import {
 } from '../_playground/component-playground.component';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { injectKnobState } from '../_playground/demo-state';
-import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
+import { ICON_NONE, labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { demoOptionGroups, optionsAttribute } from '../_playground/option-groups';
-import { injectOptionRows } from '../_playground/option-rows';
+import { fruitSamples, injectOptionRows } from '../_playground/option-rows';
 
 interface MultiSelectKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -72,7 +72,7 @@ export class MultiSelectDemoPageComponent {
     PLAYGROUND_KNOBS[SLUG],
   );
 
-  protected readonly optionRows = injectOptionRows(shared => shared.fruitOptions);
+  protected readonly optionRows = injectOptionRows(fruitSamples, { details: true });
 
   protected readonly options = computed<SelectOptions>(() => {
     const state = this.state();
@@ -110,7 +110,13 @@ export class MultiSelectDemoPageComponent {
   // record is just another option appended to the list.
   protected onCreated(text: string): void {
     const value = text.toLowerCase();
-    this.optionRows.rows.add({ label: text, value, disabled: false });
+    this.optionRows.rows.add({
+      label: text,
+      value,
+      disabled: false,
+      icon: ICON_NONE,
+      description: '',
+    });
     this.control.setValue([...this.control.value, value]);
   }
 

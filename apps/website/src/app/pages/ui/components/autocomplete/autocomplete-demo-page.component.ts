@@ -26,12 +26,20 @@ import {
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { injectKnobState } from '../_playground/demo-state';
-import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
+import {
+  ICON_NONE,
+  iconComponentForSlug,
+  labelIconFor,
+  labelIconKnob,
+} from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { demoOptionGroups, optionsAttribute } from '../_playground/option-groups';
+import { ICON_CHOICES } from '../_playground/option-rows';
 
 interface OptionRow {
   label: string;
+  icon: string;
+  description: string;
 }
 
 interface AutocompleteKnobState {
@@ -97,21 +105,39 @@ export class AutocompleteDemoPageComponent {
   protected readonly optionItems = new DemoRows<OptionRow>(
     () => {
       const m = this.messages().ui.component.demos.autocomplete;
+      const breed = (label: string): OptionRow => ({
+        label,
+        icon: ICON_NONE,
+        description: '',
+      });
       return [
-        m.goldenRetriever,
-        m.germanShepherd,
-        m.beagle,
-        m.poodle,
-        m.boxer,
-        m.dachshund,
-      ].map(label => ({ label }));
+        {
+          ...breed(m.goldenRetriever),
+          icon: 'heart',
+          description: m.goldenRetrieverDescription,
+        },
+        breed(m.germanShepherd),
+        { ...breed(m.beagle), description: m.beagleDescription },
+        breed(m.poodle),
+        breed(m.boxer),
+        breed(m.dachshund),
+      ];
     },
-    () => ({ label: this.messages().ui.component.demos.autocomplete.newBreed }),
+    () => ({
+      label: this.messages().ui.component.demos.autocomplete.newBreed,
+      icon: ICON_NONE,
+      description: '',
+    }),
   );
 
-  protected readonly optionFields = computed<readonly DemoRowField<OptionRow>[]>(() => [
-    { key: 'label', label: this.messages().ui.component.common.optionLabel, wide: true },
-  ]);
+  protected readonly optionFields = computed<readonly DemoRowField<OptionRow>[]>(() => {
+    const common = this.messages().ui.component.common;
+    return [
+      { key: 'label', label: common.optionLabel, wide: true },
+      { key: 'icon', label: common.icon, control: 'select', options: ICON_CHOICES },
+      { key: 'description', label: common.description, wide: true },
+    ];
+  });
 
   private readonly breeds = computed<SelectOption[]>(() =>
     this.optionItems
@@ -120,6 +146,8 @@ export class AutocompleteDemoPageComponent {
       .map(item => ({
         value: slugify(item.label) || `option-${item.id}`,
         label: item.label,
+        icon: iconComponentForSlug(item.icon),
+        description: item.description || undefined,
       })),
   );
 
