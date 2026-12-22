@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.120.0',
+    date: '2026-12-22',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a carousel for photos, testimonials and featured projects, with swipe, buttons, dots and optional autoplay.',
+          'Add an inline calendar with single and range selection, unavailable dates and a template for marking days.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.119.0',
     date: '2026-12-22',
     sections: [
