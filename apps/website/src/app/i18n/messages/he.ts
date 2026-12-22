@@ -605,8 +605,10 @@ export const he: WebMessages = {
         'bar-chart': 'תרשים עמודות',
         breadcrumbs: 'פירורי לחם',
         button: 'כפתור',
+        calendar: 'לוח שנה',
         'candlestick-chart': 'תרשים נרות',
         card: 'כרטיס',
+        carousel: 'קרוסלה',
         checkbox: 'תיבת סימון',
         'code-input': 'הזנת קוד',
         'color-picker': 'בוחר צבעים',
@@ -822,6 +824,21 @@ export const he: WebMessages = {
         imageSource: 'מקור תמונה',
       },
       demos: {
+        calendar: {
+          marksLabel: 'ימים מסומנים',
+          dateLabel: 'תאריך',
+          bookClub: 'מועדון קריאה',
+          market: 'שוק איכרים',
+          openMic: 'ערב במה פתוחה',
+        },
+        carousel: {
+          lakeTitle: 'נוף לאגם',
+          lakeText: 'מים שקטים ושביל חוף ארוך וישר.',
+          riverTitle: 'עיקול הנהר',
+          riverText: 'עקבו אחרי המים מתחת לעצים.',
+          ridgeTitle: 'רכס ההר',
+          ridgeText: 'טיפוס תלול וכל העמק למטה.',
+        },
         accordion: {
           whatLabel: 'מהו @eagami/ui?',
           whatBody:
@@ -1380,6 +1397,30 @@ export const he: WebMessages = {
         twoWayBadge: 'דו-כיווני',
         rangeHint: { between: 'עד', min: 'מינ', max: 'מקס' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'שם נגיש',
+            mode: 'מצב',
+            size: 'גודל',
+            weekStartsOn: 'השבוע מתחיל ביום',
+            minDate: 'התאריך המוקדם ביותר',
+            maxDate: 'התאריך המאוחר ביותר',
+            disabledDates: 'תאריכים מושבתים',
+            disabled: 'מושבת',
+            disableMondays: 'השבתת ימי שני',
+            disableTuesdays: 'השבתת ימי שלישי',
+            disableWednesdays: 'השבתת ימי רביעי',
+            disableThursdays: 'השבתת ימי חמישי',
+            disableFridays: 'השבתת ימי שישי',
+            disableSaturdays: 'השבתת ימי שבת',
+            disableSundays: 'השבתת ימי ראשון',
+          },
+          carousel: {
+            ariaLabel: 'שם נגיש',
+            size: 'גודל',
+            interval: 'זמן לשקופית',
+            loop: 'לולאה',
+            autoplay: 'הפעלה אוטומטית',
+          },
           'avatar-group': {
             ariaLabel: 'שם נגיש',
             size: 'גודל',
@@ -2058,6 +2099,11 @@ export const he: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(סמנטי בלבד)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'שניהם פותחים את אותו דו-שיח.' },
@@ -2069,6 +2115,41 @@ export const he: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
+            size: 'הגודל החזותי של לוח השנה.',
+            disabled: 'הופך את כל התאריכים ואת הניווט בין החודשים ללא זמינים.',
+            mode: 'בוחר תאריך יחיד, או תאריך התחלה ותאריך סיום במצב range, כשרק שני הקצוות צריכים להיות ימים זמינים.',
+            minDate:
+              'התאריך המוקדם ביותר שהמשתמש יכול לבחור; תאריכים שלפניו מושבתים בלוח השנה.',
+            maxDate:
+              'התאריך המאוחר ביותר שהמשתמש יכול לבחור; תאריכים שאחריו מושבתים בלוח השנה.',
+            disabledWeekdays: 'ימי השבוע שאי אפשר לבחור, כמספרים מ-0 לראשון עד 6 לשבת.',
+            disabledDates:
+              'תאריכים בודדים וטווחים כוללים עם התחלה וסוף שאי אפשר לבחור, בנוסף לגבולות minDate ו-maxDate.',
+            weekStartsOn: 'היום הראשון בשבוע ברשת לוח השנה (0 לראשון, 1 לשני).',
+            locale: 'תג שפה BCP 47 המשמש לעיצוב תאריכים, נסוג לשפה הגלובלית כשמושמט.',
+            value: 'התאריך הנבחר הנוכחי, ניתן לקישור דו-כיווני באמצעות [(value)].',
+            range:
+              'תאריכי ההתחלה והסיום הנבחרים במצב range, ניתנים לקישור דו-כיווני באמצעות [(range)].',
+            changed: 'נורה כשהמשתמש בוחר תאריך.',
+            rangeChanged: 'נורה במצב range כשהמשתמש בוחר את הקצה השני של הטווח.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
+            size: 'הגודל החזותי של כפתורי הקודם, הבא, ההשהיה והנקודות.',
+            index:
+              'מיקום השקופית המוצגת, החל מ-0, ניתן לקישור דו-כיווני באמצעות [(index)].',
+            loop: 'מוביל מהשקופית האחרונה לראשונה ומהראשונה לאחרונה; autoplay תמיד מסתובב.',
+            autoplay:
+              'מקדם את השקופיות מעצמו, עם כפתור להשהיה; נעצר מתחת לסמן או למיקוד המקלדת, וממתין לכפתור כשהמבקר מעדיף תנועה מופחתת.',
+            interval: 'מספר אלפיות השנייה שכל שקופית נשארת ב-autoplay.',
+          },
+          'carousel-slide': {
+            label: 'נותן שם לשקופית עבור קוראי מסך, לפני מיקומה בין האחרות.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
@@ -3540,6 +3621,12 @@ export const he: WebMessages = {
         },
         direction: 'כיוון',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'אירועי הקהילה',
+          },
+          carousel: {
+            ariaLabel: 'טיולי סוף שבוע',
+          },
           autocomplete: {
             label: 'גזע כלב',
             placeholder: 'התחילו להקליד…',

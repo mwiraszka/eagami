@@ -15,11 +15,13 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'bar-chart', selector: 'ea-bar-chart' },
   { slug: 'breadcrumbs', selector: 'ea-breadcrumbs' },
   { slug: 'button', selector: 'ea-button' },
+  { slug: 'calendar', selector: 'ea-calendar' },
   {
     slug: 'candlestick-chart',
     selector: 'ea-candlestick-chart',
   },
   { slug: 'card', selector: 'ea-card' },
+  { slug: 'carousel', selector: 'ea-carousel' },
   { slug: 'checkbox', selector: 'ea-checkbox' },
   { slug: 'code-input', selector: 'ea-code-input' },
   { slug: 'color-picker', selector: 'ea-color-picker' },

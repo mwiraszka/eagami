@@ -159,6 +159,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/calendar',
+        loadComponent: () =>
+          import('./pages/ui/components/calendar/calendar-demo-page.component').then(
+            c => c.CalendarDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/candlestick-chart',
         loadComponent: () =>
           import('./pages/ui/components/candlestick-chart/candlestick-chart-demo-page.component').then(
@@ -170,6 +177,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/ui/components/card/card-demo-page.component').then(
             c => c.CardDemoPageComponent,
+          ),
+      },
+      {
+        path: 'components/carousel',
+        loadComponent: () =>
+          import('./pages/ui/components/carousel/carousel-demo-page.component').then(
+            c => c.CarouselDemoPageComponent,
           ),
       },
       {

@@ -620,8 +620,10 @@ export const en: WebMessages = {
         'bar-chart': 'Bar Chart',
         breadcrumbs: 'Breadcrumbs',
         button: 'Button',
+        calendar: 'Calendar',
         'candlestick-chart': 'Candlestick Chart',
         card: 'Card',
+        carousel: 'Carousel',
         checkbox: 'Checkbox',
         'code-input': 'Code Input',
         'color-picker': 'Color Picker',
@@ -837,6 +839,21 @@ export const en: WebMessages = {
         imageSource: 'Image source',
       },
       demos: {
+        calendar: {
+          marksLabel: 'Marked days',
+          dateLabel: 'Date',
+          bookClub: 'Book club',
+          market: 'Farmers’ market',
+          openMic: 'Open mic night',
+        },
+        carousel: {
+          lakeTitle: 'Lake view',
+          lakeText: 'Calm water and a long, flat shore path.',
+          riverTitle: 'River bend',
+          riverText: 'Follow the water under the trees.',
+          ridgeTitle: 'Mountain ridge',
+          ridgeText: 'A steep climb with the whole valley below.',
+        },
         accordion: {
           whatLabel: 'What is @eagami/ui?',
           whatBody:
@@ -1398,6 +1415,30 @@ export const en: WebMessages = {
         twoWayBadge: 'two-way',
         rangeHint: { between: 'to', min: 'Min', max: 'Max' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'Accessible name',
+            mode: 'Mode',
+            size: 'Size',
+            weekStartsOn: 'Week starts on',
+            minDate: 'Earliest date',
+            maxDate: 'Latest date',
+            disabledDates: 'Disabled dates',
+            disabled: 'Disabled',
+            disableMondays: 'Disable Mondays',
+            disableTuesdays: 'Disable Tuesdays',
+            disableWednesdays: 'Disable Wednesdays',
+            disableThursdays: 'Disable Thursdays',
+            disableFridays: 'Disable Fridays',
+            disableSaturdays: 'Disable Saturdays',
+            disableSundays: 'Disable Sundays',
+          },
+          carousel: {
+            ariaLabel: 'Accessible name',
+            size: 'Size',
+            interval: 'Time per slide',
+            loop: 'Loop',
+            autoplay: 'Autoplay',
+          },
           'avatar-group': {
             ariaLabel: 'Accessible name',
             size: 'Size',
@@ -2076,6 +2117,11 @@ export const en: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(semantic-only)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Both open the same dialog.' },
@@ -2087,6 +2133,46 @@ export const en: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
+            size: 'Visual size of the calendar.',
+            disabled: 'Makes every date and the month navigation unavailable.',
+            mode: 'Picks a single date, or a start and end date in range mode, where only the two ends need to be available days.',
+            minDate:
+              'Earliest date the user can select; dates before this are disabled in the calendar.',
+            maxDate:
+              'Latest date the user can select; dates after this are disabled in the calendar.',
+            disabledWeekdays:
+              'Weekdays that cannot be picked, as numbers from 0 for Sunday to 6 for Saturday.',
+            disabledDates:
+              'Individual dates and inclusive start and end ranges that cannot be picked, on top of the minDate and maxDate bounds.',
+            weekStartsOn:
+              'First day of the week in the calendar grid (0 for Sunday, 1 for Monday).',
+            locale:
+              'BCP 47 locale tag used for date formatting, falling back to the global locale when omitted.',
+            value: 'Current selected date, two-way bindable via [(value)].',
+            range:
+              'Selected start and end dates in range mode, two-way bindable via [(range)].',
+            changed: 'Fires when the user picks a date.',
+            rangeChanged:
+              'Fires in range mode when the user picks the second end of a range.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
+            size: 'Visual size of the previous, next, pause and dot controls.',
+            index:
+              'Position of the slide on show, counted from 0, two-way bindable via [(index)].',
+            loop: 'Leads the last slide on to the first and the first back to the last; autoplay always goes round.',
+            autoplay:
+              'Advances the slides by themselves, with a button to pause them; holds under the pointer or keyboard focus, and waits for the button when the visitor prefers reduced motion.',
+            interval: 'Milliseconds each slide stays up under autoplay.',
+          },
+          'carousel-slide': {
+            label:
+              'Names the slide for screen readers, ahead of its position among the others.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
@@ -3673,6 +3759,12 @@ export const en: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'Community events',
+          },
+          carousel: {
+            ariaLabel: 'Weekend walks',
+          },
           autocomplete: {
             label: 'Dog breed',
             placeholder: 'Start typing…',

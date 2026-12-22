@@ -615,8 +615,10 @@ export const hi: WebMessages = {
         'bar-chart': 'बार चार्ट',
         breadcrumbs: 'ब्रेडक्रंब',
         button: 'बटन',
+        calendar: 'कैलेंडर',
         'candlestick-chart': 'कैंडलस्टिक चार्ट',
         card: 'कार्ड',
+        carousel: 'कैरोसेल',
         checkbox: 'चेकबॉक्स',
         'code-input': 'कोड इनपुट',
         'color-picker': 'रंग चयनकर्ता',
@@ -832,6 +834,21 @@ export const hi: WebMessages = {
         imageSource: 'छवि स्रोत',
       },
       demos: {
+        calendar: {
+          marksLabel: 'चिह्नित दिन',
+          dateLabel: 'तारीख',
+          bookClub: 'पुस्तक क्लब',
+          market: 'किसान बाज़ार',
+          openMic: 'ओपन माइक रात',
+        },
+        carousel: {
+          lakeTitle: 'झील का दृश्य',
+          lakeText: 'शांत पानी और किनारे का लंबा, समतल रास्ता।',
+          riverTitle: 'नदी का मोड़',
+          riverText: 'पेड़ों के नीचे पानी के साथ चलें।',
+          ridgeTitle: 'पर्वत की चोटी',
+          ridgeText: 'खड़ी चढ़ाई और नीचे पूरी घाटी।',
+        },
         accordion: {
           whatLabel: '@eagami/ui क्या है?',
           whatBody: 'CSS कस्टम प्रॉपर्टीज़ पर बनी एक हल्की, सुलभ Angular कंपोनेंट लाइब्रेरी।',
@@ -1390,6 +1407,30 @@ export const hi: WebMessages = {
         twoWayBadge: 'दो-तरफ़ा',
         rangeHint: { between: 'से', min: 'न्यूनतम', max: 'अधिकतम' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'सुलभ नाम',
+            mode: 'मोड',
+            size: 'आकार',
+            weekStartsOn: 'सप्ताह की शुरुआत',
+            minDate: 'सबसे पहली तारीख',
+            maxDate: 'सबसे आखिरी तारीख',
+            disabledDates: 'अक्षम तारीखें',
+            disabled: 'अक्षम',
+            disableMondays: 'सोमवार अक्षम करें',
+            disableTuesdays: 'मंगलवार अक्षम करें',
+            disableWednesdays: 'बुधवार अक्षम करें',
+            disableThursdays: 'गुरुवार अक्षम करें',
+            disableFridays: 'शुक्रवार अक्षम करें',
+            disableSaturdays: 'शनिवार अक्षम करें',
+            disableSundays: 'रविवार अक्षम करें',
+          },
+          carousel: {
+            ariaLabel: 'सुलभ नाम',
+            size: 'आकार',
+            interval: 'प्रति स्लाइड समय',
+            loop: 'लूप',
+            autoplay: 'ऑटोप्ले',
+          },
           'avatar-group': {
             ariaLabel: 'सुलभ नाम',
             size: 'आकार',
@@ -2068,6 +2109,11 @@ export const hi: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(केवल सिमैंटिक)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'दोनों एक ही डायलॉग खोलते हैं।' },
@@ -2076,6 +2122,45 @@ export const hi: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
+            size: 'कैलेंडर का दृश्य आकार।',
+            disabled: 'सभी तारीखों और महीनों के नेविगेशन को अनुपलब्ध कर देता है।',
+            mode: 'एक तारीख चुनता है, या range मोड में आरंभ और अंतिम तारीख, जहाँ केवल दोनों छोरों का उपलब्ध दिन होना ज़रूरी है।',
+            minDate:
+              'सबसे पुरानी तारीख जिसे उपयोगकर्ता चुन सकता है; इससे पहले की तारीखें कैलेंडर में अक्षम होती हैं।',
+            maxDate:
+              'सबसे नई तारीख जिसे उपयोगकर्ता चुन सकता है; इसके बाद की तारीखें कैलेंडर में अक्षम होती हैं।',
+            disabledWeekdays:
+              'सप्ताह के वे दिन जिन्हें चुना नहीं जा सकता, रविवार के लिए 0 से शनिवार के लिए 6 तक की संख्याओं के रूप में।',
+            disabledDates:
+              'अलग-अलग तारीखें और आरंभ व अंत सहित श्रेणियाँ जिन्हें चुना नहीं जा सकता, minDate और maxDate की सीमाओं के अतिरिक्त।',
+            weekStartsOn:
+              'कैलेंडर ग्रिड में सप्ताह का पहला दिन (रविवार के लिए 0, सोमवार के लिए 1)।',
+            locale:
+              'तारीख फ़ॉर्मेटिंग के लिए उपयोग किया गया BCP 47 लोकेल टैग, छोड़े जाने पर ग्लोबल लोकेल पर फ़ॉलबैक करता है।',
+            value: 'वर्तमान चयनित तारीख, [(value)] के माध्यम से दो-तरफ़ा बाइंड करने योग्य।',
+            range:
+              'range मोड में चयनित आरंभ और अंतिम तारीखें, [(range)] के माध्यम से दो-तरफ़ा बाइंड करने योग्य।',
+            changed: 'जब उपयोगकर्ता कोई तारीख चुनता है तो ट्रिगर होता है।',
+            rangeChanged:
+              'range मोड में ट्रिगर होता है जब उपयोगकर्ता सीमा का दूसरा सिरा चुनता है।',
+          },
+          carousel: {
+            ariaLabelledby:
+              'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
+            size: 'पिछला, अगला, रोकें और बिंदु नियंत्रणों का दृश्य आकार।',
+            index:
+              'दिख रही स्लाइड का स्थान, 0 से गिना हुआ, [(index)] के माध्यम से दो-तरफ़ा बाइंड करने योग्य।',
+            loop: 'आखिरी स्लाइड से पहली पर और पहली से आखिरी पर ले जाता है; autoplay हमेशा घूमता रहता है।',
+            autoplay:
+              'स्लाइडों को अपने आप आगे बढ़ाता है, रोकने के बटन के साथ; पॉइंटर या कीबोर्ड फ़ोकस होने पर रुकता है, और कम गति पसंद करने वाले आगंतुक के लिए बटन की प्रतीक्षा करता है।',
+            interval: 'autoplay में हर स्लाइड के रुकने का समय, मिलीसेकंड में।',
+          },
+          'carousel-slide': {
+            label: 'स्क्रीन रीडर के लिए स्लाइड का नाम, बाकी स्लाइडों में उसके स्थान से पहले।',
+          },
           'bar-chart': {
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
@@ -3625,6 +3710,12 @@ export const hi: WebMessages = {
         },
         direction: 'दिशा',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'सामुदायिक कार्यक्रम',
+          },
+          carousel: {
+            ariaLabel: 'सप्ताहांत की सैर',
+          },
           autocomplete: {
             label: 'कुत्ते की नस्ल',
             placeholder: 'टाइप करना शुरू करें…',

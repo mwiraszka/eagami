@@ -1,0 +1,13 @@
+@use 'mixins' as mixins;
+
+// Takes the day's own text color, so it shows on a selected day too
+.demo-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.demo-mark__label {
+  @include mixins.sr-only;
+}

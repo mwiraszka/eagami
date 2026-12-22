@@ -1,0 +1,44 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [childMarkup]="childMarkup()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-carousel
+      class="demo-carousel"
+      [aria-label]="state().ariaLabel"
+      [size]="state().size"
+      [loop]="state().loop"
+      [autoplay]="state().autoplay"
+      [interval]="state().interval"
+      [(index)]="index">
+      @for (slide of slides.items(); track slide.id) {
+        <ea-carousel-slide [label]="slide.title">
+          <div class="demo-slide">
+            @if (slide.src) {
+              <img
+                class="demo-slide__photo"
+                alt=""
+                [src]="slide.src" />
+            }
+            <div class="demo-slide__text">
+              <h3 class="demo-slide__title">{{ slide.title }}</h3>
+              <p>{{ slide.text }}</p>
+            </div>
+          </div>
+        </ea-carousel-slide>
+      }
+    </ea-carousel>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="slides"
+      [fields]="slideFields()"
+      [minRows]="1" />
+  </web-component-playground>
+</web-ui-component-demo-layout>
