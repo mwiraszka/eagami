@@ -1918,6 +1918,20 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'expanded',
+        type: 'readonly T[keyof T][]',
+        default: '[]',
+        required: false,
+        twoWay: true,
+      },
+      {
+        name: 'expandOne',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'hoverable',
         type: 'boolean',
         default: 'true',

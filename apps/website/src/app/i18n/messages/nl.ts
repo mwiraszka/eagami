@@ -1961,6 +1961,8 @@ export const nl: WebMessages = {
             emptyMessage: 'Melding zonder resultaten',
           },
           'data-table': {
+            rowDetails: 'Rijdetails',
+            expandOne: 'Eén tegelijk open',
             caption: 'Bijschrift',
             density: 'Dichtheid',
             size: 'Grootte',
@@ -3557,6 +3559,10 @@ export const nl: WebMessages = {
             opened: 'Wordt geactiveerd zodra de lade is getoond.',
           },
           'data-table': {
+            expanded:
+              'De trackBy-waarden van de rijen waarvan het #rowDetail-sjabloon wordt getoond, tweerichtings te binden via [(expanded)].',
+            expandOne:
+              'Houdt de details van één rij tegelijk open; een andere openen sluit de vorige.',
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             selectable:

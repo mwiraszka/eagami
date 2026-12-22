@@ -1976,6 +1976,8 @@ export const esES: WebMessages = {
             emptyMessage: 'Mensaje sin resultados',
           },
           'data-table': {
+            rowDetails: 'Detalles de fila',
+            expandOne: 'Uno abierto a la vez',
             caption: 'Leyenda',
             density: 'Densidad',
             size: 'Tamaño',
@@ -3590,6 +3592,10 @@ export const esES: WebMessages = {
             opened: 'Se emite una vez que el cajón se ha mostrado.',
           },
           'data-table': {
+            expanded:
+              'Los valores de trackBy de las filas cuya plantilla #rowDetail se muestra, enlazable en ambos sentidos mediante [(expanded)].',
+            expandOne:
+              'Mantiene abierto el detalle de una sola fila; abrir otra cierra la anterior.',
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             selectable:

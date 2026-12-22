@@ -10,6 +10,7 @@
     [state]="state()"
     [extraAttributes]="extraAttributes()"
     [extraSnippet]="dataSnippet()"
+    [childMarkup]="childMarkup()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-data-table
@@ -32,9 +33,26 @@
       [trackBy]="trackBy"
       [selectable]="state().selectable"
       [(selection)]="selection"
+      [expandOne]="state().expandOne"
+      [(expanded)]="expanded"
       [loading]="state().loading"
       [loadingRowCount]="state().loadingRowCount"
-      (rowContextMenu)="openRowMenu(rowMenu, $event)" />
+      (rowContextMenu)="openRowMenu(rowMenu, $event)">
+      @if (state().rowDetails) {
+        <ng-template
+          #rowDetail
+          let-row>
+          <dl class="demo-row-detail">
+            @for (column of tableColumns(); track column.key) {
+              <div class="demo-row-detail__item">
+                <dt>{{ column.label }}</dt>
+                <dd>{{ row[column.key] }}</dd>
+              </div>
+            }
+          </dl>
+        </ng-template>
+      }
+    </ea-data-table>
     <p class="demo-hint">{{ table.rowMenuHint }}</p>
     <ea-menu
       #rowMenu

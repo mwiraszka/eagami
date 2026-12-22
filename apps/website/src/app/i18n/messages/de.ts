@@ -1972,6 +1972,8 @@ export const de: WebMessages = {
             emptyMessage: 'Meldung ohne Treffer',
           },
           'data-table': {
+            rowDetails: 'Zeilendetails',
+            expandOne: 'Immer nur eines offen',
             caption: 'Tabellenbeschriftung',
             density: 'Dichte',
             size: 'Größe',
@@ -3587,6 +3589,10 @@ export const de: WebMessages = {
             opened: 'Wird ausgelöst, sobald der Drawer angezeigt wurde.',
           },
           'data-table': {
+            expanded:
+              'Die trackBy-Werte der Zeilen, deren #rowDetail-Vorlage angezeigt wird, bidirektional bindbar über [(expanded)].',
+            expandOne:
+              'Hält immer nur die Details einer Zeile offen; das Öffnen einer anderen schließt die vorherige.',
             ariaLabelledby:
               'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             selectable:

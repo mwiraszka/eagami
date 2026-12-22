@@ -1958,6 +1958,8 @@ export const ptBR: WebMessages = {
             emptyMessage: 'Mensagem sem resultados',
           },
           'data-table': {
+            rowDetails: 'Detalhes das linhas',
+            expandOne: 'Um aberto por vez',
             caption: 'Legenda',
             density: 'Densidade',
             size: 'Tamanho',
@@ -3534,6 +3536,10 @@ export const ptBR: WebMessages = {
             opened: 'Dispara assim que a gaveta é exibida.',
           },
           'data-table': {
+            expanded:
+              'Os valores de trackBy das linhas cujo template #rowDetail está visível, vinculável nos dois sentidos via [(expanded)].',
+            expandOne:
+              'Mantém o detalhe de uma linha aberto por vez; abrir outra fecha a anterior.',
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             selectable:

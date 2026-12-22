@@ -1968,6 +1968,8 @@ export const pl: WebMessages = {
             emptyMessage: 'Komunikat o braku wyników',
           },
           'data-table': {
+            rowDetails: 'Szczegóły wierszy',
+            expandOne: 'Jeden otwarty naraz',
             caption: 'Podpis',
             density: 'Gęstość',
             size: 'Rozmiar',
@@ -3514,6 +3516,10 @@ export const pl: WebMessages = {
             opened: 'Emitowane po wyświetleniu szuflady.',
           },
           'data-table': {
+            expanded:
+              'Wartości trackBy wierszy, których szablon #rowDetail jest widoczny, z wiązaniem dwukierunkowym przez [(expanded)].',
+            expandOne:
+              'Utrzymuje otwarte szczegóły tylko jednego wiersza; otwarcie innego zamyka poprzedni.',
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             selectable:

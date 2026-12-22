@@ -8,3 +8,23 @@
   display: block;
   height: 240px;
 }
+
+.demo-row-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.demo-row-detail__item {
+  display: flex;
+  gap: 8px;
+
+  dt {
+    color: var(--color-text-secondary);
+  }
+
+  dd {
+    margin: 0;
+  }
+}

@@ -1996,6 +1996,8 @@ export const frFR: WebMessages = {
             emptyMessage: 'Message sans résultat',
           },
           'data-table': {
+            rowDetails: 'Détails des lignes',
+            expandOne: 'Un seul ouvert à la fois',
             caption: 'Légende',
             density: 'Densité',
             size: 'Taille',
@@ -3586,6 +3588,10 @@ export const frFR: WebMessages = {
             opened: 'Émis une fois le tiroir affiché.',
           },
           'data-table': {
+            expanded:
+              'Les valeurs trackBy des lignes dont le modèle #rowDetail est affiché, liable en deux sens via [(expanded)].',
+            expandOne:
+              'Garde le détail d’une seule ligne ouvert à la fois ; en ouvrir une autre ferme la précédente.',
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             selectable:

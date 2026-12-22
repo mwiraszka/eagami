@@ -1914,6 +1914,8 @@ export const he: WebMessages = {
             emptyMessage: 'הודעה ללא תוצאות',
           },
           'data-table': {
+            rowDetails: 'פרטי שורות',
+            expandOne: 'אחד פתוח בכל פעם',
             caption: 'כיתוב',
             density: 'צפיפות',
             size: 'גודל',
@@ -3310,6 +3312,10 @@ export const he: WebMessages = {
             opened: 'נורה ברגע שהמגירה הוצגה.',
           },
           'data-table': {
+            expanded:
+              'ערכי trackBy של השורות שתבנית ה־#rowDetail שלהן מוצגת, ניתן לקישור דו־כיווני דרך [(expanded)].',
+            expandOne:
+              'משאיר פתוחים את הפרטים של שורה אחת בכל פעם; פתיחת שורה אחרת סוגרת את הקודמת.',
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
             selectable:

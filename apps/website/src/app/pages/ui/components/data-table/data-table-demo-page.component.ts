@@ -30,7 +30,12 @@ import {
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type DemoRowField, valueOptions } from '../_playground/demo-rows';
-import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
+import {
+  type KnobValue,
+  type PlaygroundKnob,
+  buildKnobs,
+  initialKnobState,
+} from '../_playground/knob';
 import { dataMember } from '../_playground/snippet';
 
 interface DataTableKnobState {
@@ -49,6 +54,8 @@ interface DataTableKnobState {
   navigable: boolean;
   clickable: boolean;
   selectable: boolean;
+  expandOne: boolean;
+  rowDetails: boolean;
   loading: boolean;
   loadingRowCount: number;
 }
@@ -108,7 +115,17 @@ export class DataTableDemoPageComponent {
   protected readonly messages = this.i18n.messages;
 
   protected readonly slug = SLUG;
-  protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['data-table'], UI_API[SLUG]);
+  protected readonly knobs: PlaygroundKnob[] = [
+    ...buildKnobs(PLAYGROUND_KNOBS['data-table'], UI_API[SLUG]),
+    // demoOnly: row details come from a projected template rather than an input
+    {
+      name: 'rowDetails',
+      control: 'boolean',
+      options: [],
+      default: false,
+      demoOnly: true,
+    },
+  ];
   protected readonly state = signal<DataTableKnobState>(
     initialKnobState(this.knobs, PLAYGROUND_KNOBS['data-table']) as DataTableKnobState,
   );
@@ -117,11 +134,26 @@ export class DataTableDemoPageComponent {
   protected readonly extraAttributes = computed(() => [
     '[columns]="columns"',
     '[data]="data"',
-    ...(this.state().selectable ? ['trackBy="id"', '[(selection)]="selection"'] : []),
+    ...(this.state().selectable || this.state().rowDetails ? ['trackBy="id"'] : []),
+    ...(this.state().selectable ? ['[(selection)]="selection"'] : []),
+    ...(this.state().rowDetails ? ['[(expanded)]="expanded"'] : []),
   ]);
+
+  protected readonly childMarkup = computed(() =>
+    this.state().rowDetails
+      ? [
+          '<ng-template #rowDetail let-row>',
+          ...this.plainColumns().map(
+            ({ key, label }) => `  <p>${label}: {{ row.${key} }}</p>`,
+          ),
+          '</ng-template>',
+        ].join('\n')
+      : '',
+  );
 
   protected readonly trackBy = 'id';
   protected readonly selection = signal<readonly (string | number)[]>([]);
+  protected readonly expanded = signal<readonly (string | number)[]>([]);
 
   protected readonly grid = new DemoGrid<TableColumn>({
     seed: () => {
@@ -228,6 +260,7 @@ export class DataTableDemoPageComponent {
   protected reset(): void {
     this.grid.reset();
     this.selection.set([]);
+    this.expanded.set([]);
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['data-table']) as DataTableKnobState,
     );

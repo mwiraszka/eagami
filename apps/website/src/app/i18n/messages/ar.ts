@@ -1930,6 +1930,8 @@ export const ar: WebMessages = {
             emptyMessage: 'رسالة عدم وجود نتائج',
           },
           'data-table': {
+            rowDetails: 'تفاصيل الصفوف',
+            expandOne: 'واحد مفتوح في كل مرة',
             caption: 'الشرح',
             density: 'الكثافة',
             size: 'الحجم',
@@ -3324,6 +3326,9 @@ export const ar: WebMessages = {
             opened: 'يُطلَق بمجرد عرض الدرج.',
           },
           'data-table': {
+            expanded:
+              'قيم trackBy للصفوف التي يظهر قالب #rowDetail الخاص بها، قابلة للربط الثنائي عبر [(expanded)].',
+            expandOne: 'يُبقي تفاصيل صف واحد مفتوحة في كل مرة؛ فتح صف آخر يغلق السابق.',
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
             selectable:
