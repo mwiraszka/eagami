@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.119.0] - 2026-12-22
+
+### Added
+
+- Add an `icon` and a `description` to select options, shown in the dropdown, autocomplete and multi-select.
+- Add expandable rows to the data table, with a `#rowDetail` template, a two-way `expanded` list and an `expandOne` option.
+
 ## [5.118.1] - 2026-12-19
 
 ### Fixed
@@ -2508,6 +2515,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.119.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.118.1...ui-v5.119.0
 [5.118.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.118.0...ui-v5.118.1
 [5.118.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.117.0...ui-v5.118.0
 [5.117.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.116.0...ui-v5.117.0
