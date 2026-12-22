@@ -46,7 +46,7 @@ describe('DatePickerComponent', () => {
     if (!surface || surface.style.display === 'none') {
       return [];
     }
-    return Array.from(surface.querySelectorAll('.ea-date-picker__day'));
+    return Array.from(surface.querySelectorAll('.ea-calendar__day'));
   }
 
   function findDayCell(dayNumber: number, currentMonth = true): HTMLButtonElement {
@@ -54,8 +54,8 @@ describe('DatePickerComponent', () => {
       el =>
         el.textContent!.trim() === String(dayNumber) &&
         (currentMonth
-          ? !el.classList.contains('ea-date-picker__day--outside')
-          : el.classList.contains('ea-date-picker__day--outside')),
+          ? !el.classList.contains('ea-calendar__day--outside')
+          : el.classList.contains('ea-calendar__day--outside')),
     )!;
   }
 
@@ -221,7 +221,7 @@ describe('DatePickerComponent', () => {
       getCalendarButton().click();
       fixture.detectChanges();
 
-      const weekdays = document.body.querySelectorAll('.ea-date-picker__weekday');
+      const weekdays = document.body.querySelectorAll('.ea-calendar__weekday');
       expect(weekdays).toHaveLength(7);
     });
   });
@@ -322,7 +322,7 @@ describe('DatePickerComponent', () => {
       fixture.detectChanges();
 
       const selected = Array.from(
-        document.body.querySelectorAll('.ea-date-picker__cell[aria-selected="true"]'),
+        document.body.querySelectorAll('.ea-calendar__cell[aria-selected="true"]'),
       );
       expect(component.viewMonth()).toBe(target.getMonth());
       expect(selected).toHaveLength(1);
@@ -504,7 +504,7 @@ describe('DatePickerComponent', () => {
       expect(component.value()).toBeNull();
       expect(changed).not.toHaveBeenCalled();
       expect(getPopover()).not.toBeNull();
-      expect(findDayCell(5).classList).toContain('ea-date-picker__day--focused');
+      expect(findDayCell(5).classList).toContain('ea-calendar__day--focused');
     });
   });
 
@@ -797,7 +797,7 @@ describe('DatePickerComponent', () => {
 
     function pressInCalendar(key: string): void {
       getPopover()!
-        .querySelector('.ea-date-picker__grid')!
+        .querySelector('.ea-calendar__grid')!
         .dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
       fixture.detectChanges();
     }
@@ -895,9 +895,9 @@ describe('DatePickerComponent', () => {
       component.writeValue(april10to14);
       openOnApril2026();
 
-      expect(findDayCell(10).classList).toContain('ea-date-picker__day--selected');
-      expect(findDayCell(14).classList).toContain('ea-date-picker__day--selected');
-      expect(findDayCell(12).classList).toContain('ea-date-picker__day--in-range');
+      expect(findDayCell(10).classList).toContain('ea-calendar__day--selected');
+      expect(findDayCell(14).classList).toContain('ea-calendar__day--selected');
+      expect(findDayCell(12).classList).toContain('ea-calendar__day--in-range');
       expect(findDayCell(12).parentElement!.getAttribute('aria-selected')).toBe('true');
       expect(findDayCell(15).parentElement!.getAttribute('aria-selected')).toBe('false');
     });
@@ -918,8 +918,8 @@ describe('DatePickerComponent', () => {
       findDayCell(13).dispatchEvent(new MouseEvent('mouseenter'));
       fixture.detectChanges();
 
-      expect(findDayCell(12).classList).toContain('ea-date-picker__day--in-range');
-      expect(findDayCell(13).classList).toContain('ea-date-picker__day--selected');
+      expect(findDayCell(12).classList).toContain('ea-calendar__day--in-range');
+      expect(findDayCell(13).classList).toContain('ea-calendar__day--selected');
     });
 
     it('announces that an end date is needed after the first pick', () => {
@@ -938,7 +938,7 @@ describe('DatePickerComponent', () => {
       pressInCalendar('Escape');
       openOnApril2026();
 
-      expect(findDayCell(10).classList).not.toContain('ea-date-picker__day--selected');
+      expect(findDayCell(10).classList).not.toContain('ea-calendar__day--selected');
       expect(getPopover()!.querySelector('[role="status"]')!.textContent!.trim()).toBe(
         '',
       );

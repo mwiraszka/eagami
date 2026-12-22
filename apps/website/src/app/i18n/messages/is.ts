@@ -649,8 +649,10 @@ export const is: WebMessages = {
         'bar-chart': 'Súlurit',
         breadcrumbs: 'Brauðmolaslóð',
         button: 'Hnappur',
+        calendar: 'Dagatal',
         'candlestick-chart': 'Kertarit',
         card: 'Spjald',
+        carousel: 'Hringekja',
         checkbox: 'Gátreitur',
         'code-input': 'Kóðainnsláttur',
         'color-picker': 'Litaval',
@@ -866,6 +868,21 @@ export const is: WebMessages = {
         imageSource: 'Uppspretta myndar',
       },
       demos: {
+        calendar: {
+          marksLabel: 'Merktir dagar',
+          dateLabel: 'Dagsetning',
+          bookClub: 'Bókaklúbbur',
+          market: 'Bændamarkaður',
+          openMic: 'Opið svið',
+        },
+        carousel: {
+          lakeTitle: 'Útsýni yfir vatnið',
+          lakeText: 'Kyrrt vatn og langur, sléttur stígur við bakkann.',
+          riverTitle: 'Bugða á ánni',
+          riverText: 'Fylgdu vatninu undir trjánum.',
+          ridgeTitle: 'Fjallshryggur',
+          ridgeText: 'Brött ganga með allan dalinn fyrir neðan.',
+        },
         accordion: {
           whatLabel: 'Hvað er @eagami/ui?',
           whatBody:
@@ -1438,6 +1455,30 @@ export const is: WebMessages = {
         twoWayBadge: 'tvíátta',
         rangeHint: { between: 'til', min: 'Lágm.', max: 'Hám.' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'Aðgengilegt nafn',
+            mode: 'Hamur',
+            size: 'Stærð',
+            weekStartsOn: 'Vikan hefst á',
+            minDate: 'Fyrsta dagsetning',
+            maxDate: 'Síðasta dagsetning',
+            disabledDates: 'Óvirkar dagsetningar',
+            disabled: 'Óvirkt',
+            disableMondays: 'Loka á mánudaga',
+            disableTuesdays: 'Loka á þriðjudaga',
+            disableWednesdays: 'Loka á miðvikudaga',
+            disableThursdays: 'Loka á fimmtudaga',
+            disableFridays: 'Loka á föstudaga',
+            disableSaturdays: 'Loka á laugardaga',
+            disableSundays: 'Loka á sunnudaga',
+          },
+          carousel: {
+            ariaLabel: 'Aðgengilegt nafn',
+            size: 'Stærð',
+            interval: 'Tími á skyggnu',
+            loop: 'Endurtaka',
+            autoplay: 'Sjálfvirk spilun',
+          },
           'avatar-group': {
             ariaLabel: 'Aðgengilegt nafn',
             size: 'Stærð',
@@ -2116,6 +2157,11 @@ export const is: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(aðeins merkingarlegt)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Báðir opna sama gluggann.' },
@@ -2127,6 +2173,45 @@ export const is: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
+            size: 'Sjónræn stærð dagatalsins.',
+            disabled: 'Gerir allar dagsetningar og flakk milli mánaða óaðgengilegt.',
+            mode: 'Velur eina dagsetningu, eða upphafs- og lokadagsetningu í range-ham, þar sem aðeins endarnir tveir þurfa að vera lausir dagar.',
+            minDate:
+              'Fyrsta dagsetning sem notandinn getur valið; dagsetningar fyrir þessa eru óvirkar í dagatalinu.',
+            maxDate:
+              'Síðasta dagsetning sem notandinn getur valið; dagsetningar eftir þessa eru óvirkar í dagatalinu.',
+            disabledWeekdays:
+              'Vikudagar sem ekki er hægt að velja, sem tölur frá 0 fyrir sunnudag til 6 fyrir laugardag.',
+            disabledDates:
+              'Stakar dagsetningar og tímabil með upphafi og enda, að báðum meðtöldum, sem ekki er hægt að velja, til viðbótar við mörkin minDate og maxDate.',
+            weekStartsOn:
+              'Fyrsti dagur vikunnar í dagatalsrúðunetinu (0 fyrir sunnudag, 1 fyrir mánudag).',
+            locale:
+              'BCP 47 svæðismerki notað fyrir dagsetningarsnið, fellur aftur á altæka svæðið þegar því er sleppt.',
+            value: 'Núverandi valda dagsetning, tvíátta bindanleg með [(value)].',
+            range:
+              'Valdar upphafs- og lokadagsetningar í range-ham, tvíátta bindanlegar með [(range)].',
+            changed: 'Kviknar þegar notandinn velur dagsetningu.',
+            rangeChanged:
+              'Kviknar í range-ham þegar notandinn velur seinni enda tímabils.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
+            size: 'Sjónræn stærð hnappa fyrir fyrri, næstu og hlé, og punktanna.',
+            index:
+              'Staða skyggnunnar sem sést, talin frá 0, tvíátta bindanleg með [(index)].',
+            loop: 'Leiðir frá síðustu skyggnu á þá fyrstu og frá fyrstu á þá síðustu; autoplay fer alltaf hringinn.',
+            autoplay:
+              'Færir skyggnurnar sjálfkrafa áfram, með hnappi til að gera hlé; stöðvast undir bendli eða lyklaborðsfókus og bíður eftir hnappinum ef gesturinn kýs minni hreyfingu.',
+            interval: 'Millisekúndur sem hver skyggna sést í autoplay.',
+          },
+          'carousel-slide': {
+            label: 'Nefnir skyggnuna fyrir skjálesara, á undan stöðu hennar meðal hinna.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
@@ -3767,6 +3852,12 @@ export const is: WebMessages = {
         },
         direction: 'Stefna',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'Viðburðir í hverfinu',
+          },
+          carousel: {
+            ariaLabel: 'Helgargöngur',
+          },
           autocomplete: {
             label: 'Hundategund',
             placeholder: 'Byrjaðu að skrifa…',

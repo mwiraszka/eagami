@@ -1,0 +1,47 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes()"
+    [extraSnippet]="dataSnippet()"
+    [childMarkup]="childMarkup()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-calendar
+      [aria-label]="state().ariaLabel"
+      [mode]="state().mode"
+      [size]="state().size"
+      [weekStartsOn]="weekStartsOn()"
+      [minDate]="minDate()"
+      [maxDate]="maxDate()"
+      [disabledDates]="disabledDates()"
+      [disabledWeekdays]="disabledWeekdays()"
+      [disabled]="state().disabled"
+      [(value)]="value"
+      [(range)]="range">
+      @if (marks.items().length) {
+        <ng-template
+          #day
+          let-date>
+          @for (mark of marksOn(date); track $index) {
+            <span
+              class="demo-mark"
+              aria-hidden="true">
+            </span>
+            <span class="demo-mark__label">{{ mark.label }}</span>
+          }
+        </ng-template>
+      }
+    </ea-calendar>
+
+    <web-demo-rows-editor
+      customControls
+      [heading]="messages().ui.component.demos.calendar.marksLabel"
+      [rows]="marks"
+      [fields]="markFields()" />
+  </web-component-playground>
+</web-ui-component-demo-layout>

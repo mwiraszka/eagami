@@ -1,0 +1,30 @@
+.demo-carousel {
+  width: 100%;
+  max-width: 560px;
+}
+
+.demo-slide {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-elevated);
+}
+
+.demo-slide__photo {
+  object-fit: cover;
+  width: 100%;
+  aspect-ratio: 2;
+}
+
+.demo-slide__text {
+  padding: 16px;
+}
+
+.demo-slide__title {
+  margin: 0 0 4px;
+  font-size: 18px;
+}

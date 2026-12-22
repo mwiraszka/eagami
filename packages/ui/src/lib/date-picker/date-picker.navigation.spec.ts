@@ -29,17 +29,17 @@ describe('DatePickerComponent calendar navigation', () => {
   }
 
   function grid(): HTMLElement {
-    return popover().querySelector<HTMLElement>('.ea-date-picker__grid')!;
+    return popover().querySelector<HTMLElement>('.ea-calendar__grid')!;
   }
 
   function dayCells(): HTMLButtonElement[] {
     return Array.from(
-      surface()?.querySelectorAll<HTMLButtonElement>('.ea-date-picker__day') ?? [],
+      surface()?.querySelectorAll<HTMLButtonElement>('.ea-calendar__day') ?? [],
     );
   }
 
   function isOutside(cell: HTMLButtonElement): boolean {
-    return cell.classList.contains('ea-date-picker__day--outside');
+    return cell.classList.contains('ea-calendar__day--outside');
   }
 
   function inMonthCell(day: number): HTMLButtonElement {
@@ -49,13 +49,13 @@ describe('DatePickerComponent calendar navigation', () => {
   }
 
   function focusedCell(): HTMLButtonElement {
-    return surface()!.querySelector<HTMLButtonElement>('.ea-date-picker__day--focused')!;
+    return surface()!.querySelector<HTMLButtonElement>('.ea-calendar__day--focused')!;
   }
 
   /** Position of a day cell within its week row. */
   function columnOf(cell: HTMLButtonElement): number {
-    const row = cell.closest('.ea-date-picker__week')!;
-    return Array.from(row.querySelectorAll('.ea-date-picker__day')).indexOf(cell);
+    const row = cell.closest('.ea-calendar__week')!;
+    return Array.from(row.querySelectorAll('.ea-calendar__day')).indexOf(cell);
   }
 
   function navButton(ariaLabel: string): HTMLButtonElement {
@@ -156,7 +156,7 @@ describe('DatePickerComponent calendar navigation', () => {
       const formatter = new Intl.DateTimeFormat('fr-FR', { weekday: 'short' });
 
       const headers = Array.from(
-        surface()!.querySelectorAll('.ea-date-picker__weekday'),
+        surface()!.querySelectorAll('.ea-calendar__weekday'),
       ).map(el => el.textContent!.trim());
 
       expect(headers).toEqual(
@@ -227,7 +227,7 @@ describe('DatePickerComponent calendar navigation', () => {
       fixture.detectChanges();
 
       navButton('Previous year').click();
-      surface()!.querySelector<HTMLButtonElement>('.ea-date-picker__today-btn')!.click();
+      surface()!.querySelector<HTMLButtonElement>('.ea-calendar__today-btn')!.click();
       fixture.detectChanges();
 
       const today = new Date();
@@ -517,7 +517,7 @@ describe('DatePickerComponent calendar navigation', () => {
 
   describe('Roving focus follows header navigation', () => {
     function tabbableDay(): HTMLElement | null {
-      return document.body.querySelector('.ea-date-picker__day[tabindex="0"]');
+      return document.body.querySelector('.ea-calendar__day[tabindex="0"]');
     }
 
     it('keeps a day reachable by keyboard after stepping a month', () => {
@@ -563,12 +563,12 @@ describe('DatePickerComponent calendar navigation', () => {
 
   describe('Choosing a month and year', () => {
     function heading(): HTMLElement {
-      return surface()!.querySelector<HTMLElement>('.ea-date-picker__heading')!;
+      return surface()!.querySelector<HTMLElement>('.ea-calendar__heading')!;
     }
 
     function periods(): HTMLButtonElement[] {
       return Array.from(
-        surface()!.querySelectorAll<HTMLButtonElement>('.ea-date-picker__period'),
+        surface()!.querySelectorAll<HTMLButtonElement>('.ea-calendar__period'),
       );
     }
 
@@ -578,7 +578,7 @@ describe('DatePickerComponent calendar navigation', () => {
 
     function focusedPeriod(): HTMLButtonElement {
       return surface()!.querySelector<HTMLButtonElement>(
-        '.ea-date-picker__period--focused',
+        '.ea-calendar__period--focused',
       )!;
     }
 
@@ -784,7 +784,7 @@ describe('DatePickerComponent calendar navigation', () => {
       await openAt(new Date(1985, 2, 4));
       click(heading());
 
-      click(surface()!.querySelector<HTMLElement>('.ea-date-picker__today-btn')!);
+      click(surface()!.querySelector<HTMLElement>('.ea-calendar__today-btn')!);
 
       expect(dayCells().length).toBeGreaterThan(0);
 
@@ -838,7 +838,7 @@ describe('DatePickerComponent calendar navigation', () => {
         second.componentInstance.dialogId(),
       )!;
       secondSurface
-        .querySelector('.ea-date-picker__grid')!
+        .querySelector('.ea-calendar__grid')!
         .dispatchEvent(
           new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
         );

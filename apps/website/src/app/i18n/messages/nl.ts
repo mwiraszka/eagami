@@ -646,8 +646,10 @@ export const nl: WebMessages = {
         'bar-chart': 'Staafdiagram',
         breadcrumbs: 'Kruimelpad',
         button: 'Knop',
+        calendar: 'Kalender',
         'candlestick-chart': 'Candlestickgrafiek',
         card: 'Kaart',
+        carousel: 'Carrousel',
         checkbox: 'Selectievakje',
         'code-input': 'Code-invoer',
         'color-picker': 'Kleurkiezer',
@@ -863,6 +865,21 @@ export const nl: WebMessages = {
         imageSource: 'Afbeeldingsbron',
       },
       demos: {
+        calendar: {
+          marksLabel: 'Gemarkeerde dagen',
+          dateLabel: 'Datum',
+          bookClub: 'Boekenclub',
+          market: 'Boerenmarkt',
+          openMic: 'Open podium',
+        },
+        carousel: {
+          lakeTitle: 'Uitzicht op het meer',
+          lakeText: 'Kalm water en een lang, vlak pad langs de oever.',
+          riverTitle: 'Bocht in de rivier',
+          riverText: 'Volg het water onder de bomen.',
+          ridgeTitle: 'Bergkam',
+          ridgeText: 'Een steile klim met het hele dal beneden je.',
+        },
         accordion: {
           whatLabel: 'Wat is @eagami/ui?',
           whatBody:
@@ -1427,6 +1444,30 @@ export const nl: WebMessages = {
         twoWayBadge: 'tweerichtings',
         rangeHint: { between: 'tot', min: 'Min', max: 'Max' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'Toegankelijke naam',
+            mode: 'Modus',
+            size: 'Grootte',
+            weekStartsOn: 'Week begint op',
+            minDate: 'Vroegste datum',
+            maxDate: 'Laatste datum',
+            disabledDates: 'Uitgeschakelde datums',
+            disabled: 'Uitgeschakeld',
+            disableMondays: 'Maandagen uitschakelen',
+            disableTuesdays: 'Dinsdagen uitschakelen',
+            disableWednesdays: 'Woensdagen uitschakelen',
+            disableThursdays: 'Donderdagen uitschakelen',
+            disableFridays: 'Vrijdagen uitschakelen',
+            disableSaturdays: 'Zaterdagen uitschakelen',
+            disableSundays: 'Zondagen uitschakelen',
+          },
+          carousel: {
+            ariaLabel: 'Toegankelijke naam',
+            size: 'Grootte',
+            interval: 'Tijd per dia',
+            loop: 'Herhalen',
+            autoplay: 'Automatisch afspelen',
+          },
           'avatar-group': {
             ariaLabel: 'Toegankelijke naam',
             size: 'Grootte',
@@ -2105,6 +2146,11 @@ export const nl: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(alleen semantisch)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Beide openen hetzelfde dialoogvenster.' },
@@ -2116,6 +2162,46 @@ export const nl: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
+            size: 'Visuele grootte van de kalender.',
+            disabled: 'Maakt alle datums en de maandnavigatie onbeschikbaar.',
+            mode: 'Kiest één datum, of in range-modus een begin- en einddatum, waarbij alleen de twee uiteinden beschikbare dagen hoeven te zijn.',
+            minDate:
+              'Vroegste datum die de gebruiker kan selecteren; datums hiervoor zijn uitgeschakeld in de kalender.',
+            maxDate:
+              'Laatste datum die de gebruiker kan selecteren; datums hierna zijn uitgeschakeld in de kalender.',
+            disabledWeekdays:
+              'Weekdagen die niet kunnen worden gekozen, als getallen van 0 voor zondag tot 6 voor zaterdag.',
+            disabledDates:
+              'Losse datums en perioden met begin en einde (inclusief) die niet kunnen worden gekozen, bovenop de grenzen minDate en maxDate.',
+            weekStartsOn:
+              'Eerste dag van de week in het kalenderraster (0 voor zondag, 1 voor maandag).',
+            locale:
+              'BCP 47-taaltag gebruikt voor datumopmaak, die terugvalt op de globale taal indien weggelaten.',
+            value:
+              'Huidige geselecteerde datum, in twee richtingen te binden via [(value)].',
+            range:
+              'Geselecteerde begin- en einddatum in range-modus, in twee richtingen te binden via [(range)].',
+            changed: 'Wordt geactiveerd wanneer de gebruiker een datum kiest.',
+            rangeChanged:
+              'Wordt in range-modus geactiveerd wanneer de gebruiker het tweede uiteinde van een bereik kiest.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
+            size: 'Visuele grootte van de knoppen voor vorige, volgende en pauze en de stippen.',
+            index:
+              'Positie van de getoonde dia, geteld vanaf 0, in twee richtingen te binden via [(index)].',
+            loop: 'Leidt van de laatste dia naar de eerste en van de eerste naar de laatste; autoplay gaat altijd rond.',
+            autoplay:
+              'Laat de dia’s vanzelf doorlopen, met een knop om te pauzeren; stopt onder de aanwijzer of toetsenbordfocus en wacht op de knop als de bezoeker minder beweging wil.',
+            interval: 'Milliseconden dat elke dia blijft staan bij autoplay.',
+          },
+          'carousel-slide': {
+            label: 'Benoemt de dia voor schermlezers, vóór de positie tussen de andere.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
@@ -3825,6 +3911,12 @@ export const nl: WebMessages = {
         },
         direction: 'Richting',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'Buurtactiviteiten',
+          },
+          carousel: {
+            ariaLabel: 'Weekendwandelingen',
+          },
           autocomplete: {
             label: 'Hondenras',
             placeholder: 'Begin met typen…',

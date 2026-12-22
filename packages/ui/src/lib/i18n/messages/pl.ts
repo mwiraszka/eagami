@@ -112,6 +112,17 @@ const messages: EagamiMessages = {
     copied: 'Skopiowano',
     failed: 'Nie udało się skopiować',
   },
+  carousel: {
+    carousel: 'karuzela',
+    slide: 'slajd',
+    position: (n, total) => `${n} z ${total}`,
+    previous: 'Poprzedni slajd',
+    next: 'Następny slajd',
+    choose: 'Wybierz slajd',
+    goTo: n => `Przejdź do slajdu ${n}`,
+    pause: 'Wstrzymaj slajdy',
+    play: 'Odtwarzaj slajdy',
+  },
   dataTable: {
     noData: 'Brak dostępnych danych',
     selectAllRows: 'Zaznacz wszystkie widoczne wiersze',

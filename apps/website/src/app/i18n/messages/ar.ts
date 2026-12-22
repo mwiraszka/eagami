@@ -619,8 +619,10 @@ export const ar: WebMessages = {
         'bar-chart': 'مخطط أعمدة',
         breadcrumbs: 'مسار التنقل',
         button: 'زر',
+        calendar: 'التقويم',
         'candlestick-chart': 'مخطط الشموع',
         card: 'بطاقة',
+        carousel: 'عارض الشرائح',
         checkbox: 'مربع اختيار',
         'code-input': 'إدخال الرمز',
         'color-picker': 'منتقي الألوان',
@@ -836,6 +838,21 @@ export const ar: WebMessages = {
         imageSource: 'مصدر الصورة',
       },
       demos: {
+        calendar: {
+          marksLabel: 'الأيام المميزة',
+          dateLabel: 'التاريخ',
+          bookClub: 'نادي الكتاب',
+          market: 'سوق المزارعين',
+          openMic: 'أمسية مفتوحة',
+        },
+        carousel: {
+          lakeTitle: 'إطلالة على البحيرة',
+          lakeText: 'مياه هادئة ومسار طويل مستوٍ على الشاطئ.',
+          riverTitle: 'منعطف النهر',
+          riverText: 'اتبع الماء تحت الأشجار.',
+          ridgeTitle: 'قمة الجبل',
+          ridgeText: 'صعود حاد والوادي كله تحتك.',
+        },
         accordion: {
           whatLabel: 'ما هو @eagami/ui؟',
           whatBody:
@@ -1396,6 +1413,30 @@ export const ar: WebMessages = {
         twoWayBadge: 'ثنائي الاتجاه',
         rangeHint: { between: 'إلى', min: 'الأدنى', max: 'الأقصى' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'الاسم الميسّر',
+            mode: 'الوضع',
+            size: 'الحجم',
+            weekStartsOn: 'يبدأ الأسبوع يوم',
+            minDate: 'أقرب تاريخ',
+            maxDate: 'أبعد تاريخ',
+            disabledDates: 'التواريخ المعطّلة',
+            disabled: 'معطّل',
+            disableMondays: 'تعطيل أيام الاثنين',
+            disableTuesdays: 'تعطيل أيام الثلاثاء',
+            disableWednesdays: 'تعطيل أيام الأربعاء',
+            disableThursdays: 'تعطيل أيام الخميس',
+            disableFridays: 'تعطيل أيام الجمعة',
+            disableSaturdays: 'تعطيل أيام السبت',
+            disableSundays: 'تعطيل أيام الأحد',
+          },
+          carousel: {
+            ariaLabel: 'الاسم الميسّر',
+            size: 'الحجم',
+            interval: 'مدة كل شريحة',
+            loop: 'تكرار',
+            autoplay: 'تشغيل تلقائي',
+          },
           'avatar-group': {
             ariaLabel: 'الاسم الميسّر',
             size: 'الحجم',
@@ -2074,6 +2115,11 @@ export const ar: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(دلالي فقط)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'كلاهما يفتح مربّع الحوار نفسه.' },
@@ -2082,6 +2128,41 @@ export const ar: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
+            size: 'الحجم المرئي للتقويم.',
+            disabled: 'يجعل كل التواريخ والتنقل بين الأشهر غير متاحة.',
+            mode: 'يختار تاريخًا واحدًا، أو تاريخ بداية وتاريخ نهاية في وضع range، حيث يكفي أن يكون الطرفان يومين متاحين.',
+            minDate: 'أقدم تاريخ يمكن للمستخدم اختياره؛ التواريخ قبله معطّلة في التقويم.',
+            maxDate: 'أحدث تاريخ يمكن للمستخدم اختياره؛ التواريخ بعده معطّلة في التقويم.',
+            disabledWeekdays:
+              'أيام الأسبوع التي لا يمكن اختيارها، كأرقام من 0 للأحد إلى 6 للسبت.',
+            disabledDates:
+              'تواريخ منفردة ونطاقات شاملة ببداية ونهاية لا يمكن اختيارها، إضافةً إلى حدَّي minDate و maxDate.',
+            weekStartsOn: 'أول يوم في الأسبوع في شبكة التقويم (0 للأحد، 1 للإثنين).',
+            locale:
+              'علامة لغة BCP 47 المستخدمة لتنسيق التاريخ، تعود إلى اللغة العامة عند حذفها.',
+            value: 'التاريخ المحدّد الحالي، قابل للربط الثنائي عبر [(value)].',
+            range:
+              'تاريخا البداية والنهاية المحدّدان في وضع range، قابلان للربط الثنائي عبر [(range)].',
+            changed: 'يُطلَق عندما يختار المستخدم تاريخًا.',
+            rangeChanged:
+              'يُطلَق في وضع range عندما يختار المستخدم الطرف الثاني من النطاق.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
+            size: 'الحجم المرئي لأزرار السابق والتالي والإيقاف والنقاط.',
+            index: 'موضع الشريحة المعروضة، بدءًا من 0، قابل للربط الثنائي عبر [(index)].',
+            loop: 'ينقل من الشريحة الأخيرة إلى الأولى ومن الأولى إلى الأخيرة؛ التشغيل التلقائي يدور دائمًا.',
+            autoplay:
+              'ينقل الشرائح تلقائيًا مع زر لإيقافها؛ يتوقف عند وجود المؤشر أو تركيز لوحة المفاتيح، وينتظر الزر إذا كان الزائر يفضّل تقليل الحركة.',
+            interval: 'عدد المللي ثانية التي تبقى فيها كل شريحة أثناء التشغيل التلقائي.',
+          },
+          'carousel-slide': {
+            label: 'يسمّي الشريحة لقارئات الشاشة قبل موضعها بين الشرائح.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
@@ -3556,6 +3637,12 @@ export const ar: WebMessages = {
         },
         direction: 'الاتجاه',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'فعاليات المجتمع',
+          },
+          carousel: {
+            ariaLabel: 'نزهات نهاية الأسبوع',
+          },
           autocomplete: {
             label: 'سلالة الكلب',
             placeholder: 'ابدأ الكتابة…',

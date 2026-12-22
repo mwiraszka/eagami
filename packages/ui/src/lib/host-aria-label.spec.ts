@@ -10,7 +10,9 @@ import { AvatarGroupComponent } from './avatar-group/avatar-group.component';
 import { BarChartComponent } from './bar-chart/bar-chart.component';
 import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
 import { ButtonComponent } from './button/button.component';
+import { CalendarComponent } from './calendar/calendar.component';
 import { CandlestickChartComponent } from './candlestick-chart/candlestick-chart.component';
+import { CarouselComponent } from './carousel/carousel.component';
 import { CheckboxComponent } from './checkbox/checkbox.component';
 import { CodeInputComponent } from './code-input/code-input.component';
 import { ColorPickerComponent } from './color-picker/color-picker.component';
@@ -61,7 +63,9 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
     BarChartComponent,
     BreadcrumbsComponent,
     ButtonComponent,
+    CalendarComponent,
     CandlestickChartComponent,
+    CarouselComponent,
     CheckboxComponent,
     CodeInputComponent,
     ColorPickerComponent,
@@ -105,6 +109,8 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
     <ea-bar-chart aria-label="Name" />
     <ea-breadcrumbs aria-label="Name" />
     <ea-button aria-label="Name" />
+    <ea-calendar aria-label="Name" />
+    <ea-carousel aria-label="Name" />
     <ea-candlestick-chart aria-label="Name" />
     <ea-checkbox aria-label="Name" />
     <ea-code-input aria-label="Name" />

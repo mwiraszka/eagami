@@ -646,8 +646,10 @@ export const pl: WebMessages = {
         'bar-chart': 'Wykres słupkowy',
         breadcrumbs: 'Okruszki',
         button: 'Przycisk',
+        calendar: 'Kalendarz',
         'candlestick-chart': 'Wykres świecowy',
         card: 'Karta',
+        carousel: 'Karuzela',
         checkbox: 'Pole wyboru',
         'code-input': 'Pole kodu',
         'color-picker': 'Selektor koloru',
@@ -863,6 +865,21 @@ export const pl: WebMessages = {
         imageSource: 'Źródło obrazu',
       },
       demos: {
+        calendar: {
+          marksLabel: 'Oznaczone dni',
+          dateLabel: 'Data',
+          bookClub: 'Klub książki',
+          market: 'Targ rolny',
+          openMic: 'Wieczór otwartej sceny',
+        },
+        carousel: {
+          lakeTitle: 'Widok na jezioro',
+          lakeText: 'Spokojna woda i długa, płaska ścieżka wzdłuż brzegu.',
+          riverTitle: 'Zakole rzeki',
+          riverText: 'Idź za wodą pod drzewami.',
+          ridgeTitle: 'Górska grań',
+          ridgeText: 'Strome podejście z całą doliną w dole.',
+        },
         accordion: {
           whatLabel: 'Czym jest @eagami/ui?',
           whatBody:
@@ -1434,6 +1451,30 @@ export const pl: WebMessages = {
         twoWayBadge: 'dwukierunkowe',
         rangeHint: { between: 'do', min: 'Min', max: 'Maks' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'Dostępna nazwa',
+            mode: 'Tryb',
+            size: 'Rozmiar',
+            weekStartsOn: 'Początek tygodnia',
+            minDate: 'Najwcześniejsza data',
+            maxDate: 'Najpóźniejsza data',
+            disabledDates: 'Wyłączone daty',
+            disabled: 'Wyłączone',
+            disableMondays: 'Wyłącz poniedziałki',
+            disableTuesdays: 'Wyłącz wtorki',
+            disableWednesdays: 'Wyłącz środy',
+            disableThursdays: 'Wyłącz czwartki',
+            disableFridays: 'Wyłącz piątki',
+            disableSaturdays: 'Wyłącz soboty',
+            disableSundays: 'Wyłącz niedziele',
+          },
+          carousel: {
+            ariaLabel: 'Dostępna nazwa',
+            size: 'Rozmiar',
+            interval: 'Czas na slajd',
+            loop: 'Pętla',
+            autoplay: 'Autoodtwarzanie',
+          },
           'avatar-group': {
             ariaLabel: 'Dostępna nazwa',
             size: 'Rozmiar',
@@ -2112,6 +2153,11 @@ export const pl: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(tylko semantycznie)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Oba otwierają to samo okno.' },
@@ -2123,6 +2169,47 @@ export const pl: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
+            size: 'Wizualny rozmiar kalendarza.',
+            disabled:
+              'Sprawia, że wszystkie daty i nawigacja po miesiącach są niedostępne.',
+            mode: 'Wybiera jedną datę albo, w trybie range, datę początkową i końcową, przy czym tylko oba końce muszą być dostępnymi dniami.',
+            minDate:
+              'Najwcześniejsza data do wyboru; wcześniejsze daty są wyłączone w kalendarzu.',
+            maxDate:
+              'Najpóźniejsza data do wyboru; późniejsze daty są wyłączone w kalendarzu.',
+            disabledWeekdays:
+              'Dni tygodnia, których nie można wybrać, jako liczby od 0 dla niedzieli do 6 dla soboty.',
+            disabledDates:
+              'Pojedyncze daty oraz zakresy z początkiem i końcem (włącznie), których nie można wybrać, niezależnie od ograniczeń minDate i maxDate.',
+            weekStartsOn:
+              'Pierwszy dzień tygodnia w siatce kalendarza (0 dla niedzieli, 1 dla poniedziałku).',
+            locale:
+              'Znacznik locale BCP 47 używany do formatowania dat, domyślnie globalna locale gdy pominięty.',
+            value: 'Bieżąca wybrana data, dwukierunkowo wiązalna przez [(value)].',
+            range:
+              'Wybrane daty początkowa i końcowa w trybie range, dwukierunkowo wiązalne przez [(range)].',
+            changed: 'Emitowane, gdy użytkownik wybierze datę.',
+            rangeChanged:
+              'Emitowane w trybie range, gdy użytkownik wybierze drugi koniec zakresu.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
+            size: 'Wizualny rozmiar przycisków poprzedni, następny i pauza oraz kropek.',
+            index:
+              'Pozycja widocznego slajdu, liczona od 0, dwukierunkowo wiązalna przez [(index)].',
+            loop: 'Prowadzi z ostatniego slajdu do pierwszego i z pierwszego do ostatniego; autoplay zawsze krąży.',
+            autoplay:
+              'Samo przewija slajdy, z przyciskiem do ich wstrzymania; zatrzymuje się pod wskaźnikiem lub fokusem klawiatury i czeka na przycisk, gdy odwiedzający woli mniej ruchu.',
+            interval: 'Liczba milisekund wyświetlania każdego slajdu w trybie autoplay.',
+          },
+          'carousel-slide': {
+            label:
+              'Nazywa slajd dla czytników ekranu, przed jego pozycją wśród pozostałych.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
@@ -3771,6 +3858,12 @@ export const pl: WebMessages = {
         },
         direction: 'Kierunek',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'Wydarzenia w okolicy',
+          },
+          carousel: {
+            ariaLabel: 'Weekendowe spacery',
+          },
           autocomplete: {
             label: 'Rasa psa',
             placeholder: 'Zacznij wpisywać…',

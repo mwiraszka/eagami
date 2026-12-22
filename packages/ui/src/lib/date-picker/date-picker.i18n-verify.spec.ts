@@ -13,14 +13,14 @@ function openAndRead(): { weekdays: string[]; month: string; today: string } {
   ).click();
   fixture.detectChanges();
   const surface = document.body.querySelector('.ea-popover__surface')!;
-  const weekdays = Array.from(surface.querySelectorAll('.ea-date-picker__weekday')).map(
-    e => (e.textContent ?? '').trim(),
+  const weekdays = Array.from(surface.querySelectorAll('.ea-calendar__weekday')).map(e =>
+    (e.textContent ?? '').trim(),
   );
   const month = (
-    surface.querySelector('.ea-date-picker__heading')?.textContent ?? ''
+    surface.querySelector('.ea-calendar__heading')?.textContent ?? ''
   ).trim();
   const today = (
-    surface.querySelector('.ea-date-picker__today-btn')?.textContent ?? ''
+    surface.querySelector('.ea-calendar__today-btn')?.textContent ?? ''
   ).trim();
   return { weekdays, month, today };
 }

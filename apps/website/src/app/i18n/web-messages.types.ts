@@ -627,6 +627,21 @@ export interface WebMessages {
         imageSource: string;
       };
       demos: {
+        calendar: {
+          marksLabel: string;
+          dateLabel: string;
+          bookClub: string;
+          market: string;
+          openMic: string;
+        };
+        carousel: {
+          lakeTitle: string;
+          lakeText: string;
+          riverTitle: string;
+          riverText: string;
+          ridgeTitle: string;
+          ridgeText: string;
+        };
         accordion: {
           whatLabel: string;
           whatBody: string;

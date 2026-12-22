@@ -1,0 +1,84 @@
+<section
+  class="ea-carousel"
+  [class]="'ea-carousel--' + size()"
+  [attr.aria-roledescription]="messages().carousel"
+  [attr.aria-label]="ariaLabelledby() ? null : (ariaLabel() ?? null)"
+  [attr.aria-labelledby]="ariaLabelledby() || null"
+  (pointerenter)="onPointerEnter($event)"
+  (pointerleave)="hovered.set(false)"
+  (focusin)="onFocusIn($event)"
+  (focusout)="onFocusOut($event)">
+  <div
+    #viewport
+    class="ea-carousel__viewport"
+    role="group"
+    tabindex="0"
+    [attr.aria-label]="ariaLabelledby() ? null : (ariaLabel() ?? null)"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
+    (scroll)="onScroll()"
+    (scrollend)="onScrollEnd()"
+    (pointerdown)="releaseTarget()"
+    (touchstart)="releaseTarget()"
+    (wheel)="releaseTarget()"
+    (keydown)="onViewportKeydown($event)">
+    <ng-content select="ea-carousel-slide" />
+  </div>
+
+  @if (slides().length > 1) {
+    <div class="ea-carousel__controls">
+      @if (autoplay()) {
+        <button
+          type="button"
+          class="ea-carousel__button"
+          [attr.aria-label]="rotating() ? messages().pause : messages().play"
+          (click)="toggleRotation()">
+          @if (rotating()) {
+            <ea-icon-pause aria-hidden="true" />
+          } @else {
+            <ea-icon-play aria-hidden="true" />
+          }
+        </button>
+      }
+      <button
+        type="button"
+        class="ea-carousel__button"
+        [attr.aria-label]="messages().previous"
+        [attr.aria-disabled]="atStart() || null"
+        (click)="step(-1)">
+        <ea-icon-chevron-left
+          class="ea-rtl-flip"
+          aria-hidden="true" />
+      </button>
+      <div
+        class="ea-carousel__picker"
+        role="group"
+        [attr.aria-label]="messages().choose">
+        @for (slide of slides(); track slide; let i = $index) {
+          <button
+            type="button"
+            class="ea-carousel__dot"
+            [class.ea-carousel__dot--active]="i === active()"
+            [attr.aria-label]="messages().goTo(i + 1)"
+            [attr.aria-current]="i === active() ? 'true' : null"
+            (click)="goTo(i)">
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="ea-carousel__button"
+        [attr.aria-label]="messages().next"
+        [attr.aria-disabled]="atEnd() || null"
+        (click)="step(1)">
+        <ea-icon-chevron-right
+          class="ea-rtl-flip"
+          aria-hidden="true" />
+      </button>
+    </div>
+  }
+  <span
+    class="ea-carousel__status"
+    role="status">
+    {{ announcement() }}
+  </span>
+</section>

@@ -650,8 +650,10 @@ export const de: WebMessages = {
         'bar-chart': 'Balkendiagramm',
         breadcrumbs: 'Brotkrümelnavigation',
         button: 'Schaltfläche',
+        calendar: 'Kalender',
         'candlestick-chart': 'Kerzendiagramm',
         card: 'Karte',
+        carousel: 'Karussell',
         checkbox: 'Kontrollkästchen',
         'code-input': 'Codeeingabe',
         'color-picker': 'Farbwähler',
@@ -867,6 +869,21 @@ export const de: WebMessages = {
         imageSource: 'Bildquelle',
       },
       demos: {
+        calendar: {
+          marksLabel: 'Markierte Tage',
+          dateLabel: 'Datum',
+          bookClub: 'Buchclub',
+          market: 'Wochenmarkt',
+          openMic: 'Offene Bühne',
+        },
+        carousel: {
+          lakeTitle: 'Seeblick',
+          lakeText: 'Ruhiges Wasser und ein langer, flacher Uferweg.',
+          riverTitle: 'Flussbiegung',
+          riverText: 'Dem Wasser unter den Bäumen folgen.',
+          ridgeTitle: 'Bergkamm',
+          ridgeText: 'Ein steiler Aufstieg mit dem ganzen Tal zu Füßen.',
+        },
         accordion: {
           whatLabel: 'Was ist @eagami/ui?',
           whatBody:
@@ -1438,6 +1455,30 @@ export const de: WebMessages = {
         twoWayBadge: 'bidirektional',
         rangeHint: { between: 'bis', min: 'Min.', max: 'Max.' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'Barrierefreier Name',
+            mode: 'Modus',
+            size: 'Größe',
+            weekStartsOn: 'Woche beginnt am',
+            minDate: 'Frühestes Datum',
+            maxDate: 'Spätestes Datum',
+            disabledDates: 'Gesperrte Daten',
+            disabled: 'Deaktiviert',
+            disableMondays: 'Montage sperren',
+            disableTuesdays: 'Dienstage sperren',
+            disableWednesdays: 'Mittwoche sperren',
+            disableThursdays: 'Donnerstage sperren',
+            disableFridays: 'Freitage sperren',
+            disableSaturdays: 'Samstage sperren',
+            disableSundays: 'Sonntage sperren',
+          },
+          carousel: {
+            ariaLabel: 'Barrierefreier Name',
+            size: 'Größe',
+            interval: 'Zeit pro Folie',
+            loop: 'Endlosschleife',
+            autoplay: 'Automatisch abspielen',
+          },
           'avatar-group': {
             ariaLabel: 'Barrierefreier Name',
             size: 'Größe',
@@ -2116,6 +2157,11 @@ export const de: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(nur semantisch)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Beide öffnen denselben Dialog.' },
@@ -2127,6 +2173,46 @@ export const de: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
+            size: 'Visuelle Größe des Kalenders.',
+            disabled: 'Macht alle Daten und die Monatsnavigation nicht verfügbar.',
+            mode: 'Wählt ein einzelnes Datum oder im Modus range ein Start- und Enddatum, wobei nur die beiden Enden verfügbare Tage sein müssen.',
+            minDate:
+              'Frühestes Datum, das der Nutzer auswählen kann; Daten davor sind im Kalender deaktiviert.',
+            maxDate:
+              'Spätestes Datum, das der Nutzer auswählen kann; Daten danach sind im Kalender deaktiviert.',
+            disabledWeekdays:
+              'Wochentage, die nicht auswählbar sind, als Zahlen von 0 für Sonntag bis 6 für Samstag.',
+            disabledDates:
+              'Einzelne Daten und inklusive Zeiträume mit Start und Ende, die nicht auswählbar sind, zusätzlich zu den Grenzen minDate und maxDate.',
+            weekStartsOn:
+              'Erster Tag der Woche im Kalenderraster (0 für Sonntag, 1 für Montag).',
+            locale:
+              'BCP-47-Sprach-Tag, das für die Datumsformatierung verwendet wird, mit dem globalen Sprachraum als Standard, wenn weggelassen.',
+            value: 'Aktuell ausgewähltes Datum, bidirektional bindbar über [(value)].',
+            range:
+              'Ausgewähltes Start- und Enddatum im Modus range, bidirektional bindbar über [(range)].',
+            changed: 'Wird ausgelöst, wenn der Benutzer ein Datum wählt.',
+            rangeChanged:
+              'Wird im Modus range ausgelöst, wenn der Benutzer das zweite Ende eines Zeitraums wählt.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
+            size: 'Visuelle Größe der Zurück-, Weiter-, Pause- und Punkt-Bedienelemente.',
+            index:
+              'Position der angezeigten Folie, ab 0 gezählt, bidirektional bindbar über [(index)].',
+            loop: 'Führt von der letzten Folie zur ersten und von der ersten zur letzten; autoplay läuft immer im Kreis.',
+            autoplay:
+              'Blättert die Folien selbst weiter, mit einer Schaltfläche zum Anhalten; hält unter dem Mauszeiger oder Tastaturfokus an und wartet auf die Schaltfläche, wenn der Besucher reduzierte Bewegung bevorzugt.',
+            interval: 'Millisekunden, die jede Folie bei autoplay stehen bleibt.',
+          },
+          'carousel-slide': {
+            label:
+              'Benennt die Folie für Screenreader, vor ihrer Position unter den anderen.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
@@ -3854,6 +3940,12 @@ export const de: WebMessages = {
         },
         direction: 'Richtung',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'Veranstaltungen im Ort',
+          },
+          carousel: {
+            ariaLabel: 'Wochenendwanderungen',
+          },
           autocomplete: {
             label: 'Hunderasse',
             placeholder: 'Beginnen Sie zu tippen…',

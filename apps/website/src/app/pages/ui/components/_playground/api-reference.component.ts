@@ -43,6 +43,7 @@ const RELATED_SLUGS: Readonly<Record<string, readonly string[]>> = {
   button: ['button-link'],
   radio: ['radio-group'],
   accordion: ['accordion-item'],
+  carousel: ['carousel-slide'],
   'form-field': ['field-label', 'field-messages'],
   menu: [
     'menu-item',

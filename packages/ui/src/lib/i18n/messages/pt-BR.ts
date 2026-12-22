@@ -112,6 +112,17 @@ const messages: EagamiMessages = {
     copied: 'Copiado',
     failed: 'Não foi possível copiar',
   },
+  carousel: {
+    carousel: 'carrossel',
+    slide: 'slide',
+    position: (n, total) => `${n} de ${total}`,
+    previous: 'Slide anterior',
+    next: 'Próximo slide',
+    choose: 'Escolher um slide',
+    goTo: n => `Ir para o slide ${n}`,
+    pause: 'Pausar slides',
+    play: 'Reproduzir slides',
+  },
   dataTable: {
     noData: 'Nenhum dado disponível',
     selectAllRows: 'Selecionar todas as linhas visíveis',

@@ -591,8 +591,10 @@ export const zhCN: WebMessages = {
         'bar-chart': '柱状图',
         breadcrumbs: '面包屑',
         button: '按钮',
+        calendar: '日历',
         'candlestick-chart': 'K 线图',
         card: '卡片',
+        carousel: '轮播',
         checkbox: '复选框',
         'code-input': '验证码输入框',
         'color-picker': '颜色选择器',
@@ -808,6 +810,21 @@ export const zhCN: WebMessages = {
         imageSource: '图片来源',
       },
       demos: {
+        calendar: {
+          marksLabel: '标记的日期',
+          dateLabel: '日期',
+          bookClub: '读书会',
+          market: '农夫市集',
+          openMic: '开放麦之夜',
+        },
+        carousel: {
+          lakeTitle: '湖景',
+          lakeText: '平静的湖水和长长的平坦湖畔小路。',
+          riverTitle: '河湾',
+          riverText: '沿着树下的流水前行。',
+          ridgeTitle: '山脊',
+          ridgeText: '陡峭的攀登，整个山谷尽在脚下。',
+        },
         accordion: {
           whatLabel: '什么是 @eagami/ui？',
           whatBody: '一套轻量、无障碍的 Angular 组件库，基于 CSS 自定义属性构建。',
@@ -1362,6 +1379,30 @@ export const zhCN: WebMessages = {
         twoWayBadge: '双向',
         rangeHint: { between: '至', min: '最小', max: '最大' },
         knobLabels: {
+          calendar: {
+            ariaLabel: '无障碍名称',
+            mode: '模式',
+            size: '尺寸',
+            weekStartsOn: '每周起始日',
+            minDate: '最早日期',
+            maxDate: '最晚日期',
+            disabledDates: '禁用的日期',
+            disabled: '禁用',
+            disableMondays: '禁用星期一',
+            disableTuesdays: '禁用星期二',
+            disableWednesdays: '禁用星期三',
+            disableThursdays: '禁用星期四',
+            disableFridays: '禁用星期五',
+            disableSaturdays: '禁用星期六',
+            disableSundays: '禁用星期日',
+          },
+          carousel: {
+            ariaLabel: '无障碍名称',
+            size: '尺寸',
+            interval: '每张停留时间',
+            loop: '循环',
+            autoplay: '自动播放',
+          },
           'avatar-group': {
             ariaLabel: '无障碍名称',
             size: '尺寸',
@@ -2040,6 +2081,11 @@ export const zhCN: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(仅语义)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: '两者打开的是同一个对话框。' },
@@ -2048,6 +2094,35 @@ export const zhCN: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
+            size: '日历的视觉尺寸。',
+            disabled: '使所有日期和月份导航不可用。',
+            mode: '选择单个日期，或在 range 模式下选择开始和结束日期，只需两端为可选日期。',
+            minDate: '用户可选择的最早日期；此前的日期在日历中被禁用。',
+            maxDate: '用户可选择的最晚日期；此后的日期在日历中被禁用。',
+            disabledWeekdays: '不可选择的星期几，以数字表示，0 为周日，6 为周六。',
+            disabledDates:
+              '不可选择的单个日期以及包含起止日的日期范围，在 minDate 和 maxDate 限制之外生效。',
+            weekStartsOn: '日历网格中一周的第一天（0 为周日，1 为周一）。',
+            locale: '用于日期格式化的 BCP 47 语言标签，省略时回退到全局语言。',
+            value: '当前所选日期，可通过 [(value)] 双向绑定。',
+            range: 'range 模式下所选的开始和结束日期，可通过 [(range)] 双向绑定。',
+            changed: '用户选择日期时触发。',
+            rangeChanged: '在 range 模式下，用户选择范围的另一端时触发。',
+          },
+          carousel: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
+            size: '上一张、下一张、暂停按钮和圆点的视觉尺寸。',
+            index: '当前显示的幻灯片位置，从 0 开始计数，可通过 [(index)] 双向绑定。',
+            loop: '从最后一张转到第一张，也从第一张转到最后一张；autoplay 始终循环。',
+            autoplay:
+              '自动切换幻灯片，并提供暂停按钮；指针悬停或键盘聚焦时停住，访客偏好减少动态效果时等待按钮启动。',
+            interval: 'autoplay 时每张幻灯片停留的毫秒数。',
+          },
+          'carousel-slide': {
+            label: '为屏幕阅读器命名幻灯片，位于其在所有幻灯片中的位置之前。',
+          },
           'bar-chart': {
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             labels: '沿类别轴排列的类别标签，每个值对应一个。',
@@ -3349,6 +3424,12 @@ export const zhCN: WebMessages = {
         },
         direction: '方向',
         knobDefaults: {
+          calendar: {
+            ariaLabel: '社区活动',
+          },
+          carousel: {
+            ariaLabel: '周末散步',
+          },
           autocomplete: {
             label: '犬种',
             placeholder: '开始输入…',

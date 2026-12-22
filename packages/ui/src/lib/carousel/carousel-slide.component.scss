@@ -1,0 +1,10 @@
+:host {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.ea-carousel-slide {
+  height: 100%;
+}

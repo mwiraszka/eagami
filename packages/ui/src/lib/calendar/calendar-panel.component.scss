@@ -1,0 +1,271 @@
+@use '../../styles/mixins' as ea;
+
+// Takes its scale from the font-size around it
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.ea-calendar {
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+  }
+
+  &__nav-btn {
+    @include ea.icon-button;
+
+    ea-icon-chevron-left,
+    ea-icon-chevron-right {
+      width: 1em;
+      height: 1em;
+    }
+
+    // Double-chevron year nav: pull the icons next to each other
+    ea-icon-chevron-left + ea-icon-chevron-left,
+    ea-icon-chevron-right + ea-icon-chevron-right {
+      margin-inline-start: -0.375em;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125em;
+    min-height: ea.$target-size-min;
+    padding: 0.25em 0;
+    font-family: var(--font-family-sans);
+    font-size: 0.875em;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+
+    &--button {
+      border: none;
+      border-radius: var(--radius-sm);
+      background: none;
+      cursor: pointer;
+      transition: var(--transition-colors);
+
+      &:hover {
+        background-color: var(--color-state-hover);
+      }
+
+      &:focus-visible {
+        outline: none;
+        @include ea.focus-ring;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+
+      &:hover {
+        background: none;
+      }
+    }
+
+    ea-icon-chevron-down {
+      flex: none;
+      width: 1em;
+      height: 1em;
+      color: var(--color-text-tertiary);
+    }
+  }
+
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+  }
+
+  // As tall as the weekday names over six weeks, so the calendar keeps its size
+  &__grid--periods {
+    min-height: 14.8125em;
+  }
+
+  &__period-row {
+    display: grid;
+    flex: 1;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.25em;
+  }
+
+  &__weekday-row,
+  &__week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25em;
+  }
+
+  &__weekday {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // 2em of this element's 0.75em font is the original 24px at the md scale
+    height: 2em;
+    font-size: 0.75em;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  &__cell {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__day {
+    // 2.25em of this element's 0.875em font is ~32px at the md scale
+    width: 2.25em;
+    height: 2.25em;
+  }
+
+  &__period {
+    width: 100%;
+    min-height: ea.$target-size-min;
+  }
+
+  &__day,
+  &__period {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-family: var(--font-family-sans);
+    font-size: 0.875em;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: var(--transition-colors);
+
+    &:hover:not([aria-disabled='true']) {
+      background-color: var(--color-state-hover);
+    }
+
+    &:focus-visible {
+      outline: none;
+      @include ea.focus-ring-inset-banded;
+    }
+
+    &--outside {
+      color: var(--color-text-tertiary);
+    }
+
+    &--today,
+    &--current {
+      font-weight: var(--font-weight-semibold);
+      // The selected day carries the primary brand; today's marker uses the
+      // secondary brand so "where you are" reads distinctly from "your choice".
+      color: var(--color-brand-secondary-text);
+    }
+
+    &--in-range {
+      background-color: var(--color-brand-subtle);
+
+      @media (forced-colors: active) {
+        border: var(--border-width-thin) solid Highlight;
+      }
+    }
+
+    &--selected {
+      font-weight: var(--font-weight-medium);
+      background-color: var(--color-brand-default);
+      color: var(--color-text-inverse);
+
+      &:hover {
+        background-color: var(--color-brand-hover);
+      }
+
+      @media (forced-colors: active) {
+        background-color: Highlight;
+        border-color: Highlight;
+        color: HighlightText;
+      }
+    }
+
+    &--disabled {
+      color: var(--color-text-disabled);
+      cursor: default;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+
+  // Room below the number for what the template draws there
+  &__day--marked {
+    flex-direction: column;
+    gap: 0.125em;
+    width: 100%;
+    height: 3.25em;
+    line-height: var(--line-height-tight);
+  }
+
+  &__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    min-height: 1em;
+    font-size: 0.75em;
+  }
+
+  &__status {
+    @include ea.visually-hidden;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.5em;
+    border-top: var(--border-width-thin) solid var(--color-border-default);
+  }
+
+  &__today-btn {
+    padding: 0.25em 0.5em;
+    font-family: var(--font-family-sans);
+    font-size: 0.875em;
+    font-weight: var(--font-weight-medium);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    // Matches the today cell's secondary marker, distinct from the primary
+    // selected day.
+    color: var(--color-brand-secondary-text);
+    cursor: pointer;
+    transition: var(--transition-colors);
+
+    &:hover {
+      background-color: var(--color-brand-secondary-subtle);
+    }
+
+    &:focus-visible {
+      outline: none;
+      @include ea.focus-ring;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      background: none;
+      cursor: default;
+    }
+  }
+}
+
+// An always visible grid shows where the keyboard is only while it is in use
+:host(:not(.ea-calendar-panel--inline)) .ea-calendar__grid,
+.ea-calendar__grid:focus-within {
+  .ea-calendar__day--focused:not(.ea-calendar__day--selected),
+  .ea-calendar__period--focused:not(.ea-calendar__period--selected) {
+    background-color: var(--color-state-active);
+  }
+}

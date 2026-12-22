@@ -111,6 +111,17 @@ const messages: EagamiMessages = {
     copied: 'कॉपी हो गया',
     failed: 'कॉपी नहीं हो सका',
   },
+  carousel: {
+    carousel: 'कैरोसेल',
+    slide: 'स्लाइड',
+    position: (n, total) => `${total} में से ${n}`,
+    previous: 'पिछली स्लाइड',
+    next: 'अगली स्लाइड',
+    choose: 'स्लाइड चुनें',
+    goTo: n => `स्लाइड ${n} पर जाएँ`,
+    pause: 'स्लाइड रोकें',
+    play: 'स्लाइड चलाएँ',
+  },
   dataTable: {
     noData: 'कोई डेटा उपलब्ध नहीं',
     selectAllRows: 'दिखाई देने वाली सभी पंक्तियाँ चुनें',

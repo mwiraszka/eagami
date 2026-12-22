@@ -8,8 +8,10 @@ import { BADGE_KNOBS } from './lib/badge/badge.component.knobs';
 import { BAR_CHART_KNOBS } from './lib/bar-chart/bar-chart.component.knobs';
 import { BREADCRUMBS_KNOBS } from './lib/breadcrumbs/breadcrumbs.component.knobs';
 import { BUTTON_KNOBS } from './lib/button/button.component.knobs';
+import { CALENDAR_KNOBS } from './lib/calendar/calendar.component.knobs';
 import { CANDLESTICK_CHART_KNOBS } from './lib/candlestick-chart/candlestick-chart.component.knobs';
 import { CARD_KNOBS } from './lib/card/card.component.knobs';
+import { CAROUSEL_KNOBS } from './lib/carousel/carousel.component.knobs';
 import { CHECKBOX_KNOBS } from './lib/checkbox/checkbox.component.knobs';
 import { CODE_INPUT_KNOBS } from './lib/code-input/code-input.component.knobs';
 import { COLOR_PICKER_KNOBS } from './lib/color-picker/color-picker.component.knobs';
@@ -86,8 +88,10 @@ export const PLAYGROUND_KNOBS = {
   'bar-chart': BAR_CHART_KNOBS,
   breadcrumbs: BREADCRUMBS_KNOBS,
   button: BUTTON_KNOBS,
+  calendar: CALENDAR_KNOBS,
   'candlestick-chart': CANDLESTICK_CHART_KNOBS,
   card: CARD_KNOBS,
+  carousel: CAROUSEL_KNOBS,
   checkbox: CHECKBOX_KNOBS,
   'code-input': CODE_INPUT_KNOBS,
   'color-picker': COLOR_PICKER_KNOBS,
@@ -157,7 +161,7 @@ export const LABEL_ICON_SLUGS = [
 ] as const;
 
 /**
- * Date picker weekday toggles in `Date.getDay()` order, so a knob's position
+ * Calendar and date picker weekday toggles in `Date.getDay()` order, so a knob's position
  * is the weekday it disables.
  */
 export const DATE_PICKER_WEEKDAY_KNOBS = [

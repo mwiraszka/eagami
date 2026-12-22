@@ -672,8 +672,10 @@ export const frFR: WebMessages = {
         'bar-chart': 'Graphique à barres',
         breadcrumbs: 'Fil d’Ariane',
         button: 'Bouton',
+        calendar: 'Calendrier',
         'candlestick-chart': 'Graphique en chandeliers',
         card: 'Carte',
+        carousel: 'Carrousel',
         checkbox: 'Case à cocher',
         'code-input': 'Saisie de code',
         'color-picker': 'Sélecteur de couleur',
@@ -889,6 +891,21 @@ export const frFR: WebMessages = {
         imageSource: 'Source de l’image',
       },
       demos: {
+        calendar: {
+          marksLabel: 'Jours marqués',
+          dateLabel: 'Date',
+          bookClub: 'Club de lecture',
+          market: 'Marché des producteurs',
+          openMic: 'Scène ouverte',
+        },
+        carousel: {
+          lakeTitle: 'Vue sur le lac',
+          lakeText: 'Une eau calme et un long sentier plat sur la rive.',
+          riverTitle: 'Méandre de la rivière',
+          riverText: 'Suivez l’eau sous les arbres.',
+          ridgeTitle: 'Crête de la montagne',
+          ridgeText: 'Une montée raide avec toute la vallée en contrebas.',
+        },
         accordion: {
           whatLabel: 'Qu’est-ce que @eagami/ui ?',
           whatBody:
@@ -1462,6 +1479,30 @@ export const frFR: WebMessages = {
         twoWayBadge: 'bidirectionnel',
         rangeHint: { between: 'à', min: 'Min', max: 'Max' },
         knobLabels: {
+          calendar: {
+            ariaLabel: 'Nom accessible',
+            mode: 'Mode',
+            size: 'Taille',
+            weekStartsOn: 'La semaine commence le',
+            minDate: 'Première date',
+            maxDate: 'Dernière date',
+            disabledDates: 'Dates désactivées',
+            disabled: 'Désactivé',
+            disableMondays: 'Désactiver les lundis',
+            disableTuesdays: 'Désactiver les mardis',
+            disableWednesdays: 'Désactiver les mercredis',
+            disableThursdays: 'Désactiver les jeudis',
+            disableFridays: 'Désactiver les vendredis',
+            disableSaturdays: 'Désactiver les samedis',
+            disableSundays: 'Désactiver les dimanches',
+          },
+          carousel: {
+            ariaLabel: 'Nom accessible',
+            size: 'Taille',
+            interval: 'Durée par diapositive',
+            loop: 'Boucle',
+            autoplay: 'Lecture automatique',
+          },
           'avatar-group': {
             ariaLabel: 'Nom accessible',
             size: 'Taille',
@@ -2140,6 +2181,11 @@ export const frFR: WebMessages = {
           },
         },
         knobNotes: {
+          calendar: {
+            minDate: 'YYYY-MM-DD',
+            maxDate: 'YYYY-MM-DD',
+            disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD',
+          },
           accordion: { headingLevel: '(sémantique uniquement)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Les deux ouvrent la même boîte de dialogue.' },
@@ -2151,6 +2197,48 @@ export const frFR: WebMessages = {
         },
 
         descriptions: {
+          calendar: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
+            size: 'Taille visuelle du calendrier.',
+            disabled:
+              'Rend indisponibles toutes les dates et la navigation entre les mois.',
+            mode: 'Choisit une seule date, ou une date de début et une date de fin en mode range, où seules les deux extrémités doivent être des jours disponibles.',
+            minDate:
+              'Date la plus ancienne sélectionnable ; les dates antérieures sont désactivées dans le calendrier.',
+            maxDate:
+              'Date la plus tardive sélectionnable ; les dates suivantes sont désactivées dans le calendrier.',
+            disabledWeekdays:
+              'Jours de la semaine non sélectionnables, sous forme de nombres de 0 pour dimanche à 6 pour samedi.',
+            disabledDates:
+              'Dates isolées et plages inclusives avec début et fin non sélectionnables, en plus des bornes minDate et maxDate.',
+            weekStartsOn:
+              'Premier jour de la semaine dans la grille du calendrier (0 pour dimanche, 1 pour lundi).',
+            locale:
+              'Balise de locale BCP 47 pour le formatage des dates, revenant à la locale globale si omise.',
+            value: 'Date sélectionnée actuelle, liable en deux sens via [(value)].',
+            range:
+              'Dates de début et de fin sélectionnées en mode range, liables en deux sens via [(range)].',
+            changed: 'Émis lorsque l’utilisateur choisit une date.',
+            rangeChanged:
+              'Émis en mode range lorsque l’utilisateur choisit la seconde extrémité d’une plage.',
+          },
+          carousel: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
+            size: 'Taille visuelle des commandes précédent, suivant, pause et des points.',
+            index:
+              'Position de la diapositive affichée, comptée à partir de 0, liable en deux sens via [(index)].',
+            loop: 'Mène de la dernière diapositive à la première et de la première à la dernière ; autoplay tourne toujours en boucle.',
+            autoplay:
+              'Fait défiler les diapositives d’elles-mêmes, avec un bouton pour les mettre en pause ; s’arrête sous le pointeur ou le focus clavier, et attend le bouton si le visiteur préfère moins d’animations.',
+            interval:
+              'Durée d’affichage de chaque diapositive en millisecondes avec autoplay.',
+          },
+          'carousel-slide': {
+            label:
+              'Nomme la diapositive pour les lecteurs d’écran, avant sa position parmi les autres.',
+          },
           'bar-chart': {
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
@@ -3852,6 +3940,12 @@ export const frFR: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          calendar: {
+            ariaLabel: 'Événements du quartier',
+          },
+          carousel: {
+            ariaLabel: 'Balades du week-end',
+          },
           autocomplete: {
             label: 'Race de chien',
             placeholder: 'Commencez à saisir…',

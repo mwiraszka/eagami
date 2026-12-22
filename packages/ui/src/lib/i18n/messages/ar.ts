@@ -111,6 +111,17 @@ const messages: EagamiMessages = {
     copied: 'تم النسخ',
     failed: 'تعذّر النسخ',
   },
+  carousel: {
+    carousel: 'عارض شرائح',
+    slide: 'شريحة',
+    position: (n, total) => `${n} من ${total}`,
+    previous: 'الشريحة السابقة',
+    next: 'الشريحة التالية',
+    choose: 'اختر شريحة',
+    goTo: n => `الانتقال إلى الشريحة ${n}`,
+    pause: 'إيقاف الشرائح مؤقتًا',
+    play: 'تشغيل الشرائح',
+  },
   dataTable: {
     noData: 'لا توجد بيانات متاحة',
     selectAllRows: 'تحديد كل الصفوف المعروضة',
