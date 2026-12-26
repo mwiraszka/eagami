@@ -27,7 +27,7 @@ All run from the monorepo root.
 pnpm dev                # website + Storybook together
 pnpm site               # website dev server (http://localhost:4444)
 pnpm storybook          # Storybook
-pnpm test               # library tests
+pnpm test               # library and website tests
 pnpm lint               # lint every package
 pnpm format             # prettier every package
 pnpm build              # build every workspace package
