@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.120.1',
+    date: '2026-12-27',
+    sections: [
+      {
+        heading: 'Changed',
+        entries: [
+          'Share one pan and zoom implementation between the line and candlestick charts.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.120.0',
     date: '2026-12-22',
     sections: [
