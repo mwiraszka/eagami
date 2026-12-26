@@ -5,7 +5,6 @@ import {
   computed,
   inject,
   input,
-  linkedSignal,
   output,
   signal,
 } from '@angular/core';
@@ -26,6 +25,7 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { type ChartDomain, ChartPanZoom } from '../chart/chart-pan-zoom';
 import { formatGroupedNumber } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
@@ -87,16 +87,6 @@ interface PriceRange {
   hi: number;
 }
 
-interface CandleDomain {
-  /** Number of candles, the full width of the scale. */
-  count: number;
-  /** Positions at the plot's left and right edges, in candles. */
-  start: number;
-  end: number;
-  /** Width of the visible window, set only when the candles outgrow it. */
-  span: number | null;
-}
-
 interface PlotCandle {
   index: number;
   rising: boolean;
@@ -132,15 +122,6 @@ const REFERENCE_LABEL_SHARE = 0.25;
 
 /** Fewest candles a window narrows to. */
 const MIN_SPAN = 2;
-
-/** Pointer travel in px before a press becomes a pan rather than a tap. */
-const DRAG_THRESHOLD = 4;
-
-/** Height in px of one line of a wheel event measured in lines. */
-const WHEEL_LINE_PX = 16;
-
-// How strongly a pinch or Ctrl + wheel scales a window, per pixel of wheel delta
-const ZOOM_RATE = 0.01;
 
 // Lowest low and highest high of the candles `shown` keeps, or `null` when it keeps none
 function priceRange(
@@ -291,19 +272,15 @@ export class CandlestickChartComponent {
   protected readonly active = signal<number | null>(null);
   protected readonly clipId = `ea-candlestick-chart-clip-${nextId++}`;
 
-  // The right edge of a panned window; `null` pins it to the latest candle, and new data re-pins it
-  private readonly panEnd = linkedSignal<number | null>(() => {
-    this.data();
-    this.visibleXSpan();
-    return null;
+  protected readonly panZoom: ChartPanZoom = new ChartPanZoom({
+    visibleXSpan: this.visibleXSpan,
+    resetOn: () => this.data(),
+    domain: () => this.domain(),
+    plot: () => this.layout(),
+    minSpan: () => (this.domain().last < MIN_SPAN ? Infinity : MIN_SPAN),
+    clearActive: () => this.setActive(null),
+    rangeChange: range => this.visibleRangeChange.emit(range),
   });
-  // Width of a windowed view, which a pinch widens or narrows from `visibleXSpan`
-  private readonly zoomSpan = linkedSignal<number | null>(() => this.visibleXSpan());
-  private gestureSpan: number | null = null;
-  protected readonly panning = signal(false);
-  private drag: { pointerId: number; x: number; end: number; moved: boolean } | null =
-    null;
-  private suppressClick = false;
 
   private readonly formatVolumeValue = computed(() => {
     const custom = this.formatVolume();
@@ -354,15 +331,9 @@ export class CandlestickChartComponent {
   );
 
   // The candles in view, where the candle at index `i` spans `i` to `i + 1`
-  private readonly domain = computed<CandleDomain>(() => {
-    const count = Math.max(1, this.data().length);
-    const span = this.zoomSpan();
-    if (span == null || !(span > 0) || count <= span) {
-      return { count, start: 0, end: count, span: null };
-    }
-    const end = clamp(this.panEnd() ?? count, span, count);
-    return { count, start: end - span, end, span };
-  });
+  private readonly domain = computed<ChartDomain>(() =>
+    this.panZoom.domainOf(0, Math.max(1, this.data().length)),
+  );
 
   // A fresh object whenever the data or animation changes re-creates the plot,
   // which is what replays its entrance animation
@@ -379,13 +350,13 @@ export class CandlestickChartComponent {
     [`ea-candlestick-chart--${this.size()}`]: true,
     [`ea-candlestick-chart--animate-${this.animation()}`]: true,
     'ea-candlestick-chart--pannable': this.domain().span != null,
-    'ea-candlestick-chart--panning': this.panning(),
+    'ea-candlestick-chart--panning': this.panZoom.panning(),
   }));
 
   protected readonly layout = computed(() => {
     const prices = this.prices();
     const domain = this.domain();
-    const { count } = domain;
+    const count = domain.last;
     const windowed = domain.span != null;
     const width = this.viewport.width();
     const height = this.height();
@@ -712,127 +683,26 @@ export class CandlestickChartComponent {
   }
 
   protected onPointerDown(event: PointerEvent): void {
-    this.suppressClick = false;
-    const domain = this.domain();
-    if (domain.span != null && event.button === 0) {
-      this.drag = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        end: domain.end,
-        moved: false,
-      };
-    }
+    this.panZoom.press(event);
     this.onPointerMove(event);
   }
 
   protected onPointerMove(event: PointerEvent): void {
-    // A press released outside the chart never reported its pointerup
-    if (this.drag && event.buttons === 0) {
-      this.endDrag();
-    }
-    const drag = this.drag;
-    if (drag && drag.pointerId === event.pointerId) {
-      const dx = event.clientX - drag.x;
-      if (drag.moved || Math.abs(dx) >= DRAG_THRESHOLD) {
-        if (!drag.moved) {
-          drag.moved = true;
-          this.panning.set(true);
-          this.setActive(null);
-          (event.currentTarget as Element).setPointerCapture?.(event.pointerId);
-        }
-        this.panTo(drag.end - dx * this.unitsPerPx());
-        return;
-      }
+    if (this.panZoom.move(event)) {
+      return;
     }
     const target = event.currentTarget as SVGSVGElement;
     this.setActive(this.indexAt(event.clientX - target.getBoundingClientRect().left));
   }
 
-  protected onPointerUp(event: PointerEvent): void {
-    if (this.drag?.pointerId === event.pointerId) {
-      this.suppressClick = this.drag.moved;
-      this.endDrag();
-    }
-  }
-
-  // The browser took the press over, most often to scroll the page
-  protected onPointerCancel(event: PointerEvent): void {
-    if (this.drag?.pointerId === event.pointerId) {
-      this.endDrag();
-    }
-    this.setActive(null);
-  }
-
   protected onPointerLeave(): void {
-    if (!this.drag?.moved) {
+    if (!this.panZoom.panning()) {
       this.setActive(null);
     }
   }
 
-  // Trackpads report horizontal swipes as deltaX; a mouse wheel pans only with Shift
-  protected onWheel(event: WheelEvent): void {
-    // Chromium and Firefox report a trackpad pinch as a wheel with Ctrl held
-    if (event.ctrlKey && event.deltaY && this.visibleXSpan() != null) {
-      event.preventDefault();
-      const { start, end } = this.domain();
-      this.zoomTo((end - start) * Math.exp(event.deltaY * ZOOM_RATE), {
-        clientX: event.clientX,
-        currentTarget: event.currentTarget,
-      });
-      return;
-    }
-    const domain = this.domain();
-    if (domain.span == null) {
-      return;
-    }
-    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-    const delta = horizontal ? event.deltaX : event.shiftKey ? event.deltaY : 0;
-    if (!delta) {
-      return;
-    }
-    event.preventDefault();
-    const unit =
-      event.deltaMode === WheelEvent.DOM_DELTA_LINE
-        ? WHEEL_LINE_PX
-        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-          ? this.layout().plotWidth
-          : 1;
-    this.setActive(null);
-    this.panTo(domain.end + delta * unit * this.unitsPerPx());
-  }
-
-  // Safari reports a trackpad pinch as gesture events, scaled from where the pinch began
-  protected onGestureStart(event: Event): void {
-    if (this.visibleXSpan() == null) {
-      return;
-    }
-    event.preventDefault();
-    const { start, end } = this.domain();
-    this.gestureSpan = end - start;
-  }
-
-  protected onGestureChange(event: Event): void {
-    if (this.gestureSpan == null || !('scale' in event) || !('clientX' in event)) {
-      return;
-    }
-    const { scale, clientX } = event;
-    if (typeof scale !== 'number' || typeof clientX !== 'number' || !(scale > 0)) {
-      return;
-    }
-    event.preventDefault();
-    this.zoomTo(this.gestureSpan / scale, {
-      clientX,
-      currentTarget: event.currentTarget,
-    });
-  }
-
-  protected onGestureEnd(): void {
-    this.gestureSpan = null;
-  }
-
   protected onClick(): void {
-    if (this.suppressClick) {
-      this.suppressClick = false;
+    if (this.panZoom.takeSuppressedClick()) {
       return;
     }
     const event = this.eventFor(this.active());
@@ -891,65 +761,9 @@ export class CandlestickChartComponent {
     this.highlight(next);
   }
 
-  // Rescales the window to `span` candles, keeping the spot under the pointer in place
-  private zoomTo(
-    span: number,
-    { clientX, currentTarget }: { clientX: number; currentTarget: EventTarget | null },
-  ): void {
-    const domain = this.domain();
-    if (domain.count < MIN_SPAN || !(currentTarget instanceof Element)) {
-      return;
-    }
-    const next = clamp(span, MIN_SPAN, domain.count);
-    const { left, plotWidth } = this.layout();
-    const offset = clientX - currentTarget.getBoundingClientRect().left - left;
-    const ratio = clamp(offset / plotWidth, 0, 1);
-    const anchor = domain.start + ratio * (domain.end - domain.start);
-    const end = clamp(anchor + (1 - ratio) * next, next, domain.count);
-    this.setActive(null);
-    this.zoomSpan.set(next);
-    this.panEnd.set(end);
-    this.visibleRangeChange.emit({ start: end - next, end });
-  }
-
-  private unitsPerPx(): number {
-    return (this.domain().span ?? 0) / Math.max(1, this.layout().plotWidth);
-  }
-
-  private panTo(end: number): void {
-    const domain = this.domain();
-    if (domain.span == null) {
-      return;
-    }
-    const next = clamp(end, domain.span, domain.count);
-    if (next === domain.end) {
-      return;
-    }
-    this.panEnd.set(next);
-    this.visibleRangeChange.emit({ start: next - domain.span, end: next });
-  }
-
-  private endDrag(): void {
-    this.drag = null;
-    this.panning.set(false);
-  }
-
-  // Pans a window just far enough to bring the whole candle at `index` into view
-  private reveal(index: number): void {
-    const domain = this.domain();
-    if (domain.span == null) {
-      return;
-    }
-    if (index < domain.start) {
-      this.panTo(index + domain.span);
-    } else if (index + 1 > domain.end) {
-      this.panTo(index + 1);
-    }
-  }
-
   private highlight(index: number | null): void {
     if (index !== null) {
-      this.reveal(index);
+      this.panZoom.reveal(index, index + 1);
     }
     this.setActive(index);
   }

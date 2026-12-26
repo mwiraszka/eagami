@@ -25,12 +25,12 @@
           (pointermove)="onPointerMove($event)"
           (pointerdown)="onPointerDown($event)"
           (pointerup)="onPointerUp($event)"
-          (pointercancel)="onPointerCancel($event)"
+          (pointercancel)="panZoom.onPointerCancel($event)"
           (pointerleave)="onPointerLeave()"
-          (wheel)="onWheel($event)"
-          (gesturestart)="onGestureStart($event)"
-          (gesturechange)="onGestureChange($event)"
-          (gestureend)="onGestureEnd()"
+          (wheel)="panZoom.onWheel($event)"
+          (gesturestart)="panZoom.onGestureStart($event)"
+          (gesturechange)="panZoom.onGestureChange($event)"
+          (gestureend)="panZoom.onGestureEnd()"
           (click)="onClick()">
           @if (layout().windowed) {
             <defs>

@@ -8,7 +8,6 @@ import {
   computed,
   inject,
   input,
-  linkedSignal,
   output,
   signal,
   viewChild,
@@ -38,6 +37,7 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { type ChartDomain, ChartPanZoom } from '../chart/chart-pan-zoom';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
@@ -100,28 +100,8 @@ interface PlacedXLabel extends XLabel {
   textX: number;
 }
 
-interface XDomain {
-  /** First and last positions on the x scale. */
-  first: number;
-  last: number;
-  /** Positions at the plot's left and right edges. */
-  start: number;
-  end: number;
-  /** Width of the visible window, set only when the data outgrows it. */
-  span: number | null;
-}
-
 /** Room between a windowed plot's edges and the points pinned to them, for the active ring. */
 const EDGE_INSET = 8;
-
-/** Pointer travel in px before a press becomes a pan rather than a tap. */
-const DRAG_THRESHOLD = 4;
-
-/** Height in px of one line of a wheel event measured in lines. */
-const WHEEL_LINE_PX = 16;
-
-// How strongly a pinch or Ctrl + wheel scales a window, per pixel of wheel delta
-const ZOOM_RATE = 0.01;
 
 // Value a curve passes through at `position`, between two neighbouring points
 function valueBetween(
@@ -252,20 +232,19 @@ export class LineChartComponent {
   protected readonly clipId = `ea-line-chart-clip-${nextId++}`;
   protected readonly breakMaskId = `${this.clipId}-break`;
 
-  // The right edge of a panned window; `null` pins it to the latest point, and new data re-pins it
-  private readonly panEnd = linkedSignal<number | null>(() => {
-    this.xValues();
-    this.series();
-    this.visibleXSpan();
-    return null;
+  protected readonly panZoom: ChartPanZoom = new ChartPanZoom({
+    visibleXSpan: this.visibleXSpan,
+    resetOn: () => {
+      this.xValues();
+      this.series();
+    },
+    domain: () => this.domain(),
+    plot: () => this.layout(),
+    edgeInset: EDGE_INSET,
+    minSpan: () => this.minSpan(),
+    clearActive: () => this.setActive(null),
+    rangeChange: range => this.visibleRangeChange.emit(range),
   });
-  // Width of a windowed view, which a pinch widens or narrows from `visibleXSpan`
-  private readonly zoomSpan = linkedSignal<number | null>(() => this.visibleXSpan());
-  private gestureSpan: number | null = null;
-  protected readonly panning = signal(false);
-  private drag: { pointerId: number; x: number; end: number; moved: boolean } | null =
-    null;
-  private suppressClick = false;
   // Set while a tapped point is held open; detaches the listener that ends the hold
   private releaseTap: (() => void) | null = null;
 
@@ -290,14 +269,14 @@ export class LineChartComponent {
   });
 
   // Spans every point and every tick, so no tick falls outside the axis
-  protected readonly domain = computed<XDomain>(() => {
+  protected readonly domain = computed<ChartDomain>(() => {
     const points = this.positions().filter(p => isFinite(p));
     const known = [...points, ...(this.xTicks()?.map(t => t.value) ?? [])].filter(p =>
       isFinite(p),
     );
     let first = known.length ? Math.min(...known) : 0;
     let last = known.length ? Math.max(...known) : 0;
-    const span = this.zoomSpan();
+    const span = this.panZoom.span();
     // A lone point sits in the middle, the axis reaching as far each way as its furthest
     // tick, though never past the visible span
     if (points.length === 1) {
@@ -309,11 +288,7 @@ export class LineChartComponent {
       first = point - reach;
       last = point + reach;
     }
-    if (span == null || !(span > 0) || last - first <= span) {
-      return { first, last, start: first, end: last, span: null };
-    }
-    const end = clamp(this.panEnd() ?? last, first + span, last);
-    return { first, last, start: end - span, end, span };
+    return this.panZoom.domainOf(first, last);
   });
 
   protected readonly windowed = computed(() => this.domain().span != null);
@@ -337,7 +312,7 @@ export class LineChartComponent {
     [`ea-line-chart--${this.size()}`]: true,
     [`ea-line-chart--animate-${this.animation()}`]: true,
     'ea-line-chart--pannable': this.windowed(),
-    'ea-line-chart--panning': this.panning(),
+    'ea-line-chart--panning': this.panZoom.panning(),
   }));
 
   // Each series split into runs of consecutive plotted values, in data space
@@ -616,17 +591,8 @@ export class LineChartComponent {
   }
 
   protected onPointerDown(event: PointerEvent): void {
-    this.suppressClick = false;
     this.endTapHold();
-    const domain = this.domain();
-    if (domain.span != null && event.button === 0) {
-      this.drag = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        end: domain.end,
-        moved: false,
-      };
-    }
+    this.panZoom.press(event);
     this.onPointerMove(event);
   }
 
@@ -635,23 +601,8 @@ export class LineChartComponent {
     if (event.buttons === 0) {
       this.endTapHold();
     }
-    // A press released outside the chart never reported its pointerup
-    if (this.drag && event.buttons === 0) {
-      this.endDrag();
-    }
-    const drag = this.drag;
-    if (drag && drag.pointerId === event.pointerId) {
-      const dx = event.clientX - drag.x;
-      if (drag.moved || Math.abs(dx) >= DRAG_THRESHOLD) {
-        if (!drag.moved) {
-          drag.moved = true;
-          this.panning.set(true);
-          this.setActive(null);
-          (event.currentTarget as Element).setPointerCapture?.(event.pointerId);
-        }
-        this.panTo(drag.end - dx * this.unitsPerPx());
-        return;
-      }
+    if (this.panZoom.move(event)) {
+      return;
     }
     const target = event.currentTarget as SVGSVGElement;
     const rect = target.getBoundingClientRect();
@@ -675,12 +626,7 @@ export class LineChartComponent {
   }
 
   protected onPointerUp(event: PointerEvent): void {
-    let panned = false;
-    if (this.drag?.pointerId === event.pointerId) {
-      panned = this.drag.moved;
-      this.suppressClick = panned;
-      this.endDrag();
-    }
+    const panned = this.panZoom.release(event);
     // A pointer without hover fires pointerleave as soon as it lifts, so a tap
     // holds its point open instead
     if (!panned && (event.pointerType === 'touch' || event.pointerType === 'pen')) {
@@ -688,55 +634,14 @@ export class LineChartComponent {
     }
   }
 
-  // The browser took the press over, most often to scroll the page
-  protected onPointerCancel(event: PointerEvent): void {
-    if (this.drag?.pointerId === event.pointerId) {
-      this.endDrag();
-    }
-    this.setActive(null);
-  }
-
   protected onPointerLeave(): void {
-    if (!this.drag?.moved && !this.releaseTap) {
+    if (!this.panZoom.panning() && !this.releaseTap) {
       this.setActive(null);
     }
   }
 
-  // Trackpads report horizontal swipes as deltaX; a mouse wheel pans only with Shift
-  protected onWheel(event: WheelEvent): void {
-    // Chromium and Firefox report a trackpad pinch as a wheel with Ctrl held
-    if (event.ctrlKey && event.deltaY && this.visibleXSpan() != null) {
-      event.preventDefault();
-      const { start, end } = this.domain();
-      this.zoomTo((end - start) * Math.exp(event.deltaY * ZOOM_RATE), {
-        clientX: event.clientX,
-        currentTarget: event.currentTarget,
-      });
-      return;
-    }
-    const domain = this.domain();
-    if (domain.span == null) {
-      return;
-    }
-    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-    const delta = horizontal ? event.deltaX : event.shiftKey ? event.deltaY : 0;
-    if (!delta) {
-      return;
-    }
-    event.preventDefault();
-    const unit =
-      event.deltaMode === WheelEvent.DOM_DELTA_LINE
-        ? WHEEL_LINE_PX
-        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-          ? this.layout().plotWidth
-          : 1;
-    this.setActive(null);
-    this.panTo(domain.end + delta * unit * this.unitsPerPx());
-  }
-
   protected onClick(): void {
-    if (this.suppressClick) {
-      this.suppressClick = false;
+    if (this.panZoom.takeSuppressedClick()) {
       return;
     }
     const event = this.eventFor(this.active());
@@ -807,7 +712,7 @@ export class LineChartComponent {
     event.preventDefault();
     const target = next ?? (event.key === 'Escape' ? null : active);
     if (target) {
-      this.reveal(target.index);
+      this.panZoom.reveal(this.positions()[target.index]);
     }
     this.setActive(target);
   }
@@ -919,7 +824,7 @@ export class LineChartComponent {
 
   // A windowed plot insets its edges, so points pinned to them show whole
   private atPosition(
-    domain: XDomain,
+    domain: ChartDomain,
     left: number,
     plotWidth: number,
   ): (position: number) => number {
@@ -935,7 +840,7 @@ export class LineChartComponent {
 
   // Every x label in view, before any are thinned out to fit
   private xLabelCandidates(
-    domain: XDomain,
+    domain: ChartDomain,
     at: (position: number) => number,
     x: (i: number) => number,
   ): XLabel[] {
@@ -969,7 +874,7 @@ export class LineChartComponent {
   }
 
   private xLabels(
-    domain: XDomain,
+    domain: ChartDomain,
     at: (position: number) => number,
     x: (i: number) => number,
     plotWidth: number,
@@ -1012,60 +917,6 @@ export class LineChartComponent {
     return Math.max(0, ...texts.map(t => estimateTextWidth(t, axisPx)));
   }
 
-  // Safari reports a trackpad pinch as gesture events, scaled from where the pinch began
-  protected onGestureStart(event: Event): void {
-    if (this.visibleXSpan() == null) {
-      return;
-    }
-    event.preventDefault();
-    const { start, end } = this.domain();
-    this.gestureSpan = end - start;
-  }
-
-  protected onGestureChange(event: Event): void {
-    if (this.gestureSpan == null || !('scale' in event) || !('clientX' in event)) {
-      return;
-    }
-    const { scale, clientX } = event;
-    if (typeof scale !== 'number' || typeof clientX !== 'number' || !(scale > 0)) {
-      return;
-    }
-    event.preventDefault();
-    this.zoomTo(this.gestureSpan / scale, {
-      clientX,
-      currentTarget: event.currentTarget,
-    });
-  }
-
-  protected onGestureEnd(): void {
-    this.gestureSpan = null;
-  }
-
-  // Rescales the window to `span`, keeping the x position under the pointer in place
-  private zoomTo(
-    span: number,
-    { clientX, currentTarget }: { clientX: number; currentTarget: EventTarget | null },
-  ): void {
-    const domain = this.domain();
-    const full = domain.last - domain.first;
-    const floor = this.minSpan();
-    if (!(full > 0) || floor === Infinity || !(currentTarget instanceof Element)) {
-      return;
-    }
-    const next = clamp(span, Math.min(floor, full), full);
-    const shown = domain.end - domain.start;
-    const inset = domain.span != null ? EDGE_INSET : 0;
-    const { left, plotWidth } = this.layout();
-    const offset = clientX - currentTarget.getBoundingClientRect().left - left - inset;
-    const ratio = clamp(offset / Math.max(1, plotWidth - 2 * inset), 0, 1);
-    const anchor = domain.start + ratio * shown;
-    const end = clamp(anchor + (1 - ratio) * next, domain.first + next, domain.last);
-    this.setActive(null);
-    this.zoomSpan.set(next);
-    this.panEnd.set(end);
-    this.visibleRangeChange.emit({ start: end - next, end });
-  }
-
   // A window never narrows past two gaps between neighbouring points, and with fewer
   // than two points there is nothing to zoom in on
   private minSpan(): number {
@@ -1077,29 +928,6 @@ export class LineChartComponent {
       .map((p, i) => p - known[i])
       .filter(gap => gap > 0);
     return gaps.length ? Math.min(...gaps) * 2 : Infinity;
-  }
-
-  private unitsPerPx(): number {
-    const span = this.domain().span ?? 0;
-    return span / Math.max(1, this.layout().plotWidth - 2 * EDGE_INSET);
-  }
-
-  private panTo(end: number): void {
-    const domain = this.domain();
-    if (domain.span == null) {
-      return;
-    }
-    const next = clamp(end, domain.first + domain.span, domain.last);
-    if (next === domain.end) {
-      return;
-    }
-    this.panEnd.set(next);
-    this.visibleRangeChange.emit({ start: next - domain.span, end: next });
-  }
-
-  private endDrag(): void {
-    this.drag = null;
-    this.panning.set(false);
   }
 
   // Holds the tapped point until the next press, on the plot or off it, or until
@@ -1122,20 +950,6 @@ export class LineChartComponent {
   private endTapHold(): void {
     this.releaseTap?.();
     this.releaseTap = null;
-  }
-
-  // Pans a window just far enough to bring the point at `index` into view
-  private reveal(index: number): void {
-    const domain = this.domain();
-    const position = this.positions()[index];
-    if (domain.span == null) {
-      return;
-    }
-    if (position < domain.start) {
-      this.panTo(position + domain.span);
-    } else if (position > domain.end) {
-      this.panTo(position);
-    }
   }
 
   // Nearest index to a pointer at `px`: by rounding when evenly spaced, else the
