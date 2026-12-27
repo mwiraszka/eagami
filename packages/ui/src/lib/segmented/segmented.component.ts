@@ -56,7 +56,7 @@ export class SegmentedComponent
 {
   readonly buttonEls = viewChildren<ElementRef<HTMLButtonElement>>('optionEl');
 
-  readonly options = input.required<SelectOption[]>();
+  readonly options = input.required<readonly SelectOption[]>();
   readonly size = input<SegmentedSize>('md');
   readonly disabled = input<boolean>(false);
   /** Keeps the options focusable and announced while blocking changes, unlike `disabled`. */

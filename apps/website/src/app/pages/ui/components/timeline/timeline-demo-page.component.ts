@@ -82,9 +82,6 @@ export class TimelineDemoPageComponent {
   );
 
   // Only one item can mark the current point in time
-  // The timeline takes a mutable array
-  protected readonly items = computed(() => [...this.rows.items()]);
-
   protected readonly fields = computed<readonly DemoRowField<TimelineRow>[]>(() => {
     const common = this.messages().ui.component.common;
     return [

@@ -165,15 +165,15 @@ export class DataTableComponent<T = Record<string, unknown>> {
   // it with is not reported a second time; cleared by the key's release or a pointer press
   private keyboardRequestPending = false;
 
-  readonly columns = input.required<DataTableColumn<T>[]>();
-  readonly data = input.required<T[]>();
+  readonly columns = input.required<readonly DataTableColumn<T>[]>();
+  readonly data = input.required<readonly T[]>();
   /**
    * Rows holding each column's widest content. They are laid out but never shown,
    * so column widths come from them rather than from whichever rows are in `data`,
    * and stay put across pages and while data loads. Moot with `stickyHeader`, whose
    * columns share the width equally unless given a `width`.
    */
-  readonly sizingRows = input<T[]>([]);
+  readonly sizingRows = input<readonly T[]>([]);
   /** Accessible name for the table, announced when it takes focus as a grid. */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** Space-separated ids of the elements whose text names the table, such as a heading; wins over `ariaLabel`. */

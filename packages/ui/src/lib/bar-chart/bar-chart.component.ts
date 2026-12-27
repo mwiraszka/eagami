@@ -128,7 +128,7 @@ export class BarChartComponent {
   /** Category labels along the category axis, one per value. */
   readonly labels = input<string[]>([]);
   /** The series to plot. */
-  readonly series = input<ChartSeries[]>([]);
+  readonly series = input<readonly ChartSeries[]>([]);
   /** Direction the bars extend from the baseline. */
   readonly orientation = input<BarChartOrientation>('vertical');
   /** Stacks the series of each label into one bar instead of grouping them side by side. */

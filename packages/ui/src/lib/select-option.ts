@@ -21,7 +21,7 @@ export interface SelectOption {
  */
 export interface SelectOptionGroup {
   label?: string;
-  options: SelectOption[];
+  options: readonly SelectOption[];
 }
 
 /** Option list accepted by select-like controls: flat, or split into groups. */

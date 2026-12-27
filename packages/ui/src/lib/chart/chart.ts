@@ -21,7 +21,7 @@ export interface ChartSeries {
   /** Name shown in the legend, tooltip, and data table. */
   name: string;
   /** One value per label; `null` leaves a gap. */
-  data: (number | null)[];
+  data: readonly (number | null)[];
   /** Any CSS color; defaults to the next slot of the `--color-chart-*` palette. */
   color?: string;
 }

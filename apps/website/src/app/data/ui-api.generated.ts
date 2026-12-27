@@ -756,7 +756,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'series',
-        type: 'ChartSeries[]',
+        type: 'readonly ChartSeries[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -841,7 +841,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'items',
-        type: 'BreadcrumbItem[]',
+        type: 'readonly BreadcrumbItem[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -1218,7 +1218,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'data',
-        type: 'CandlestickChartCandle[]',
+        type: 'readonly CandlestickChartCandle[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -2081,14 +2081,14 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'columns',
-        type: 'DataTableColumn<T>[]',
+        type: 'readonly DataTableColumn<T>[]',
         default: '',
         required: true,
         twoWay: false,
       },
       {
         name: 'data',
-        type: 'T[]',
+        type: 'readonly T[]',
         default: '',
         required: true,
         twoWay: false,
@@ -2200,7 +2200,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'sizingRows',
-        type: 'T[]',
+        type: 'readonly T[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -4016,7 +4016,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'series',
-        type: 'ChartSeries[]',
+        type: 'readonly ChartSeries[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -4905,7 +4905,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'data',
-        type: 'PieChartSlice[]',
+        type: 'readonly PieChartSlice[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -5843,7 +5843,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'series',
-        type: 'ScatterChartSeries[]',
+        type: 'readonly ScatterChartSeries[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -6005,7 +6005,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'options',
-        type: 'SelectOption[]',
+        type: 'readonly SelectOption[]',
         default: '',
         required: true,
         twoWay: false,
@@ -7380,7 +7380,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'items',
-        type: 'TimelineItem[]',
+        type: 'readonly TimelineItem[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -7934,7 +7934,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'data',
-        type: 'TreemapItem[]',
+        type: 'readonly TreemapItem[]',
         default: '[]',
         required: false,
         twoWay: false,
@@ -8095,7 +8095,7 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'data',
-        type: 'WaterfallChartStep[]',
+        type: 'readonly WaterfallChartStep[]',
         default: '[]',
         required: false,
         twoWay: false,

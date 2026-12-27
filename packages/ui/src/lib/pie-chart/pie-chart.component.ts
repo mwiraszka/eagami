@@ -112,7 +112,7 @@ export class PieChartComponent {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The slices to draw, clockwise from twelve o'clock. */
-  readonly data = input<PieChartSlice[]>([]);
+  readonly data = input<readonly PieChartSlice[]>([]);
   /** A solid pie, or a ring with an empty center. */
   readonly variant = input<PieChartVariant>('pie');
   /** Shows a legend of every slice beside the chart. */

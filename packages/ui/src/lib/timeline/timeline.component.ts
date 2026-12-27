@@ -52,7 +52,7 @@ export interface TimelineItem {
 })
 export class TimelineComponent {
   /** The events to render, in order. */
-  readonly items = input<TimelineItem[]>([]);
+  readonly items = input<readonly TimelineItem[]>([]);
   /** Direction the timeline flows. */
   readonly orientation = input<TimelineOrientation>('vertical');
   /** Content placement relative to the line; `alternate` applies to vertical timelines only. */

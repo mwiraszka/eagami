@@ -43,7 +43,7 @@ export interface ScatterChartSeries {
   /** Name shown in the legend, tooltip, and data table. */
   name: string;
   /** The points; one missing a finite `x` or `y` is left out of the plot. */
-  points: ScatterChartPoint[];
+  points: readonly ScatterChartPoint[];
   /** Any CSS color; defaults to the next slot of the `--color-chart-*` palette. */
   color?: string;
 }
@@ -127,7 +127,7 @@ export class ScatterChartComponent {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The series to plot, each with its own color. */
-  readonly series = input<ScatterChartSeries[]>([]);
+  readonly series = input<readonly ScatterChartSeries[]>([]);
   /** Name of the horizontal axis, such as "Distance"; printed beneath it and read out with each point. */
   readonly xTitle = input<string>('');
   /** Name of the vertical axis, such as "Climb"; printed beside it and read out with each point. */

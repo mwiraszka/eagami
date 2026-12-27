@@ -87,7 +87,7 @@ export class BreadcrumbsComponent {
   private readonly sizerItemEls = viewChildren<ElementRef<HTMLElement>>('sizerItemEl');
   private readonly sizerExpandEl = viewChild<ElementRef<HTMLElement>>('sizerExpandEl');
 
-  readonly items = input<BreadcrumbItem[]>([]);
+  readonly items = input<readonly BreadcrumbItem[]>([]);
   readonly separator = input<BreadcrumbsSeparator>('chevron');
   /** Visual size of the breadcrumb trail. */
   readonly size = input<BreadcrumbsSize>('md');

@@ -153,7 +153,7 @@ export class TreemapComponent {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The items to draw, each sized by its value. */
-  readonly data = input<TreemapItem[]>([]);
+  readonly data = input<readonly TreemapItem[]>([]);
   /** Any CSS color for every tile; defaults to the first chart palette color. */
   readonly color = input<string | undefined>(undefined);
   /**
