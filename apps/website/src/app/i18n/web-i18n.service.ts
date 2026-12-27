@@ -90,7 +90,11 @@ export class WebI18nService {
     this._locale.set(locale);
     this._messages.set(messages);
 
-    localStorage.setItem(STORAGE_KEY, locale);
+    try {
+      localStorage.setItem(STORAGE_KEY, locale);
+    } catch {
+      // With storage blocked the choice lasts until the page is left
+    }
     this.doc.documentElement.setAttribute('lang', locale);
     this.doc.documentElement.setAttribute('dir', WEB_LOCALE_DIRS[locale]);
     /* The `web-locale-pending` class set by the inline <head> script is NOT

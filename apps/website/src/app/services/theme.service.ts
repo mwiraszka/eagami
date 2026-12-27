@@ -67,7 +67,11 @@ export class ThemeService {
     }
 
     const m = this.mode();
-    localStorage.setItem(STORAGE_KEY, m);
+    try {
+      localStorage.setItem(STORAGE_KEY, m);
+    } catch {
+      // With storage blocked the choice lasts until the page is left
+    }
 
     this.doc.documentElement.setAttribute('data-theme', m);
 

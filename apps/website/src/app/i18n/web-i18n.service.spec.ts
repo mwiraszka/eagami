@@ -127,6 +127,22 @@ describe('WebI18nService', () => {
       expect(document.documentElement.lang).toBe('en');
     });
 
+    it('switches when the browser blocks local storage', async () => {
+      const blocked = () => {
+        throw new DOMException('Access is denied', 'SecurityError');
+      };
+      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+      const service = setup();
+      await applied(service);
+
+      service.setLocale('he');
+      await vi.waitFor(() => expect(document.documentElement.lang).toBe('he'));
+
+      expect(service.messages()).toBe(he);
+      expect(document.documentElement.dir).toBe('rtl');
+    });
+
     it('applies the latest choice when an earlier one loads after it', async () => {
       const chunk = await WEB_LOCALE_CHUNKS.pl();
       let finishLoading = () => {};
