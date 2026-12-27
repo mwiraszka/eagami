@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.121.0',
+    date: '2026-12-27',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add icons for baby, cat, dog, flower, glasses, handshake, luggage, passport, stethoscope, tent and tree.',
+          'Add icons for barcode, calendar-x, flip-horizontal, flip-vertical, panel-right and passkey.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.120.1',
     date: '2026-12-27',
     sections: [

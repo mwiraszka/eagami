@@ -35,11 +35,13 @@ import { ArrowUpIconComponent } from './arrow-up.component';
 import { AspectRatioIconComponent } from './aspect-ratio.component';
 import { AtSignIconComponent } from './at-sign.component';
 import { AwardIconComponent } from './award.component';
+import { BabyIconComponent } from './baby.component';
 import { BadgeCheckIconComponent } from './badge-check.component';
 import { BanIconComponent } from './ban.component';
 import { BanknoteIconComponent } from './banknote.component';
 import { BarChart2IconComponent } from './bar-chart-2.component';
 import { BarChartIconComponent } from './bar-chart.component';
+import { BarcodeIconComponent } from './barcode.component';
 import { BasketIconComponent } from './basket.component';
 import { BatteryChargingIconComponent } from './battery-charging.component';
 import { BatteryIconComponent } from './battery.component';
@@ -73,6 +75,7 @@ import { CalendarCheckIconComponent } from './calendar-check.component';
 import { CalendarClockIconComponent } from './calendar-clock.component';
 import { CalendarDaysIconComponent } from './calendar-days.component';
 import { CalendarPlusIconComponent } from './calendar-plus.component';
+import { CalendarXIconComponent } from './calendar-x.component';
 import { CalendarIconComponent } from './calendar.component';
 import { CameraOffIconComponent } from './camera-off.component';
 import { CameraIconComponent } from './camera.component';
@@ -81,6 +84,7 @@ import { CandlestickChartIconComponent } from './candlestick-chart.component';
 import { CarIconComponent } from './car.component';
 import { CassetteTapeIconComponent } from './cassette-tape.component';
 import { CastIconComponent } from './cast.component';
+import { CatIconComponent } from './cat.component';
 import { CheckCheckIconComponent } from './check-check.component';
 import { CheckCircleIconComponent } from './check-circle.component';
 import { CheckSquareIconComponent } from './check-square.component';
@@ -150,6 +154,7 @@ import { DivideCircleIconComponent } from './divide-circle.component';
 import { DivideSquareIconComponent } from './divide-square.component';
 import { DivideIconComponent } from './divide.component';
 import { DockerIconComponent } from './docker.component';
+import { DogIconComponent } from './dog.component';
 import { DollarSignIconComponent } from './dollar-sign.component';
 import { DoubleExclamationMarkIconComponent } from './double-exclamation-mark.component';
 import { DoubleQuestionMarkIconComponent } from './double-question-mark.component';
@@ -196,6 +201,9 @@ import { FirstPlaceMedalIconComponent } from './first-place-medal.component';
 import { FlagIconComponent } from './flag.component';
 import { FlameIconComponent } from './flame.component';
 import { FlaskConicalIconComponent } from './flask-conical.component';
+import { FlipHorizontalIconComponent } from './flip-horizontal.component';
+import { FlipVerticalIconComponent } from './flip-vertical.component';
+import { FlowerIconComponent } from './flower.component';
 import { FolderMinusIconComponent } from './folder-minus.component';
 import { FolderOpenIconComponent } from './folder-open.component';
 import { FolderPlusIconComponent } from './folder-plus.component';
@@ -216,6 +224,7 @@ import { GitPullRequestIconComponent } from './git-pull-request.component';
 import { Github2IconComponent } from './github-2.component';
 import { GithubIconComponent } from './github.component';
 import { GitlabIconComponent } from './gitlab.component';
+import { GlassesIconComponent } from './glasses.component';
 import { GlobeIconComponent } from './globe.component';
 import { GoogleIconComponent } from './google.component';
 import { GraduationCapIconComponent } from './graduation-cap.component';
@@ -225,6 +234,7 @@ import { GripVerticalIconComponent } from './grip-vertical.component';
 import { HalfCircleIconComponent } from './half-circle.component';
 import { HalfHeartIconComponent } from './half-heart.component';
 import { HandIconComponent } from './hand.component';
+import { HandshakeIconComponent } from './handshake.component';
 import { HardDriveIconComponent } from './hard-drive.component';
 import { HashIconComponent } from './hash.component';
 import { HeadingIconComponent } from './heading.component';
@@ -284,6 +294,7 @@ import { LocateFixedIconComponent } from './locate-fixed.component';
 import { LockIconComponent } from './lock.component';
 import { LogInIconComponent } from './log-in.component';
 import { LogOutIconComponent } from './log-out.component';
+import { LuggageIconComponent } from './luggage.component';
 import { MailCheckIconComponent } from './mail-check.component';
 import { MailOpenIconComponent } from './mail-open.component';
 import { MailIconComponent } from './mail.component';
@@ -332,8 +343,11 @@ import { OutdentIconComponent } from './outdent.component';
 import { PackageIconComponent } from './package.component';
 import { PaintbrushIconComponent } from './paintbrush.component';
 import { PaletteIconComponent } from './palette.component';
+import { PanelRightIconComponent } from './panel-right.component';
 import { PaperclipIconComponent } from './paperclip.component';
 import { PartyPopperIconComponent } from './party-popper.component';
+import { PasskeyIconComponent } from './passkey.component';
+import { PassportIconComponent } from './passport.component';
 import { PauseCircleIconComponent } from './pause-circle.component';
 import { PauseIconComponent } from './pause.component';
 import { PawIconComponent } from './paw.component';
@@ -454,6 +468,7 @@ import { SquareIconComponent } from './square.component';
 import { StarIconComponent } from './star.component';
 import { StepBackIconComponent } from './step-back.component';
 import { StepForwardIconComponent } from './step-forward.component';
+import { StethoscopeIconComponent } from './stethoscope.component';
 import { StickyNoteIconComponent } from './sticky-note.component';
 import { StopCircleIconComponent } from './stop-circle.component';
 import { StoreIconComponent } from './store.component';
@@ -473,6 +488,7 @@ import { TagsIconComponent } from './tags.component';
 import { TailwindIconComponent } from './tailwind.component';
 import { TargetIconComponent } from './target.component';
 import { TelegramIconComponent } from './telegram.component';
+import { TentIconComponent } from './tent.component';
 import { TerminalIconComponent } from './terminal.component';
 import { ThermometerIconComponent } from './thermometer.component';
 import { ThirdPlaceMedalIconComponent } from './third-place-medal.component';
@@ -490,6 +506,7 @@ import { TrainIconComponent } from './train.component';
 import { TranscodeIconComponent } from './transcode.component';
 import { Trash2IconComponent } from './trash-2.component';
 import { TrashIconComponent } from './trash.component';
+import { TreeIconComponent } from './tree.component';
 import { TreemapIconComponent } from './treemap.component';
 import { TrelloIconComponent } from './trello.component';
 import { TrendingDownIconComponent } from './trending-down.component';
@@ -607,11 +624,13 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     AspectRatioIconComponent,
     AtSignIconComponent,
     AwardIconComponent,
+    BabyIconComponent,
     BadgeCheckIconComponent,
     BanIconComponent,
     BanknoteIconComponent,
     BarChart2IconComponent,
     BarChartIconComponent,
+    BarcodeIconComponent,
     BasketIconComponent,
     BatteryChargingIconComponent,
     BatteryIconComponent,
@@ -646,6 +665,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     CalendarDaysIconComponent,
     CalendarIconComponent,
     CalendarPlusIconComponent,
+    CalendarXIconComponent,
     CameraIconComponent,
     CameraOffIconComponent,
     CandleIconComponent,
@@ -653,6 +673,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     CarIconComponent,
     CassetteTapeIconComponent,
     CastIconComponent,
+    CatIconComponent,
     CheckCheckIconComponent,
     CheckCircleIconComponent,
     CheckIconComponent,
@@ -722,6 +743,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     DivideIconComponent,
     DivideSquareIconComponent,
     DockerIconComponent,
+    DogIconComponent,
     DollarSignIconComponent,
     DoubleExclamationMarkIconComponent,
     DoubleQuestionMarkIconComponent,
@@ -768,6 +790,9 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     FlagIconComponent,
     FlameIconComponent,
     FlaskConicalIconComponent,
+    FlipHorizontalIconComponent,
+    FlipVerticalIconComponent,
+    FlowerIconComponent,
     FolderIconComponent,
     FolderMinusIconComponent,
     FolderOpenIconComponent,
@@ -788,6 +813,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     Github2IconComponent,
     GithubIconComponent,
     GitlabIconComponent,
+    GlassesIconComponent,
     GlobeIconComponent,
     GoogleIconComponent,
     GraduationCapIconComponent,
@@ -797,6 +823,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     HalfCircleIconComponent,
     HalfHeartIconComponent,
     HandIconComponent,
+    HandshakeIconComponent,
     HardDriveIconComponent,
     HashIconComponent,
     HeadingIconComponent,
@@ -855,6 +882,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     LockIconComponent,
     LogInIconComponent,
     LogOutIconComponent,
+    LuggageIconComponent,
     MailCheckIconComponent,
     MailIconComponent,
     MailOpenIconComponent,
@@ -903,8 +931,11 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     PackageIconComponent,
     PaintbrushIconComponent,
     PaletteIconComponent,
+    PanelRightIconComponent,
     PaperclipIconComponent,
     PartyPopperIconComponent,
+    PasskeyIconComponent,
+    PassportIconComponent,
     PauseCircleIconComponent,
     PauseIconComponent,
     PawIconComponent,
@@ -1025,6 +1056,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     StarIconComponent,
     StepBackIconComponent,
     StepForwardIconComponent,
+    StethoscopeIconComponent,
     StickyNoteIconComponent,
     StopCircleIconComponent,
     StoreIconComponent,
@@ -1044,6 +1076,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     TailwindIconComponent,
     TargetIconComponent,
     TelegramIconComponent,
+    TentIconComponent,
     TerminalIconComponent,
     ThermometerIconComponent,
     ThirdPlaceMedalIconComponent,
@@ -1061,6 +1094,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     TranscodeIconComponent,
     Trash2IconComponent,
     TrashIconComponent,
+    TreeIconComponent,
     TreemapIconComponent,
     TrelloIconComponent,
     TrendingDownIconComponent,
