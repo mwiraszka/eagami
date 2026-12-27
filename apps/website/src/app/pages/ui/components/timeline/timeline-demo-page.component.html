@@ -10,7 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-timeline
-      [items]="items()"
+      [items]="rows.items()"
       [orientation]="state().orientation"
       [align]="state().align"
       [size]="state().size" />

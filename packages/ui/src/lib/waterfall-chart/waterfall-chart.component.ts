@@ -111,7 +111,7 @@ export class WaterfallChartComponent {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The steps to draw, in order. */
-  readonly data = input<WaterfallChartStep[]>([]);
+  readonly data = input<readonly WaterfallChartStep[]>([]);
   /** Any CSS color for rises; defaults to the success color. */
   readonly risingColor = input<string | undefined>(undefined);
   /** Any CSS color for falls; defaults to the error color. */

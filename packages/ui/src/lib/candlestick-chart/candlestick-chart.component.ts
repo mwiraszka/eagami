@@ -207,7 +207,7 @@ export class CandlestickChartComponent {
    * The candles to draw, oldest first. A candle missing a finite price leaves a
    * gap, and a high or low that the open or close passes is widened to take it in.
    */
-  readonly data = input<CandlestickChartCandle[]>([]);
+  readonly data = input<readonly CandlestickChartCandle[]>([]);
   /**
    * Number of candles shown at once. When there are more, the chart opens on the
    * latest ones and pans by trackpad, Shift + wheel, drag, or the arrow keys, and a

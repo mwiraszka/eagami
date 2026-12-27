@@ -1,23 +1,7 @@
 name: UI - CI
 
+# Merges are not checked again here: UI - Publish lints and tests main before it releases
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'packages/ui/**'
-      # Generated docs data the website renders is derived from packages/ui
-      # sources, so re-validate it whenever those committed files change too.
-      - 'apps/website/src/app/data/ui-api.generated.ts'
-      - 'apps/website/src/app/data/changelog.generated.ts'
-      # Integration guides and the token export are generated from the SCSS
-      # token source, so re-validate them whenever they change too.
-      - 'apps/website/src/assets/eagami-ui-react.md'
-      - 'apps/website/src/assets/eagami-ui-flutter.md'
-      - 'apps/website/src/assets/eagami-ui-tokens.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'package.json'
-      - '.github/workflows/ui-ci.yml'
   pull_request:
     paths:
       - 'packages/ui/**'
@@ -35,11 +19,10 @@ on:
       - 'package.json'
       - '.github/workflows/ui-ci.yml'
 
-# A newer push to a pull request supersedes its run still in progress. Runs on main
-# are grouped by commit, so none of them is ever cancelled or left waiting
+# A newer push to a pull request supersedes its run still in progress
 concurrency:
-  group: ui-ci-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ui-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -66,7 +49,7 @@ jobs:
           cache: pnpm
 
       - name: Check version matches branch
-        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'ui-v')
+        if: startsWith(github.head_ref, 'ui-v')
         run: |
           BRANCH="${GITHUB_HEAD_REF}"
 
@@ -110,7 +93,6 @@ jobs:
       # Property order in any stylesheet line this branch adds. Scoped to the
       # diff because the existing stylesheets predate the rule.
       - name: Check CSS property order
-        if: github.event_name == 'pull_request'
         run: node packages/ui/scripts/check-css-property-order.mjs --since="origin/${GITHUB_BASE_REF}"
 
       # The library binds classes natively and declares host listeners and

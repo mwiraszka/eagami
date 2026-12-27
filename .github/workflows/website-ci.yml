@@ -42,6 +42,16 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Check version matches branch
+        if: github.event_name == 'pull_request' && contains(github.head_ref, 'website-v')
+        run: |
+          BRANCH_VERSION="${GITHUB_HEAD_REF##*website-v}"
+          PKG_VERSION=$(node -p "require('./apps/website/package.json').version")
+          if [ "$BRANCH_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::Version mismatch: branch is website-v${BRANCH_VERSION} but apps/website/package.json is $PKG_VERSION"
+            exit 1
+          fi
+
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm --filter eagami-website lint

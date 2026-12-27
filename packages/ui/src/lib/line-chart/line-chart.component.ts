@@ -149,7 +149,7 @@ export class LineChartComponent {
    */
   readonly labels = input<string[]>([]);
   /** The series to plot. */
-  readonly series = input<ChartSeries[]>([]);
+  readonly series = input<readonly ChartSeries[]>([]);
   /**
    * Position of each point along the x-axis, one per value in ascending
    * order, so points sit proportionally apart. Spaced evenly by index when

@@ -46,7 +46,7 @@ jobs:
 
       - run: pnpm --filter @eagami/ui build-storybook
 
-      - uses: chromaui/action@latest
+      - uses: chromaui/action@v19
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: packages/ui

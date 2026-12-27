@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.122.0',
+    date: '2026-12-27',
+    sections: [
+      {
+        heading: 'Changed',
+        entries: [
+          'Accept read-only arrays in every list input.',
+          'Update third-party packages.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.121.0',
     date: '2026-12-27',
     sections: [
