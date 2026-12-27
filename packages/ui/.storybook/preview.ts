@@ -47,10 +47,10 @@ const preview: Preview = {
       pauseAnimationAtEnd: true,
     },
   },
+  initialGlobals: { locale: 'en', theme: 'auto', direction: 'ltr' },
   globalTypes: {
     locale: {
       description: 'Eagami UI locale',
-      defaultValue: 'en',
       toolbar: {
         title: 'Locale',
         icon: 'globe',
@@ -64,7 +64,6 @@ const preview: Preview = {
     },
     theme: {
       description: 'Color scheme',
-      defaultValue: 'auto',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
@@ -78,7 +77,6 @@ const preview: Preview = {
     },
     direction: {
       description: 'Text direction',
-      defaultValue: 'ltr',
       toolbar: {
         title: 'Direction',
         icon: 'transfer',
