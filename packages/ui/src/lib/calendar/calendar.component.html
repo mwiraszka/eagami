@@ -1,0 +1,44 @@
+<div
+  class="ea-calendar-field"
+  [class]="'ea-calendar-field--' + size()">
+  @if (label(); as labelText) {
+    <ea-field-label
+      [text]="labelText"
+      [icon]="labelIcon()"
+      [help]="labelHelp()"
+      [labelId]="id() + '-label'"
+      [required]="required()"
+      [optional]="optional()" />
+  }
+
+  <div
+    class="ea-calendar"
+    role="group"
+    [id]="id()"
+    [class.ea-calendar--error]="hasError()"
+    [attr.aria-label]="labelledBy() ? null : resolvedAriaLabel()"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-disabled]="isDisabled() || null"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="describedBy()"
+    (focusout)="onFocusOut($event)">
+    <ea-calendar-panel
+      [inline]="true"
+      [state]="calendar"
+      [disabled]="isDisabled()"
+      [readonly]="readonly()"
+      [dayTemplate]="dayTemplate()" />
+    @if (required()) {
+      <span
+        class="ea-calendar__required"
+        [id]="id() + '-required'">
+        {{ i18n.messages().validation.required }}
+      </span>
+    }
+  </div>
+
+  <ea-field-messages
+    [id]="id()"
+    [error]="errorText()"
+    [hint]="showHint() ? hint() : null" />
+</div>

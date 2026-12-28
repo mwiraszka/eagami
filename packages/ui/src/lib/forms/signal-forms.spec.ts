@@ -16,6 +16,7 @@ import {
 import { By } from '@angular/platform-browser';
 
 import { AutocompleteComponent } from '../autocomplete/autocomplete.component';
+import { CalendarComponent } from '../calendar/calendar.component';
 import { CheckboxComponent } from '../checkbox/checkbox.component';
 import { CodeInputComponent } from '../code-input/code-input.component';
 import { ColorPickerComponent } from '../color-picker/color-picker.component';
@@ -47,6 +48,7 @@ import type { EaErrorMessages } from './control-error-state';
 
 interface EveryValue {
   autocomplete: string;
+  calendar: Date | null;
   checkbox: boolean;
   codeInput: string;
   colorPicker: string | null;
@@ -71,6 +73,7 @@ interface EveryValue {
 
 const FILLED: EveryValue = {
   autocomplete: 'a',
+  calendar: new Date(2026, 5, 1),
   checkbox: true,
   codeInput: '123',
   colorPicker: '#336699',
@@ -108,6 +111,7 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
   imports: [
     FormField,
     AutocompleteComponent,
+    CalendarComponent,
     CheckboxComponent,
     CodeInputComponent,
     ColorPickerComponent,
@@ -135,6 +139,11 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
       label="Autocomplete"
       [options]="options"
       [formField]="fields.autocomplete" />
+    <ea-calendar
+      data-key="calendar"
+      label="Calendar"
+      labelHelp="Pick a day"
+      [formField]="fields.calendar" />
     <ea-checkbox
       data-key="checkbox"
       label="Checkbox"
@@ -305,6 +314,15 @@ describe('every form control bound with [formField]', () => {
     fixture.componentInstance.fields[key]().focusBoundControl();
 
     const { nativeElement } = controlFor(key);
+
+    expect(nativeElement.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement?.closest('ea-field-label')).toBeNull();
+  });
+
+  it.each(KEYS)('moves focus into %s with its focus method', key => {
+    const { componentInstance, nativeElement } = controlFor(key);
+
+    componentInstance.focus();
 
     expect(nativeElement.contains(document.activeElement)).toBe(true);
     expect(document.activeElement?.closest('ea-field-label')).toBeNull();

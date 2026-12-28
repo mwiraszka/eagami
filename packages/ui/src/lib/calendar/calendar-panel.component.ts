@@ -49,6 +49,7 @@ export class CalendarPanelComponent {
   /** Whether the grid is always on the page rather than opened in a dialog. */
   readonly inline = input<boolean>(false);
   readonly disabled = input<boolean>(false);
+  readonly readonly = input<boolean>(false);
   /** Drawn under each day's number. */
   readonly dayTemplate = input<TemplateRef<{ $implicit: Date }> | undefined>(undefined);
 

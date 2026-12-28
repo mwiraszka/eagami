@@ -1,7 +1,25 @@
+@use '../../styles/mixins' as ea;
+
 :host {
   display: block;
   width: fit-content;
   max-width: 100%;
+}
+
+.ea-calendar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+
+  // Size sets only the font-size; everything inside is em-based and scales from it
+  --ea-field-label-size: 0.875em;
+  --ea-field-messages-size: 0.8125em;
+
+  @each $size in (2xs, xs, sm, md, lg, xl) {
+    &--#{$size} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
 }
 
 .ea-calendar {
@@ -12,10 +30,11 @@
   border-radius: var(--radius-md);
   background-color: var(--ea-calendar-background-color, var(--color-bg-elevated));
 
-  // Size sets only the font-size; everything inside is em-based and scales from it
-  @each $size in (2xs, xs, sm, md, lg, xl) {
-    &--#{$size} {
-      font-size: var(--font-size-#{$size});
-    }
+  &--error {
+    border-color: var(--color-error-default);
+  }
+
+  &__required {
+    @include ea.visually-hidden;
   }
 }
