@@ -1111,6 +1111,55 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'errorMessages',
+        type: 'EaErrorMessages | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'errorMsg',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'hint',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'id',
+        type: 'string',
+        default: '(auto-generated)',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'label',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'labelHelp',
+        type: 'string | TemplateRef<unknown> | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'labelIcon',
+        type: 'Type<unknown> | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'locale',
         type: 'string | undefined',
         default: 'undefined',
@@ -1139,11 +1188,39 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'optional',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'range',
         type: 'CalendarDateRange | null',
         default: 'null',
         required: false,
         twoWay: true,
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'showErrorsOn',
+        type: 'EaShowErrorsOn | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
       },
       {
         name: 'size',
@@ -1176,6 +1253,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'monthChanged',
+        type: 'Date',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'rangeChanged',
         type: 'CalendarDateRange',
         default: '',
@@ -1183,7 +1267,12 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
+    ],
   },
   'candlestick-chart': {
     selector: 'ea-candlestick-chart',
@@ -1570,7 +1659,12 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
+    ],
   },
   'code-input': {
     selector: 'ea-code-input',
@@ -1903,6 +1997,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       {
         name: 'cycleInputMode',
         signature: 'cycleInputMode(): void',
+      },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
       },
       {
         name: 'hasEyeDropper',
@@ -3301,6 +3399,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'trackFile',
         signature: 'trackFile(_index: number, file: File): string',
       },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
     ],
   },
   'form-field': {
@@ -3385,7 +3487,12 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
     outputs: [],
-    methods: [],
+    methods: [
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
+    ],
   },
   gauge: {
     selector: 'ea-gauge',
@@ -4566,6 +4673,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'toggleSelectAll',
         signature: 'toggleSelectAll(): void',
       },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
     ],
   },
   'number-input': {
@@ -5382,6 +5493,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'select',
         signature: 'select(val: string): void',
       },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
     ],
   },
   'range-slider': {
@@ -5581,6 +5696,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'formatDisplay',
         signature: 'formatDisplay(value: number): string',
       },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
     ],
   },
   rating: {
@@ -5765,6 +5884,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       {
         name: 'stateFor',
         signature: 'stateFor(pos: number): RatingStarState',
+      },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
       },
     ],
   },
@@ -6060,6 +6183,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'select',
         signature: 'select(option: SelectOption): void',
       },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
     ],
   },
   skeleton: {
@@ -6287,6 +6414,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'magnetTarget',
         signature:
           'magnetTarget(raw: number, trackWidth: number, range: number): number | null',
+      },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
       },
     ],
   },
@@ -6730,7 +6861,12 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
+    ],
   },
   tab: {
     selector: 'ea-tab',
@@ -7366,6 +7502,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'togglePeriod',
         signature: 'togglePeriod(): void',
       },
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
     ],
   },
   timeline: {
@@ -7737,7 +7877,12 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
     outputs: [],
-    methods: [],
+    methods: [
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
+    ],
   },
   tree: {
     selector: 'ea-tree',
@@ -7878,7 +8023,12 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'focus',
+        signature: 'focus(): void',
+      },
+    ],
   },
   treemap: {
     selector: 'ea-treemap',

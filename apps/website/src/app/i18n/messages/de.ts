@@ -1448,6 +1448,7 @@ export const de: WebMessages = {
           'Legt fest, wann der Validierungsfehler erscheint: change (Standard), sobald der Nutzer das Feld geändert und verlassen hat, blur, sobald er es verlässt, auch unverändert, touch ebenso, aber live während der Eingabe; ohne Wert gilt die app-weite Option forms von provideEagamiUi.',
         ariaLabelDescription:
           'Barrierefreier Name, der von assistiver Technologie angesagt wird, wenn die Komponente kein sichtbares Label rendert.',
+        focusDescription: 'Verschiebt den Tastaturfokus auf das Steuerelement.',
         labelHelpDescription:
           'Hilfe, die über eine Info-Schaltfläche neben dem Label eingeblendet wird, als reiner Text oder als Template.',
         triggerErrorLabel: 'Fehler auslösen',
@@ -1456,7 +1457,7 @@ export const de: WebMessages = {
         rangeHint: { between: 'bis', min: 'Min.', max: 'Max.' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Barrierefreier Name',
+            label: 'Beschriftung',
             mode: 'Modus',
             size: 'Größe',
             weekStartsOn: 'Woche beginnt am',
@@ -1464,6 +1465,9 @@ export const de: WebMessages = {
             maxDate: 'Spätestes Datum',
             disabledDates: 'Gesperrte Daten',
             disabled: 'Deaktiviert',
+            readonly: 'Schreibgeschützt',
+            required: 'Erforderlich',
+            optional: 'Optional',
             disableMondays: 'Montage sperren',
             disableTuesdays: 'Dienstage sperren',
             disableWednesdays: 'Mittwoche sperren',
@@ -1471,6 +1475,7 @@ export const de: WebMessages = {
             disableFridays: 'Freitage sperren',
             disableSaturdays: 'Samstage sperren',
             disableSundays: 'Sonntage sperren',
+            labelIcon: 'Beschriftungssymbol',
           },
           carousel: {
             ariaLabel: 'Barrierefreier Name',
@@ -2197,6 +2202,20 @@ export const de: WebMessages = {
             changed: 'Wird ausgelöst, wenn der Benutzer ein Datum wählt.',
             rangeChanged:
               'Wird im Modus range ausgelöst, wenn der Benutzer das zweite Ende eines Zeitraums wählt.',
+            label: 'Textlabel, das über dem Feld gerendert wird.',
+            labelIcon:
+              'Optionale Icon-Komponente, die vor dem Beschriftungstext gerendert wird.',
+            hint: 'Hilfetext unter dem Feld, ausgeblendet, solange ein Fehler angezeigt wird.',
+            errorMsg:
+              'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
+            required: 'Kennzeichnet das Feld als erforderlich.',
+            optional:
+              'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
+            readonly:
+              'Verhindert die Auswahl von Daten, während die Monate weiter durchgeblättert werden können.',
+            monthChanged:
+              'Wird mit dem ersten Tag des angezeigten Monats ausgelöst, für den anfänglichen Monat und jeden weiteren, damit dessen Verfügbarkeit geladen werden kann.',
+            id: 'id, die auf das Feld und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
           },
           carousel: {
             ariaLabelledby:
@@ -3941,7 +3960,7 @@ export const de: WebMessages = {
         direction: 'Richtung',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Veranstaltungen im Ort',
+            label: 'Veranstaltungen im Ort',
           },
           carousel: {
             ariaLabel: 'Wochenendwanderungen',

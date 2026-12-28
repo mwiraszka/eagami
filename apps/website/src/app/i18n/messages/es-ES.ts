@@ -1452,6 +1452,7 @@ export const esES: WebMessages = {
           'Define cuándo aparece el error de validación: change (predeterminado) cuando el usuario cambia el campo y lo abandona, blur en cuanto lo abandona, aunque no lo cambie, touch igual pero en directo mientras edita; si no se define, sigue la opción global forms de provideEagamiUi.',
         ariaLabelDescription:
           'Nombre accesible anunciado por las tecnologías de asistencia cuando el componente no muestra ninguna etiqueta visible.',
+        focusDescription: 'Mueve el foco del teclado al control.',
         labelHelpDescription:
           'Ayuda que se muestra con un botón de información junto a la etiqueta, como texto sin formato o como plantilla.',
         triggerErrorLabel: 'Provocar error',
@@ -1460,7 +1461,7 @@ export const esES: WebMessages = {
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Nombre accesible',
+            label: 'Etiqueta',
             mode: 'Modo',
             size: 'Tamaño',
             weekStartsOn: 'La semana empieza en',
@@ -1468,6 +1469,9 @@ export const esES: WebMessages = {
             maxDate: 'Última fecha',
             disabledDates: 'Fechas deshabilitadas',
             disabled: 'Deshabilitado',
+            readonly: 'Solo lectura',
+            required: 'Obligatorio',
+            optional: 'Opcional',
             disableMondays: 'Deshabilitar lunes',
             disableTuesdays: 'Deshabilitar martes',
             disableWednesdays: 'Deshabilitar miércoles',
@@ -1475,6 +1479,7 @@ export const esES: WebMessages = {
             disableFridays: 'Deshabilitar viernes',
             disableSaturdays: 'Deshabilitar sábados',
             disableSundays: 'Deshabilitar domingos',
+            labelIcon: 'Icono de la etiqueta',
           },
           carousel: {
             ariaLabel: 'Nombre accesible',
@@ -2202,6 +2207,20 @@ export const esES: WebMessages = {
             changed: 'Se emite cuando el usuario elige una fecha.',
             rangeChanged:
               'Se emite en modo range cuando el usuario elige el segundo extremo de un intervalo.',
+            label: 'Etiqueta mostrada encima del campo.',
+            labelIcon:
+              'Componente de icono opcional que se muestra antes del texto de la etiqueta.',
+            hint: 'Texto de ayuda mostrado bajo el campo, oculto cuando hay un error.',
+            errorMsg:
+              'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',
+            required: 'Marca el campo como obligatorio.',
+            optional:
+              'Añade una nota atenuada «(opcional)» tras la etiqueta, salvo que también se establezca required.',
+            readonly:
+              'Impide elegir fechas, aunque los meses se pueden seguir recorriendo.',
+            monthChanged:
+              'Se emite con el primer día del mes visible, para el mes inicial y cada uno posterior, de modo que se pueda cargar su disponibilidad.',
+            id: 'id aplicado al campo y al for de la etiqueta, generado automáticamente si se omite.',
           },
           carousel: {
             ariaLabelledby:
@@ -3945,7 +3964,7 @@ export const esES: WebMessages = {
         direction: 'Dirección',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Eventos del barrio',
+            label: 'Eventos del barrio',
           },
           carousel: {
             ariaLabel: 'Paseos de fin de semana',

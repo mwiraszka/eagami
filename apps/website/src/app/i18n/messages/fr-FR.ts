@@ -1472,6 +1472,7 @@ export const frFR: WebMessages = {
           'Définit quand l’erreur de validation s’affiche : change (par défaut) une fois que l’utilisateur a modifié le champ et l’a quitté, blur dès qu’il le quitte, même sans modification, touch de même mais en direct pendant la saisie ; non défini, suit l’option globale forms de provideEagamiUi.',
         ariaLabelDescription:
           'Nom accessible annoncé par les technologies d’assistance lorsque le composant n’affiche aucun libellé visible.',
+        focusDescription: 'Déplace le focus clavier vers le contrôle.',
         labelHelpDescription:
           'Aide affichée par un bouton d’information à côté du libellé, sous forme de texte brut ou de modèle.',
         triggerErrorLabel: 'Déclencher l’erreur',
@@ -1480,7 +1481,7 @@ export const frFR: WebMessages = {
         rangeHint: { between: 'à', min: 'Min', max: 'Max' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Nom accessible',
+            label: 'Libellé',
             mode: 'Mode',
             size: 'Taille',
             weekStartsOn: 'La semaine commence le',
@@ -1488,6 +1489,9 @@ export const frFR: WebMessages = {
             maxDate: 'Dernière date',
             disabledDates: 'Dates désactivées',
             disabled: 'Désactivé',
+            readonly: 'Lecture seule',
+            required: 'Requis',
+            optional: 'Facultatif',
             disableMondays: 'Désactiver les lundis',
             disableTuesdays: 'Désactiver les mardis',
             disableWednesdays: 'Désactiver les mercredis',
@@ -1495,6 +1499,7 @@ export const frFR: WebMessages = {
             disableFridays: 'Désactiver les vendredis',
             disableSaturdays: 'Désactiver les samedis',
             disableSundays: 'Désactiver les dimanches',
+            labelIcon: 'Icône du libellé',
           },
           carousel: {
             ariaLabel: 'Nom accessible',
@@ -2222,6 +2227,19 @@ export const frFR: WebMessages = {
             changed: 'Émis lorsque l’utilisateur choisit une date.',
             rangeChanged:
               'Émis en mode range lorsque l’utilisateur choisit la seconde extrémité d’une plage.',
+            label: 'Libellé affiché au-dessus du champ.',
+            labelIcon: "Composant d'icône facultatif affiché avant le texte du libellé.",
+            hint: 'Texte d’aide affiché sous le champ, masqué en cas d’erreur.',
+            errorMsg:
+              'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
+            required: 'Marque le champ comme requis.',
+            optional:
+              'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
+            readonly:
+              'Empêche de choisir des dates, tout en laissant parcourir les mois.',
+            monthChanged:
+              'Émis avec le premier jour du mois affiché, pour le mois d’ouverture et chacun des suivants, afin de charger ses disponibilités.',
+            id: 'id appliqué au champ et au for du libellé, généré automatiquement si omis.',
           },
           carousel: {
             ariaLabelledby:
@@ -3941,7 +3959,7 @@ export const frFR: WebMessages = {
         direction: 'Direction',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Événements du quartier',
+            label: 'Événements du quartier',
           },
           carousel: {
             ariaLabel: 'Balades du week-end',

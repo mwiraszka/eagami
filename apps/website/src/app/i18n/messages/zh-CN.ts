@@ -1373,6 +1373,7 @@ export const zhCN: WebMessages = {
         showErrorsOnDescription:
           '设置验证错误何时显示：change（默认）在用户修改字段并离开后显示，blur 在用户离开字段时立即显示，即使未作修改，touch 与 blur 相同但在编辑时也实时显示；未设置时沿用 provideEagamiUi 的全局 forms 选项。',
         ariaLabelDescription: '当组件未渲染可见标签时，由辅助技术播报的无障碍名称。',
+        focusDescription: '将键盘焦点移至该控件。',
         labelHelpDescription: '通过标签旁的信息按钮显示的帮助内容，可以是纯文本或模板。',
         triggerErrorLabel: '触发错误',
         requiredBadge: '必填',
@@ -1380,7 +1381,7 @@ export const zhCN: WebMessages = {
         rangeHint: { between: '至', min: '最小', max: '最大' },
         knobLabels: {
           calendar: {
-            ariaLabel: '无障碍名称',
+            label: '标签',
             mode: '模式',
             size: '尺寸',
             weekStartsOn: '每周起始日',
@@ -1388,6 +1389,9 @@ export const zhCN: WebMessages = {
             maxDate: '最晚日期',
             disabledDates: '禁用的日期',
             disabled: '禁用',
+            readonly: '只读',
+            required: '必填',
+            optional: '可选',
             disableMondays: '禁用星期一',
             disableTuesdays: '禁用星期二',
             disableWednesdays: '禁用星期三',
@@ -1395,6 +1399,7 @@ export const zhCN: WebMessages = {
             disableFridays: '禁用星期五',
             disableSaturdays: '禁用星期六',
             disableSundays: '禁用星期日',
+            labelIcon: '标签图标',
           },
           carousel: {
             ariaLabel: '无障碍名称',
@@ -2110,6 +2115,16 @@ export const zhCN: WebMessages = {
             range: 'range 模式下所选的开始和结束日期，可通过 [(range)] 双向绑定。',
             changed: '用户选择日期时触发。',
             rangeChanged: '在 range 模式下，用户选择范围的另一端时触发。',
+            label: '渲染在字段上方的文本标签。',
+            labelIcon: '可选的图标组件，显示在标签文本之前。',
+            hint: '显示在字段下方的辅助文本，在显示错误时隐藏。',
+            errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
+            required: '将字段标记为必填。',
+            optional: '在标签后添加一个淡色的“（可选）”注释，除非同时设置了 required。',
+            readonly: '禁止选择日期，但仍可浏览各月份。',
+            monthChanged:
+              '以当前显示月份的第一天触发，包括初始月份及之后的每个月份，以便加载其可用情况。',
+            id: '应用于字段和 label for 的 id，省略时自动生成。',
           },
           carousel: {
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
@@ -3425,7 +3440,7 @@ export const zhCN: WebMessages = {
         direction: '方向',
         knobDefaults: {
           calendar: {
-            ariaLabel: '社区活动',
+            label: '社区活动',
           },
           carousel: {
             ariaLabel: '周末散步',

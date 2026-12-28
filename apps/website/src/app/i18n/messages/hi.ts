@@ -1400,6 +1400,7 @@ export const hi: WebMessages = {
           'तय करता है कि सत्यापन त्रुटि कब दिखे: change (डिफ़ॉल्ट) जब उपयोगकर्ता फ़ील्ड बदलकर उसे छोड़ दे, blur जैसे ही वह फ़ील्ड छोड़े, बिना बदले भी, touch वैसे ही पर संपादन के दौरान भी; सेट न होने पर provideEagamiUi के ऐप-व्यापी forms विकल्प का पालन करता है।',
         ariaLabelDescription:
           'सहायक तकनीक द्वारा घोषित सुलभ नाम जब कंपोनेंट कोई दृश्य लेबल रेंडर नहीं करता।',
+        focusDescription: 'कीबोर्ड फ़ोकस को कंट्रोल पर ले जाता है।',
         labelHelpDescription:
           'लेबल के पास एक जानकारी बटन से दिखाई जाने वाली सहायता, सादे टेक्स्ट या टेम्पलेट के रूप में।',
         triggerErrorLabel: 'त्रुटि ट्रिगर करें',
@@ -1408,7 +1409,7 @@ export const hi: WebMessages = {
         rangeHint: { between: 'से', min: 'न्यूनतम', max: 'अधिकतम' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'सुलभ नाम',
+            label: 'लेबल',
             mode: 'मोड',
             size: 'आकार',
             weekStartsOn: 'सप्ताह की शुरुआत',
@@ -1416,6 +1417,9 @@ export const hi: WebMessages = {
             maxDate: 'सबसे आखिरी तारीख',
             disabledDates: 'अक्षम तारीखें',
             disabled: 'अक्षम',
+            readonly: 'केवल-पढ़ने योग्य',
+            required: 'आवश्यक',
+            optional: 'वैकल्पिक',
             disableMondays: 'सोमवार अक्षम करें',
             disableTuesdays: 'मंगलवार अक्षम करें',
             disableWednesdays: 'बुधवार अक्षम करें',
@@ -1423,6 +1427,7 @@ export const hi: WebMessages = {
             disableFridays: 'शुक्रवार अक्षम करें',
             disableSaturdays: 'शनिवार अक्षम करें',
             disableSundays: 'रविवार अक्षम करें',
+            labelIcon: 'लेबल आइकन',
           },
           carousel: {
             ariaLabel: 'सुलभ नाम',
@@ -2146,6 +2151,18 @@ export const hi: WebMessages = {
             changed: 'जब उपयोगकर्ता कोई तारीख चुनता है तो ट्रिगर होता है।',
             rangeChanged:
               'range मोड में ट्रिगर होता है जब उपयोगकर्ता सीमा का दूसरा सिरा चुनता है।',
+            label: 'फ़ील्ड के ऊपर रेंडर किया गया टेक्स्ट लेबल।',
+            labelIcon: 'वैकल्पिक आइकन कॉम्पोनेंट जो लेबल टेक्स्ट से पहले दिखाया जाता है।',
+            hint: 'फ़ील्ड के नीचे दिखाया गया सहायक टेक्स्ट, त्रुटि दिखने पर छिपा रहता है।',
+            errorMsg:
+              'फ़ील्ड के नीचे दिखाया गया त्रुटि संदेश, संकेत को बदलता है और फ़ील्ड को अमान्य चिह्नित करता है।',
+            required: 'फ़ील्ड को आवश्यक के रूप में चिह्नित करता है।',
+            optional:
+              'लेबल के बाद एक हल्का "(वैकल्पिक)" नोट जोड़ता है, जब तक कि required भी सेट न हो।',
+            readonly: 'तारीखें चुनने से रोकता है, जबकि महीने देखे जा सकते हैं।',
+            monthChanged:
+              'दिख रहे महीने के पहले दिन के साथ ट्रिगर होता है, शुरुआती महीने और उसके बाद हर महीने के लिए, ताकि उसकी उपलब्धता लोड की जा सके।',
+            id: 'फ़ील्ड और लेबल for पर लागू id, छोड़े जाने पर स्वतः-उत्पन्न।',
           },
           carousel: {
             ariaLabelledby:
@@ -3711,7 +3728,7 @@ export const hi: WebMessages = {
         direction: 'दिशा',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'सामुदायिक कार्यक्रम',
+            label: 'सामुदायिक कार्यक्रम',
           },
           carousel: {
             ariaLabel: 'सप्ताहांत की सैर',

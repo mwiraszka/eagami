@@ -1184,6 +1184,7 @@ export interface WebMessages {
         errorMessagesDescription: string;
         showErrorsOnDescription: string;
         ariaLabelDescription: string;
+        focusDescription: string;
         labelHelpDescription: string;
         triggerErrorLabel: string;
         requiredBadge: string;

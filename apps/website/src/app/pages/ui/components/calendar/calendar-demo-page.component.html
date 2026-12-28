@@ -12,7 +12,9 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-calendar
-      [aria-label]="state().ariaLabel"
+      [formControl]="control"
+      [label]="state().label"
+      [labelIcon]="labelIconComponent()"
       [mode]="state().mode"
       [size]="state().size"
       [weekStartsOn]="weekStartsOn()"
@@ -20,9 +22,9 @@
       [maxDate]="maxDate()"
       [disabledDates]="disabledDates()"
       [disabledWeekdays]="disabledWeekdays()"
-      [disabled]="state().disabled"
-      [(value)]="value"
-      [(range)]="range">
+      [readonly]="state().readonly"
+      [required]="state().required"
+      [optional]="state().optional">
       @if (marks.items().length) {
         <ng-template
           #day

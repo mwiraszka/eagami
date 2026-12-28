@@ -1434,6 +1434,7 @@ export const ptBR: WebMessages = {
           'Define quando o erro de validação aparece: change (padrão) depois que o usuário altera o campo e sai dele, blur assim que ele sai do campo, mesmo sem alterá-lo, touch igual, mas ao vivo durante a edição; quando não definido, segue a opção global forms de provideEagamiUi.',
         ariaLabelDescription:
           'Nome acessível anunciado pela tecnologia assistiva quando o componente não renderiza um rótulo visível.',
+        focusDescription: 'Move o foco do teclado para o controle.',
         labelHelpDescription:
           'Ajuda exibida por um botão de informação ao lado do rótulo, como texto simples ou template.',
         triggerErrorLabel: 'Provocar erro',
@@ -1442,7 +1443,7 @@ export const ptBR: WebMessages = {
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Nome acessível',
+            label: 'Rótulo',
             mode: 'Modo',
             size: 'Tamanho',
             weekStartsOn: 'A semana começa em',
@@ -1450,6 +1451,9 @@ export const ptBR: WebMessages = {
             maxDate: 'Última data',
             disabledDates: 'Datas desativadas',
             disabled: 'Desativado',
+            readonly: 'Somente leitura',
+            required: 'Obrigatório',
+            optional: 'Opcional',
             disableMondays: 'Desativar segundas-feiras',
             disableTuesdays: 'Desativar terças-feiras',
             disableWednesdays: 'Desativar quartas-feiras',
@@ -1457,6 +1461,7 @@ export const ptBR: WebMessages = {
             disableFridays: 'Desativar sextas-feiras',
             disableSaturdays: 'Desativar sábados',
             disableSundays: 'Desativar domingos',
+            labelIcon: 'Ícone do rótulo',
           },
           carousel: {
             ariaLabel: 'Nome acessível',
@@ -2184,6 +2189,19 @@ export const ptBR: WebMessages = {
             changed: 'Dispara quando o usuário escolhe uma data.',
             rangeChanged:
               'Dispara no modo range quando o usuário escolhe a segunda ponta de um intervalo.',
+            label: 'Rótulo de texto renderizado acima do campo.',
+            labelIcon: 'Componente de ícone opcional exibido antes do texto do rótulo.',
+            hint: 'Texto auxiliar exibido abaixo do campo, oculto enquanto um erro é exibido.',
+            errorMsg:
+              'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
+            required: 'Marca o campo como obrigatório.',
+            optional:
+              'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
+            readonly:
+              'Impede a escolha de datas, mas os meses ainda podem ser percorridos.',
+            monthChanged:
+              'Dispara com o primeiro dia do mês exibido, para o mês inicial e cada um seguinte, para que sua disponibilidade possa ser carregada.',
+            id: 'id aplicado ao campo e ao for do rótulo, gerado automaticamente quando omitido.',
           },
           carousel: {
             ariaLabelledby:
@@ -3880,7 +3898,7 @@ export const ptBR: WebMessages = {
         direction: 'Direção',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Eventos da comunidade',
+            label: 'Eventos da comunidade',
           },
           carousel: {
             ariaLabel: 'Caminhadas de fim de semana',
