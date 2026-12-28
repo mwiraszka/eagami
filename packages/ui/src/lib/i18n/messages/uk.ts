@@ -123,6 +123,12 @@ const messages: EagamiMessages = {
     pause: 'Призупинити слайди',
     play: 'Запустити слайди',
   },
+  lightbox: {
+    label: 'Фотографії',
+    open: name => `Переглянути: ${name}`,
+    photo: n => `фото ${n}`,
+    zoom: 'Збільшення',
+  },
   dataTable: {
     noData: 'Дані відсутні',
     selectAllRows: 'Вибрати всі видимі рядки',

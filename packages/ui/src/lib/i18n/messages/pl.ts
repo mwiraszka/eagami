@@ -123,6 +123,12 @@ const messages: EagamiMessages = {
     pause: 'Wstrzymaj slajdy',
     play: 'Odtwarzaj slajdy',
   },
+  lightbox: {
+    label: 'Zdjęcia',
+    open: name => `Zobacz: ${name}`,
+    photo: n => `zdjęcie ${n}`,
+    zoom: 'Powiększenie',
+  },
   dataTable: {
     noData: 'Brak dostępnych danych',
     selectAllRows: 'Zaznacz wszystkie widoczne wiersze',

@@ -26,6 +26,7 @@ import { FileUploaderComponent } from './file-uploader/file-uploader.component';
 import { GaugeComponent } from './gauge/gauge.component';
 import { HeatmapComponent } from './heatmap/heatmap.component';
 import { InputComponent } from './input/input.component';
+import { LightboxComponent } from './lightbox/lightbox.component';
 import { LineChartComponent } from './line-chart/line-chart.component';
 import { MenuComponent } from './menu/menu.component';
 import { MultiSelectComponent } from './multi-select/multi-select.component';
@@ -79,6 +80,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
     GaugeComponent,
     HeatmapComponent,
     InputComponent,
+    LightboxComponent,
     LineChartComponent,
     MenuComponent,
     MultiSelectComponent,
@@ -130,6 +132,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
     <ea-gauge aria-label="Name" />
     <ea-heatmap aria-label="Name" />
     <ea-input aria-label="Name" />
+    <ea-lightbox aria-label="Name" />
     <ea-line-chart aria-label="Name" />
     <ea-menu aria-label="Name" />
     <ea-multi-select aria-label="Name" />

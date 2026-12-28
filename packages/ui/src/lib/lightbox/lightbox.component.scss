@@ -1,0 +1,122 @@
+@use '../../styles/mixins' as ea;
+
+$sizes: 2xs, xs, sm, md, lg, xl;
+
+:host {
+  display: block;
+}
+
+.ea-lightbox {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--ea-lightbox-thumbnail-size, 9rem)), 1fr)
+  );
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__thumbnail {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-muted);
+    cursor: zoom-in;
+
+    &:focus-visible {
+      @include ea.focus-ring;
+    }
+  }
+
+  &__thumbnail-image {
+    display: block;
+    object-fit: cover;
+    width: 100%;
+    aspect-ratio: var(--ea-lightbox-thumbnail-ratio, 1);
+    border-radius: inherit;
+  }
+
+  &__dialog {
+    --ea-dialog-inset: 0px;
+    --ea-dialog-radius: 0;
+    --ea-dialog-max-height: 100dvh;
+    --ea-dialog-header-padding: var(--space-2) var(--space-4);
+    --ea-dialog-body-padding: 0 0 var(--space-3);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__zoom {
+    @include ea.icon-button;
+  }
+
+  &__position {
+    font-size: 0.875em;
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-secondary);
+  }
+
+  &__carousel {
+    height: 100%;
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    height: 100%;
+    margin: 0;
+  }
+
+  @each $size in $sizes {
+    &__bar--#{$size},
+    &__figure--#{$size} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
+
+  &__frame {
+    overflow: hidden;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  // Auto margins centre the photo without cutting off its start once it overflows
+  &__photo {
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+    cursor: zoom-in;
+  }
+
+  &__frame--zoomed {
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    &:focus-visible {
+      @include ea.focus-ring-inset;
+    }
+  }
+
+  &__frame--zoomed &__photo {
+    flex-shrink: 0;
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+  }
+
+  &__caption {
+    padding: 0 var(--space-4);
+    line-height: var(--line-height-normal);
+    text-align: center;
+    color: var(--color-text-primary);
+  }
+}

@@ -123,6 +123,12 @@ const messages: EagamiMessages = {
     pause: 'Παύση διαφανειών',
     play: 'Αναπαραγωγή διαφανειών',
   },
+  lightbox: {
+    label: 'Φωτογραφίες',
+    open: name => `Προβολή: ${name}`,
+    photo: n => `φωτογραφία ${n}`,
+    zoom: 'Μεγέθυνση',
+  },
   dataTable: {
     noData: 'Δεν υπάρχουν διαθέσιμα δεδομένα',
     selectAllRows: 'Επιλογή όλων των ορατών γραμμών',

@@ -122,6 +122,12 @@ const messages: EagamiMessages = {
     pause: 'השהיית השקופיות',
     play: 'הפעלת השקופיות',
   },
+  lightbox: {
+    label: 'תמונות',
+    open: name => `הצגת ${name}`,
+    photo: n => `תמונה ${n}`,
+    zoom: 'הגדלה',
+  },
   dataTable: {
     noData: 'אין נתונים זמינים',
     selectAllRows: 'בחירת כל השורות המוצגות',

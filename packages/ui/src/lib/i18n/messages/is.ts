@@ -123,6 +123,12 @@ const messages: EagamiMessages = {
     pause: 'Gera hlé á skyggnum',
     play: 'Spila skyggnur',
   },
+  lightbox: {
+    label: 'Myndir',
+    open: name => `Skoða ${name}`,
+    photo: n => `mynd ${n}`,
+    zoom: 'Stækka',
+  },
   dataTable: {
     noData: 'Engin gögn til staðar',
     selectAllRows: 'Velja allar sýnilegar línur',
