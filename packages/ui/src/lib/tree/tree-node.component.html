@@ -6,7 +6,8 @@
   [attr.aria-level]="level() + 1"
   [attr.aria-posinset]="posInSet()"
   [attr.aria-setsize]="setSize()"
-  [attr.aria-selected]="isSelected()"
+  [attr.aria-selected]="checks() ? null : isSelected()"
+  [attr.aria-checked]="check()"
   [attr.aria-expanded]="hasChildren() ? isExpanded() : null"
   [attr.aria-disabled]="isDisabled() || null"
   [attr.tabindex]="isFocused() ? 0 : -1"
@@ -29,6 +30,19 @@
       <span
         class="ea-tree-node__chevron-spacer"
         aria-hidden="true">
+      </span>
+    }
+
+    @if (check() !== null) {
+      <span
+        class="ea-tree-node__check"
+        [class.ea-tree-node__check--on]="check() !== false"
+        aria-hidden="true">
+        @if (check() === 'mixed') {
+          <ea-icon-minus />
+        } @else if (check()) {
+          <ea-icon-check />
+        }
       </span>
     }
 
@@ -56,6 +70,7 @@
           [posInSet]="i + 1"
           [setSize]="node().children!.length"
           [selectedId]="selectedId()"
+          [checks]="checks()"
           [focusedId]="focusedId()"
           [expandedIds]="expandedIds()"
           [disabled]="disabled()"
