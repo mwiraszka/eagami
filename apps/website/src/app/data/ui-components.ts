@@ -66,6 +66,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'switch', selector: 'ea-switch' },
   { slug: 'tabs', selector: 'ea-tabs' },
   { slug: 'tag', selector: 'ea-tag' },
+  { slug: 'tag-input', selector: 'ea-tag-input' },
   { slug: 'textarea', selector: 'ea-textarea' },
   { slug: 'time-picker', selector: 'ea-time-picker' },
   { slug: 'timeline', selector: 'ea-timeline' },

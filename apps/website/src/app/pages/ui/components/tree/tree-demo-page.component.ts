@@ -37,6 +37,7 @@ interface TreeKnobState {
   [key: string]: KnobValue;
   label: string;
   size: TreeSize;
+  multiple: boolean;
   disabled: boolean;
   readonly: boolean;
   optional: boolean;
@@ -132,7 +133,7 @@ export class TreeDemoPageComponent {
   protected readonly nodes = computed(() => nest(this.rows()));
   protected readonly nodesSnippet = computed(() => dataMember('nodes', this.nodes()));
 
-  protected readonly control = new FormControl<string | null>(null, {
+  protected readonly control = new FormControl<string | readonly string[] | null>(null, {
     validators: () => (this.state().triggerError ? { required: true } : null),
   });
 
@@ -157,6 +158,10 @@ export class TreeDemoPageComponent {
 
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }) as TreeKnobState);
+    // One selected id and a list of ticked ones are different values
+    if (name === 'multiple') {
+      this.control.reset();
+    }
   }
 
   protected reset(): void {

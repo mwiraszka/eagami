@@ -650,6 +650,7 @@ export const he: WebMessages = {
         switch: 'מתג',
         tabs: 'לשוניות',
         tag: 'תגית',
+        'tag-input': 'שדה תגיות',
         textarea: 'אזור טקסט',
         'time-picker': 'בוחר שעה',
         timeline: 'ציר זמן',
@@ -825,6 +826,16 @@ export const he: WebMessages = {
         imageSource: 'מקור תמונה',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'עגבניות',
+          basil: 'בזיליקום',
+          garlic: 'שום',
+          mozzarella: 'מוצרלה',
+          oliveOil: 'שמן זית',
+          oregano: 'אורגנו',
+          suggestions: 'הצעות',
+          tooShort: (tag, min) => `${tag} קצר מ-${min} תווים`,
+        },
         lightbox: {
           thumbnailField: 'מקור התמונה הממוזערת',
           captionField: 'כיתוב',
@@ -1419,6 +1430,20 @@ export const he: WebMessages = {
         twoWayBadge: 'דו-כיווני',
         rangeHint: { between: 'עד', min: 'מינ', max: 'מקס' },
         knobLabels: {
+          'tag-input': {
+            label: 'תווית',
+            placeholder: 'מציין מיקום',
+            size: 'גודל',
+            disabled: 'מושבת',
+            readonly: 'קריאה בלבד',
+            required: 'חובה',
+            optional: 'אופציונלי',
+            labelIcon: 'אייקון התווית',
+            hint: 'רמז',
+            maxTags: 'מספר תגיות מרבי',
+            minTagLength: 'התגית הקצרה ביותר',
+            separators: 'מפרידים',
+          },
           lightbox: {
             ariaLabel: 'שם נגיש',
             size: 'גודל',
@@ -2122,6 +2147,7 @@ export const he: WebMessages = {
             headingLevel: 'רמת כותרת',
           },
           tree: {
+            multiple: 'בחירה מרובה',
             label: 'תווית',
             size: 'גודל',
             disabled: 'מושבת',
@@ -2146,6 +2172,32 @@ export const he: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'מזהי הרכיבים שהטקסט שלהם נותן לשדה את שמו, כמו תווית מחוץ לרכיב, מועברים למאפיין aria-labelledby המקורי.',
+            disabled: 'משבית את השדה.',
+            errorMsg:
+              'הודעת שגיאה המוצגת מתחת לשדה, מחליפה את הרמז ומסמנת את השדה כלא תקין.',
+            hint: 'טקסט עזר המוצג מתחת לשדה, מוסתר בזמן שמוצגת שגיאה.',
+            id: 'id המוחל על ה-input המקורי ועל ה-for של התווית, נוצר אוטומטית כשמושמט.',
+            labelIcon: 'רכיב אייקון אופציונלי המוצג לפני טקסט התווית.',
+            label: 'תווית טקסט המוצגת מעל השדה.',
+            readonly: 'הופך את השדה לקריאה בלבד.',
+            required: 'מסמן את השדה כחובה.',
+            optional:
+              'מוסיף אחרי התווית הערה מעומעמת „(אופציונלי)“, אלא אם גם required מוגדר.',
+            size: 'גודל ויזואלי של השדה.',
+            placeholder: 'טקסט מציין מיקום המוצג כשאין תגיות.',
+            suggestions: 'תגיות המוצעות ברשימה מתחת לשדה ומצטמצמות לפי ההקלדה.',
+            separators:
+              'תווים שמסיימים תגית בעת הקלדתם ומפצלים טקסט מודבק יחד עם מעברי שורה.',
+            maxTags: 'מספר התגיות המרבי שהשדה מקבל.',
+            validateTag: 'בודק כל תגית לפני הוספתה, וההודעה שהוא מחזיר מוצגת מתחת לשדה.',
+            value: 'התגיות בשדה, עם קישור דו-כיווני דרך [(value)].',
+            changed: 'נורה עם הרשימה המלאה בכל פעם שהמשתמש מוסיף או מסיר תגית.',
+            focused: 'נורה כשהמיקוד נכנס לשדה.',
+            blurred: 'נורה כשהמיקוד עוזב את השדה.',
+          },
           lightbox: {
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
@@ -3548,6 +3600,10 @@ export const he: WebMessages = {
             select: 'בוחר תכנותית את האפשרות הנתונה.',
           },
           tree: {
+            multiple:
+              'נותן לכל צומת תיבת סימון כדי לסמן כמה בבת אחת; סימון ענף מסמן את כל מה שבתוכו.',
+            selectedIds:
+              'מזהי הצמתים המסומנים בעץ multiple, עם קישור דו-כיווני דרך [(selectedIds)].',
             ariaLabel: 'תווית נגישה עבור וידג׳ט העץ.',
             ariaLabelledby:
               'מזהי הרכיבים שהטקסט שלהם נותן לשדה את שמו, כמו תווית מחוץ לרכיב, מועברים למאפיין aria-labelledby המקורי.',
@@ -3680,6 +3736,11 @@ export const he: WebMessages = {
         },
         direction: 'כיוון',
         knobDefaults: {
+          'tag-input': {
+            label: 'מצרכים',
+            placeholder: 'הקלידו מצרך ולחצו Enter',
+            hint: 'הפרידו בין מצרכים בפסיקים.',
+          },
           lightbox: {
             ariaLabel: 'תמונות מהטיול',
           },

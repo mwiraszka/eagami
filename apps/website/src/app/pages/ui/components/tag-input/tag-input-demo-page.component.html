@@ -1,0 +1,35 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    [extraSnippet]="extraSnippet()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-tag-input
+      class="playground-field demo-reserve-messages"
+      [formControl]="control"
+      [label]="state().label"
+      [labelIcon]="labelIconComponent()"
+      [placeholder]="state().placeholder"
+      [hint]="state().hint"
+      [size]="state().size"
+      [suggestions]="suggestions()"
+      [separators]="separators()"
+      [maxTags]="state().maxTags"
+      [validateTag]="validateTag()"
+      [readonly]="state().readonly"
+      [required]="state().required"
+      [optional]="state().optional" />
+
+    <web-demo-rows-editor
+      customControls
+      [heading]="messages().ui.component.demos.tagInput.suggestions"
+      [rows]="rows"
+      [fields]="fields()" />
+  </web-component-playground>
+</web-ui-component-demo-layout>

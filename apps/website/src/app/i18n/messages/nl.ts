@@ -691,6 +691,7 @@ export const nl: WebMessages = {
         switch: 'Schakelaar',
         tabs: 'Tabbladen',
         tag: 'Label',
+        'tag-input': 'Taginvoer',
         textarea: 'Tekstvak',
         'time-picker': 'Tijdkiezer',
         timeline: 'Tijdlijn',
@@ -866,6 +867,16 @@ export const nl: WebMessages = {
         imageSource: 'Afbeeldingsbron',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Tomaten',
+          basil: 'Basilicum',
+          garlic: 'Knoflook',
+          mozzarella: 'Mozzarella',
+          oliveOil: 'Olijfolie',
+          oregano: 'Oregano',
+          suggestions: 'Suggesties',
+          tooShort: (tag, min) => `${tag} is korter dan ${min} tekens`,
+        },
         lightbox: {
           thumbnailField: 'Bron van miniatuur',
           captionField: 'Bijschrift',
@@ -1466,6 +1477,20 @@ export const nl: WebMessages = {
         twoWayBadge: 'tweerichtings',
         rangeHint: { between: 'tot', min: 'Min', max: 'Max' },
         knobLabels: {
+          'tag-input': {
+            label: 'Label',
+            placeholder: 'Plaatsaanduiding',
+            size: 'Grootte',
+            disabled: 'Uitgeschakeld',
+            readonly: 'Alleen-lezen',
+            required: 'Verplicht',
+            optional: 'Optioneel',
+            labelIcon: 'Labelicoon',
+            hint: 'Hint',
+            maxTags: 'Maximumaantal tags',
+            minTagLength: 'Kortste tag',
+            separators: 'Scheidingstekens',
+          },
           lightbox: {
             ariaLabel: 'Toegankelijke naam',
             size: 'Grootte',
@@ -2169,6 +2194,7 @@ export const nl: WebMessages = {
             headingLevel: 'Kopniveau',
           },
           tree: {
+            multiple: 'Meervoudig',
             label: 'Label',
             size: 'Grootte',
             disabled: 'Uitgeschakeld',
@@ -2193,6 +2219,36 @@ export const nl: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
+            disabled: 'Schakelt het veld uit.',
+            errorMsg:
+              'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
+            hint: 'Hulptekst onder het veld, verborgen terwijl een fout wordt getoond.',
+            id: 'id toegepast op de native input en het label for, automatisch gegenereerd indien weggelaten.',
+            labelIcon:
+              'Optionele icooncomponent die vóór de labeltekst wordt weergegeven.',
+            label: 'Tekstlabel weergegeven boven het veld.',
+            readonly: 'Maakt het veld alleen-lezen.',
+            required: 'Markeert het veld als verplicht.',
+            optional:
+              'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
+            size: 'Visuele grootte van het veld.',
+            placeholder: 'Tijdelijke tekst zolang er geen tags zijn.',
+            suggestions:
+              'Tags die in een lijst onder het veld worden aangeboden, gefilterd op wat er is getypt.',
+            separators:
+              'Tekens die een tag afsluiten bij het typen en geplakte tekst splitsen, samen met regeleinden.',
+            maxTags: 'Maximumaantal tags dat het veld accepteert.',
+            validateTag:
+              'Controleert elke tag voordat die wordt toegevoegd; de teruggegeven melding verschijnt onder het veld.',
+            value: 'De tags in het veld, tweerichtingsbinding via [(value)].',
+            changed:
+              'Wordt geactiveerd met de hele lijst als de gebruiker een tag toevoegt of verwijdert.',
+            focused: 'Wordt geactiveerd als het veld focus krijgt.',
+            blurred: 'Wordt geactiveerd als het veld focus verliest.',
+          },
           lightbox: {
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
@@ -3818,6 +3874,10 @@ export const nl: WebMessages = {
             select: 'Selecteert programmatisch de gegeven optie.',
           },
           tree: {
+            multiple:
+              'Geeft elk knooppunt een selectievakje, zodat er meerdere tegelijk kunnen worden aangevinkt; een tak vinkt alles erin aan.',
+            selectedIds:
+              'Id’s van de aangevinkte knooppunten van een multiple-boom, tweerichtingsbinding via [(selectedIds)].',
             ariaLabel: 'Toegankelijk label voor de boomwidget.',
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
@@ -3973,6 +4033,11 @@ export const nl: WebMessages = {
         },
         direction: 'Richting',
         knobDefaults: {
+          'tag-input': {
+            label: 'Ingrediënten',
+            placeholder: 'Typ er een en druk op Enter',
+            hint: 'Scheid ze met komma’s.',
+          },
           lightbox: {
             ariaLabel: 'Reisfoto’s',
           },

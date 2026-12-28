@@ -321,6 +321,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://eagami.com/ui/components/tag-input</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://eagami.com/ui/components/textarea</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

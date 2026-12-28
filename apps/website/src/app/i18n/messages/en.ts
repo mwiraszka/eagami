@@ -665,6 +665,7 @@ export const en: WebMessages = {
         switch: 'Switch',
         tabs: 'Tabs',
         tag: 'Tag',
+        'tag-input': 'Tag Input',
         textarea: 'Textarea',
         'time-picker': 'Time Picker',
         timeline: 'Timeline',
@@ -840,6 +841,16 @@ export const en: WebMessages = {
         imageSource: 'Image source',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Tomatoes',
+          basil: 'Basil',
+          garlic: 'Garlic',
+          mozzarella: 'Mozzarella',
+          oliveOil: 'Olive oil',
+          oregano: 'Oregano',
+          suggestions: 'Suggestions',
+          tooShort: (tag, min) => `${tag} is shorter than ${min} characters`,
+        },
         lightbox: {
           thumbnailField: 'Thumbnail source',
           captionField: 'Caption',
@@ -1437,6 +1448,20 @@ export const en: WebMessages = {
         twoWayBadge: 'two-way',
         rangeHint: { between: 'to', min: 'Min', max: 'Max' },
         knobLabels: {
+          'tag-input': {
+            label: 'Label',
+            placeholder: 'Placeholder',
+            size: 'Size',
+            disabled: 'Disabled',
+            readonly: 'Read-only',
+            required: 'Required',
+            optional: 'Optional',
+            labelIcon: 'Label icon',
+            hint: 'Hint',
+            maxTags: 'Most tags',
+            minTagLength: 'Shortest tag',
+            separators: 'Separators',
+          },
           lightbox: {
             ariaLabel: 'Accessible name',
             size: 'Size',
@@ -2140,6 +2165,7 @@ export const en: WebMessages = {
             headingLevel: 'Heading level',
           },
           tree: {
+            multiple: 'Multiple',
             label: 'Label',
             size: 'Size',
             disabled: 'Disabled',
@@ -2164,6 +2190,34 @@ export const en: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
+            disabled: 'Disables the field.',
+            errorMsg:
+              'Error message shown below the field, replacing the hint and flagging the field invalid.',
+            hint: 'Helper text shown below the field, hidden while an error is showing.',
+            id: 'id applied to the native input and label for, auto-generated when omitted.',
+            labelIcon: 'Optional icon component rendered before the label text.',
+            label: 'Text label rendered above the field.',
+            readonly: 'Renders the field read-only.',
+            required: 'Marks the field as required.',
+            optional:
+              'Adds a muted "(optional)" note after the label, unless required is also set.',
+            size: 'Visual size of the field.',
+            placeholder: 'Placeholder shown while there are no tags.',
+            suggestions:
+              'Tags offered in a list below the field, narrowed down by what is typed.',
+            separators:
+              'Characters that end a tag as they are typed, and split pasted text along with line breaks.',
+            maxTags: 'Most tags the field takes.',
+            validateTag:
+              'Checks each tag before it is added; the message it returns shows below the field.',
+            value: 'The tags in the field, two-way bindable via [(value)].',
+            changed: 'Fires with the whole list whenever the user adds or removes a tag.',
+            focused: 'Fires when focus enters the field.',
+            blurred: 'Fires when focus leaves the field.',
+          },
           lightbox: {
             ariaLabelledby:
               'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
@@ -3674,6 +3728,10 @@ export const en: WebMessages = {
             select: 'Programmatically selects the given option.',
           },
           tree: {
+            multiple:
+              'Gives every node a checkbox, so several can be ticked at once; ticking a branch ticks everything in it.',
+            selectedIds:
+              'Ids of the ticked nodes of a multiple tree, two-way bindable via [(selectedIds)].',
             ariaLabel: 'Accessible label for the tree widget.',
             ariaLabelledby:
               'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
@@ -3819,6 +3877,11 @@ export const en: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          'tag-input': {
+            label: 'Ingredients',
+            placeholder: 'Type one and press Enter',
+            hint: 'Separate several with commas.',
+          },
           lightbox: {
             ariaLabel: 'Travel photos',
           },

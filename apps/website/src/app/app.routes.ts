@@ -474,6 +474,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/tag-input',
+        loadComponent: () =>
+          import('./pages/ui/components/tag-input/tag-input-demo-page.component').then(
+            c => c.TagInputDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/textarea',
         loadComponent: () =>
           import('./pages/ui/components/textarea/textarea-demo-page.component').then(

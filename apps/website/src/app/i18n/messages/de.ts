@@ -695,6 +695,7 @@ export const de: WebMessages = {
         switch: 'Schalter',
         tabs: 'Registerkarten',
         tag: 'Tag',
+        'tag-input': 'Tag-Eingabe',
         textarea: 'Textbereich',
         'time-picker': 'Zeitauswahl',
         timeline: 'Zeitleiste',
@@ -870,6 +871,16 @@ export const de: WebMessages = {
         imageSource: 'Bildquelle',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Tomaten',
+          basil: 'Basilikum',
+          garlic: 'Knoblauch',
+          mozzarella: 'Mozzarella',
+          oliveOil: 'Olivenöl',
+          oregano: 'Oregano',
+          suggestions: 'Vorschläge',
+          tooShort: (tag, min) => `${tag} ist kürzer als ${min} Zeichen`,
+        },
         lightbox: {
           thumbnailField: 'Quelle des Vorschaubilds',
           captionField: 'Bildunterschrift',
@@ -1477,6 +1488,20 @@ export const de: WebMessages = {
         twoWayBadge: 'bidirektional',
         rangeHint: { between: 'bis', min: 'Min.', max: 'Max.' },
         knobLabels: {
+          'tag-input': {
+            label: 'Beschriftung',
+            placeholder: 'Platzhalter',
+            size: 'Größe',
+            disabled: 'Deaktiviert',
+            readonly: 'Schreibgeschützt',
+            required: 'Erforderlich',
+            optional: 'Optional',
+            labelIcon: 'Beschriftungssymbol',
+            hint: 'Hinweis',
+            maxTags: 'Höchstzahl an Tags',
+            minTagLength: 'Kürzester Tag',
+            separators: 'Trennzeichen',
+          },
           lightbox: {
             ariaLabel: 'Barrierefreier Name',
             size: 'Größe',
@@ -2180,6 +2205,7 @@ export const de: WebMessages = {
             headingLevel: 'Überschriftsebene',
           },
           tree: {
+            multiple: 'Mehrfachauswahl',
             label: 'Beschriftung',
             size: 'Größe',
             disabled: 'Deaktiviert',
@@ -2204,6 +2230,36 @@ export const de: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
+            disabled: 'Deaktiviert das Feld.',
+            errorMsg:
+              'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
+            hint: 'Hilfetext unter dem Feld, ausgeblendet, solange ein Fehler angezeigt wird.',
+            id: 'id, die auf das native Input und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
+            labelIcon:
+              'Optionale Icon-Komponente, die vor dem Beschriftungstext gerendert wird.',
+            label: 'Textlabel, das über dem Feld gerendert wird.',
+            readonly: 'Rendert das Feld schreibgeschützt.',
+            required: 'Kennzeichnet das Feld als erforderlich.',
+            optional:
+              'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
+            size: 'Visuelle Größe des Feldes.',
+            placeholder: 'Platzhalter, solange es keine Tags gibt.',
+            suggestions:
+              'Tags, die in einer Liste unter dem Feld angeboten und durch die Eingabe eingegrenzt werden.',
+            separators:
+              'Zeichen, die beim Tippen einen Tag abschließen und eingefügten Text zusammen mit Zeilenumbrüchen aufteilen.',
+            maxTags: 'Höchstzahl an Tags, die das Feld annimmt.',
+            validateTag:
+              'Prüft jeden Tag vor dem Hinzufügen; die zurückgegebene Meldung erscheint unter dem Feld.',
+            value: 'Die Tags im Feld, bidirektional bindbar über [(value)].',
+            changed:
+              'Wird mit der ganzen Liste ausgelöst, sobald ein Tag hinzugefügt oder entfernt wird.',
+            focused: 'Wird ausgelöst, wenn das Feld den Fokus erhält.',
+            blurred: 'Wird ausgelöst, wenn das Feld den Fokus verliert.',
+          },
           lightbox: {
             ariaLabelledby:
               'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
@@ -3847,6 +3903,10 @@ export const de: WebMessages = {
             select: 'Wählt programmatisch die gegebene Option aus.',
           },
           tree: {
+            multiple:
+              'Gibt jedem Knoten ein Kontrollkästchen, sodass mehrere gleichzeitig gewählt werden können; ein Zweig wählt alles darin mit aus.',
+            selectedIds:
+              'IDs der angekreuzten Knoten eines Baums mit multiple, bidirektional bindbar über [(selectedIds)].',
             ariaLabel: 'Barrierefreies Label für das Baum-Widget.',
             ariaLabelledby:
               'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
@@ -4003,6 +4063,11 @@ export const de: WebMessages = {
         },
         direction: 'Richtung',
         knobDefaults: {
+          'tag-input': {
+            label: 'Zutaten',
+            placeholder: 'Zutat eingeben und Enter drücken',
+            hint: 'Mehrere mit Kommas trennen.',
+          },
           lightbox: {
             ariaLabel: 'Reisefotos',
           },

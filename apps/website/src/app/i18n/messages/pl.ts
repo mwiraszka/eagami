@@ -691,6 +691,7 @@ export const pl: WebMessages = {
         switch: 'Przełącznik',
         tabs: 'Karty',
         tag: 'Tag',
+        'tag-input': 'Pole tagów',
         textarea: 'Obszar tekstowy',
         'time-picker': 'Selektor godziny',
         timeline: 'Oś czasu',
@@ -866,6 +867,16 @@ export const pl: WebMessages = {
         imageSource: 'Źródło obrazu',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Pomidory',
+          basil: 'Bazylia',
+          garlic: 'Czosnek',
+          mozzarella: 'Mozzarella',
+          oliveOil: 'Oliwa z oliwek',
+          oregano: 'Oregano',
+          suggestions: 'Podpowiedzi',
+          tooShort: (tag, min) => `Mniej niż ${min} zn.: ${tag}`,
+        },
         lightbox: {
           thumbnailField: 'Źródło miniatury',
           captionField: 'Podpis',
@@ -1473,6 +1484,20 @@ export const pl: WebMessages = {
         twoWayBadge: 'dwukierunkowe',
         rangeHint: { between: 'do', min: 'Min', max: 'Maks' },
         knobLabels: {
+          'tag-input': {
+            label: 'Etykieta',
+            placeholder: 'Tekst zastępczy',
+            size: 'Rozmiar',
+            disabled: 'Wyłączone',
+            readonly: 'Tylko do odczytu',
+            required: 'Wymagane',
+            optional: 'Opcjonalne',
+            labelIcon: 'Ikona etykiety',
+            hint: 'Podpowiedź',
+            maxTags: 'Maksymalna liczba tagów',
+            minTagLength: 'Najkrótszy tag',
+            separators: 'Separatory',
+          },
           lightbox: {
             ariaLabel: 'Dostępna nazwa',
             size: 'Rozmiar',
@@ -2176,6 +2201,7 @@ export const pl: WebMessages = {
             headingLevel: 'Poziom nagłówka',
           },
           tree: {
+            multiple: 'Wielokrotny wybór',
             label: 'Etykieta',
             size: 'Rozmiar',
             disabled: 'Wyłączone',
@@ -2200,6 +2226,34 @@ export const pl: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
+            disabled: 'Wyłącza pole.',
+            errorMsg:
+              'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
+            hint: 'Tekst pomocniczy pod polem, ukryty gdy występuje błąd.',
+            id: 'id stosowane do natywnego pola i atrybutu for etykiety, generowane automatycznie gdy pominięte.',
+            labelIcon: 'Opcjonalny komponent ikony wyświetlany przed tekstem etykiety.',
+            label: 'Etykieta wyświetlana nad polem.',
+            readonly: 'Wyświetla pole tylko do odczytu.',
+            required: 'Oznacza pole jako wymagane.',
+            optional:
+              'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
+            size: 'Wizualny rozmiar pola.',
+            placeholder: 'Tekst zastępczy widoczny, gdy nie ma tagów.',
+            suggestions:
+              'Tagi proponowane na liście pod polem, zawężane w miarę pisania.',
+            separators:
+              'Znaki, które kończą tag po wpisaniu i dzielą wklejony tekst razem ze znakami nowego wiersza.',
+            maxTags: 'Największa liczba tagów, jaką przyjmuje pole.',
+            validateTag:
+              'Sprawdza każdy tag przed dodaniem; zwrócony komunikat pojawia się pod polem.',
+            value: 'Tagi w polu, z dwukierunkowym wiązaniem przez [(value)].',
+            changed: 'Emitowane z całą listą, gdy użytkownik doda lub usunie tag.',
+            focused: 'Emitowane, gdy pole otrzyma fokus.',
+            blurred: 'Emitowane, gdy pole straci fokus.',
+          },
           lightbox: {
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
@@ -3767,6 +3821,10 @@ export const pl: WebMessages = {
             select: 'Programowo zaznacza podaną opcję.',
           },
           tree: {
+            multiple:
+              'Daje każdemu węzłowi pole wyboru, aby zaznaczać kilka naraz; zaznaczenie gałęzi zaznacza całą jej zawartość.',
+            selectedIds:
+              'Identyfikatory zaznaczonych węzłów drzewa multiple, z dwukierunkowym wiązaniem przez [(selectedIds)].',
             ariaLabel: 'Dostępna etykieta widżetu drzewa.',
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
@@ -3917,6 +3975,11 @@ export const pl: WebMessages = {
         },
         direction: 'Kierunek',
         knobDefaults: {
+          'tag-input': {
+            label: 'Składniki',
+            placeholder: 'Wpisz składnik i naciśnij Enter',
+            hint: 'Kilka rozdziel przecinkami.',
+          },
           lightbox: {
             ariaLabel: 'Zdjęcia z podróży',
           },

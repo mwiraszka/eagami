@@ -717,6 +717,7 @@ export const frFR: WebMessages = {
         switch: 'Interrupteur',
         tabs: 'Onglets',
         tag: 'Étiquette',
+        'tag-input': 'Champ d’étiquettes',
         textarea: 'Zone de texte',
         'time-picker': 'Sélecteur d’heure',
         timeline: 'Chronologie',
@@ -892,6 +893,16 @@ export const frFR: WebMessages = {
         imageSource: 'Source de l’image',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Tomates',
+          basil: 'Basilic',
+          garlic: 'Ail',
+          mozzarella: 'Mozzarella',
+          oliveOil: 'Huile d’olive',
+          oregano: 'Origan',
+          suggestions: 'Suggestions',
+          tooShort: (tag, min) => `${tag} compte moins de ${min} caractères`,
+        },
         lightbox: {
           thumbnailField: 'Source de la miniature',
           captionField: 'Légende',
@@ -1501,6 +1512,20 @@ export const frFR: WebMessages = {
         twoWayBadge: 'bidirectionnel',
         rangeHint: { between: 'à', min: 'Min', max: 'Max' },
         knobLabels: {
+          'tag-input': {
+            label: 'Libellé',
+            placeholder: 'Texte indicatif',
+            size: 'Taille',
+            disabled: 'Désactivé',
+            readonly: 'Lecture seule',
+            required: 'Requis',
+            optional: 'Facultatif',
+            labelIcon: 'Icône du libellé',
+            hint: 'Indication',
+            maxTags: 'Nombre maximal d’étiquettes',
+            minTagLength: 'Étiquette la plus courte',
+            separators: 'Séparateurs',
+          },
           lightbox: {
             ariaLabel: 'Nom accessible',
             size: 'Taille',
@@ -2204,6 +2229,7 @@ export const frFR: WebMessages = {
             headingLevel: 'Niveau de titre',
           },
           tree: {
+            multiple: 'Multiple',
             label: 'Libellé',
             size: 'Taille',
             disabled: 'Désactivé',
@@ -2228,6 +2254,35 @@ export const frFR: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
+            disabled: 'Désactive le champ.',
+            errorMsg:
+              'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
+            hint: 'Texte d’aide affiché sous le champ, masqué en cas d’erreur.',
+            id: 'id appliqué au champ natif et au for du libellé, généré automatiquement si omis.',
+            labelIcon: "Composant d'icône facultatif affiché avant le texte du libellé.",
+            label: 'Libellé affiché au-dessus du champ.',
+            readonly: 'Affiche le champ en lecture seule.',
+            required: 'Marque le champ comme requis.',
+            optional:
+              'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
+            size: 'Taille visuelle du champ.',
+            placeholder: 'Texte indicatif affiché tant qu’il n’y a pas d’étiquette.',
+            suggestions:
+              'Étiquettes proposées dans une liste sous le champ, filtrées selon la saisie.',
+            separators:
+              'Caractères qui terminent une étiquette à la saisie et découpent le texte collé, avec les sauts de ligne.',
+            maxTags: 'Nombre maximal d’étiquettes acceptées par le champ.',
+            validateTag:
+              'Vérifie chaque étiquette avant son ajout ; le message renvoyé s’affiche sous le champ.',
+            value: 'Les étiquettes du champ, liables dans les deux sens via [(value)].',
+            changed:
+              'Émis avec la liste complète chaque fois que l’utilisateur ajoute ou supprime une étiquette.',
+            focused: 'Émis lorsque le focus entre dans le champ.',
+            blurred: 'Émis lorsque le focus quitte le champ.',
+          },
           lightbox: {
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
@@ -3845,6 +3900,10 @@ export const frFR: WebMessages = {
             select: 'Sélectionne l’option donnée par programmation.',
           },
           tree: {
+            multiple:
+              'Donne à chaque nœud une case à cocher pour en cocher plusieurs à la fois ; cocher une branche coche tout son contenu.',
+            selectedIds:
+              'Identifiants des nœuds cochés d’un arbre multiple, liables dans les deux sens via [(selectedIds)].',
             ariaLabel: 'Libellé accessible du composant arbre.',
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
@@ -4002,6 +4061,11 @@ export const frFR: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          'tag-input': {
+            label: 'Ingrédients',
+            placeholder: 'Saisissez-en un et appuyez sur Entrée',
+            hint: 'Séparez-les par des virgules.',
+          },
           lightbox: {
             ariaLabel: 'Photos de voyage',
           },

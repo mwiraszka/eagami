@@ -627,6 +627,16 @@ export interface WebMessages {
         imageSource: string;
       };
       demos: {
+        tagInput: {
+          tomatoes: string;
+          basil: string;
+          garlic: string;
+          mozzarella: string;
+          oliveOil: string;
+          oregano: string;
+          suggestions: string;
+          tooShort: (tag: string, min: number) => string;
+        };
         lightbox: {
           thumbnailField: string;
           captionField: string;
