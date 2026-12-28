@@ -271,6 +271,14 @@ const messages: EagamiMessages = {
   tag: {
     remove: '移除',
   },
+  tagInput: {
+    tags: '标签',
+    remove: tag => `移除 ${tag}`,
+    added: tag => `已添加 ${tag}`,
+    removed: tag => `已移除 ${tag}`,
+    duplicate: tag => `${tag} 已在列表中`,
+    max: max => `最多 ${max} 个`,
+  },
   timePicker: {
     placeholder: '选择时间…',
     dialogLabel: '选择时间',

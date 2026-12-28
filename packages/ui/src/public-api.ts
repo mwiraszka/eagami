@@ -94,6 +94,7 @@ export * from './lib/switch/switch.component';
 export * from './lib/tabs/tabs.component';
 export * from './lib/tabs/tab.component';
 export * from './lib/tag/tag.component';
+export * from './lib/tag-input/tag-input.component';
 export * from './lib/textarea/textarea.component';
 export * from './lib/time-picker/time-picker.component';
 export * from './lib/timeline/timeline.component';

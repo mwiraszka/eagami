@@ -40,6 +40,7 @@ import { RatingComponent } from '../rating/rating.component';
 import { SegmentedComponent } from '../segmented/segmented.component';
 import { SliderComponent } from '../slider/slider.component';
 import { SwitchComponent } from '../switch/switch.component';
+import { TagInputComponent } from '../tag-input/tag-input.component';
 import { TextareaComponent } from '../textarea/textarea.component';
 import { TimePickerComponent } from '../time-picker/time-picker.component';
 import { TransferListComponent } from '../transfer-list/transfer-list.component';
@@ -65,6 +66,7 @@ interface EveryValue {
   segmented: string;
   slider: number;
   switch: boolean;
+  tagInput: readonly string[];
   textarea: string;
   timePicker: string | null;
   transferList: readonly string[];
@@ -90,6 +92,7 @@ const FILLED: EveryValue = {
   segmented: 'a',
   slider: 30,
   switch: true,
+  tagInput: ['a'],
   textarea: 'text',
   timePicker: '09:30',
   transferList: ['a'],
@@ -129,6 +132,7 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
     SliderComponent,
     SwitchComponent,
     TextareaComponent,
+    TagInputComponent,
     TimePickerComponent,
     TransferListComponent,
     TreeComponent,
@@ -226,6 +230,10 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
       data-key="timePicker"
       label="Time"
       [formField]="fields.timePicker" />
+    <ea-tag-input
+      data-key="tagInput"
+      label="Tags"
+      [formField]="fields.tagInput" />
     <ea-transfer-list
       data-key="transferList"
       label="Transfer"

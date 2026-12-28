@@ -410,6 +410,18 @@ export interface EagamiMessages {
   tag: {
     remove: string;
   };
+  tagInput: {
+    /** Names the list of tags already added. */
+    tags: string;
+    remove: (tag: string) => string;
+    /** Announced as tags are added, with several joined by commas. */
+    added: (tag: string) => string;
+    removed: (tag: string) => string;
+    /** Shown for a tag the field already holds. */
+    duplicate: (tag: string) => string;
+    /** Shown for a tag past the most the field takes. */
+    max: (max: number) => string;
+  };
   timePicker: {
     placeholder: string;
     dialogLabel: string;

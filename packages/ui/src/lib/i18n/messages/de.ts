@@ -273,6 +273,14 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Entfernen',
   },
+  tagInput: {
+    tags: 'Tags',
+    remove: tag => `${tag} entfernen`,
+    added: tag => `${tag} hinzugefügt`,
+    removed: tag => `${tag} entfernt`,
+    duplicate: tag => `${tag} ist bereits in der Liste`,
+    max: max => `Höchstens ${max} erlaubt`,
+  },
   timePicker: {
     placeholder: 'Uhrzeit auswählen…',
     dialogLabel: 'Uhrzeit wählen',

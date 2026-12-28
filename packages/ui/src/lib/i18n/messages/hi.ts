@@ -272,6 +272,14 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'हटाएं',
   },
+  tagInput: {
+    tags: 'टैग',
+    remove: tag => `${tag} हटाएं`,
+    added: tag => `${tag} जोड़ा गया`,
+    removed: tag => `${tag} हटाया गया`,
+    duplicate: tag => `${tag} पहले से सूची में है`,
+    max: max => `अधिकतम ${max} की अनुमति है`,
+  },
   timePicker: {
     placeholder: 'समय चुनें…',
     dialogLabel: 'समय चुनें',
