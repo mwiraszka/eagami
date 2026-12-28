@@ -14,6 +14,20 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.123.0',
+    date: '2026-12-28',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add a `focus()` method to every form control.',
+          'Let the calendar work as a form control, with a label, hint, error messages and required, optional and read-only states.',
+          'Add a `monthChanged` output to the calendar that reports the month on show.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.122.0',
     date: '2026-12-27',
     sections: [
