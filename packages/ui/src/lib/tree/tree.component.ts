@@ -417,8 +417,4 @@ export class TreeComponent
     const node = this.findNode(id);
     return !!node?.disabled;
   }
-
-  // Silences the unused-warning on the viewChild ref, retained for programmatic
-  // focus behaviour (e.g. focusing the tree from a parent component).
-  protected readonly _listEl = this.listEl;
 }

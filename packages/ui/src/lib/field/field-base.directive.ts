@@ -1,6 +1,14 @@
-import { Directive, type TemplateRef, type Type, input } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  type TemplateRef,
+  type Type,
+  inject,
+  input,
+} from '@angular/core';
 
 import { type EaErrorMessages } from '../forms/control-error-state';
+import { focusInside } from '../forms/focus-inside';
 import type { EaShowErrorsOn } from '../forms/forms-config';
 
 /**
@@ -11,6 +19,8 @@ import type { EaShowErrorsOn } from '../forms/forms-config';
  */
 @Directive()
 export abstract class FieldControlBase {
+  private readonly fieldHost = inject<ElementRef<HTMLElement>>(ElementRef);
+
   /** Text label for the control. */
   readonly label = input<string | undefined>(undefined);
   /** Helper text shown below the control; hidden while an error is showing. */
@@ -23,6 +33,11 @@ export abstract class FieldControlBase {
   readonly showErrorsOn = input<EaShowErrorsOn | undefined>(undefined);
   /** Marks the control as required. */
   readonly required = input<boolean>(false);
+
+  /** Moves keyboard focus to the control. */
+  focus(): void {
+    focusInside(this.fieldHost.nativeElement);
+  }
 }
 
 /** Field label inputs on top of `FieldControlBase`, for controls that render `<ea-field-label>`. */

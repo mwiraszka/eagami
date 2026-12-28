@@ -23,6 +23,7 @@ import {
 import { EagamiI18nService } from '../i18n/i18n.service';
 import type { EagamiMessages } from '../i18n/i18n.types';
 import { PointerPressTracker } from '../pointer-press';
+import { focusInside } from './focus-inside';
 import { EAGAMI_FORMS_CONFIG, type EaShowErrorsOn } from './forms-config';
 
 /** Validator error keys the library ships built-in localized messages for. */
@@ -263,21 +264,12 @@ function isSignalField(control: AbstractControl): boolean {
   return !('events' in control);
 }
 
-const FOCUS_TARGET =
-  ':is(button, input, select, textarea, [tabindex]):not(:disabled, [tabindex="-1"])';
-
 /**
  * Signal Forms' `focusBoundControl()` focuses the element `[formField]` sits on.
- * A form component's host can't take focus, so hand it to the control inside,
- * past any help button in the label.
+ * A form component's host can't take focus, so hand it to the control inside.
  */
 function passFocusInside(host: HTMLElement, focus?: () => void): void {
-  host.focus =
-    focus ??
-    (options =>
-      Array.from(host.querySelectorAll<HTMLElement>(FOCUS_TARGET))
-        .find(element => !element.closest('ea-field-label'))
-        ?.focus(options));
+  host.focus = focus ?? (options => focusInside(host, options));
 }
 
 /**

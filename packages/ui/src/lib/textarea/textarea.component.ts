@@ -207,7 +207,7 @@ export class TextareaComponent
   }
 
   /** Moves keyboard focus to the underlying native textarea element. */
-  focus(): void {
+  override focus(): void {
     this.textareaEl()?.nativeElement.focus();
   }
 
