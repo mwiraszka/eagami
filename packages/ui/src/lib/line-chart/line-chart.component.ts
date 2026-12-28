@@ -499,7 +499,7 @@ export class LineChartComponent {
       return {
         plotWidth,
         x,
-        xLabels: this.xLabels(domain, at, x, plotWidth, axisPx, angle),
+        xLabels: this.xLabels(domain, at, x, width, plotWidth, axisPx, angle),
         candidates: this.xLabelCandidates(domain, at, x),
       };
     };
@@ -507,13 +507,10 @@ export class LineChartComponent {
     // Edge labels are nudged inward rather than given room of their own, so the plot
     // runs to within a small margin of the right edge
     const axis = xAxis(axisPx / 2);
-    const xLabels: PlacedXLabel[] = axis.xLabels.map(label => {
-      if (angle) {
-        return { ...label, textX: label.x };
-      }
-      const half = estimateTextWidth(label.text, axisPx) / 2;
-      return { ...label, textX: clamp(label.x, half, width - half) };
-    });
+    const xLabels: PlacedXLabel[] = axis.xLabels.map(label => ({
+      ...label,
+      textX: this.labelTextX(label, width, axisPx, angle),
+    }));
     return { plotHeight, min, max, level, tickTexts, left, ...axis, xLabels };
   }
 
@@ -877,6 +874,7 @@ export class LineChartComponent {
     domain: ChartDomain,
     at: (position: number) => number,
     x: (i: number) => number,
+    width: number,
     plotWidth: number,
     axisPx: number,
     angle: number,
@@ -897,19 +895,47 @@ export class LineChartComponent {
           : plotWidth;
       const room = Math.max(0, ...texts.map(t => labelRoom(t, angle, axisPx)));
       const step = Math.max(1, Math.ceil(room / spacing));
-      return candidates.filter(l => l.key % step === 0);
+      return this.clearLabels(
+        candidates.filter(l => l.key % step === 0),
+        width,
+        axisPx,
+        angle,
+      );
     }
-    // Irregularly placed labels keep each one that clears the last one kept
+    return this.clearLabels(candidates, width, axisPx, angle);
+  }
+
+  // Keeps each label that clears the last one kept, measured where its text is drawn
+  private clearLabels(
+    candidates: XLabel[],
+    width: number,
+    axisPx: number,
+    angle: number,
+  ): XLabel[] {
     const labels: XLabel[] = [];
     let edge = -Infinity;
     for (const label of candidates) {
       const half = labelRoom(label.text, angle, axisPx) / 2;
-      if (label.x - half >= edge) {
+      const textX = this.labelTextX(label, width, axisPx, angle);
+      if (textX - half >= edge) {
         labels.push(label);
-        edge = label.x + half;
+        edge = textX + half;
       }
     }
     return labels;
+  }
+
+  private labelTextX(
+    label: XLabel,
+    width: number,
+    axisPx: number,
+    angle: number,
+  ): number {
+    if (angle) {
+      return label.x;
+    }
+    const half = estimateTextWidth(label.text, axisPx) / 2;
+    return clamp(label.x, half, width - half);
   }
 
   private widestXLabel(axisPx: number): number {
