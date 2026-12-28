@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.125.1',
+    date: '2026-12-29',
+    sections: [
+      {
+        heading: 'Fixed',
+        entries: [
+          'Prevent the last two x-axis labels of `ea-line-chart` from overlapping.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.125.0',
     date: '2026-12-29',
     sections: [

@@ -1022,6 +1022,20 @@ describe('LineChartComponent', () => {
       );
     });
 
+    it('drops a last label that would collide once nudged inward', () => {
+      fixture.componentRef.setInput('labels', [
+        'Jan 1, 2026',
+        'Nov 30, 2026',
+        'Dec 28, 2026',
+      ]);
+      fixture.componentRef.setInput('xValues', [0, 77, 100]);
+      fixture.detectChanges();
+
+      expect(queryAll('.ea-line-chart__axis--x').map(t => t.textContent!.trim())).toEqual(
+        ['Jan 1, 2026', 'Nov 30, 2026'],
+      );
+    });
+
     it('highlights the plotted point nearest the pointer', () => {
       const [, second] = pointXs();
 
