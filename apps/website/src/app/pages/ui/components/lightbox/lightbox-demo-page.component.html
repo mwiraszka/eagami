@@ -1,0 +1,26 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    [extraSnippet]="extraSnippet()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-lightbox
+      class="demo-lightbox"
+      [photos]="rows.items()"
+      [aria-label]="state().ariaLabel"
+      [size]="state().size"
+      [loop]="state().loop" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="rows"
+      [fields]="fields()"
+      [minRows]="1" />
+  </web-component-playground>
+</web-ui-component-demo-layout>

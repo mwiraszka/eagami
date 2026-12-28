@@ -14,7 +14,13 @@ import {
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  viewChildren,
+} from '@angular/core';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -56,6 +62,8 @@ interface ItemRow {
   type: MenuItemType;
   /** Label of the `ea-menu-group` the item sits in; rows in a run with the same one share it. */
   group: string;
+  /** Label of the item whose submenu the row sits in; blank for the menu itself. */
+  parent: string;
   /** Whether a checkbox is on, or a radio is the one its group has picked. */
   checked: boolean;
   variant: MenuItemVariant;
@@ -75,10 +83,24 @@ interface MenuSection {
   rows: DemoRow<ItemRow>[];
 }
 
+/** The menu itself, or the submenu that the item in `owner` opens. */
+interface DemoMenu {
+  id: string;
+  owner: DemoRow<ItemRow> | null;
+  sections: MenuSection[];
+}
+
+const ROOT_ID = 'demo-menu';
+
+function submenuId(rowId: number): string {
+  return `demo-submenu-${rowId}`;
+}
+
 const ITEM: ItemRow = {
   label: '',
   type: 'action',
   group: '',
+  parent: '',
   checked: false,
   variant: 'default',
   disabled: false,
@@ -126,6 +148,9 @@ export class MenuDemoPageComponent {
       return [
         { ...ITEM, label: m.edit },
         { ...ITEM, label: m.duplicate },
+        { ...ITEM, label: m.share },
+        { ...ITEM, label: m.copyLink, parent: m.share },
+        { ...ITEM, label: m.email, parent: m.share },
         { ...ITEM, label: m.archive, separator: true },
         { ...ITEM, ...sorted, label: m.sortName, checked: true },
         { ...ITEM, ...sorted, label: m.sortDate },
@@ -144,6 +169,7 @@ export class MenuDemoPageComponent {
       { key: 'label', label: common.label, wide: true },
       { key: 'type', label: m.typeField, control: 'select', options: TYPES },
       { key: 'group', label: common.group },
+      { key: 'parent', label: m.submenuField },
       { key: 'checked', label: m.checkedField, control: 'checkbox' },
       { key: 'variant', label: common.variant, control: 'select', options: VARIANTS },
       { key: 'disabled', label: common.disabled, control: 'checkbox' },
@@ -151,9 +177,54 @@ export class MenuDemoPageComponent {
     ];
   });
 
-  protected readonly sections = computed<MenuSection[]>(() => {
+  private readonly menuRefs = viewChildren(MenuComponent);
+
+  protected readonly rootMenu = computed(() => this.menuById(ROOT_ID));
+
+  protected readonly menus = computed<DemoMenu[]>(() => {
+    const rows = this.items.items();
+    const owners = new Map(rows.map(row => [row, this.ownerOf(row)]));
+    const under = (owner: DemoRow<ItemRow> | null) =>
+      rows.filter(row => owners.get(row) === owner);
+    return [
+      { id: ROOT_ID, owner: null, sections: this.sectionsOf(under(null)) },
+      ...rows
+        .filter(row => under(row).length > 0)
+        .map(row => ({
+          id: submenuId(row.id),
+          owner: row,
+          sections: this.sectionsOf(under(row)),
+        })),
+    ];
+  });
+
+  // A row naming no other item, or one inside its own submenu, stays in the menu itself
+  private ownerOf(row: DemoRow<ItemRow>): DemoRow<ItemRow> | null {
+    const named = ({ parent }: ItemRow) =>
+      parent.trim()
+        ? this.items.items().find(({ label }) => label.trim() === parent.trim())
+        : undefined;
+    const seen = new Set([row]);
+    for (let owner = named(row); owner; owner = named(owner)) {
+      if (seen.has(owner)) {
+        return null;
+      }
+      seen.add(owner);
+    }
+    return named(row) ?? null;
+  }
+
+  private menuById(id: string): MenuComponent | undefined {
+    return this.menuRefs().find(menu => menu.id() === id);
+  }
+
+  protected submenuOf(row: DemoRow<ItemRow>): MenuComponent | undefined {
+    return this.menuById(submenuId(row.id));
+  }
+
+  private sectionsOf(rows: readonly DemoRow<ItemRow>[]): MenuSection[] {
     const sections: MenuSection[] = [];
-    for (const row of this.items.items()) {
+    for (const row of rows) {
       const label = row.group.trim();
       const last = sections.at(-1);
       if (last?.label === label) {
@@ -168,10 +239,12 @@ export class MenuDemoPageComponent {
       section.value = radios.find(row => row.checked)?.label ?? null;
     }
     return sections;
-  });
+  }
 
-  protected readonly childMarkup = computed(() =>
-    this.sections()
+  protected readonly childMarkup = computed(() => this.menuMarkup(this.menus()[0]));
+
+  private menuMarkup({ sections }: DemoMenu): string {
+    return sections
       .map(section => {
         const items = section.rows.flatMap(row => this.itemMarkup(row));
         if (!section.grouped) {
@@ -188,30 +261,42 @@ export class MenuDemoPageComponent {
           '</ea-menu-group>',
         ].join('\n');
       })
-      .join('\n'),
-  );
+      .join('\n');
+  }
+
+  // The name a submenu goes by in the snippet, or null for an item that opens none
+  private submenuRef(row: DemoRow<ItemRow>): string | null {
+    const index = this.menus().findIndex(({ owner }) => owner === row);
+    return index > 0 ? `submenu${index}` : null;
+  }
 
   protected readonly onRightClick = computed(
     () => this.state().opensOn === 'right-click',
   );
 
-  protected readonly extraSnippet = computed(() =>
-    this.onRightClick()
+  protected readonly extraSnippet = computed(() => {
+    const trigger = this.onRightClick()
       ? '<div [eaContextMenuTrigger]="menuRef">Right-click here</div>'
-      : '<ea-button [eaMenuTrigger]="menuRef">Open menu</ea-button>',
-  );
+      : '<ea-button [eaMenuTrigger]="menuRef">Open menu</ea-button>';
+    const submenus = this.menus().flatMap(menu =>
+      menu.owner
+        ? [
+            `<ea-menu #${this.submenuRef(menu.owner)} aria-label="${menu.owner.label}">`,
+            this.menuMarkup(menu).replace(/^/gm, '  '),
+            '</ea-menu>',
+          ]
+        : [],
+    );
+    return [trigger, ...submenus].join('\n');
+  });
 
-  private itemMarkup({
-    label,
-    type,
-    checked,
-    variant,
-    disabled,
-    separator,
-  }: ItemRow): string[] {
+  private itemMarkup(row: DemoRow<ItemRow>): string[] {
+    const { label, type, checked, variant, disabled, separator } = row;
+    const submenu = this.submenuRef(row);
     const item = childElement(
       'ea-menu-item',
       [
+        submenu !== null && `[submenu]="${submenu}"`,
         type !== 'action' && `type="${type}"`,
         type === 'radio' && `value="${label}"`,
         type === 'checkbox' && checked && '[checked]="true"',

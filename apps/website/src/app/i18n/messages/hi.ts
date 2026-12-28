@@ -637,6 +637,7 @@ export const hi: WebMessages = {
         gauge: 'गेज',
         heatmap: 'हीटमैप',
         input: 'इनपुट',
+        lightbox: 'लाइटबॉक्स',
         'line-chart': 'लाइन चार्ट',
         menu: 'मेनू',
         'multi-select': 'मल्टी-सेलेक्ट',
@@ -834,6 +835,22 @@ export const hi: WebMessages = {
         imageSource: 'छवि स्रोत',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'थंबनेल का स्रोत',
+          captionField: 'कैप्शन',
+          lighthouseAlt: 'बादलों भरे आसमान के नीचे पत्थर का लाइटहाउस',
+          shedAlt: 'लकड़ी के शेड से टिकी हरी साइकिल',
+          raspberriesAlt: 'लकड़ी की पट्टी पर रसभरी',
+          villageAlt: 'समुद्र के ऊपर पहाड़ी पर सफ़ेद घर',
+          blossomAlt: 'टहनी पर गुलाबी फूल',
+          harvestAlt: 'खेत में पुआल की गांठें खींचता ट्रैक्टर',
+          lighthouseCaption: 'लाइटहाउस',
+          shedCaption: 'बगीचे का शेड',
+          raspberriesCaption: 'रसभरी',
+          villageCaption: 'द्वीप का गांव',
+          blossomCaption: 'वसंत के फूल',
+          harvestCaption: 'फसल',
+        },
         calendar: {
           marksLabel: 'चिह्नित दिन',
           dateLabel: 'तारीख',
@@ -1045,6 +1062,10 @@ export const hi: WebMessages = {
           emailPlaceholder: 'you@example.com',
         },
         menu: {
+          share: 'साझा करें',
+          copyLink: 'लिंक कॉपी करें',
+          email: 'ईमेल',
+          submenuField: 'इसका उपमेनू',
           openButton: 'मेनू खोलें',
           edit: 'संपादित करें',
           duplicate: 'डुप्लिकेट करें',
@@ -1408,6 +1429,11 @@ export const hi: WebMessages = {
         twoWayBadge: 'दो-तरफ़ा',
         rangeHint: { between: 'से', min: 'न्यूनतम', max: 'अधिकतम' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'सुलभ नाम',
+            size: 'आकार',
+            loop: 'लूप',
+          },
           calendar: {
             label: 'लेबल',
             mode: 'मोड',
@@ -2127,6 +2153,18 @@ export const hi: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
+            size: 'नियंत्रणों और कैप्शन का दृश्य आकार।',
+            loop: 'आखिरी फ़ोटो से पहली पर और पहली से आखिरी पर ले जाता है।',
+            photos:
+              'दिखाई जाने वाली फ़ोटो, हर एक में src, वैकल्पिक टेक्स्ट और चाहें तो थंबनेल व कैप्शन।',
+            opened: 'फ़ोटो खुलने पर ट्रिगर होता है, 0 से गिनी गई उसकी स्थिति के साथ।',
+            closed: 'खुली फ़ोटो बंद होने पर ट्रिगर होता है।',
+            open: 'दी गई स्थिति की फ़ोटो खोलता है, गिनती 0 से।',
+            close: 'खुली फ़ोटो बंद करता है और फ़ोकस उसके थंबनेल पर ले जाता है।',
+          },
           calendar: {
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
@@ -2165,6 +2203,8 @@ export const hi: WebMessages = {
             id: 'फ़ील्ड और लेबल for पर लागू id, छोड़े जाने पर स्वतः-उत्पन्न।',
           },
           carousel: {
+            next: 'अगली स्लाइड दिखाता है, या loop के बिना आखिरी पर रहता है।',
+            previous: 'पिछली स्लाइड दिखाता है, या loop के बिना पहली पर रहता है।',
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
             size: 'पिछला, अगला, रोकें और बिंदु नियंत्रणों का दृश्य आकार।',
@@ -3264,6 +3304,8 @@ export const hi: WebMessages = {
               'मेनू की खुली स्थिति को टॉगल करता है, इसे दिए गए ट्रिगर एलिमेंट पर एंकर करता है।',
           },
           'menu-item': {
+            submenu:
+              'एक और ea-menu, जिसे आइटम कोई कमांड चलाने के बजाय होवर, क्लिक या उसकी ओर इशारा करने वाली तीर कुंजी पर अपने बगल में खोलता है।',
             disabled: 'आइटम को अक्षम करता है और क्लिक इवेंट को दबाता है।',
             variant: 'आइटम की दृश्य शैली; विनाशकारी क्रियाओं के लिए danger का उपयोग करें।',
             clicked:
@@ -3727,6 +3769,9 @@ export const hi: WebMessages = {
         },
         direction: 'दिशा',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'यात्रा की फ़ोटो',
+          },
           calendar: {
             label: 'सामुदायिक कार्यक्रम',
           },

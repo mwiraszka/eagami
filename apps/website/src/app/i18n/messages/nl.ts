@@ -668,6 +668,7 @@ export const nl: WebMessages = {
         gauge: 'Meter',
         heatmap: 'Heatmap',
         input: 'Invoerveld',
+        lightbox: 'Lightbox',
         'line-chart': 'Lijndiagram',
         menu: 'Menu',
         'multi-select': 'Meervoudige selectie',
@@ -865,6 +866,22 @@ export const nl: WebMessages = {
         imageSource: 'Afbeeldingsbron',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Bron van miniatuur',
+          captionField: 'Bijschrift',
+          lighthouseAlt: 'Een stenen vuurtoren onder een bewolkte lucht',
+          shedAlt: 'Een groene fiets tegen een houten schuur',
+          raspberriesAlt: 'Frambozen op een houten rand',
+          villageAlt: 'Witte huizen op een helling boven zee',
+          blossomAlt: 'Roze bloesem aan een tak',
+          harvestAlt: 'Een tractor trekt hooibalen over een veld',
+          lighthouseCaption: 'Vuurtoren',
+          shedCaption: 'Tuinschuur',
+          raspberriesCaption: 'Frambozen',
+          villageCaption: 'Eilanddorp',
+          blossomCaption: 'Lentebloesem',
+          harvestCaption: 'Oogst',
+        },
         calendar: {
           marksLabel: 'Gemarkeerde dagen',
           dateLabel: 'Datum',
@@ -1080,6 +1097,10 @@ export const nl: WebMessages = {
           emailPlaceholder: 'jij@voorbeeld.com',
         },
         menu: {
+          share: 'Delen',
+          copyLink: 'Link kopiëren',
+          email: 'E-mail',
+          submenuField: 'Submenu van',
           openButton: 'Menu openen',
           edit: 'Bewerken',
           duplicate: 'Dupliceren',
@@ -1445,6 +1466,11 @@ export const nl: WebMessages = {
         twoWayBadge: 'tweerichtings',
         rangeHint: { between: 'tot', min: 'Min', max: 'Max' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Toegankelijke naam',
+            size: 'Grootte',
+            loop: 'Herhalen',
+          },
           calendar: {
             label: 'Label',
             mode: 'Modus',
@@ -2167,6 +2193,19 @@ export const nl: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
+            size: 'Visuele grootte van de knoppen en bijschriften.',
+            loop: 'Gaat van de laatste foto naar de eerste en van de eerste naar de laatste.',
+            photos:
+              'De te tonen foto’s, elk met een src, alternatieve tekst en optioneel een miniatuur en bijschrift.',
+            opened:
+              'Wordt geactiveerd als een foto opent, met de positie geteld vanaf 0.',
+            closed: 'Wordt geactiveerd als de geopende foto sluit.',
+            open: 'Opent de foto op de opgegeven positie, geteld vanaf 0.',
+            close: 'Sluit de geopende foto en zet de focus op de miniatuur ervan.',
+          },
           calendar: {
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
@@ -2208,6 +2247,8 @@ export const nl: WebMessages = {
             id: 'id toegepast op het veld en het label for, automatisch gegenereerd indien weggelaten.',
           },
           carousel: {
+            next: 'Toont de volgende dia, of blijft zonder loop op de laatste.',
+            previous: 'Toont de vorige dia, of blijft zonder loop op de eerste.',
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             size: 'Visuele grootte van de knoppen voor vorige, volgende en pauze en de stippen.',
@@ -3414,6 +3455,8 @@ export const nl: WebMessages = {
               'Wisselt de openstaande toestand van het menu en verankert het aan het gegeven triggerelement.',
           },
           'menu-item': {
+            submenu:
+              'Een ander ea-menu dat het item naast zich opent bij aanwijzen, klikken of met de pijltoets in die richting, in plaats van een opdracht uit te voeren.',
             disabled: 'Schakelt het item uit en onderdrukt klikgebeurtenissen.',
             variant:
               'Visuele stijl van het item; gebruik danger voor destructieve acties.',
@@ -3930,6 +3973,9 @@ export const nl: WebMessages = {
         },
         direction: 'Richting',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Reisfoto’s',
+          },
           calendar: {
             label: 'Buurtactiviteiten',
           },

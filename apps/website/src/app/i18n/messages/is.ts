@@ -671,6 +671,7 @@ export const is: WebMessages = {
         gauge: 'Mælir',
         heatmap: 'Hitakort',
         input: 'Innsláttarreitur',
+        lightbox: 'Myndaskoðari',
         'line-chart': 'Línurit',
         menu: 'Valmynd',
         'multi-select': 'Fjölval',
@@ -868,6 +869,22 @@ export const is: WebMessages = {
         imageSource: 'Uppspretta myndar',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Slóð smámyndar',
+          captionField: 'Myndatexti',
+          lighthouseAlt: 'Steinviti undir skýjuðum himni',
+          shedAlt: 'Grænt reiðhjól upp við timburskúr',
+          raspberriesAlt: 'Hindber á trésyllu',
+          villageAlt: 'Hvít hús í hlíð yfir sjónum',
+          blossomAlt: 'Bleik blóm á grein',
+          harvestAlt: 'Dráttarvél dregur heybagga yfir akur',
+          lighthouseCaption: 'Viti',
+          shedCaption: 'Garðskúr',
+          raspberriesCaption: 'Hindber',
+          villageCaption: 'Eyjaþorp',
+          blossomCaption: 'Vorblóm',
+          harvestCaption: 'Uppskera',
+        },
         calendar: {
           marksLabel: 'Merktir dagar',
           dateLabel: 'Dagsetning',
@@ -1081,6 +1098,10 @@ export const is: WebMessages = {
           emailPlaceholder: 'thu@daemi.is',
         },
         menu: {
+          share: 'Deila',
+          copyLink: 'Afrita tengil',
+          email: 'Tölvupóstur',
+          submenuField: 'Undirvalmynd í',
           openButton: 'Opna valmynd',
           edit: 'Breyta',
           duplicate: 'Afrita',
@@ -1456,6 +1477,11 @@ export const is: WebMessages = {
         twoWayBadge: 'tvíátta',
         rangeHint: { between: 'til', min: 'Lágm.', max: 'Hám.' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Aðgengilegt nafn',
+            size: 'Stærð',
+            loop: 'Endurtaka',
+          },
           calendar: {
             label: 'Merkimiði',
             mode: 'Hamur',
@@ -2178,6 +2204,18 @@ export const is: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
+            size: 'Sýnileg stærð stýringa og myndatexta.',
+            loop: 'Leiðir frá síðustu mynd að þeirri fyrstu og frá þeirri fyrstu að þeirri síðustu.',
+            photos:
+              'Myndirnar sem á að sýna, hver með src, alt-texta og valfrjálsri smámynd og myndatexta.',
+            opened: 'Sent þegar mynd opnast, með stöðu hennar talið frá 0.',
+            closed: 'Sent þegar opinni mynd er lokað.',
+            open: 'Opnar myndina á tiltekinni stöðu, talið frá 0.',
+            close: 'Lokar opinni mynd og færir fókus á smámynd hennar.',
+          },
           calendar: {
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
@@ -2218,6 +2256,8 @@ export const is: WebMessages = {
             id: 'id sett á reitinn og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',
           },
           carousel: {
+            next: 'Sýnir næstu skyggnu, eða heldur sig á þeirri síðustu án loop.',
+            previous: 'Sýnir fyrri skyggnu, eða heldur sig á þeirri fyrstu án loop.',
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             size: 'Sjónræn stærð hnappa fyrir fyrri, næstu og hlé, og punktanna.',
@@ -3379,6 +3419,8 @@ export const is: WebMessages = {
               'Víxlar opnunarástandi valmyndarinnar og festir hana við gefna kveikjustakið.',
           },
           'menu-item': {
+            submenu:
+              'Annað ea-menu sem atriðið opnar við hlið sér þegar bent er á það, smellt eða ýtt á örvalykilinn í átt að því, í stað þess að keyra skipun.',
             disabled: 'Gerir atriðið óvirkt og bælir smelliatburði.',
             variant:
               'Sjónrænn stíll atriðisins; notaðu danger fyrir eyðileggjandi aðgerðir.',
@@ -3871,6 +3913,9 @@ export const is: WebMessages = {
         },
         direction: 'Stefna',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Ferðamyndir',
+          },
           calendar: {
             label: 'Viðburðir í hverfinu',
           },

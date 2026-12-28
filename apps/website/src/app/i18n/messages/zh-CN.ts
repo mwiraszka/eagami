@@ -613,6 +613,7 @@ export const zhCN: WebMessages = {
         gauge: '仪表盘',
         heatmap: '热力图',
         input: '输入框',
+        lightbox: '照片查看器',
         'line-chart': '折线图',
         menu: '菜单',
         'multi-select': '多选',
@@ -810,6 +811,22 @@ export const zhCN: WebMessages = {
         imageSource: '图片来源',
       },
       demos: {
+        lightbox: {
+          thumbnailField: '缩略图来源',
+          captionField: '说明文字',
+          lighthouseAlt: '多云天空下的石砌灯塔',
+          shedAlt: '靠在木棚旁的绿色自行车',
+          raspberriesAlt: '木台上的树莓',
+          villageAlt: '海边山坡上的白色房屋',
+          blossomAlt: '枝头的粉色花朵',
+          harvestAlt: '拖拉机拉着干草捆穿过田野',
+          lighthouseCaption: '灯塔',
+          shedCaption: '花园木棚',
+          raspberriesCaption: '树莓',
+          villageCaption: '海岛村庄',
+          blossomCaption: '春日花朵',
+          harvestCaption: '丰收',
+        },
         calendar: {
           marksLabel: '标记的日期',
           dateLabel: '日期',
@@ -1020,6 +1037,10 @@ export const zhCN: WebMessages = {
           emailPlaceholder: 'you@example.com',
         },
         menu: {
+          share: '分享',
+          copyLink: '复制链接',
+          email: '电子邮件',
+          submenuField: '所属子菜单',
           openButton: '打开菜单',
           edit: '编辑',
           duplicate: '复制',
@@ -1380,6 +1401,11 @@ export const zhCN: WebMessages = {
         twoWayBadge: '双向',
         rangeHint: { between: '至', min: '最小', max: '最大' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: '无障碍名称',
+            size: '尺寸',
+            loop: '循环',
+          },
           calendar: {
             label: '标签',
             mode: '模式',
@@ -2099,6 +2125,16 @@ export const zhCN: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
+            size: '控件和说明文字的视觉尺寸。',
+            loop: '从最后一张照片接到第一张，从第一张接到最后一张。',
+            photos: '要显示的照片，每张包含 src、替代文本，以及可选的缩略图和说明文字。',
+            opened: '照片打开时触发，附带从 0 开始计数的位置。',
+            closed: '打开的照片关闭时触发。',
+            open: '打开指定位置的照片，从 0 开始计数。',
+            close: '关闭打开的照片，并将焦点移到其缩略图。',
+          },
           calendar: {
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             size: '日历的视觉尺寸。',
@@ -2127,6 +2163,8 @@ export const zhCN: WebMessages = {
             id: '应用于字段和 label for 的 id，省略时自动生成。',
           },
           carousel: {
+            next: '显示下一张幻灯片；未启用 loop 时停在最后一张。',
+            previous: '显示上一张幻灯片；未启用 loop 时停在第一张。',
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             size: '上一张、下一张、暂停按钮和圆点的视觉尺寸。',
             index: '当前显示的幻灯片位置，从 0 开始计数，可通过 [(index)] 双向绑定。',
@@ -3057,6 +3095,8 @@ export const zhCN: WebMessages = {
             toggleAt: '切换菜单的打开状态，将其锚定到给定的触发器元素。',
           },
           'menu-item': {
+            submenu:
+              '该项在悬停、点击或按下指向它的方向键时，在自身旁边打开的另一个 ea-menu，而不是执行命令。',
             disabled: '禁用该项并抑制点击事件。',
             variant: '该项的视觉样式；对破坏性操作使用 danger。',
             clicked: '当该项被激活时触发；父菜单随后立即关闭。',
@@ -3439,6 +3479,9 @@ export const zhCN: WebMessages = {
         },
         direction: '方向',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: '旅行照片',
+          },
           calendar: {
             label: '社区活动',
           },

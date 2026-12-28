@@ -666,6 +666,7 @@ export const ptBR: WebMessages = {
         gauge: 'Medidor',
         heatmap: 'Mapa de calor',
         input: 'Campo de entrada',
+        lightbox: 'Visualizador de fotos',
         'line-chart': 'Gráfico de linhas',
         menu: 'Menu',
         'multi-select': 'Seleção múltipla',
@@ -863,6 +864,22 @@ export const ptBR: WebMessages = {
         imageSource: 'Origem da imagem',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Origem da miniatura',
+          captionField: 'Legenda',
+          lighthouseAlt: 'Um farol de pedra sob um céu nublado',
+          shedAlt: 'Uma bicicleta verde encostada em um galpão de madeira',
+          raspberriesAlt: 'Framboesas em uma borda de madeira',
+          villageAlt: 'Casas brancas em uma encosta acima do mar',
+          blossomAlt: 'Flores rosas em um galho',
+          harvestAlt: 'Um trator puxa fardos de feno por um campo',
+          lighthouseCaption: 'Farol',
+          shedCaption: 'Galpão do jardim',
+          raspberriesCaption: 'Framboesas',
+          villageCaption: 'Vila da ilha',
+          blossomCaption: 'Flores da primavera',
+          harvestCaption: 'Colheita',
+        },
         calendar: {
           marksLabel: 'Dias marcados',
           dateLabel: 'Data',
@@ -1076,6 +1093,10 @@ export const ptBR: WebMessages = {
           emailPlaceholder: 'voce@exemplo.com',
         },
         menu: {
+          share: 'Compartilhar',
+          copyLink: 'Copiar link',
+          email: 'E-mail',
+          submenuField: 'Submenu de',
           openButton: 'Abrir menu',
           edit: 'Editar',
           duplicate: 'Duplicar',
@@ -1442,6 +1463,11 @@ export const ptBR: WebMessages = {
         twoWayBadge: 'bidirecional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Nome acessível',
+            size: 'Tamanho',
+            loop: 'Repetir',
+          },
           calendar: {
             label: 'Rótulo',
             mode: 'Modo',
@@ -2164,6 +2190,19 @@ export const ptBR: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
+            size: 'Tamanho visual dos controles e das legendas.',
+            loop: 'Leva da última foto à primeira e da primeira à última.',
+            photos:
+              'As fotos exibidas, cada uma com src, texto alternativo e, opcionalmente, miniatura e legenda.',
+            opened:
+              'Disparado quando uma foto é aberta, com sua posição contada a partir de 0.',
+            closed: 'Disparado quando a foto aberta é fechada.',
+            open: 'Abre a foto na posição informada, contada a partir de 0.',
+            close: 'Fecha a foto aberta e leva o foco para sua miniatura.',
+          },
           calendar: {
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
@@ -2204,6 +2243,8 @@ export const ptBR: WebMessages = {
             id: 'id aplicado ao campo e ao for do rótulo, gerado automaticamente quando omitido.',
           },
           carousel: {
+            next: 'Mostra o próximo slide ou fica no último sem loop.',
+            previous: 'Mostra o slide anterior ou fica no primeiro sem loop.',
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             size: 'Tamanho visual dos controles de anterior, próximo, pausa e pontos.',
@@ -3400,6 +3441,8 @@ export const ptBR: WebMessages = {
               'Alterna o estado de abertura do menu, ancorando-o ao elemento de gatilho dado.',
           },
           'menu-item': {
+            submenu:
+              'Outro ea-menu que o item abre ao seu lado ao passar o mouse, clicar ou usar a seta que aponta para ele, em vez de executar um comando.',
             disabled: 'Desativa o item e suprime os eventos de clique.',
             variant: 'Estilo visual do item; use danger para ações destrutivas.',
             clicked:
@@ -3897,6 +3940,9 @@ export const ptBR: WebMessages = {
         },
         direction: 'Direção',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Fotos de viagem',
+          },
           calendar: {
             label: 'Eventos da comunidade',
           },

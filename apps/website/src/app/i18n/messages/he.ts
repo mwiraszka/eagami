@@ -627,6 +627,7 @@ export const he: WebMessages = {
         gauge: 'מד',
         heatmap: 'מפת חום',
         input: 'שדה קלט',
+        lightbox: 'מציג תמונות',
         'line-chart': 'תרשים קווי',
         menu: 'תפריט',
         'multi-select': 'בחירה מרובה',
@@ -824,6 +825,22 @@ export const he: WebMessages = {
         imageSource: 'מקור תמונה',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'מקור התמונה הממוזערת',
+          captionField: 'כיתוב',
+          lighthouseAlt: 'מגדלור אבן תחת שמיים מעוננים',
+          shedAlt: 'אופניים ירוקים שעונים על מחסן עץ',
+          raspberriesAlt: 'פטל על אדן עץ',
+          villageAlt: 'בתים לבנים על צלע גבעה מעל הים',
+          blossomAlt: 'פריחה ורודה על ענף',
+          harvestAlt: 'טרקטור גורר חבילות חציר בשדה',
+          lighthouseCaption: 'מגדלור',
+          shedCaption: 'מחסן בגינה',
+          raspberriesCaption: 'פטל',
+          villageCaption: 'כפר באי',
+          blossomCaption: 'פריחת אביב',
+          harvestCaption: 'קציר',
+        },
         calendar: {
           marksLabel: 'ימים מסומנים',
           dateLabel: 'תאריך',
@@ -1036,6 +1053,10 @@ export const he: WebMessages = {
           emailPlaceholder: 'you@example.com',
         },
         menu: {
+          share: 'שיתוף',
+          copyLink: 'העתקת קישור',
+          email: 'דוא״ל',
+          submenuField: 'תפריט משנה של',
           openButton: 'פתח תפריט',
           edit: 'עריכה',
           duplicate: 'שכפול',
@@ -1398,6 +1419,11 @@ export const he: WebMessages = {
         twoWayBadge: 'דו-כיווני',
         rangeHint: { between: 'עד', min: 'מינ', max: 'מקס' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'שם נגיש',
+            size: 'גודל',
+            loop: 'לולאה',
+          },
           calendar: {
             label: 'תווית',
             mode: 'מצב',
@@ -2120,6 +2146,18 @@ export const he: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
+            size: 'הגודל החזותי של הפקדים והכיתובים.',
+            loop: 'מוביל מהתמונה האחרונה לראשונה ומהראשונה לאחרונה.',
+            photos:
+              'התמונות להצגה, לכל אחת src, טקסט חלופי, ותמונה ממוזערת וכיתוב אופציונליים.',
+            opened: 'נורה כשתמונה נפתחת, עם מיקומה החל מ-0.',
+            closed: 'נורה כשהתמונה הפתוחה נסגרת.',
+            open: 'פותח את התמונה במיקום הנתון, החל מ-0.',
+            close: 'סוגר את התמונה הפתוחה ומעביר את המיקוד לתמונה הממוזערת שלה.',
+          },
           calendar: {
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
@@ -2154,6 +2192,8 @@ export const he: WebMessages = {
             id: 'id המוחל על השדה ועל ה-for של התווית, נוצר אוטומטית כשמושמט.',
           },
           carousel: {
+            next: 'מציג את השקופית הבאה, או נשאר באחרונה ללא loop.',
+            previous: 'מציג את השקופית הקודמת, או נשאר בראשונה ללא loop.',
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
             size: 'הגודל החזותי של כפתורי הקודם, הבא, ההשהיה והנקודות.',
@@ -3196,6 +3236,8 @@ export const he: WebMessages = {
             toggleAt: 'מחליף את מצב הפתיחה של התפריט, ומעגן אותו לאלמנט הטריגר הנתון.',
           },
           'menu-item': {
+            submenu:
+              'תפריט ea-menu אחר שהפריט פותח לצידו בריחוף, בלחיצה או במקש החץ הפונה אליו, במקום להפעיל פקודה.',
             disabled: 'משבית את הפריט ומונע אירועי קליק.',
             variant: 'הסגנון הוויזואלי של הפריט; השתמשו ב-danger עבור פעולות הרסניות.',
             clicked: 'נורה כשהפריט מופעל; תפריט האב נסגר מיד לאחר מכן.',
@@ -3638,6 +3680,9 @@ export const he: WebMessages = {
         },
         direction: 'כיוון',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'תמונות מהטיול',
+          },
           calendar: {
             label: 'אירועי הקהילה',
           },
