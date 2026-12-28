@@ -627,6 +627,22 @@ export interface WebMessages {
         imageSource: string;
       };
       demos: {
+        lightbox: {
+          thumbnailField: string;
+          captionField: string;
+          lighthouseAlt: string;
+          shedAlt: string;
+          raspberriesAlt: string;
+          villageAlt: string;
+          blossomAlt: string;
+          harvestAlt: string;
+          lighthouseCaption: string;
+          shedCaption: string;
+          raspberriesCaption: string;
+          villageCaption: string;
+          blossomCaption: string;
+          harvestCaption: string;
+        };
         calendar: {
           marksLabel: string;
           dateLabel: string;
@@ -834,6 +850,10 @@ export interface WebMessages {
           emailPlaceholder: string;
         };
         menu: {
+          share: string;
+          copyLink: string;
+          email: string;
+          submenuField: string;
           openButton: string;
           edit: string;
           duplicate: string;

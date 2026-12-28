@@ -694,6 +694,7 @@ export const frFR: WebMessages = {
         gauge: 'Jauge',
         heatmap: 'Carte de chaleur',
         input: 'Champ de saisie',
+        lightbox: 'Visionneuse',
         'line-chart': 'Graphique linéaire',
         menu: 'Menu',
         'multi-select': 'Sélection multiple',
@@ -891,6 +892,22 @@ export const frFR: WebMessages = {
         imageSource: 'Source de l’image',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Source de la miniature',
+          captionField: 'Légende',
+          lighthouseAlt: 'Un phare en pierre sous un ciel nuageux',
+          shedAlt: 'Un vélo vert appuyé contre une cabane en bois',
+          raspberriesAlt: 'Des framboises sur un rebord en bois',
+          villageAlt: 'Des maisons blanches sur une colline au-dessus de la mer',
+          blossomAlt: 'Des fleurs roses sur une branche',
+          harvestAlt: 'Un tracteur tire des bottes de foin dans un champ',
+          lighthouseCaption: 'Phare',
+          shedCaption: 'Cabane de jardin',
+          raspberriesCaption: 'Framboises',
+          villageCaption: 'Village de l’île',
+          blossomCaption: 'Fleurs de printemps',
+          harvestCaption: 'Récolte',
+        },
         calendar: {
           marksLabel: 'Jours marqués',
           dateLabel: 'Date',
@@ -1107,6 +1124,10 @@ export const frFR: WebMessages = {
           emailPlaceholder: 'vous@exemple.com',
         },
         menu: {
+          share: 'Partager',
+          copyLink: 'Copier le lien',
+          email: 'E-mail',
+          submenuField: 'Sous-menu de',
           openButton: 'Ouvrir le menu',
           edit: 'Modifier',
           duplicate: 'Dupliquer',
@@ -1480,6 +1501,11 @@ export const frFR: WebMessages = {
         twoWayBadge: 'bidirectionnel',
         rangeHint: { between: 'à', min: 'Min', max: 'Max' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Nom accessible',
+            size: 'Taille',
+            loop: 'Boucle',
+          },
           calendar: {
             label: 'Libellé',
             mode: 'Mode',
@@ -2202,6 +2228,19 @@ export const frFR: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
+            size: 'Taille visuelle des commandes et des légendes.',
+            loop: 'Mène de la dernière photo à la première et de la première à la dernière.',
+            photos:
+              'Les photos à afficher, chacune avec un src, un texte alternatif, et une miniature et une légende facultatives.',
+            opened:
+              'Émis à l’ouverture d’une photo, avec sa position comptée à partir de 0.',
+            closed: 'Émis à la fermeture de la photo ouverte.',
+            open: 'Ouvre la photo à la position donnée, comptée à partir de 0.',
+            close: 'Ferme la photo ouverte et place le focus sur sa miniature.',
+          },
           calendar: {
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
@@ -2242,6 +2281,9 @@ export const frFR: WebMessages = {
             id: 'id appliqué au champ et au for du libellé, généré automatiquement si omis.',
           },
           carousel: {
+            next: 'Affiche la diapositive suivante, ou reste sur la dernière sans loop.',
+            previous:
+              'Affiche la diapositive précédente, ou reste sur la première sans loop.',
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             size: 'Taille visuelle des commandes précédent, suivant, pause et des points.',
@@ -3449,6 +3491,8 @@ export const frFR: WebMessages = {
               'Bascule l’état du menu, en l’ancrant à l’élément déclencheur donné.',
           },
           'menu-item': {
+            submenu:
+              'Un autre ea-menu que l’élément ouvre à côté de lui au survol, au clic ou avec la flèche qui pointe vers lui, au lieu d’exécuter une commande.',
             disabled: 'Désactive l’élément et supprime les événements de clic.',
             variant:
               'Style visuel de l’élément ; utiliser danger pour les actions destructives.',
@@ -3958,6 +4002,9 @@ export const frFR: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Photos de voyage',
+          },
           calendar: {
             label: 'Événements du quartier',
           },

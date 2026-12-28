@@ -127,6 +127,18 @@ export class CarouselComponent {
       this.scrollTo(this.active());
     });
 
+    // A resize, or a hidden carousel being shown, leaves the scroll position on another slide
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(() => {
+        this.target = null;
+        this.scrollTo(this.active(), 'instant');
+      });
+      afterRenderEffect(onCleanup => {
+        observer.observe(this.viewport().nativeElement);
+        onCleanup(() => observer.disconnect());
+      });
+    }
+
     afterRenderEffect(onCleanup => {
       this.reducedMotion.set(this.prefersReducedMotion());
       const count = this.slides().length;
@@ -139,6 +151,16 @@ export class CarouselComponent {
       );
       onCleanup(() => clearTimeout(timer));
     });
+  }
+
+  /** Shows the next slide, or stays on the last one without `loop`. */
+  next(): void {
+    this.step(1);
+  }
+
+  /** Shows the previous slide, or stays on the first one without `loop`. */
+  previous(): void {
+    this.step(-1);
   }
 
   protected goTo(index: number): void {
@@ -233,7 +255,7 @@ export class CarouselComponent {
     return clientWidth > 0 ? Math.round(Math.abs(scrollLeft) / clientWidth) : null;
   }
 
-  private scrollTo(index: number): void {
+  private scrollTo(index: number, behavior?: ScrollBehavior): void {
     const element = this.viewport().nativeElement;
     const smooth = this.placed && !this.prefersReducedMotion();
     this.placed = true;
@@ -244,7 +266,7 @@ export class CarouselComponent {
     this.target = index;
     element.scrollTo({
       left: index * element.clientWidth * (isRtl(element) ? -1 : 1),
-      behavior: smooth ? 'smooth' : 'instant',
+      behavior: behavior ?? (smooth ? 'smooth' : 'instant'),
     });
   }
 

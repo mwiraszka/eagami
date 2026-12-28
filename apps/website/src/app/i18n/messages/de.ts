@@ -672,6 +672,7 @@ export const de: WebMessages = {
         gauge: 'Messanzeige',
         heatmap: 'Heatmap',
         input: 'Eingabefeld',
+        lightbox: 'Lightbox',
         'line-chart': 'Liniendiagramm',
         menu: 'Menü',
         'multi-select': 'Mehrfachauswahl',
@@ -869,6 +870,22 @@ export const de: WebMessages = {
         imageSource: 'Bildquelle',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Quelle des Vorschaubilds',
+          captionField: 'Bildunterschrift',
+          lighthouseAlt: 'Ein steinerner Leuchtturm unter bewölktem Himmel',
+          shedAlt: 'Ein grünes Fahrrad lehnt an einem Holzschuppen',
+          raspberriesAlt: 'Himbeeren auf einer Holzkante',
+          villageAlt: 'Weiße Häuser an einem Hang über dem Meer',
+          blossomAlt: 'Rosa Blüten an einem Zweig',
+          harvestAlt: 'Ein Traktor zieht Heuballen über ein Feld',
+          lighthouseCaption: 'Leuchtturm',
+          shedCaption: 'Gartenschuppen',
+          raspberriesCaption: 'Himbeeren',
+          villageCaption: 'Inseldorf',
+          blossomCaption: 'Frühlingsblüte',
+          harvestCaption: 'Ernte',
+        },
         calendar: {
           marksLabel: 'Markierte Tage',
           dateLabel: 'Datum',
@@ -1085,6 +1102,10 @@ export const de: WebMessages = {
           emailPlaceholder: 'sie@beispiel.com',
         },
         menu: {
+          share: 'Teilen',
+          copyLink: 'Link kopieren',
+          email: 'E-Mail',
+          submenuField: 'Untermenü von',
           openButton: 'Menü öffnen',
           edit: 'Bearbeiten',
           duplicate: 'Duplizieren',
@@ -1456,6 +1477,11 @@ export const de: WebMessages = {
         twoWayBadge: 'bidirektional',
         rangeHint: { between: 'bis', min: 'Min.', max: 'Max.' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Barrierefreier Name',
+            size: 'Größe',
+            loop: 'Endlosschleife',
+          },
           calendar: {
             label: 'Beschriftung',
             mode: 'Modus',
@@ -2178,6 +2204,20 @@ export const de: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
+            size: 'Visuelle Größe der Bedienelemente und Bildunterschriften.',
+            loop: 'Führt vom letzten Foto zum ersten und vom ersten zum letzten.',
+            photos:
+              'Die anzuzeigenden Fotos, jeweils mit src, Alternativtext und optional Vorschaubild und Bildunterschrift.',
+            opened:
+              'Wird ausgelöst, wenn ein Foto geöffnet wird, mit seiner Position ab 0.',
+            closed: 'Wird ausgelöst, wenn das geöffnete Foto geschlossen wird.',
+            open: 'Öffnet das Foto an der angegebenen Position, gezählt ab 0.',
+            close:
+              'Schließt das geöffnete Foto und setzt den Fokus auf sein Vorschaubild.',
+          },
           calendar: {
             ariaLabelledby:
               'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
@@ -2218,6 +2258,8 @@ export const de: WebMessages = {
             id: 'id, die auf das Feld und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
           },
           carousel: {
+            next: 'Zeigt die nächste Folie oder bleibt ohne loop auf der letzten.',
+            previous: 'Zeigt die vorherige Folie oder bleibt ohne loop auf der ersten.',
             ariaLabelledby:
               'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             size: 'Visuelle Größe der Zurück-, Weiter-, Pause- und Punkt-Bedienelemente.',
@@ -3444,6 +3486,8 @@ export const de: WebMessages = {
               'Schaltet den Öffnungszustand des Menüs um und verankert es am gegebenen Auslöser-Element.',
           },
           'menu-item': {
+            submenu:
+              'Ein weiteres ea-menu, das der Eintrag neben sich öffnet, per Hover, Klick oder mit der Pfeiltaste in seine Richtung, statt einen Befehl auszuführen.',
             disabled: 'Deaktiviert den Eintrag und unterdrückt Klick-Ereignisse.',
             variant:
               'Visueller Stil des Eintrags; verwenden Sie danger für destruktive Aktionen.',
@@ -3959,6 +4003,9 @@ export const de: WebMessages = {
         },
         direction: 'Richtung',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Reisefotos',
+          },
           calendar: {
             label: 'Veranstaltungen im Ort',
           },

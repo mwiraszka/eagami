@@ -668,6 +668,7 @@ export const pl: WebMessages = {
         gauge: 'Wskaźnik',
         heatmap: 'Mapa cieplna',
         input: 'Pole tekstowe',
+        lightbox: 'Przeglądarka zdjęć',
         'line-chart': 'Wykres liniowy',
         menu: 'Menu',
         'multi-select': 'Wielokrotny wybór',
@@ -865,6 +866,22 @@ export const pl: WebMessages = {
         imageSource: 'Źródło obrazu',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Źródło miniatury',
+          captionField: 'Podpis',
+          lighthouseAlt: 'Kamienna latarnia morska pod zachmurzonym niebem',
+          shedAlt: 'Zielony rower oparty o drewnianą szopę',
+          raspberriesAlt: 'Maliny na drewnianej półce',
+          villageAlt: 'Białe domy na zboczu nad morzem',
+          blossomAlt: 'Różowe kwiaty na gałęzi',
+          harvestAlt: 'Traktor ciągnie bele siana przez pole',
+          lighthouseCaption: 'Latarnia morska',
+          shedCaption: 'Szopa w ogrodzie',
+          raspberriesCaption: 'Maliny',
+          villageCaption: 'Wioska na wyspie',
+          blossomCaption: 'Wiosenne kwiaty',
+          harvestCaption: 'Żniwa',
+        },
         calendar: {
           marksLabel: 'Oznaczone dni',
           dateLabel: 'Data',
@@ -1079,6 +1096,10 @@ export const pl: WebMessages = {
           emailPlaceholder: 'ty@przyklad.com',
         },
         menu: {
+          share: 'Udostępnij',
+          copyLink: 'Kopiuj link',
+          email: 'E-mail',
+          submenuField: 'Podmenu w',
           openButton: 'Otwórz menu',
           edit: 'Edytuj',
           duplicate: 'Duplikuj',
@@ -1452,6 +1473,11 @@ export const pl: WebMessages = {
         twoWayBadge: 'dwukierunkowe',
         rangeHint: { between: 'do', min: 'Min', max: 'Maks' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Dostępna nazwa',
+            size: 'Rozmiar',
+            loop: 'Pętla',
+          },
           calendar: {
             label: 'Etykieta',
             mode: 'Tryb',
@@ -2174,6 +2200,18 @@ export const pl: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
+            size: 'Rozmiar wizualny przycisków i podpisów.',
+            loop: 'Prowadzi z ostatniego zdjęcia do pierwszego i z pierwszego do ostatniego.',
+            photos:
+              'Zdjęcia do pokazania, każde z src, tekstem alternatywnym oraz opcjonalną miniaturą i podpisem.',
+            opened: 'Emitowane po otwarciu zdjęcia, z jego pozycją liczoną od 0.',
+            closed: 'Emitowane po zamknięciu otwartego zdjęcia.',
+            open: 'Otwiera zdjęcie na podanej pozycji, licząc od 0.',
+            close: 'Zamyka otwarte zdjęcie i przenosi fokus na jego miniaturę.',
+          },
           calendar: {
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
@@ -2213,6 +2251,8 @@ export const pl: WebMessages = {
             id: 'id stosowane do pola i atrybutu for etykiety, generowane automatycznie gdy pominięte.',
           },
           carousel: {
+            next: 'Pokazuje następny slajd albo zostaje na ostatnim bez loop.',
+            previous: 'Pokazuje poprzedni slajd albo zostaje na pierwszym bez loop.',
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             size: 'Wizualny rozmiar przycisków poprzedni, następny i pauza oraz kropek.',
@@ -3383,6 +3423,8 @@ export const pl: WebMessages = {
               'Przełącza stan otwarcia menu, zakotwiczając je do podanego elementu wyzwalacza.',
           },
           'menu-item': {
+            submenu:
+              'Inne ea-menu, które pozycja otwiera obok siebie po najechaniu, kliknięciu lub naciśnięciu strzałki w jego stronę, zamiast wykonywać polecenie.',
             disabled: 'Wyłącza element i blokuje zdarzenia kliknięcia.',
             variant: 'Wizualny styl elementu; użyj danger dla destrukcyjnych akcji.',
             clicked:
@@ -3875,6 +3917,9 @@ export const pl: WebMessages = {
         },
         direction: 'Kierunek',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Zdjęcia z podróży',
+          },
           calendar: {
             label: 'Wydarzenia w okolicy',
           },

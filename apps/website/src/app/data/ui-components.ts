@@ -43,6 +43,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'gauge', selector: 'ea-gauge' },
   { slug: 'heatmap', selector: 'ea-heatmap' },
   { slug: 'input', selector: 'ea-input' },
+  { slug: 'lightbox', selector: 'ea-lightbox' },
   { slug: 'line-chart', selector: 'ea-line-chart' },
   { slug: 'menu', selector: 'ea-menu' },
   { slug: 'multi-select', selector: 'ea-multi-select' },

@@ -121,6 +121,12 @@ const messages: EagamiMessages = {
     pause: '暂停幻灯片',
     play: '播放幻灯片',
   },
+  lightbox: {
+    label: '照片',
+    open: name => `查看${name}`,
+    photo: n => `照片 ${n}`,
+    zoom: '缩放',
+  },
   dataTable: {
     noData: '暂无数据',
     selectAllRows: '选择所有可见行',

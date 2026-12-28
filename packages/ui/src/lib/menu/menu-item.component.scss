@@ -18,6 +18,19 @@
     }
   }
 
+  // Stays lit while the pointer or focus is in the submenu it opened
+  &--open:not(&--disabled) {
+    background-color: var(--color-state-hover);
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin-inline-end: -0.25em;
+    color: var(--color-text-tertiary);
+  }
+
   &--disabled {
     color: var(--color-text-disabled);
     cursor: default;

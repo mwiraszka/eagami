@@ -240,6 +240,15 @@ export interface EagamiMessages {
     pause: string;
     play: string;
   };
+  lightbox: {
+    /** Name of the gallery when it is given none. */
+    label: string;
+    /** Names a thumbnail's button by what the photo shows. */
+    open: (name: string) => string;
+    /** Stands in for a photo without a description. */
+    photo: (n: number) => string;
+    zoom: string;
+  };
   dataTable: {
     noData: string;
     selectAllRows: string;

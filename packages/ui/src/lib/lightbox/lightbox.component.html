@@ -1,0 +1,86 @@
+<ul
+  class="ea-lightbox"
+  role="list"
+  [attr.aria-label]="ariaLabelledby() ? null : name()"
+  [attr.aria-labelledby]="ariaLabelledby() || null">
+  @for (photo of photos(); track $index) {
+    <li>
+      <button
+        #thumbnail
+        type="button"
+        class="ea-lightbox__thumbnail"
+        aria-haspopup="dialog"
+        [attr.aria-label]="thumbnailLabel(photo, $index)"
+        (click)="open($index)">
+        <img
+          class="ea-lightbox__thumbnail-image"
+          alt=""
+          loading="lazy"
+          [src]="photo.thumbnail || photo.src" />
+      </button>
+    </li>
+  }
+</ul>
+
+<ea-dialog
+  class="ea-lightbox__dialog"
+  width="full"
+  [aria-label]="name()"
+  [(open)]="isOpen"
+  (closed)="onClosed()"
+  (keydown)="onKeydown($event)">
+  <div
+    slot="header"
+    class="ea-lightbox__bar"
+    [class]="'ea-lightbox__bar--' + size()">
+    <span class="ea-lightbox__position">{{ position() }}</span>
+    <button
+      type="button"
+      class="ea-lightbox__zoom"
+      [attr.aria-label]="messages().zoom"
+      [attr.aria-pressed]="zoomed()"
+      (click)="toggleZoom()">
+      @if (zoomed()) {
+        <ea-icon-zoom-out aria-hidden="true" />
+      } @else {
+        <ea-icon-zoom-in aria-hidden="true" />
+      }
+    </button>
+  </div>
+  @if (isOpen()) {
+    <ea-carousel
+      class="ea-lightbox__carousel"
+      [aria-label]="name()"
+      [size]="size()"
+      [loop]="loop()"
+      [(index)]="index">
+      @for (photo of photos(); track $index) {
+        <ea-carousel-slide>
+          <figure
+            class="ea-lightbox__figure"
+            [class]="'ea-lightbox__figure--' + size()">
+            <div
+              #frame
+              class="ea-lightbox__frame"
+              [attr.role]="zoomed() && $index === index() ? 'group' : null"
+              [attr.aria-label]="zoomed() && $index === index() ? messages().zoom : null"
+              [attr.tabindex]="zoomed() && $index === index() ? 0 : null"
+              [class.ea-lightbox__frame--zoomed]="zoomed() && $index === index()">
+              @if (loaded().has($index)) {
+                <img
+                  class="ea-lightbox__photo"
+                  [src]="photo.src"
+                  [alt]="photo.alt"
+                  [style.width.px]="$index === index() ? zoomWidth() : null"
+                  (click)="toggleZoom($event)" />
+              }
+            </div>
+            @if (photo.caption) {
+              <figcaption class="ea-lightbox__caption">{{ photo.caption }}</figcaption>
+            }
+          </figure>
+        </ea-carousel-slide>
+      }
+    </ea-carousel>
+  }
+</ea-dialog>

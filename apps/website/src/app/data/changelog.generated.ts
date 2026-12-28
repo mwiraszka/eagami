@@ -14,6 +14,29 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.124.0',
+    date: '2026-12-28',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add submenus to `ea-menu`: an `ea-menu-item` with `[submenu]` opens another menu on hover, click or the arrow keys.',
+          'Add `ea-lightbox`, a photo gallery that opens thumbnails full size with previous and next, swipe, arrow keys, zoom and captions.',
+          'Add `left-start`, `left-end`, `right-start` and `right-end` placements to `ea-popover`.',
+          'Add `next()` and `previous()` to `ea-carousel`.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Keep `ea-carousel` on the same slide when it is resized.',
+          'Lighten the group headings of `ea-menu`, `ea-dropdown`, `ea-autocomplete` and `ea-multi-select` in dark mode so they are easier to read.',
+          'Prevent `ea-checkbox`, `ea-radio` and `ea-switch` from widening the page when they sit in a container that scrolls.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.123.0',
     date: '2026-12-28',
     sections: [

@@ -677,6 +677,7 @@ export const esES: WebMessages = {
         gauge: 'Indicador',
         heatmap: 'Mapa de calor',
         input: 'Campo de entrada',
+        lightbox: 'Visor de fotos',
         'line-chart': 'Gráfico de líneas',
         menu: 'Menú',
         'multi-select': 'Selección múltiple',
@@ -874,6 +875,22 @@ export const esES: WebMessages = {
         imageSource: 'Origen de la imagen',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Origen de la miniatura',
+          captionField: 'Pie de foto',
+          lighthouseAlt: 'Un faro de piedra bajo un cielo nublado',
+          shedAlt: 'Una bicicleta verde apoyada en un cobertizo de madera',
+          raspberriesAlt: 'Frambuesas sobre un borde de madera',
+          villageAlt: 'Casas blancas en una ladera sobre el mar',
+          blossomAlt: 'Flores rosas en una rama',
+          harvestAlt: 'Un tractor lleva balas de heno por un campo',
+          lighthouseCaption: 'Faro',
+          shedCaption: 'Cobertizo',
+          raspberriesCaption: 'Frambuesas',
+          villageCaption: 'Pueblo de la isla',
+          blossomCaption: 'Flores de primavera',
+          harvestCaption: 'Cosecha',
+        },
         calendar: {
           marksLabel: 'Días marcados',
           dateLabel: 'Fecha',
@@ -1087,6 +1104,10 @@ export const esES: WebMessages = {
           emailPlaceholder: 'tu@ejemplo.com',
         },
         menu: {
+          share: 'Compartir',
+          copyLink: 'Copiar enlace',
+          email: 'Correo electrónico',
+          submenuField: 'Submenú de',
           openButton: 'Abrir menú',
           edit: 'Editar',
           duplicate: 'Duplicar',
@@ -1460,6 +1481,11 @@ export const esES: WebMessages = {
         twoWayBadge: 'bidireccional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Nombre accesible',
+            size: 'Tamaño',
+            loop: 'Bucle',
+          },
           calendar: {
             label: 'Etiqueta',
             mode: 'Modo',
@@ -2182,6 +2208,18 @@ export const esES: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
+            size: 'Tamaño visual de los controles y los pies de foto.',
+            loop: 'Lleva de la última foto a la primera y de la primera a la última.',
+            photos:
+              'Las fotos que se muestran, cada una con src, texto alternativo y, si se quiere, miniatura y pie de foto.',
+            opened: 'Se emite al abrir una foto, con su posición contada desde 0.',
+            closed: 'Se emite al cerrar la foto abierta.',
+            open: 'Abre la foto de la posición indicada, contada desde 0.',
+            close: 'Cierra la foto abierta y lleva el foco a su miniatura.',
+          },
           calendar: {
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
@@ -2223,6 +2261,9 @@ export const esES: WebMessages = {
             id: 'id aplicado al campo y al for de la etiqueta, generado automáticamente si se omite.',
           },
           carousel: {
+            next: 'Muestra la diapositiva siguiente o se queda en la última sin loop.',
+            previous:
+              'Muestra la diapositiva anterior o se queda en la primera sin loop.',
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             size: 'Tamaño visual de los controles de anterior, siguiente, pausa y puntos.',
@@ -3451,6 +3492,8 @@ export const esES: WebMessages = {
               'Alterna el estado de apertura del menú, anclándolo al elemento activador dado.',
           },
           'menu-item': {
+            submenu:
+              'Otro ea-menu que el elemento abre a su lado al pasar el ratón, al hacer clic o con la flecha que apunta hacia él, en lugar de ejecutar una orden.',
             disabled: 'Deshabilita el elemento y suprime los eventos de clic.',
             variant: 'Estilo visual del elemento; use danger para acciones destructivas.',
             clicked:
@@ -3963,6 +4006,9 @@ export const esES: WebMessages = {
         },
         direction: 'Dirección',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Fotos de viaje',
+          },
           calendar: {
             label: 'Eventos del barrio',
           },

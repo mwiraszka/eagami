@@ -122,6 +122,12 @@ const messages: EagamiMessages = {
     pause: 'Pause slides',
     play: 'Play slides',
   },
+  lightbox: {
+    label: 'Photos',
+    open: name => `View ${name}`,
+    photo: n => `photo ${n}`,
+    zoom: 'Zoom',
+  },
   dataTable: {
     noData: 'No data available',
     selectAllRows: 'Select all visible rows',

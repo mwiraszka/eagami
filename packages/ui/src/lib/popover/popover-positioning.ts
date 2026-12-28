@@ -14,7 +14,11 @@ export type PopoverPlacement =
   | 'bottom-start'
   | 'bottom-end'
   | 'left'
+  | 'left-start'
+  | 'left-end'
   | 'right'
+  | 'right-start'
+  | 'right-end'
   | PopoverInsidePlacement;
 
 /**
@@ -119,37 +123,24 @@ function side(placement: OutsidePlacement): 'top' | 'bottom' | 'left' | 'right' 
   if (placement.startsWith('bottom')) {
     return 'bottom';
   }
-  if (placement === 'left') {
-    return 'left';
-  }
-  return 'right';
+  return placement.startsWith('left') ? 'left' : 'right';
 }
 
-/** Maps `top` to `bottom`, `bottom-start` to `top-start`, etc. for flip logic. */
-function flipPlacement(placement: OutsidePlacement): OutsidePlacement {
-  if (placement === 'top') {
-    return 'bottom';
-  }
-  if (placement === 'bottom') {
-    return 'top';
-  }
-  if (placement === 'left') {
-    return 'right';
-  }
-  if (placement === 'right') {
-    return 'left';
-  }
-  if (placement === 'top-start') {
-    return 'bottom-start';
-  }
-  if (placement === 'top-end') {
-    return 'bottom-end';
-  }
-  if (placement === 'bottom-start') {
-    return 'top-start';
-  }
-  return 'top-end';
-}
+/** The same alignment on the other side of the anchor, for flip logic. */
+const OPPOSITE: Readonly<Record<OutsidePlacement, OutsidePlacement>> = {
+  top: 'bottom',
+  'top-start': 'bottom-start',
+  'top-end': 'bottom-end',
+  bottom: 'top',
+  'bottom-start': 'top-start',
+  'bottom-end': 'top-end',
+  left: 'right',
+  'left-start': 'right-start',
+  'left-end': 'right-end',
+  right: 'left',
+  'right-start': 'left-start',
+  'right-end': 'left-end',
+};
 
 /** Computes the top/left for a given placement without any flip or clamp logic. */
 function placeRaw(
@@ -181,8 +172,11 @@ function placeRaw(
       const isStart = placement === 'top-start' || placement === 'bottom-start';
       left = isStart !== rtl ? anchor.left : anchor.right - popover.width;
     }
-  } else {
+  } else if (isCardinal(placement)) {
     top = anchor.top + (anchor.height - popover.height) / 2;
+  } else {
+    // Beside the anchor, `-start` lines up the top edges and `-end` the bottom ones
+    top = placement.endsWith('-start') ? anchor.top : anchor.bottom - popover.height;
   }
 
   return { top, left };
@@ -287,7 +281,7 @@ export function computePopoverPosition(
       (s === 'right' && overflowsRight);
 
     if (shouldFlip) {
-      const flipped = flipPlacement(placement);
+      const flipped = OPPOSITE[placement];
       const flippedPos = placeRaw(anchor, popoverRect, flipped, offset, rtl);
       const flippedFitsBetter =
         (s === 'top' &&
@@ -320,9 +314,12 @@ export function computePopoverPosition(
         left: clampAxis(pos.left, popoverRect.width, viewport.width, margin),
       };
     } else {
+      // A panel lined up with the anchor's edge may lie over it where neither side has room
       pos = {
         top: clampAxis(pos.top, popoverRect.height, viewport.height, margin),
-        left: pos.left,
+        left: isCardinal(placement)
+          ? pos.left
+          : clampAxis(pos.left, popoverRect.width, viewport.width, margin),
       };
     }
   }

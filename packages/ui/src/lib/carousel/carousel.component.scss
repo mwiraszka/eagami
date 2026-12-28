@@ -8,6 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5em;
+  height: 100%;
 
   // Size sets only the font-size; the controls are em-based and scale from it
   @each $size in (2xs, xs, sm, md, lg, xl) {
@@ -19,6 +20,8 @@
   &__viewport {
     overflow-x: auto;
     display: flex;
+    flex: 1;
+    min-height: 0;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     border-radius: var(--ea-carousel-border-radius, var(--radius-md));

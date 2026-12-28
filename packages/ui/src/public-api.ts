@@ -62,6 +62,7 @@ export * from './lib/file-uploader/file-uploader.component';
 export * from './lib/gauge/gauge.component';
 export * from './lib/heatmap/heatmap.component';
 export * from './lib/input/input.component';
+export * from './lib/lightbox/lightbox.component';
 export * from './lib/line-chart/line-chart.component';
 export * from './lib/menu/menu.component';
 export * from './lib/menu/menu-group.component';

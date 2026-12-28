@@ -641,6 +641,7 @@ export const ar: WebMessages = {
         gauge: 'مقياس',
         heatmap: 'خريطة حرارية',
         input: 'حقل إدخال',
+        lightbox: 'معرض الصور',
         'line-chart': 'مخطط خطي',
         menu: 'قائمة',
         'multi-select': 'تحديد متعدد',
@@ -838,6 +839,22 @@ export const ar: WebMessages = {
         imageSource: 'مصدر الصورة',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'مصدر الصورة المصغرة',
+          captionField: 'التعليق',
+          lighthouseAlt: 'منارة حجرية تحت سماء غائمة',
+          shedAlt: 'دراجة خضراء مسندة إلى كوخ خشبي',
+          raspberriesAlt: 'توت أحمر على حافة خشبية',
+          villageAlt: 'بيوت بيضاء على سفح تل فوق البحر',
+          blossomAlt: 'أزهار وردية على غصن',
+          harvestAlt: 'جرار يسحب بالات قش عبر حقل',
+          lighthouseCaption: 'المنارة',
+          shedCaption: 'كوخ الحديقة',
+          raspberriesCaption: 'توت أحمر',
+          villageCaption: 'قرية الجزيرة',
+          blossomCaption: 'أزهار الربيع',
+          harvestCaption: 'الحصاد',
+        },
         calendar: {
           marksLabel: 'الأيام المميزة',
           dateLabel: 'التاريخ',
@@ -1051,6 +1068,10 @@ export const ar: WebMessages = {
           emailPlaceholder: 'you@example.com',
         },
         menu: {
+          share: 'مشاركة',
+          copyLink: 'نسخ الرابط',
+          email: 'البريد الإلكتروني',
+          submenuField: 'قائمة فرعية من',
           openButton: 'فتح القائمة',
           edit: 'تعديل',
           duplicate: 'تكرار',
@@ -1414,6 +1435,11 @@ export const ar: WebMessages = {
         twoWayBadge: 'ثنائي الاتجاه',
         rangeHint: { between: 'إلى', min: 'الأدنى', max: 'الأقصى' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'الاسم الميسّر',
+            size: 'الحجم',
+            loop: 'تكرار',
+          },
           calendar: {
             label: 'التسمية',
             mode: 'الوضع',
@@ -2133,6 +2159,18 @@ export const ar: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
+            size: 'الحجم المرئي لعناصر التحكم والتعليقات.',
+            loop: 'ينتقل من الصورة الأخيرة إلى الأولى ومن الأولى إلى الأخيرة.',
+            photos:
+              'الصور المعروضة، لكل منها src ونص بديل، مع صورة مصغرة وتعليق اختياريين.',
+            opened: 'يُطلَق عند فتح صورة، مع موضعها بدءًا من 0.',
+            closed: 'يُطلَق عند إغلاق الصورة المفتوحة.',
+            open: 'يفتح الصورة في الموضع المحدد، بدءًا من 0.',
+            close: 'يغلق الصورة المفتوحة وينقل التركيز إلى صورتها المصغرة.',
+          },
           calendar: {
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
@@ -2167,6 +2205,8 @@ export const ar: WebMessages = {
             id: 'معرّف يُطبَّق على الحقل وعلى خاصية for للتسمية، يُولَّد تلقائيًا عند حذفه.',
           },
           carousel: {
+            next: 'يعرض الشريحة التالية، أو يبقى عند الأخيرة بدون loop.',
+            previous: 'يعرض الشريحة السابقة، أو يبقى عند الأولى بدون loop.',
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
             size: 'الحجم المرئي لأزرار السابق والتالي والإيقاف والنقاط.',
@@ -3211,6 +3251,8 @@ export const ar: WebMessages = {
             toggleAt: 'يبدّل حالة فتح القائمة، رابطًا إياها بعنصر المُحفِّز المعطى.',
           },
           'menu-item': {
+            submenu:
+              'قائمة ea-menu أخرى يفتحها العنصر بجانبه عند تمرير المؤشر أو النقر أو ضغط مفتاح السهم المتجه نحوها، بدلًا من تنفيذ أمر.',
             disabled: 'يعطّل العنصر ويكبت أحداث النقر.',
             variant: 'النمط البصري للعنصر؛ استخدم danger للإجراءات التدميرية.',
             clicked: 'يُطلَق عند تنشيط العنصر؛ تُغلق القائمة الأم مباشرةً بعد ذلك.',
@@ -3653,6 +3695,9 @@ export const ar: WebMessages = {
         },
         direction: 'الاتجاه',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'صور السفر',
+          },
           calendar: {
             label: 'فعاليات المجتمع',
           },

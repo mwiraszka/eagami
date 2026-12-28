@@ -642,6 +642,7 @@ export const en: WebMessages = {
         gauge: 'Gauge',
         heatmap: 'Heatmap',
         input: 'Input',
+        lightbox: 'Lightbox',
         'line-chart': 'Line Chart',
         menu: 'Menu',
         'multi-select': 'Multi-Select',
@@ -839,6 +840,22 @@ export const en: WebMessages = {
         imageSource: 'Image source',
       },
       demos: {
+        lightbox: {
+          thumbnailField: 'Thumbnail source',
+          captionField: 'Caption',
+          lighthouseAlt: 'A stone lighthouse under a cloudy sky',
+          shedAlt: 'A green bicycle leaning on a wooden shed',
+          raspberriesAlt: 'Raspberries on a wooden ledge',
+          villageAlt: 'White houses on a hillside above the sea',
+          blossomAlt: 'Pink blossom on a branch',
+          harvestAlt: 'A tractor pulling hay bales across a field',
+          lighthouseCaption: 'Lighthouse',
+          shedCaption: 'Garden shed',
+          raspberriesCaption: 'Raspberries',
+          villageCaption: 'Island village',
+          blossomCaption: 'Spring blossom',
+          harvestCaption: 'Harvest',
+        },
         calendar: {
           marksLabel: 'Marked days',
           dateLabel: 'Date',
@@ -1051,6 +1068,10 @@ export const en: WebMessages = {
           emailPlaceholder: 'you@example.com',
         },
         menu: {
+          share: 'Share',
+          copyLink: 'Copy link',
+          email: 'Email',
+          submenuField: 'Submenu of',
           openButton: 'Open menu',
           edit: 'Edit',
           duplicate: 'Duplicate',
@@ -1416,6 +1437,11 @@ export const en: WebMessages = {
         twoWayBadge: 'two-way',
         rangeHint: { between: 'to', min: 'Min', max: 'Max' },
         knobLabels: {
+          lightbox: {
+            ariaLabel: 'Accessible name',
+            size: 'Size',
+            loop: 'Loop',
+          },
           calendar: {
             label: 'Label',
             mode: 'Mode',
@@ -2138,6 +2164,18 @@ export const en: WebMessages = {
         },
 
         descriptions: {
+          lightbox: {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
+            size: 'Visual size of the controls and captions.',
+            loop: 'Leads the last photo on to the first and the first back to the last.',
+            photos:
+              'The photos to show, each with a src, alt text, and an optional thumbnail and caption.',
+            opened: 'Fires when a photo opens, with its position counted from 0.',
+            closed: 'Fires when the open photo is closed.',
+            open: 'Opens the photo at the given position, counted from 0.',
+            close: 'Closes the open photo and moves focus to its thumbnail.',
+          },
           calendar: {
             ariaLabelledby:
               'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
@@ -2177,6 +2215,8 @@ export const en: WebMessages = {
             id: 'id applied to the field and label for, auto-generated when omitted.',
           },
           carousel: {
+            next: 'Shows the next slide, or stays on the last one without loop.',
+            previous: 'Shows the previous slide, or stays on the first one without loop.',
             ariaLabelledby:
               'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             size: 'Visual size of the previous, next, pause and dot controls.',
@@ -3304,6 +3344,8 @@ export const en: WebMessages = {
               'Toggles the menu open state, anchoring it to the given trigger element.',
           },
           'menu-item': {
+            submenu:
+              'Another ea-menu that the item opens beside itself on hover, click or the arrow key pointing at it, in place of running a command.',
             disabled: 'Disables the item and suppresses click events.',
             variant: 'Visual style of the item; use danger for destructive actions.',
             clicked:
@@ -3777,6 +3819,9 @@ export const en: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          lightbox: {
+            ariaLabel: 'Travel photos',
+          },
           calendar: {
             label: 'Community events',
           },

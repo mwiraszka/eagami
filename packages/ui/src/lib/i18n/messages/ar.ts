@@ -122,6 +122,12 @@ const messages: EagamiMessages = {
     pause: 'إيقاف الشرائح مؤقتًا',
     play: 'تشغيل الشرائح',
   },
+  lightbox: {
+    label: 'الصور',
+    open: name => `عرض ${name}`,
+    photo: n => `الصورة ${n}`,
+    zoom: 'تكبير',
+  },
   dataTable: {
     noData: 'لا توجد بيانات متاحة',
     selectAllRows: 'تحديد كل الصفوف المعروضة',

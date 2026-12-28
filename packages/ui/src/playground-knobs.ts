@@ -30,6 +30,7 @@ import { FILE_UPLOADER_KNOBS } from './lib/file-uploader/file-uploader.component
 import { GAUGE_KNOBS } from './lib/gauge/gauge.component.knobs';
 import { HEATMAP_KNOBS } from './lib/heatmap/heatmap.component.knobs';
 import { INPUT_KNOBS } from './lib/input/input.component.knobs';
+import { LIGHTBOX_KNOBS } from './lib/lightbox/lightbox.component.knobs';
 import { LINE_CHART_KNOBS } from './lib/line-chart/line-chart.component.knobs';
 import { MENU_KNOBS } from './lib/menu/menu.component.knobs';
 import { MULTI_SELECT_KNOBS } from './lib/multi-select/multi-select.component.knobs';
@@ -110,6 +111,7 @@ export const PLAYGROUND_KNOBS = {
   gauge: GAUGE_KNOBS,
   heatmap: HEATMAP_KNOBS,
   input: INPUT_KNOBS,
+  lightbox: LIGHTBOX_KNOBS,
   'line-chart': LINE_CHART_KNOBS,
   menu: MENU_KNOBS,
   'multi-select': MULTI_SELECT_KNOBS,

@@ -11,36 +11,58 @@
     [extraSnippet]="extraSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
-    @if (onRightClick()) {
-      <div
-        class="demo-context-area"
-        tabindex="0"
-        [eaContextMenuTrigger]="menuRef">
-        {{ messages().ui.component.common.rightClickHere }}
-      </div>
-    } @else {
-      <ea-button
-        [eaMenuTrigger]="menuRef"
-        [disabled]="state().disabled">
-        {{ messages().ui.component.demos.menu.openButton }}
-      </ea-button>
+    @if (rootMenu(); as menuRef) {
+      @if (onRightClick()) {
+        <div
+          class="demo-context-area"
+          tabindex="0"
+          [eaContextMenuTrigger]="menuRef">
+          {{ messages().ui.component.common.rightClickHere }}
+        </div>
+      } @else {
+        <ea-button
+          [eaMenuTrigger]="menuRef"
+          [disabled]="state().disabled">
+          {{ messages().ui.component.demos.menu.openButton }}
+        </ea-button>
+      }
     }
-    <ea-menu
-      #menuRef
-      [placement]="state().placement"
-      [size]="state().size"
-      [disabled]="state().disabled"
-      [maxHeight]="state().maxHeight"
-      [aria-label]="state().ariaLabel">
-      @for (section of sections(); track section.id) {
-        @if (section.grouped) {
-          <ea-menu-group
-            [label]="section.label"
-            [value]="section.value"
-            (valueChange)="pick(section, $event)">
+    @for (menu of menus(); track menu.id) {
+      <ea-menu
+        [id]="menu.id"
+        [placement]="state().placement"
+        [size]="state().size"
+        [disabled]="state().disabled"
+        [maxHeight]="state().maxHeight"
+        [aria-label]="menu.owner?.label ?? state().ariaLabel">
+        @for (section of menu.sections; track section.id) {
+          @if (section.grouped) {
+            <ea-menu-group
+              [label]="section.label"
+              [value]="section.value"
+              (valueChange)="pick(section, $event)">
+              @for (item of section.rows; track item.id) {
+                <ea-menu-item
+                  [type]="item.type"
+                  [submenu]="submenuOf(item)"
+                  [value]="item.label"
+                  [checked]="item.checked"
+                  [variant]="item.variant"
+                  [disabled]="item.disabled"
+                  (checkedChange)="setChecked(item.id, $event)"
+                  (clicked)="item.type === 'action' && choose(item.label)">
+                  {{ item.label }}
+                </ea-menu-item>
+                @if (item.separator) {
+                  <ea-menu-separator />
+                }
+              }
+            </ea-menu-group>
+          } @else {
             @for (item of section.rows; track item.id) {
               <ea-menu-item
                 [type]="item.type"
+                [submenu]="submenuOf(item)"
                 [value]="item.label"
                 [checked]="item.checked"
                 [variant]="item.variant"
@@ -53,26 +75,10 @@
                 <ea-menu-separator />
               }
             }
-          </ea-menu-group>
-        } @else {
-          @for (item of section.rows; track item.id) {
-            <ea-menu-item
-              [type]="item.type"
-              [value]="item.label"
-              [checked]="item.checked"
-              [variant]="item.variant"
-              [disabled]="item.disabled"
-              (checkedChange)="setChecked(item.id, $event)"
-              (clicked)="item.type === 'action' && choose(item.label)">
-              {{ item.label }}
-            </ea-menu-item>
-            @if (item.separator) {
-              <ea-menu-separator />
-            }
           }
         }
-      }
-    </ea-menu>
+      </ea-menu>
+    }
 
     <web-demo-rows-editor
       customControls

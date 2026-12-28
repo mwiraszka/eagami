@@ -1518,7 +1518,16 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
     outputs: [],
-    methods: [],
+    methods: [
+      {
+        name: 'next',
+        signature: 'next(): void',
+      },
+      {
+        name: 'previous',
+        signature: 'previous(): void',
+      },
+    ],
   },
   'carousel-slide': {
     selector: 'ea-carousel-slide',
@@ -4041,6 +4050,72 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
   },
+  lightbox: {
+    selector: 'ea-lightbox',
+    inputs: [
+      {
+        name: 'ariaLabel',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'ariaLabelledby',
+        type: 'string | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'loop',
+        type: 'boolean',
+        default: 'true',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'photos',
+        type: 'readonly LightboxPhoto[]',
+        default: '[]',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'size',
+        type: 'LightboxSize',
+        default: "'md'",
+        required: false,
+        twoWay: false,
+      },
+    ],
+    outputs: [
+      {
+        name: 'closed',
+        type: 'void',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'opened',
+        type: 'number',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
+    ],
+    methods: [
+      {
+        name: 'close',
+        signature: 'close(): void',
+      },
+      {
+        name: 'open',
+        signature: 'open(index: number): void',
+      },
+    ],
+  },
   'line-chart': {
     selector: 'ea-line-chart',
     inputs: [
@@ -4370,6 +4445,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         name: 'disabled',
         type: 'boolean',
         default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'submenu',
+        type: 'MenuComponent | undefined',
+        default: 'undefined',
         required: false,
         twoWay: false,
       },

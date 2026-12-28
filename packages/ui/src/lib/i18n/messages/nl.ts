@@ -123,6 +123,12 @@ const messages: EagamiMessages = {
     pause: 'Dia’s pauzeren',
     play: 'Dia’s afspelen',
   },
+  lightbox: {
+    label: 'Foto’s',
+    open: name => `${name} bekijken`,
+    photo: n => `foto ${n}`,
+    zoom: 'Zoomen',
+  },
   dataTable: {
     noData: 'Geen gegevens beschikbaar',
     selectAllRows: 'Alle zichtbare rijen selecteren',

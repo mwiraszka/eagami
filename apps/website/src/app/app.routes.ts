@@ -313,6 +313,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/lightbox',
+        loadComponent: () =>
+          import('./pages/ui/components/lightbox/lightbox-demo-page.component').then(
+            c => c.LightboxDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/line-chart',
         loadComponent: () =>
           import('./pages/ui/components/line-chart/line-chart-demo-page.component').then(
