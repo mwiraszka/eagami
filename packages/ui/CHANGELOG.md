@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.123.0] - 2026-12-28
+
+### Added
+
+- Add a `focus()` method to every form control.
+- Let the calendar work as a form control, with a label, hint, error messages and required, optional and read-only states.
+- Add a `monthChanged` output to the calendar that reports the month on show.
+
 ## [5.122.0] - 2026-12-27
 
 ### Changed
@@ -2542,6 +2550,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.123.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.122.0...ui-v5.123.0
 [5.122.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.121.0...ui-v5.122.0
 [5.121.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.120.1...ui-v5.121.0
 [5.120.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.120.0...ui-v5.120.1

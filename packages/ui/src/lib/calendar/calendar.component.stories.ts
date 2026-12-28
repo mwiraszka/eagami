@@ -28,7 +28,12 @@ const meta: Meta<CalendarComponent> = {
       },
       template: `
         <ea-calendar
-          [aria-label]="ariaLabel"
+          [label]="label"
+          [required]="required"
+          [optional]="optional"
+          [readonly]="readonly"
+          [errorMsg]="triggerError ? 'Choose a date' : errorMsg"
+          (monthChanged)="monthChanged?.($event)"
           [mode]="mode"
           [size]="size"
           [disabled]="disabled"
@@ -62,6 +67,10 @@ export const DateRange: Story = {
     mode: 'range',
     range: { start: new Date(2026, 5, 9), end: new Date(2026, 5, 13) },
   },
+};
+
+export const WithError: Story = {
+  args: { label: 'Arrival', required: true, errorMsg: 'Choose an arrival date' },
 };
 
 export const Disabled: Story = { args: { disabled: true } };

@@ -1437,6 +1437,7 @@ export const nl: WebMessages = {
           'Bepaalt wanneer de validatiefout verschijnt: change (standaard) zodra de gebruiker het veld wijzigt en verlaat, blur zodra hij het verlaat, ook ongewijzigd, touch hetzelfde maar live tijdens het bewerken; niet ingesteld volgt de app-brede optie forms van provideEagamiUi.',
         ariaLabelDescription:
           'Toegankelijke naam aangekondigd door hulptechnologie wanneer de component geen zichtbaar label rendert.',
+        focusDescription: 'Verplaatst de toetsenbordfocus naar het besturingselement.',
         labelHelpDescription:
           'Hulp die via een infoknop naast het label wordt getoond, als platte tekst of als template.',
         triggerErrorLabel: 'Fout activeren',
@@ -1445,7 +1446,7 @@ export const nl: WebMessages = {
         rangeHint: { between: 'tot', min: 'Min', max: 'Max' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Toegankelijke naam',
+            label: 'Label',
             mode: 'Modus',
             size: 'Grootte',
             weekStartsOn: 'Week begint op',
@@ -1453,6 +1454,9 @@ export const nl: WebMessages = {
             maxDate: 'Laatste datum',
             disabledDates: 'Uitgeschakelde datums',
             disabled: 'Uitgeschakeld',
+            readonly: 'Alleen-lezen',
+            required: 'Verplicht',
+            optional: 'Optioneel',
             disableMondays: 'Maandagen uitschakelen',
             disableTuesdays: 'Dinsdagen uitschakelen',
             disableWednesdays: 'Woensdagen uitschakelen',
@@ -1460,6 +1464,7 @@ export const nl: WebMessages = {
             disableFridays: 'Vrijdagen uitschakelen',
             disableSaturdays: 'Zaterdagen uitschakelen',
             disableSundays: 'Zondagen uitschakelen',
+            labelIcon: 'Labelicoon',
           },
           carousel: {
             ariaLabel: 'Toegankelijke naam',
@@ -2187,6 +2192,20 @@ export const nl: WebMessages = {
             changed: 'Wordt geactiveerd wanneer de gebruiker een datum kiest.',
             rangeChanged:
               'Wordt in range-modus geactiveerd wanneer de gebruiker het tweede uiteinde van een bereik kiest.',
+            label: 'Tekstlabel weergegeven boven het veld.',
+            labelIcon:
+              'Optionele icooncomponent die vóór de labeltekst wordt weergegeven.',
+            hint: 'Hulptekst onder het veld, verborgen terwijl een fout wordt getoond.',
+            errorMsg:
+              'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
+            required: 'Markeert het veld als verplicht.',
+            optional:
+              'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
+            readonly:
+              'Voorkomt dat datums worden gekozen, terwijl de maanden wel doorgebladerd kunnen worden.',
+            monthChanged:
+              'Wordt geactiveerd met de eerste dag van de getoonde maand, voor de beginmaand en elke volgende, zodat de beschikbaarheid ervan geladen kan worden.',
+            id: 'id toegepast op het veld en het label for, automatisch gegenereerd indien weggelaten.',
           },
           carousel: {
             ariaLabelledby:
@@ -3912,7 +3931,7 @@ export const nl: WebMessages = {
         direction: 'Richting',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Buurtactiviteiten',
+            label: 'Buurtactiviteiten',
           },
           carousel: {
             ariaLabel: 'Weekendwandelingen',

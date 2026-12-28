@@ -431,7 +431,8 @@ export class ColorPickerComponent
     this.onTouched();
   }
 
-  focus(): void {
+  /** Moves keyboard focus to the button that opens the color picker. */
+  override focus(): void {
     this.triggerEl()?.nativeElement.focus();
   }
 

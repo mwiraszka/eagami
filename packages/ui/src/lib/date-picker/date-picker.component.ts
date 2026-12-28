@@ -309,7 +309,7 @@ export class DatePickerComponent
   }
 
   /** Moves keyboard focus to the date field. */
-  focus(): void {
+  override focus(): void {
     this.inputEl()?.nativeElement.focus();
   }
 

@@ -52,6 +52,8 @@ export interface CalendarConfig {
   disabledDates: Signal<readonly (Date | CalendarDateRange)[]>;
   /** Makes every date unavailable. */
   disabled?: Signal<boolean>;
+  /** Leaves the dates on show but keeps them from being picked. */
+  readonly?: Signal<boolean>;
   weekStartsOn: Signal<CalendarWeekStart>;
   /** Locale the dates are written in. */
   locale: Signal<string>;
@@ -294,7 +296,7 @@ export class CalendarState {
     // A day that cannot be picked still takes DOM focus on click, so the roving
     // state must follow or keyboard navigation resumes from the wrong cell
     this.focusedDate.set(day);
-    if (this.isUnavailable(day)) {
+    if (this.isUnavailable(day) || this.config.readonly?.()) {
       return;
     }
     if (!this.isRange()) {

@@ -1408,6 +1408,7 @@ export const en: WebMessages = {
           'Sets when the validation error shows: change (the default) once the user changes the field and leaves it, blur once they leave it, even unchanged, touch the same but live while they edit; unset follows the app-wide forms option of provideEagamiUi.',
         ariaLabelDescription:
           'Accessible name announced by assistive technology when the component renders no visible label.',
+        focusDescription: 'Moves keyboard focus to the control.',
         labelHelpDescription:
           'Help revealed by an info button beside the label, as plain text or a template.',
         triggerErrorLabel: 'Trigger error',
@@ -1416,7 +1417,7 @@ export const en: WebMessages = {
         rangeHint: { between: 'to', min: 'Min', max: 'Max' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Accessible name',
+            label: 'Label',
             mode: 'Mode',
             size: 'Size',
             weekStartsOn: 'Week starts on',
@@ -1424,6 +1425,9 @@ export const en: WebMessages = {
             maxDate: 'Latest date',
             disabledDates: 'Disabled dates',
             disabled: 'Disabled',
+            readonly: 'Read-only',
+            required: 'Required',
+            optional: 'Optional',
             disableMondays: 'Disable Mondays',
             disableTuesdays: 'Disable Tuesdays',
             disableWednesdays: 'Disable Wednesdays',
@@ -1431,6 +1435,7 @@ export const en: WebMessages = {
             disableFridays: 'Disable Fridays',
             disableSaturdays: 'Disable Saturdays',
             disableSundays: 'Disable Sundays',
+            labelIcon: 'Label icon',
           },
           carousel: {
             ariaLabel: 'Accessible name',
@@ -2157,6 +2162,19 @@ export const en: WebMessages = {
             changed: 'Fires when the user picks a date.',
             rangeChanged:
               'Fires in range mode when the user picks the second end of a range.',
+            label: 'Text label rendered above the field.',
+            labelIcon: 'Optional icon component rendered before the label text.',
+            hint: 'Helper text shown below the field, hidden while an error is showing.',
+            errorMsg:
+              'Error message shown below the field, replacing the hint and flagging the field invalid.',
+            required: 'Marks the field as required.',
+            optional:
+              'Adds a muted "(optional)" note after the label, unless required is also set.',
+            readonly:
+              'Keeps the dates from being picked, while the months can still be browsed.',
+            monthChanged:
+              'Fires with the first day of the month on show, for the month it opens on and each one after, so its availability can be loaded.',
+            id: 'id applied to the field and label for, auto-generated when omitted.',
           },
           carousel: {
             ariaLabelledby:
@@ -3760,7 +3778,7 @@ export const en: WebMessages = {
         direction: 'Direction',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Community events',
+            label: 'Community events',
           },
           carousel: {
             ariaLabel: 'Weekend walks',

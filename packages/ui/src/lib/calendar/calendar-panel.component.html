@@ -72,6 +72,7 @@
   <div
     class="ea-calendar__grid"
     role="grid"
+    [attr.aria-readonly]="readonly() || null"
     (keydown)="handleGridKeydown($event)"
     (mouseleave)="state().hoveredDate.set(null)">
     <div

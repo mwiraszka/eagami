@@ -334,7 +334,7 @@ export class AutocompleteComponent
   }
 
   /** Moves keyboard focus to the underlying text input. */
-  focus(): void {
+  override focus(): void {
     this.inputEl()?.nativeElement.focus();
   }
 

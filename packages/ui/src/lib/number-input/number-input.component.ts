@@ -225,7 +225,7 @@ export class NumberInputComponent
   }
 
   /** Moves keyboard focus to the underlying native input element. */
-  focus(): void {
+  override focus(): void {
     this.inputEl()?.nativeElement.focus();
   }
 

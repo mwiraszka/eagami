@@ -1444,6 +1444,7 @@ export const pl: WebMessages = {
           'Określa, kiedy pojawia się błąd walidacji: change (domyślnie) gdy użytkownik zmieni pole i je opuści, blur gdy tylko je opuści, nawet bez zmian, touch tak samo, ale na bieżąco podczas edycji; gdy nieustawione, stosuje ogólną opcję forms z provideEagamiUi.',
         ariaLabelDescription:
           'Dostępna nazwa ogłaszana przez technologie wspomagające, gdy komponent nie renderuje widocznej etykiety.',
+        focusDescription: 'Przenosi fokus klawiatury na kontrolkę.',
         labelHelpDescription:
           'Pomoc wyświetlana przez przycisk informacji obok etykiety, jako zwykły tekst lub szablon.',
         triggerErrorLabel: 'Wywołaj błąd',
@@ -1452,7 +1453,7 @@ export const pl: WebMessages = {
         rangeHint: { between: 'do', min: 'Min', max: 'Maks' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Dostępna nazwa',
+            label: 'Etykieta',
             mode: 'Tryb',
             size: 'Rozmiar',
             weekStartsOn: 'Początek tygodnia',
@@ -1460,6 +1461,9 @@ export const pl: WebMessages = {
             maxDate: 'Najpóźniejsza data',
             disabledDates: 'Wyłączone daty',
             disabled: 'Wyłączone',
+            readonly: 'Tylko do odczytu',
+            required: 'Wymagane',
+            optional: 'Opcjonalne',
             disableMondays: 'Wyłącz poniedziałki',
             disableTuesdays: 'Wyłącz wtorki',
             disableWednesdays: 'Wyłącz środy',
@@ -1467,6 +1471,7 @@ export const pl: WebMessages = {
             disableFridays: 'Wyłącz piątki',
             disableSaturdays: 'Wyłącz soboty',
             disableSundays: 'Wyłącz niedziele',
+            labelIcon: 'Ikona etykiety',
           },
           carousel: {
             ariaLabel: 'Dostępna nazwa',
@@ -2194,6 +2199,18 @@ export const pl: WebMessages = {
             changed: 'Emitowane, gdy użytkownik wybierze datę.',
             rangeChanged:
               'Emitowane w trybie range, gdy użytkownik wybierze drugi koniec zakresu.',
+            label: 'Etykieta wyświetlana nad polem.',
+            labelIcon: 'Opcjonalny komponent ikony wyświetlany przed tekstem etykiety.',
+            hint: 'Tekst pomocniczy pod polem, ukryty gdy występuje błąd.',
+            errorMsg:
+              'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
+            required: 'Oznacza pole jako wymagane.',
+            optional:
+              'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
+            readonly: 'Uniemożliwia wybór dat, ale nadal pozwala przeglądać miesiące.',
+            monthChanged:
+              'Emitowane z pierwszym dniem widocznego miesiąca, dla miesiąca początkowego i każdego kolejnego, aby można było wczytać jego dostępność.',
+            id: 'id stosowane do pola i atrybutu for etykiety, generowane automatycznie gdy pominięte.',
           },
           carousel: {
             ariaLabelledby:
@@ -3859,7 +3876,7 @@ export const pl: WebMessages = {
         direction: 'Kierunek',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Wydarzenia w okolicy',
+            label: 'Wydarzenia w okolicy',
           },
           carousel: {
             ariaLabel: 'Weekendowe spacery',

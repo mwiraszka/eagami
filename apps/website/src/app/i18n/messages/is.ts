@@ -1448,6 +1448,7 @@ export const is: WebMessages = {
           'Ákveður hvenær staðfestingarvillan birtist: change (sjálfgefið) þegar notandinn hefur breytt reitnum og yfirgefið hann, blur um leið og hann yfirgefur hann, jafnvel óbreyttan, touch eins en jafnóðum á meðan hann breytir; ef ekki stillt fylgir það forms-valkosti provideEagamiUi fyrir allt forritið.',
         ariaLabelDescription:
           'Aðgengilegt nafn tilkynnt hjálpartækni þegar einingin birtir engan sýnilegan merkimiða.',
+        focusDescription: 'Færir lyklaborðsfókus á stýringuna.',
         labelHelpDescription:
           'Hjálp sem birtist með upplýsingahnappi við hlið merkimiðans, sem hreinn texti eða sniðmát.',
         triggerErrorLabel: 'Sýna villu',
@@ -1456,7 +1457,7 @@ export const is: WebMessages = {
         rangeHint: { between: 'til', min: 'Lágm.', max: 'Hám.' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'Aðgengilegt nafn',
+            label: 'Merkimiði',
             mode: 'Hamur',
             size: 'Stærð',
             weekStartsOn: 'Vikan hefst á',
@@ -1464,6 +1465,9 @@ export const is: WebMessages = {
             maxDate: 'Síðasta dagsetning',
             disabledDates: 'Óvirkar dagsetningar',
             disabled: 'Óvirkt',
+            readonly: 'Skrifvarið',
+            required: 'Krafist',
+            optional: 'Valfrjálst',
             disableMondays: 'Loka á mánudaga',
             disableTuesdays: 'Loka á þriðjudaga',
             disableWednesdays: 'Loka á miðvikudaga',
@@ -1471,6 +1475,7 @@ export const is: WebMessages = {
             disableFridays: 'Loka á föstudaga',
             disableSaturdays: 'Loka á laugardaga',
             disableSundays: 'Loka á sunnudaga',
+            labelIcon: 'Táknmynd merkimiða',
           },
           carousel: {
             ariaLabel: 'Aðgengilegt nafn',
@@ -2197,6 +2202,20 @@ export const is: WebMessages = {
             changed: 'Kviknar þegar notandinn velur dagsetningu.',
             rangeChanged:
               'Kviknar í range-ham þegar notandinn velur seinni enda tímabils.',
+            label: 'Textamerkimiði birtur fyrir ofan reitinn.',
+            labelIcon:
+              'Valfrjáls táknmyndareining sem birtist á undan merkimiðatextanum.',
+            hint: 'Hjálpartexti sýndur fyrir neðan reitinn, falinn á meðan villa er sýnd.',
+            errorMsg:
+              'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
+            required: 'Merkir reitinn sem nauðsynlegan.',
+            optional:
+              'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
+            readonly:
+              'Kemur í veg fyrir að dagsetningar séu valdar en áfram má fletta á milli mánaða.',
+            monthChanged:
+              'Kviknar með fyrsta degi mánaðarins sem sést, fyrir upphafsmánuðinn og hvern sem á eftir kemur, svo hægt sé að sækja framboð hans.',
+            id: 'id sett á reitinn og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',
           },
           carousel: {
             ariaLabelledby:
@@ -3853,7 +3872,7 @@ export const is: WebMessages = {
         direction: 'Stefna',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'Viðburðir í hverfinu',
+            label: 'Viðburðir í hverfinu',
           },
           carousel: {
             ariaLabel: 'Helgargöngur',

@@ -149,7 +149,7 @@ export class ApiReferenceComponent {
     if (described) {
       return described;
     }
-    // errorMessages, showErrorsOn, labelHelp and ariaLabel appear on many
+    // errorMessages, showErrorsOn, labelHelp, ariaLabel and focus appear on many
     // components with identical meaning, so each shares one description rather
     // than repeating it per slug
     if (key === 'errorMessages') {
@@ -157,6 +157,9 @@ export class ApiReferenceComponent {
     }
     if (key === 'showErrorsOn') {
       return playground.showErrorsOnDescription;
+    }
+    if (key === 'focus') {
+      return playground.focusDescription;
     }
     if (key === 'labelHelp') {
       return playground.labelHelpDescription;

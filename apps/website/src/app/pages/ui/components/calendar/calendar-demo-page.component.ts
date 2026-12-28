@@ -15,9 +15,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
-  signal,
+  untracked,
 } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
 import { WebI18nService } from '@app/i18n/web-i18n.service';
@@ -30,6 +32,7 @@ import {
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { injectKnobState } from '../_playground/demo-state';
+import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
 import { dataMember } from '../_playground/snippet';
 
@@ -37,7 +40,8 @@ interface CalendarKnobState {
   // Index signature lets this typed state satisfy the playground's generic
   // KnobState input; the explicit fields below still drive checked bindings.
   [key: string]: KnobValue;
-  ariaLabel: string;
+  label: string;
+  labelIcon: string;
   mode: CalendarMode;
   size: CalendarSize;
   weekStartsOn: string;
@@ -45,6 +49,10 @@ interface CalendarKnobState {
   maxDate: string;
   disabledDates: string;
   disabled: boolean;
+  readonly: boolean;
+  required: boolean;
+  optional: boolean;
+  triggerError: boolean;
 }
 
 interface MarkRow {
@@ -76,6 +84,7 @@ function dateKnob(text: string): Date | null {
   styleUrl: './calendar-demo-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ReactiveFormsModule,
     CalendarComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
@@ -86,14 +95,21 @@ export class CalendarDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]);
+  protected readonly knobs = [
+    ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
+    labelIconKnob(),
+  ];
   protected readonly state = injectKnobState<CalendarKnobState>(
     SLUG,
     this.knobs,
     PLAYGROUND_KNOBS[SLUG],
   );
-  protected readonly value = signal<Date | null>(null);
-  protected readonly range = signal<CalendarDateRange | null>(null);
+  protected readonly labelIconComponent = labelIconFor(this.state);
+
+  protected readonly control = new FormControl<Date | CalendarDateRange | null>(null, {
+    validators: () => (this.state().triggerError ? { required: true } : null),
+  });
+  private readonly mode = computed(() => this.state().mode);
 
   protected readonly marks = new DemoRows<MarkRow>(
     () => {
@@ -126,7 +142,7 @@ export class CalendarDemoPageComponent {
   });
 
   protected readonly extraAttributes = computed(() => [
-    this.state().mode === 'range' ? '[(range)]="range"' : '[(value)]="value"',
+    '[formControl]="control"',
     ...(this.weekStartsOn() === 0 ? ['[weekStartsOn]="0"'] : []),
     ...(this.minDate() ? ['[minDate]="minDate"'] : []),
     ...(this.maxDate() ? ['[maxDate]="maxDate"'] : []),
@@ -158,6 +174,29 @@ export class CalendarDemoPageComponent {
       : '',
   );
 
+  constructor() {
+    // A date and a range are different shapes, so neither carries over a mode switch
+    effect(() => {
+      this.mode();
+      untracked(() => this.control.setValue(null));
+    });
+
+    // The error stays for as long as its knob is on, whatever is picked
+    effect(() => {
+      if (this.state().disabled) {
+        this.control.disable({ emitEvent: false });
+      } else {
+        this.control.enable({ emitEvent: false });
+      }
+      this.control.updateValueAndValidity({ emitEvent: false });
+      if (this.state().triggerError) {
+        this.control.markAsTouched();
+      } else {
+        this.control.markAsUntouched();
+      }
+    });
+  }
+
   protected marksOn(date: Date): readonly MarkRow[] {
     const day = isoDate(date);
     return this.marks.items().filter(mark => mark.date.trim() === day);
@@ -170,7 +209,6 @@ export class CalendarDemoPageComponent {
   protected reset(): void {
     this.state.reset();
     this.marks.reset();
-    this.value.set(null);
-    this.range.set(null);
+    this.control.setValue(null);
   }
 }

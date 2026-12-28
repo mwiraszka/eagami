@@ -230,7 +230,7 @@ export class CodeInputComponent
   }
 
   /** Moves keyboard focus to the next empty digit (or the last one when full). */
-  focus(): void {
+  override focus(): void {
     const val = this.value();
     const index = Math.min(val.length, this.length() - 1);
     this.focusDigit(index);

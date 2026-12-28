@@ -1390,6 +1390,7 @@ export const he: WebMessages = {
           'קובע מתי מוצגת שגיאת האימות: change (ברירת המחדל) אחרי שהמשתמש משנה את השדה ועוזב אותו, blur ברגע שהוא עוזב אותו, גם בלי שינוי, touch כמו blur אבל גם בזמן העריכה; כשלא מוגדר, פועל לפי האפשרות הכללית forms של provideEagamiUi.',
         ariaLabelDescription:
           'שם נגיש המוכרז על ידי טכנולוגיה מסייעת כשהרכיב אינו מציג תווית נראית.',
+        focusDescription: 'מעביר את מיקוד המקלדת לפקד.',
         labelHelpDescription:
           'עזרה שנחשפת באמצעות לחצן מידע לצד התווית, כטקסט פשוט או כתבנית.',
         triggerErrorLabel: 'הפעל שגיאה',
@@ -1398,7 +1399,7 @@ export const he: WebMessages = {
         rangeHint: { between: 'עד', min: 'מינ', max: 'מקס' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'שם נגיש',
+            label: 'תווית',
             mode: 'מצב',
             size: 'גודל',
             weekStartsOn: 'השבוע מתחיל ביום',
@@ -1406,6 +1407,9 @@ export const he: WebMessages = {
             maxDate: 'התאריך המאוחר ביותר',
             disabledDates: 'תאריכים מושבתים',
             disabled: 'מושבת',
+            readonly: 'קריאה בלבד',
+            required: 'חובה',
+            optional: 'אופציונלי',
             disableMondays: 'השבתת ימי שני',
             disableTuesdays: 'השבתת ימי שלישי',
             disableWednesdays: 'השבתת ימי רביעי',
@@ -1413,6 +1417,7 @@ export const he: WebMessages = {
             disableFridays: 'השבתת ימי שישי',
             disableSaturdays: 'השבתת ימי שבת',
             disableSundays: 'השבתת ימי ראשון',
+            labelIcon: 'אייקון התווית',
           },
           carousel: {
             ariaLabel: 'שם נגיש',
@@ -2135,6 +2140,18 @@ export const he: WebMessages = {
               'תאריכי ההתחלה והסיום הנבחרים במצב range, ניתנים לקישור דו-כיווני באמצעות [(range)].',
             changed: 'נורה כשהמשתמש בוחר תאריך.',
             rangeChanged: 'נורה במצב range כשהמשתמש בוחר את הקצה השני של הטווח.',
+            label: 'תווית טקסט המוצגת מעל השדה.',
+            labelIcon: 'רכיב אייקון אופציונלי המוצג לפני טקסט התווית.',
+            hint: 'טקסט עזר המוצג מתחת לשדה, מוסתר בזמן שמוצגת שגיאה.',
+            errorMsg:
+              'הודעת שגיאה המוצגת מתחת לשדה, מחליפה את הרמז ומסמנת את השדה כלא תקין.',
+            required: 'מסמן את השדה כחובה.',
+            optional:
+              'מוסיף אחרי התווית הערה מעומעמת „(אופציונלי)“, אלא אם גם required מוגדר.',
+            readonly: 'מונע בחירת תאריכים, אך עדיין מאפשר לעבור בין החודשים.',
+            monthChanged:
+              'נורה עם היום הראשון של החודש המוצג, עבור החודש הראשוני וכל חודש אחריו, כדי לטעון את הזמינות שלו.',
+            id: 'id המוחל על השדה ועל ה-for של התווית, נוצר אוטומטית כשמושמט.',
           },
           carousel: {
             ariaLabelledby:
@@ -3622,7 +3639,7 @@ export const he: WebMessages = {
         direction: 'כיוון',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'אירועי הקהילה',
+            label: 'אירועי הקהילה',
           },
           carousel: {
             ariaLabel: 'טיולי סוף שבוע',

@@ -1406,6 +1406,7 @@ export const ar: WebMessages = {
           'يحدد متى تظهر رسالة خطأ التحقق: change (الافتراضي) بعد أن يغيّر المستخدم الحقل ويغادره، وblur بمجرد مغادرته حتى دون تغيير، وtouch مثله لكن مباشرةً أثناء التحرير؛ عند عدم تعيينه يتبع خيار forms العام في provideEagamiUi.',
         ariaLabelDescription:
           'اسم ميسّر تعلنه التقنيات المساعدة عندما لا يعرض المكوّن تسمية مرئية.',
+        focusDescription: 'ينقل تركيز لوحة المفاتيح إلى عنصر التحكم.',
         labelHelpDescription:
           'مساعدة يكشفها زر معلومات بجانب التسمية، كنص عادي أو كقالب.',
         triggerErrorLabel: 'إطلاق خطأ',
@@ -1414,7 +1415,7 @@ export const ar: WebMessages = {
         rangeHint: { between: 'إلى', min: 'الأدنى', max: 'الأقصى' },
         knobLabels: {
           calendar: {
-            ariaLabel: 'الاسم الميسّر',
+            label: 'التسمية',
             mode: 'الوضع',
             size: 'الحجم',
             weekStartsOn: 'يبدأ الأسبوع يوم',
@@ -1422,6 +1423,9 @@ export const ar: WebMessages = {
             maxDate: 'أبعد تاريخ',
             disabledDates: 'التواريخ المعطّلة',
             disabled: 'معطّل',
+            readonly: 'للقراءة فقط',
+            required: 'مطلوب',
+            optional: 'اختياري',
             disableMondays: 'تعطيل أيام الاثنين',
             disableTuesdays: 'تعطيل أيام الثلاثاء',
             disableWednesdays: 'تعطيل أيام الأربعاء',
@@ -1429,6 +1433,7 @@ export const ar: WebMessages = {
             disableFridays: 'تعطيل أيام الجمعة',
             disableSaturdays: 'تعطيل أيام السبت',
             disableSundays: 'تعطيل أيام الأحد',
+            labelIcon: 'أيقونة التسمية',
           },
           carousel: {
             ariaLabel: 'الاسم الميسّر',
@@ -2149,6 +2154,17 @@ export const ar: WebMessages = {
             changed: 'يُطلَق عندما يختار المستخدم تاريخًا.',
             rangeChanged:
               'يُطلَق في وضع range عندما يختار المستخدم الطرف الثاني من النطاق.',
+            label: 'تسمية نصية تُعرَض فوق الحقل.',
+            labelIcon: 'مكوّن أيقونة اختياري يُعرض قبل نص التسمية.',
+            hint: 'نص مساعد يُعرَض أسفل الحقل، يُخفى عند عرض خطأ.',
+            errorMsg: 'رسالة خطأ تُعرَض أسفل الحقل، تستبدل التلميح وتُعلِّم الحقل كغير صالح.',
+            required: 'يُعلِّم الحقل كمطلوب.',
+            optional:
+              'يضيف ملاحظة باهتة «(اختياري)» بعد التسمية، ما لم يُضبط required أيضًا.',
+            readonly: 'يمنع اختيار التواريخ مع إبقاء تصفّح الأشهر متاحًا.',
+            monthChanged:
+              'يُطلَق مع اليوم الأول من الشهر المعروض، للشهر الذي يُفتح عليه ولكل شهر بعده، ليمكن تحميل توفّره.',
+            id: 'معرّف يُطبَّق على الحقل وعلى خاصية for للتسمية، يُولَّد تلقائيًا عند حذفه.',
           },
           carousel: {
             ariaLabelledby:
@@ -3638,7 +3654,7 @@ export const ar: WebMessages = {
         direction: 'الاتجاه',
         knobDefaults: {
           calendar: {
-            ariaLabel: 'فعاليات المجتمع',
+            label: 'فعاليات المجتمع',
           },
           carousel: {
             ariaLabel: 'نزهات نهاية الأسبوع',

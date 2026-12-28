@@ -309,7 +309,7 @@ export class DropdownComponent
   }
 
   /** Moves keyboard focus to the dropdown trigger. */
-  focus(): void {
+  override focus(): void {
     this.elRef()?.nativeElement.focus();
   }
 
