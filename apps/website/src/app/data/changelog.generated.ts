@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.125.0',
+    date: '2026-12-29',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `ea-tag-input`, a form control for free-form lists, with paste, suggestions, a maximum and per-tag validation.',
+          'Add `multiple` to `ea-tree`, giving every node a checkbox with `[(selectedIds)]` and a mixed state on partly ticked branches.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.124.0',
     date: '2026-12-28',
     sections: [
