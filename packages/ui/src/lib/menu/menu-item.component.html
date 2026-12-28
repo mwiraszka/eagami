@@ -8,6 +8,11 @@
   [class.ea-menu-item--disabled]="disabled()"
   [class.ea-menu-item--danger]="variant() === 'danger'"
   [disabled]="disabled()"
+  [attr.aria-haspopup]="submenu() ? 'menu' : null"
+  [attr.aria-expanded]="submenu()?.open() ?? null"
+  [attr.aria-controls]="submenu()?.open() ? submenu()?.id() : null"
+  [class.ea-menu-item--open]="submenu()?.open()"
+  (pointerenter)="handlePointerEnter($event)"
   (click)="handleClick($event)"
   (keydown)="handleKeydown($event)">
   <span
@@ -28,4 +33,9 @@
   <span class="ea-menu-item__label">
     <ng-content />
   </span>
+  @if (submenu()) {
+    <ea-icon-chevron-right
+      class="ea-menu-item__chevron ea-rtl-flip"
+      aria-hidden="true" />
+  }
 </button>

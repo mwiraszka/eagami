@@ -8,7 +8,9 @@ import {
   output,
 } from '@angular/core';
 
+import { isRtl } from '../direction';
 import { CheckIconComponent } from '../icons/check.component';
+import { ChevronRightIconComponent } from '../icons/chevron-right.component';
 import { uniqueId } from '../unique-id';
 import { MenuGroupComponent } from './menu-group.component';
 import { MenuComponent } from './menu.component';
@@ -33,14 +35,15 @@ const ROLES: Readonly<Record<MenuItemType, string>> = {
  * content slot, a disabled state, and a `danger` variant for destructive
  * actions. A `checkbox` or `radio` item shows a mark while checked. Inherits its
  * size from the parent menu, and activating an item closes that menu, except
- * that Space toggles a `checkbox` or `radio` item and leaves the menu open.
+ * that Space toggles a `checkbox` or `radio` item and leaves the menu open. An item
+ * with a `submenu` opens that menu beside it instead.
  */
 @Component({
   selector: 'ea-menu-item',
   templateUrl: './menu-item.component.html',
   styleUrl: './menu-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CheckIconComponent],
+  imports: [CheckIconComponent, ChevronRightIconComponent],
 })
 export class MenuItemComponent {
   private readonly menu = inject(MenuComponent, { optional: true });
@@ -59,6 +62,9 @@ export class MenuItemComponent {
   readonly checked = model<boolean>(false);
   /** The value a `radio` item gives its `ea-menu-group` when picked. */
   readonly value = input<string>('');
+
+  /** Another `ea-menu` this item opens beside itself, in place of running a command. */
+  readonly submenu = input<MenuComponent | undefined>(undefined);
 
   /** Fires when the item is activated; the parent menu closes immediately afterwards. */
   readonly clicked = output<MouseEvent>();
@@ -81,14 +87,46 @@ export class MenuItemComponent {
       event.stopPropagation();
       return;
     }
+    const submenu = this.submenu();
+    if (submenu) {
+      this.openSubmenu(submenu, event.currentTarget);
+      return;
+    }
     this.toggle();
     this.clicked.emit(event);
-    this.menu?.close(true);
+    this.menu?.closeAll(true);
+  }
+
+  // A touch pointer hovers only on its way to a tap, which opens the submenu itself
+  protected handlePointerEnter(event: PointerEvent): void {
+    if (event.pointerType === 'mouse' && event.currentTarget instanceof HTMLElement) {
+      this.menu?.onItemHover(
+        event.currentTarget,
+        this.disabled() ? undefined : this.submenu(),
+      );
+    }
+  }
+
+  private openSubmenu(submenu: MenuComponent, itemEl: EventTarget | null): void {
+    if (this.menu && itemEl instanceof HTMLElement) {
+      submenu.openAsSubmenu(itemEl, this.menu, true);
+    }
   }
 
   // Space on a checkable item changes it in place, as the WAI-ARIA menu pattern
   // allows, unless it extends a typeahead query
   protected handleKeydown(event: KeyboardEvent): void {
+    const submenu = this.submenu();
+    if (submenu) {
+      const button = event.currentTarget;
+      const into = isRtl(button as Element) ? 'ArrowLeft' : 'ArrowRight';
+      if (event.key === into) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.openSubmenu(submenu, button);
+      }
+      return;
+    }
     if (
       event.key !== ' ' ||
       this.type() === 'action' ||

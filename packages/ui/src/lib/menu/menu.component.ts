@@ -2,8 +2,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   DOCUMENT,
+  DestroyRef,
   type ElementRef,
   Injector,
+  type Signal,
   afterNextRender,
   computed,
   effect,
@@ -12,13 +14,19 @@ import {
   model,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 
 import { resolveAriaTarget } from '../aria-target';
+import { isRtl } from '../direction';
 import { EagamiI18nService } from '../i18n/i18n.service';
+import { PointerPressTracker } from '../pointer-press';
 import { focusOnReveal } from '../popover/focus-on-reveal';
-import { type PopoverAnchorPoint } from '../popover/popover-positioning';
+import {
+  type PopoverAnchorPoint,
+  type PopoverPlacement,
+} from '../popover/popover-positioning';
 import { PopoverComponent } from '../popover/popover.component';
 import { type EaSize } from '../sizes';
 import { Typeahead } from '../typeahead';
@@ -34,11 +42,19 @@ const ITEM_SELECTOR = ['menuitem', 'menuitemcheckbox', 'menuitemradio']
   .map(role => `[role="${role}"]:not([disabled])`)
   .join(', ');
 
+/** How long the mouse rests on an item before its submenu opens or another's closes, so a diagonal move into the submenu survives crossing the items between. */
+const HOVER_DELAY_MS = 150;
+
+// A key one menu acts on moves focus into another, whose own listener then sees the
+// same event
+const handledKeys = new WeakSet<Event>();
+
 /**
  * Popup action menu attached to any focusable element via the
  * `[eaMenuTrigger]` directive. Holds `ea-menu-item`s, which can be actions,
  * checkboxes or radios, split up by `ea-menu-separator` and gathered into
- * labelled `ea-menu-group`s. Supports keyboard navigation (arrow keys,
+ * labelled `ea-menu-group`s. An item given another `ea-menu` as its `submenu` opens
+ * it beside itself, on hover, click or the arrow key pointing at it. Supports keyboard navigation (arrow keys,
  * Home/End, typeahead on item labels), closes on outside click or Escape, and
  * restores focus to the trigger on close. Positioning, dismissal, and SSR-safe
  * scroll handling are provided by `<ea-popover>`.
@@ -67,6 +83,13 @@ export class MenuComponent {
     () => this.focusFirstItem(),
   );
   private readonly typeahead = new Typeahead();
+  private readonly press = inject(PointerPressTracker);
+  private hoverTimer: ReturnType<typeof setTimeout> | null = null;
+
+  // The menu this one is a submenu of while open, and the submenu open from this one
+  private readonly parent = signal<MenuComponent | null>(null);
+  private readonly child = signal<MenuComponent | null>(null);
+  private readonly submenuSide = signal<PopoverPlacement>('right-start');
 
   readonly placement = input<MenuPlacement>('bottom-start');
   /** Visual size of the menu; every item inherits it. */
@@ -105,6 +128,14 @@ export class MenuComponent {
    */
   readonly triggerData = this.openedWith.asReadonly();
 
+  protected readonly popoverPlacement = computed<PopoverPlacement>(() =>
+    this.parent() ? this.submenuSide() : this.placement(),
+  );
+  // A submenu matches the menu it opens from
+  protected readonly resolvedSize: Signal<MenuSize> = computed(
+    () => this.parent()?.resolvedSize() ?? this.size(),
+  );
+
   // Read by each item's [attr.tabindex] binding so the roving state survives re-renders
   readonly activeItemId = signal<string | null>(null);
 
@@ -117,6 +148,7 @@ export class MenuComponent {
         this.activeItemId.set(null);
         this.asContextMenu.set(false);
         this.anchorPoint.set(null);
+        untracked(() => this.detach());
         return;
       }
       afterNextRender(
@@ -131,6 +163,8 @@ export class MenuComponent {
         { injector: this.injector },
       );
     });
+
+    inject(DestroyRef).onDestroy(() => this.detach());
   }
 
   /** Toggles the menu open state, anchoring it to the given trigger element. */
@@ -177,6 +211,80 @@ export class MenuComponent {
     this.show(anchorEl);
   }
 
+  // Opens the menu beside an item of `parent`, taking focus unless the mouse opened it
+  openAsSubmenu(itemEl: HTMLElement, parent: MenuComponent, takeFocus: boolean): void {
+    if (this.disabled()) {
+      return;
+    }
+    parent.cancelHover();
+    if (!this.open()) {
+      parent.closeSubmenu();
+      this.parent.set(parent);
+      parent.child.set(this);
+      this.submenuSide.set(isRtl(itemEl) ? 'left-start' : 'right-start');
+      this.openedWith.set(parent.triggerData());
+      this.triggerEl.set(itemEl);
+      this.open.set(true);
+      this.opened.emit();
+    }
+    if (takeFocus) {
+      this.focusFirstItemOnReveal();
+    }
+  }
+
+  // Follows the mouse onto an item: opens its submenu, or closes the one another opened
+  onItemHover(itemEl: HTMLElement, submenu: MenuComponent | undefined): void {
+    this.parent()?.cancelHover();
+    this.cancelHover();
+    if (submenu ? submenu.open() : !this.child()) {
+      return;
+    }
+    this.hoverTimer = setTimeout(() => {
+      if (!this.open()) {
+        return;
+      }
+      if (submenu) {
+        submenu.openAsSubmenu(itemEl, this, false);
+      } else {
+        this.closeSubmenu();
+      }
+    }, HOVER_DELAY_MS);
+  }
+
+  private cancelHover(): void {
+    if (this.hoverTimer !== null) {
+      clearTimeout(this.hoverTimer);
+      this.hoverTimer = null;
+    }
+  }
+
+  private closeSubmenu(): void {
+    const child = this.child();
+    if (child) {
+      const list = child.listEl()?.nativeElement;
+      child.close(!!list?.contains(this.document.activeElement));
+    }
+  }
+
+  // Closes what hangs off this menu and lets go of the menu it hung from
+  private detach(): void {
+    this.cancelHover();
+    this.child()?.close();
+    const parent = this.parent();
+    if (parent?.child() === this) {
+      parent.child.set(null);
+    }
+    this.parent.set(null);
+  }
+
+  // Closes this menu and every menu it was opened through, innermost first so focus
+  // passes back out through each
+  closeAll(restoreFocus = false): void {
+    const parent = this.parent();
+    this.close(restoreFocus);
+    parent?.closeAll(restoreFocus);
+  }
+
   private show(triggerEl: HTMLElement): void {
     this.triggerEl.set(triggerEl);
     this.open.set(true);
@@ -195,6 +303,7 @@ export class MenuComponent {
     }
     // A context menu's popover hands focus back to wherever it was before opening
     const focusTrigger = restoreFocus && !this.asContextMenu();
+    this.detach();
     this.open.set(false);
     this.closed.emit();
     const trigger = this.triggerEl();
@@ -206,7 +315,17 @@ export class MenuComponent {
 
   /** Called by `<ea-popover>` when the user clicks outside the menu. */
   onPopoverCloseRequested(): void {
-    this.close();
+    // A submenu is drawn outside its parent, but a press in it is not outside the parent
+    if (!this.child()?.wasPressed()) {
+      this.close();
+    }
+  }
+
+  private wasPressed(): boolean {
+    return (
+      this.press.touchedInside(this.listEl()?.nativeElement) ||
+      !!this.child()?.wasPressed()
+    );
   }
 
   // Lets an item leave a key that extends the typeahead query to the menu
@@ -241,12 +360,14 @@ export class MenuComponent {
     if (!item) {
       return;
     }
+    this.cancelHover();
+    this.child()?.close();
     this.activeItemId.set(item.id);
     item.focus({ preventScroll: true });
   }
 
   onKeydown(event: KeyboardEvent): void {
-    if (!this.open()) {
+    if (!this.open() || handledKeys.has(event)) {
       return;
     }
     const list = this.listEl()?.nativeElement;
@@ -257,9 +378,17 @@ export class MenuComponent {
     if (event.key === 'Tab') {
       // Focusing the trigger first makes Tab continue from it, not the portaled list.
       // A context menu's popover returns focus too late for the Tab, so it stays open.
-      if (!this.asContextMenu()) {
-        this.close(true);
+      handledKeys.add(event);
+      if (!this.root().asContextMenu()) {
+        this.closeAll(true);
       }
+      return;
+    }
+    const back = isRtl(list) ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key === back && this.parent()) {
+      handledKeys.add(event);
+      event.preventDefault();
+      this.close(true);
       return;
     }
     const items = this.getEnabledItems();
@@ -303,10 +432,20 @@ export class MenuComponent {
     }
   }
 
+  private root(): MenuComponent {
+    return this.parent()?.root() ?? this;
+  }
+
   onEscape(event: Event): void {
-    if (!this.open()) {
+    if (!this.open() || handledKeys.has(event)) {
       return;
     }
+    const child = this.child();
+    if (child) {
+      child.onEscape(event);
+      return;
+    }
+    handledKeys.add(event);
     // Consume the key, or a native modal hosting this menu reads the same
     // Escape as its own close request and both shut at once
     event.preventDefault();

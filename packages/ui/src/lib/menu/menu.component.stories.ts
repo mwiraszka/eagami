@@ -114,3 +114,27 @@ export const GroupsAndCheckableItems: Story = {
     `,
   }),
 };
+
+export const Submenus: Story = {
+  render: () => ({
+    moduleMetadata: {
+      imports: [ButtonComponent, MenuComponent, MenuItemComponent, MenuTriggerDirective],
+    },
+    template: `
+      <ea-button [eaMenuTrigger]="menu">Recipe</ea-button>
+      <ea-menu #menu>
+        <ea-menu-item>Print</ea-menu-item>
+        <ea-menu-item [submenu]="share">Share</ea-menu-item>
+        <ea-menu-item>Delete</ea-menu-item>
+      </ea-menu>
+      <ea-menu #share aria-label="Share">
+        <ea-menu-item>Copy link</ea-menu-item>
+        <ea-menu-item [submenu]="book">Add to cookbook</ea-menu-item>
+      </ea-menu>
+      <ea-menu #book aria-label="Cookbooks">
+        <ea-menu-item>Weeknights</ea-menu-item>
+        <ea-menu-item>Baking</ea-menu-item>
+      </ea-menu>
+    `,
+  }),
+};
