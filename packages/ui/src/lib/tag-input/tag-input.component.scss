@@ -77,11 +77,11 @@ $sizes: 2xs, xs, sm, md, lg, xl;
     flex: 1;
     min-width: 6em;
     padding: 0.25em 0;
+    font-size: inherit;
+    font-family: var(--font-family-sans);
     border: none;
     outline: none;
     background: transparent;
-    font-size: inherit;
-    font-family: var(--font-family-sans);
     color: var(--color-text-primary);
 
     &::placeholder {
