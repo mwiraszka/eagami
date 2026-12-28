@@ -28,7 +28,11 @@ export const UI_CHANGELOG: readonly ChangelogRelease[] = [
       },
       {
         heading: 'Fixed',
-        entries: ['Keep `ea-carousel` on the same slide when it is resized.'],
+        entries: [
+          'Keep `ea-carousel` on the same slide when it is resized.',
+          'Lighten the group headings of `ea-menu`, `ea-dropdown`, `ea-autocomplete` and `ea-multi-select` in dark mode so they are easier to read.',
+          'Prevent `ea-checkbox`, `ea-radio` and `ea-switch` from widening the page when they sit in a container that scrolls.',
+        ],
       },
     ],
   },
