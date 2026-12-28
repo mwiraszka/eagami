@@ -25,12 +25,23 @@ import { type EaSize } from '../sizes';
 import { Typeahead } from '../typeahead';
 import { uniqueId } from '../unique-id';
 import { TreeNodeComponent } from './tree-node.component';
-import { type TreeNode, visibleNodeIds, walkTree } from './tree.types';
+import {
+  type TreeCheck,
+  type TreeNode,
+  enabledLeafIds,
+  treeChecks,
+  visibleNodeIds,
+  walkTree,
+} from './tree.types';
 
 export type TreeSize = EaSize;
 
+function hasShortcutKey(event: KeyboardEvent): boolean {
+  return (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey;
+}
+
 /**
- * `<ea-tree>` renders a hierarchical, single-selection treeview with full
+ * `<ea-tree>` renders a hierarchical treeview with full
  * keyboard navigation (Arrow keys, Home, End, Enter / Space, and typeahead
  * on node labels). Selection and expansion state are model signals: pass
  * `[selectedId]` / `[expandedIds]` to control them, or bind
@@ -38,10 +49,16 @@ export type TreeSize = EaSize;
  * Angular forms via `ControlValueAccessor`, with the selected id as the form
  * value, and takes the shared field label, hint and error inputs.
  *
+ * One node is selected at a time, or with `multiple` each node takes a checkbox:
+ * ticking a branch ticks everything in it, a branch with only some of its nodes
+ * ticked shows a mixed state, and the ticked ids are `selectedIds` and the form
+ * value.
+ *
  * The component implements the ARIA `tree` pattern:
  * - The outer `<ul>` carries `role="tree"`
  * - Each node is a `<li role="treeitem">` with `aria-level`, `aria-posinset`,
- *   `aria-setsize`, `aria-expanded` (branches only), and `aria-selected`
+ *   `aria-setsize`, `aria-expanded` (branches only), and `aria-selected`,
+ *   or `aria-checked` with `multiple`
  * - Roving tabindex: only the currently-focused node has `tabindex="0"`
  */
 @Component({
@@ -81,6 +98,16 @@ export class TreeComponent
   /** Keeps the nodes focusable and expandable while blocking selection changes, unlike `disabled`. */
   readonly readonly = input<boolean>(false);
 
+  /** Gives every node a checkbox, so several can be ticked at once. */
+  readonly multiple = input<boolean>(false);
+
+  /**
+   * Ids of the ticked nodes of a `multiple` tree, in tree order: a branch is listed
+   * along with everything in it once all of that is ticked. Listing a branch alone
+   * ticks everything in it.
+   */
+  readonly selectedIds = model<readonly string[]>([]);
+
   /** Currently-selected node id. `null` means nothing is selected. */
   readonly selectedId = model<string | null>(null);
 
@@ -98,7 +125,7 @@ export class TreeComponent
   readonly nodeClick = output<TreeNode>();
 
   private readonly _formDisabled = signal(false);
-  private onChange: (value: string | null) => void = () => {};
+  private onChange: (value: string | readonly string[] | null) => void = () => {};
   private onTouched: () => void = () => {};
 
   protected readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
@@ -136,6 +163,12 @@ export class TreeComponent
 
   protected readonly expandedSet: Signal<ReadonlySet<string>> = computed(
     () => new Set(this.expandedIds()),
+  );
+
+  /** Checkbox state of every node, or null in a tree that selects one node at a time. */
+  protected readonly checks: Signal<ReadonlyMap<string, TreeCheck> | null> = computed(
+    () =>
+      this.multiple() ? treeChecks(this.nodes(), new Set(this.selectedIds())) : null,
   );
 
   /**
@@ -190,11 +223,12 @@ export class TreeComponent
     });
   }
 
-  writeValue(val: string | null | undefined): void {
-    this.selectedId.set(val ?? null);
+  writeValue(val: string | readonly string[] | null | undefined): void {
+    this.selectedId.set(typeof val === 'string' ? val : null);
+    this.selectedIds.set(typeof val === 'string' ? [] : (val ?? []));
   }
 
-  registerOnChange(fn: (value: string | null) => void): void {
+  registerOnChange(fn: (value: string | readonly string[] | null) => void): void {
     this.onChange = fn;
   }
 
@@ -214,6 +248,13 @@ export class TreeComponent
     if (this.readonly()) {
       return;
     }
+    if (this.multiple()) {
+      const leaves = enabledLeafIds(node);
+      this.tick(leaves, !this.allTicked(leaves));
+      this.onTouched();
+      this.nodeClick.emit(node);
+      return;
+    }
     const changed = this.selectedId() !== node.id;
     this.selectedId.set(node.id);
     if (changed) {
@@ -221,6 +262,40 @@ export class TreeComponent
     }
     this.onTouched();
     this.nodeClick.emit(node);
+  }
+
+  private allTicked(leafIds: readonly string[]): boolean {
+    return leafIds.every(id => this.checks()?.get(id) === true);
+  }
+
+  // Sets the given leaves and derives the branches from them again. An id with no node,
+  // such as one yet to be loaded, is left as it is.
+  private tick(leafIds: readonly string[], on: boolean): void {
+    const checks = this.checks();
+    if (!checks || leafIds.length === 0) {
+      return;
+    }
+    const ticked = new Set<string>();
+    for (const { node } of walkTree(this.nodes())) {
+      if (!node.children?.length && checks.get(node.id) === true) {
+        ticked.add(node.id);
+      }
+    }
+    for (const id of leafIds) {
+      if (on) {
+        ticked.add(id);
+      } else {
+        ticked.delete(id);
+      }
+    }
+    const next = treeChecks(this.nodes(), ticked);
+    const known = Array.from(walkTree(this.nodes()), ({ node }) => node.id);
+    const ids = [
+      ...known.filter(id => next.get(id) === true),
+      ...this.selectedIds().filter(id => !checks.has(id)),
+    ];
+    this.selectedIds.set(ids);
+    this.onChange(ids);
   }
 
   protected onNodeToggle(id: string): void {
@@ -251,6 +326,15 @@ export class TreeComponent
     const currentId = this.focusedId();
     const currentIdx = currentId ? visible.indexOf(currentId) : -1;
 
+    if (this.multiple() && event.key.toLowerCase() === 'a' && hasShortcutKey(event)) {
+      event.preventDefault();
+      if (!this.readonly()) {
+        const leaves = this.nodes().flatMap(enabledLeafIds);
+        this.tick(leaves, !this.allTicked(leaves));
+      }
+      return;
+    }
+
     if (this.typeahead.accepts(event)) {
       event.preventDefault();
       const labels = visible.map(id => this.findNode(id)?.label ?? null);
@@ -276,12 +360,14 @@ export class TreeComponent
         event.preventDefault();
         const next = visible[Math.min(currentIdx + 1, visible.length - 1)];
         this.focusNode(next);
+        this.extendTo(next, currentId, event);
         break;
       }
       case 'ArrowUp': {
         event.preventDefault();
         const prev = visible[Math.max(currentIdx - 1, 0)];
         this.focusNode(prev);
+        this.extendTo(prev, currentId, event);
         break;
       }
       case 'Home': {
@@ -349,6 +435,14 @@ export class TreeComponent
         }
         break;
       }
+    }
+  }
+
+  // Shift with an arrow key ticks or unticks the node it moves to
+  private extendTo(id: string, from: string | null, event: KeyboardEvent): void {
+    const node = this.findNode(id);
+    if (this.multiple() && event.shiftKey && id !== from && node) {
+      this.onNodeSelect(node);
     }
   }
 

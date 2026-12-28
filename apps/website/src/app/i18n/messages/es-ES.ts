@@ -700,6 +700,7 @@ export const esES: WebMessages = {
         switch: 'Interruptor',
         tabs: 'Pestañas',
         tag: 'Etiqueta',
+        'tag-input': 'Campo de etiquetas',
         textarea: 'Área de texto',
         'time-picker': 'Selector de hora',
         timeline: 'Línea de tiempo',
@@ -875,6 +876,16 @@ export const esES: WebMessages = {
         imageSource: 'Origen de la imagen',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Tomates',
+          basil: 'Albahaca',
+          garlic: 'Ajo',
+          mozzarella: 'Mozzarella',
+          oliveOil: 'Aceite de oliva',
+          oregano: 'Orégano',
+          suggestions: 'Sugerencias',
+          tooShort: (tag, min) => `${tag} tiene menos de ${min} caracteres`,
+        },
         lightbox: {
           thumbnailField: 'Origen de la miniatura',
           captionField: 'Pie de foto',
@@ -1481,6 +1492,20 @@ export const esES: WebMessages = {
         twoWayBadge: 'bidireccional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          'tag-input': {
+            label: 'Etiqueta',
+            placeholder: 'Marcador de posición',
+            size: 'Tamaño',
+            disabled: 'Deshabilitado',
+            readonly: 'Solo lectura',
+            required: 'Obligatorio',
+            optional: 'Opcional',
+            labelIcon: 'Icono de la etiqueta',
+            hint: 'Ayuda',
+            maxTags: 'Máximo de etiquetas',
+            minTagLength: 'Etiqueta más corta',
+            separators: 'Separadores',
+          },
           lightbox: {
             ariaLabel: 'Nombre accesible',
             size: 'Tamaño',
@@ -2184,6 +2209,7 @@ export const esES: WebMessages = {
             headingLevel: 'Nivel de encabezado',
           },
           tree: {
+            multiple: 'Múltiple',
             label: 'Etiqueta',
             size: 'Tamaño',
             disabled: 'Deshabilitado',
@@ -2208,6 +2234,37 @@ export const esES: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el campo, como una etiqueta fuera del componente, reenviados al atributo nativo aria-labelledby.',
+            disabled: 'Deshabilita el campo.',
+            errorMsg:
+              'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',
+            hint: 'Texto de ayuda mostrado bajo el campo, oculto cuando hay un error.',
+            id: 'id aplicado al campo nativo y al for de la etiqueta, generado automáticamente si se omite.',
+            labelIcon:
+              'Componente de icono opcional que se muestra antes del texto de la etiqueta.',
+            label: 'Etiqueta mostrada encima del campo.',
+            readonly: 'Muestra el campo como de solo lectura.',
+            required: 'Marca el campo como obligatorio.',
+            optional:
+              'Añade una nota atenuada «(opcional)» tras la etiqueta, salvo que también se establezca required.',
+            size: 'Tamaño visual del campo.',
+            placeholder: 'Texto de ejemplo mientras no hay etiquetas.',
+            suggestions:
+              'Etiquetas que se ofrecen en una lista bajo el campo, filtradas por lo que se escribe.',
+            separators:
+              'Caracteres que terminan una etiqueta al escribirlos y dividen el texto pegado, junto con los saltos de línea.',
+            maxTags: 'Número máximo de etiquetas que admite el campo.',
+            validateTag:
+              'Comprueba cada etiqueta antes de añadirla; el mensaje que devuelve aparece bajo el campo.',
+            value:
+              'Las etiquetas del campo, con enlace bidireccional mediante [(value)].',
+            changed:
+              'Se emite con la lista completa cada vez que el usuario añade o elimina una etiqueta.',
+            focused: 'Se emite cuando el foco entra en el campo.',
+            blurred: 'Se emite cuando el foco sale del campo.',
+          },
           lightbox: {
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
@@ -3852,6 +3909,10 @@ export const esES: WebMessages = {
             select: 'Selecciona la opción indicada mediante programación.',
           },
           tree: {
+            multiple:
+              'Da a cada nodo una casilla para marcar varios a la vez; marcar una rama marca todo lo que contiene.',
+            selectedIds:
+              'Ids de los nodos marcados de un árbol multiple, con enlace bidireccional mediante [(selectedIds)].',
             ariaLabel: 'Etiqueta accesible para el widget de árbol.',
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el campo, como una etiqueta fuera del componente, reenviados al atributo nativo aria-labelledby.',
@@ -4006,6 +4067,11 @@ export const esES: WebMessages = {
         },
         direction: 'Dirección',
         knobDefaults: {
+          'tag-input': {
+            label: 'Ingredientes',
+            placeholder: 'Escribe uno y pulsa Intro',
+            hint: 'Separa varios con comas.',
+          },
           lightbox: {
             ariaLabel: 'Fotos de viaje',
           },

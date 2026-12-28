@@ -1,0 +1,128 @@
+@use '../../styles/mixins' as ea;
+
+$sizes: 2xs, xs, sm, md, lg, xl;
+
+.ea-tag-input {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+
+  --ea-field-label-size: 0.875em;
+  --ea-field-messages-size: 0.8125em;
+
+  // Size sets only the font-size; everything else is em-based and scales from it.
+  // The list is drawn outside the field, so it carries the size itself
+  @each $size in $sizes {
+    &--#{$size},
+    &__listbox--#{$size} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25em 0.375em;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.5em;
+    padding: 0.125em 0.75em;
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-base);
+    cursor: text;
+    transition: var(--transition-colors), var(--transition-shadow);
+
+    &:has(.ea-tag-input__input:focus) {
+      @include ea.focus-ring;
+    }
+
+    &--error {
+      border-color: var(--color-error-default);
+
+      &:has(.ea-tag-input__input:focus) {
+        @include ea.focus-ring(var(--shadow-focus-ring-error));
+      }
+    }
+
+    &--disabled {
+      opacity: 0.6;
+      background-color: var(--color-bg-muted);
+      cursor: default;
+    }
+
+    &--readonly {
+      @include ea.readonly-field;
+    }
+  }
+
+  // The tags and the input share the wrapper's lines
+  &__tags {
+    display: contents;
+    list-style: none;
+  }
+
+  &__tag {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+
+    // A tag gives up its vertical padding, so the first one does not make the field taller
+    --ea-tag-padding-block: 0;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 6em;
+    padding: 0.25em 0;
+    font-size: inherit;
+    font-family: var(--font-family-sans);
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-primary);
+
+    &::placeholder {
+      @include ea.placeholder-text;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &__listbox {
+    overflow-y: auto;
+    overscroll-behavior: none;
+    max-height: 15rem;
+    padding: 0.25em 0;
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    background-color: var(--color-bg-elevated);
+    @include ea.elevated-surface-border;
+  }
+
+  &__option {
+    padding: 0.5em 0.75em;
+    font-family: var(--font-family-sans);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: var(--transition-colors);
+
+    &--active {
+      background-color: var(--color-state-hover);
+
+      @media (forced-colors: active) {
+        background-color: Highlight;
+        color: HighlightText;
+      }
+    }
+  }
+
+  &__status {
+    @include ea.visually-hidden;
+  }
+}

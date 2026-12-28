@@ -62,3 +62,36 @@ export function visibleNodeIds<T>(
   visit(nodes);
   return out;
 }
+
+/** Checkbox state of a node in a `multiple` tree; `mixed` is a branch with only some of its nodes ticked. */
+export type TreeCheck = boolean | 'mixed';
+
+// Works out every node's checkbox from the ticked ids. A ticked branch ticks all that is
+// in it, and a branch is otherwise what its children add up to.
+export function treeChecks<T>(
+  nodes: readonly TreeNode<T>[],
+  selectedIds: ReadonlySet<string>,
+): Map<string, TreeCheck> {
+  const checks = new Map<string, TreeCheck>();
+  const visit = (node: TreeNode<T>, inTicked: boolean): TreeCheck => {
+    const ticked = inTicked || selectedIds.has(node.id);
+    const children = (node.children ?? []).map(child => visit(child, ticked));
+    let check: TreeCheck = ticked;
+    if (children.length > 0) {
+      const all = children.every(child => child === true);
+      check = all || (children.some(child => child !== false) ? 'mixed' : false);
+    }
+    checks.set(node.id, check);
+    return check;
+  };
+  nodes.forEach(node => visit(node, false));
+  return checks;
+}
+
+// The leaves a click on the node can change: its own, short of any disabled part
+export function enabledLeafIds<T>(node: TreeNode<T>): string[] {
+  if (node.disabled) {
+    return [];
+  }
+  return node.children?.length ? node.children.flatMap(enabledLeafIds) : [node.id];
+}

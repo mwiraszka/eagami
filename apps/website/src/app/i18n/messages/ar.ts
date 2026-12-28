@@ -664,6 +664,7 @@ export const ar: WebMessages = {
         switch: 'مفتاح تبديل',
         tabs: 'علامات تبويب',
         tag: 'وسم',
+        'tag-input': 'إدخال الوسوم',
         textarea: 'منطقة نص',
         'time-picker': 'منتقي الوقت',
         timeline: 'خط زمني',
@@ -839,6 +840,16 @@ export const ar: WebMessages = {
         imageSource: 'مصدر الصورة',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'طماطم',
+          basil: 'ريحان',
+          garlic: 'ثوم',
+          mozzarella: 'موزاريلا',
+          oliveOil: 'زيت زيتون',
+          oregano: 'أوريغانو',
+          suggestions: 'الاقتراحات',
+          tooShort: (tag, min) => `${tag} أقصر من ${min} أحرف`,
+        },
         lightbox: {
           thumbnailField: 'مصدر الصورة المصغرة',
           captionField: 'التعليق',
@@ -1435,6 +1446,20 @@ export const ar: WebMessages = {
         twoWayBadge: 'ثنائي الاتجاه',
         rangeHint: { between: 'إلى', min: 'الأدنى', max: 'الأقصى' },
         knobLabels: {
+          'tag-input': {
+            label: 'التسمية',
+            placeholder: 'العنصر النائب',
+            size: 'الحجم',
+            disabled: 'معطّل',
+            readonly: 'للقراءة فقط',
+            required: 'مطلوب',
+            optional: 'اختياري',
+            labelIcon: 'أيقونة التسمية',
+            hint: 'تلميح',
+            maxTags: 'أقصى عدد للوسوم',
+            minTagLength: 'أقصر وسم',
+            separators: 'الفواصل',
+          },
           lightbox: {
             ariaLabel: 'الاسم الميسّر',
             size: 'الحجم',
@@ -2138,6 +2163,7 @@ export const ar: WebMessages = {
             headingLevel: 'مستوى العنوان',
           },
           tree: {
+            multiple: 'متعدد',
             label: 'التسمية',
             size: 'الحجم',
             disabled: 'معطّل',
@@ -2159,6 +2185,31 @@ export const ar: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'معرّفات العناصر التي يسمّي نصها الحقل، مثل تسمية خارج المكوّن، تُمرَّر إلى خاصية aria-labelledby الأصلية.',
+            disabled: 'يعطّل الحقل.',
+            errorMsg: 'رسالة خطأ تُعرَض أسفل الحقل، تستبدل التلميح وتُعلِّم الحقل كغير صالح.',
+            hint: 'نص مساعد يُعرَض أسفل الحقل، يُخفى عند عرض خطأ.',
+            id: 'معرّف يُطبَّق على input الأصلي وعلى خاصية for للتسمية، يُولَّد تلقائيًا عند حذفه.',
+            labelIcon: 'مكوّن أيقونة اختياري يُعرض قبل نص التسمية.',
+            label: 'تسمية نصية تُعرَض فوق الحقل.',
+            readonly: 'يجعل الحقل للقراءة فقط.',
+            required: 'يُعلِّم الحقل كمطلوب.',
+            optional:
+              'يضيف ملاحظة باهتة «(اختياري)» بعد التسمية، ما لم يُضبط required أيضًا.',
+            size: 'الحجم البصري للحقل.',
+            placeholder: 'النص النائب الظاهر عند عدم وجود وسوم.',
+            suggestions: 'وسوم تُعرض في قائمة أسفل الحقل وتُصفّى حسب ما يُكتب.',
+            separators: 'أحرف تُنهي الوسم عند كتابتها، وتقسّم النص الملصق مع فواصل الأسطر.',
+            maxTags: 'أقصى عدد من الوسوم يقبله الحقل.',
+            validateTag:
+              'يتحقق من كل وسم قبل إضافته، وتظهر الرسالة التي يعيدها أسفل الحقل.',
+            value: 'الوسوم في الحقل، مع ربط ثنائي الاتجاه عبر [(value)].',
+            changed: 'يُطلَق مع القائمة كاملة كلما أضاف المستخدم وسمًا أو أزاله.',
+            focused: 'يُطلَق عند دخول التركيز إلى الحقل.',
+            blurred: 'يُطلَق عند خروج التركيز من الحقل.',
+          },
           lightbox: {
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
@@ -3557,6 +3608,10 @@ export const ar: WebMessages = {
             select: 'يختار الخيار المعطى برمجيًا.',
           },
           tree: {
+            multiple:
+              'يمنح كل عقدة مربع اختيار ليمكن تحديد عدة عقد معًا، وتحديد فرع يحدد كل ما بداخله.',
+            selectedIds:
+              'معرّفات العقد المحددة في شجرة multiple، مع ربط ثنائي الاتجاه عبر [(selectedIds)].',
             ariaLabel: 'تسمية يسهل الوصول إليها لعنصر الشجرة الواجهي.',
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها الحقل، مثل تسمية خارج المكوّن، تُمرَّر إلى خاصية aria-labelledby الأصلية.',
@@ -3695,6 +3750,11 @@ export const ar: WebMessages = {
         },
         direction: 'الاتجاه',
         knobDefaults: {
+          'tag-input': {
+            label: 'المكونات',
+            placeholder: 'اكتب مكونًا واضغط Enter',
+            hint: 'افصل بين المكونات بفواصل.',
+          },
           lightbox: {
             ariaLabel: 'صور السفر',
           },

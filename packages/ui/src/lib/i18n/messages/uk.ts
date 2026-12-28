@@ -273,6 +273,14 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Видалити',
   },
+  tagInput: {
+    tags: 'Теги',
+    remove: tag => `Видалити ${tag}`,
+    added: tag => `Додано: ${tag}`,
+    removed: tag => `Вилучено: ${tag}`,
+    duplicate: tag => `Уже є у списку: ${tag}`,
+    max: max => `Не більше ${max}`,
+  },
   timePicker: {
     placeholder: 'Виберіть час…',
     dialogLabel: 'Виберіть час',

@@ -7,8 +7,10 @@ import {
   output,
 } from '@angular/core';
 
+import { CheckIconComponent } from '../icons/check.component';
 import { ChevronRightIconComponent } from '../icons/chevron-right.component';
-import type { TreeNode } from './tree.types';
+import { MinusIconComponent } from '../icons/minus.component';
+import type { TreeCheck, TreeNode } from './tree.types';
 
 /**
  * Internal recursive renderer for a single tree node and its descendants.
@@ -21,7 +23,12 @@ import type { TreeNode } from './tree.types';
   templateUrl: './tree-node.component.html',
   styleUrl: './tree-node.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgComponentOutlet, ChevronRightIconComponent],
+  imports: [
+    NgComponentOutlet,
+    CheckIconComponent,
+    ChevronRightIconComponent,
+    MinusIconComponent,
+  ],
   host: {
     role: 'none',
   },
@@ -40,6 +47,9 @@ export class TreeNodeComponent {
 
   /** Currently-selected node id (single-select). */
   readonly selectedId = input<string | null>(null);
+
+  /** Checkbox states by node id, or null in a tree that selects one node at a time. */
+  readonly checks = input<ReadonlyMap<string, TreeCheck> | null>(null);
 
   /** Currently-focused node id (drives roving tabindex). */
   readonly focusedId = input<string | null>(null);
@@ -60,7 +70,11 @@ export class TreeNodeComponent {
 
   protected readonly isExpanded = computed(() => this.expandedIds().has(this.node().id));
 
-  protected readonly isSelected = computed(() => this.selectedId() === this.node().id);
+  protected readonly check = computed(() => this.checks()?.get(this.node().id) ?? null);
+
+  protected readonly isSelected = computed(
+    () => !this.checks() && this.selectedId() === this.node().id,
+  );
 
   protected readonly isFocused = computed(() => this.focusedId() === this.node().id);
 
@@ -77,7 +91,7 @@ export class TreeNodeComponent {
       return;
     }
     this.select.emit(this.node());
-    if (this.hasChildren()) {
+    if (this.hasChildren() && !this.checks()) {
       this.toggle.emit(this.node().id);
     }
   }

@@ -694,6 +694,7 @@ export const is: WebMessages = {
         switch: 'Rofi',
         tabs: 'Flipar',
         tag: 'Merkimiði',
+        'tag-input': 'Merkjareitur',
         textarea: 'Textasvæði',
         'time-picker': 'Tímaval',
         timeline: 'Tímalína',
@@ -869,6 +870,16 @@ export const is: WebMessages = {
         imageSource: 'Uppspretta myndar',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Tómatar',
+          basil: 'Basilíka',
+          garlic: 'Hvítlaukur',
+          mozzarella: 'Mozzarella',
+          oliveOil: 'Ólífuolía',
+          oregano: 'Óreganó',
+          suggestions: 'Tillögur',
+          tooShort: (tag, min) => `${tag} er styttra en ${min} stafir`,
+        },
         lightbox: {
           thumbnailField: 'Slóð smámyndar',
           captionField: 'Myndatexti',
@@ -1477,6 +1488,20 @@ export const is: WebMessages = {
         twoWayBadge: 'tvíátta',
         rangeHint: { between: 'til', min: 'Lágm.', max: 'Hám.' },
         knobLabels: {
+          'tag-input': {
+            label: 'Merkimiði',
+            placeholder: 'Staðgengill',
+            size: 'Stærð',
+            disabled: 'Óvirkt',
+            readonly: 'Skrifvarið',
+            required: 'Krafist',
+            optional: 'Valfrjálst',
+            labelIcon: 'Táknmynd merkimiða',
+            hint: 'Vísbending',
+            maxTags: 'Hámarksfjöldi merkja',
+            minTagLength: 'Stysta merki',
+            separators: 'Skiltákn',
+          },
           lightbox: {
             ariaLabel: 'Aðgengilegt nafn',
             size: 'Stærð',
@@ -2180,6 +2205,7 @@ export const is: WebMessages = {
             headingLevel: 'Fyrirsagnarstig',
           },
           tree: {
+            multiple: 'Fjölval',
             label: 'Merkimiði',
             size: 'Stærð',
             disabled: 'Óvirkt',
@@ -2204,6 +2230,36 @@ export const is: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
+            disabled: 'Gerir reitinn óvirkan.',
+            errorMsg:
+              'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
+            hint: 'Hjálpartexti sýndur fyrir neðan reitinn, falinn á meðan villa er sýnd.',
+            id: 'id sett á innbyggða inntakið og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',
+            labelIcon:
+              'Valfrjáls táknmyndareining sem birtist á undan merkimiðatextanum.',
+            label: 'Textamerkimiði birtur fyrir ofan reitinn.',
+            readonly: 'Birtir reitinn skrifvarinn.',
+            required: 'Merkir reitinn sem nauðsynlegan.',
+            optional:
+              'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
+            size: 'Sjónræn stærð reitsins.',
+            placeholder: 'Staðgengilstexti sem sést þegar engin merki eru.',
+            suggestions:
+              'Merki sem boðin eru í lista undir reitnum og þrengjast eftir því sem slegið er inn.',
+            separators:
+              'Stafir sem ljúka merki þegar þeir eru slegnir inn og skipta límdum texta ásamt línuskilum.',
+            maxTags: 'Mesti fjöldi merkja sem reiturinn tekur.',
+            validateTag:
+              'Athugar hvert merki áður en því er bætt við; skilaboðin sem það skilar birtast undir reitnum.',
+            value: 'Merkin í reitnum, tvíátta bindanleg með [(value)].',
+            changed:
+              'Sent með öllum listanum þegar notandi bætir við eða fjarlægir merki.',
+            focused: 'Sent þegar fókus fer í reitinn.',
+            blurred: 'Sent þegar fókus fer úr reitnum.',
+          },
           lightbox: {
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
@@ -3763,6 +3819,10 @@ export const is: WebMessages = {
             select: 'Velur gefna valkostinn forritunarlega.',
           },
           tree: {
+            multiple:
+              'Gefur hverjum hnút gátreit svo haka megi við marga í einu; að haka við grein hakar við allt í henni.',
+            selectedIds:
+              'Auðkenni hnúta sem hakað er við í multiple tré, tvíátta bindanleg með [(selectedIds)].',
             ariaLabel: 'Aðgengilegur merkimiði fyrir trjáfítlið.',
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
@@ -3913,6 +3973,11 @@ export const is: WebMessages = {
         },
         direction: 'Stefna',
         knobDefaults: {
+          'tag-input': {
+            label: 'Hráefni',
+            placeholder: 'Sláðu inn eitt og ýttu á Enter',
+            hint: 'Aðskildu með kommum.',
+          },
           lightbox: {
             ariaLabel: 'Ferðamyndir',
           },

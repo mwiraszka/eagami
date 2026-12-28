@@ -52,6 +52,7 @@ import { STAT_KNOBS } from './lib/stat/stat.component.knobs';
 import { STEPPER_KNOBS } from './lib/stepper/stepper.component.knobs';
 import { SWITCH_KNOBS } from './lib/switch/switch.component.knobs';
 import { TABS_KNOBS } from './lib/tabs/tabs.component.knobs';
+import { TAG_INPUT_KNOBS } from './lib/tag-input/tag-input.component.knobs';
 import { TAG_KNOBS } from './lib/tag/tag.component.knobs';
 import { TEXTAREA_KNOBS } from './lib/textarea/textarea.component.knobs';
 import { TIME_PICKER_KNOBS } from './lib/time-picker/time-picker.component.knobs';
@@ -134,6 +135,7 @@ export const PLAYGROUND_KNOBS = {
   switch: SWITCH_KNOBS,
   tabs: TABS_KNOBS,
   tag: TAG_KNOBS,
+  'tag-input': TAG_INPUT_KNOBS,
   textarea: TEXTAREA_KNOBS,
   'time-picker': TIME_PICKER_KNOBS,
   timeline: TIMELINE_KNOBS,

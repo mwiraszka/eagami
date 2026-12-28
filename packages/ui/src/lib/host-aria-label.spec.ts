@@ -42,6 +42,7 @@ import { SliderComponent } from './slider/slider.component';
 import { SparklineComponent } from './sparkline/sparkline.component';
 import { SwitchComponent } from './switch/switch.component';
 import { TabsComponent } from './tabs/tabs.component';
+import { TagInputComponent } from './tag-input/tag-input.component';
 import { TextareaComponent } from './textarea/textarea.component';
 import { TimePickerComponent } from './time-picker/time-picker.component';
 import { ToggleChipComponent } from './toggle-chip/toggle-chip.component';
@@ -60,6 +61,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
 @Component({
   imports: [
     AutocompleteComponent,
+    TagInputComponent,
     AvatarGroupComponent,
     BarChartComponent,
     BreadcrumbsComponent,
@@ -107,6 +109,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
   ],
   template: `
     <ea-autocomplete aria-label="Name" />
+    <ea-tag-input aria-label="Name" />
     <ea-avatar-group aria-label="Name" />
     <ea-bar-chart aria-label="Name" />
     <ea-breadcrumbs aria-label="Name" />

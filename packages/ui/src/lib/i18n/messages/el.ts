@@ -273,6 +273,14 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Αφαίρεση',
   },
+  tagInput: {
+    tags: 'Ετικέτες',
+    remove: tag => `Αφαίρεση ${tag}`,
+    added: tag => `Προστέθηκε: ${tag}`,
+    removed: tag => `Αφαιρέθηκε: ${tag}`,
+    duplicate: tag => `Υπάρχει ήδη στη λίστα: ${tag}`,
+    max: max => `Επιτρέπονται έως ${max}`,
+  },
   timePicker: {
     placeholder: 'Επιλογή ώρας…',
     dialogLabel: 'Επιλογή ώρας',

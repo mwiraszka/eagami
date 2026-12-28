@@ -280,6 +280,14 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'إزالة',
   },
+  tagInput: {
+    tags: 'الوسوم',
+    remove: tag => `إزالة ${tag}`,
+    added: tag => `تمت إضافة ${tag}`,
+    removed: tag => `تمت إزالة ${tag}`,
+    duplicate: tag => `${tag} موجود في القائمة بالفعل`,
+    max: max => `الحد الأقصى ${max}`,
+  },
   timePicker: {
     placeholder: 'اختر الوقت…',
     dialogLabel: 'اختيار الوقت',

@@ -636,6 +636,7 @@ export const zhCN: WebMessages = {
         switch: '开关',
         tabs: '标签页',
         tag: '标签',
+        'tag-input': '标签输入框',
         textarea: '多行文本框',
         'time-picker': '时间选择器',
         timeline: '时间轴',
@@ -811,6 +812,16 @@ export const zhCN: WebMessages = {
         imageSource: '图片来源',
       },
       demos: {
+        tagInput: {
+          tomatoes: '番茄',
+          basil: '罗勒',
+          garlic: '大蒜',
+          mozzarella: '马苏里拉奶酪',
+          oliveOil: '橄榄油',
+          oregano: '牛至',
+          suggestions: '建议',
+          tooShort: (tag, min) => `${tag} 少于 ${min} 个字符`,
+        },
         lightbox: {
           thumbnailField: '缩略图来源',
           captionField: '说明文字',
@@ -1401,6 +1412,20 @@ export const zhCN: WebMessages = {
         twoWayBadge: '双向',
         rangeHint: { between: '至', min: '最小', max: '最大' },
         knobLabels: {
+          'tag-input': {
+            label: '标签',
+            placeholder: '占位符',
+            size: '尺寸',
+            disabled: '禁用',
+            readonly: '只读',
+            required: '必填',
+            optional: '可选',
+            labelIcon: '标签图标',
+            hint: '提示',
+            maxTags: '标签数量上限',
+            minTagLength: '标签最短长度',
+            separators: '分隔符',
+          },
           lightbox: {
             ariaLabel: '无障碍名称',
             size: '尺寸',
@@ -2104,6 +2129,7 @@ export const zhCN: WebMessages = {
             headingLevel: '标题级别',
           },
           tree: {
+            multiple: '多选',
             label: '标签',
             size: '尺寸',
             disabled: '禁用',
@@ -2125,6 +2151,29 @@ export const zhCN: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              '其文本为字段命名的元素的 id，例如组件外部的标签，转发到原生 aria-labelledby 属性。',
+            disabled: '禁用该字段。',
+            errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
+            hint: '显示在字段下方的辅助文本，在显示错误时隐藏。',
+            id: '应用于原生输入和 label for 的 id，省略时自动生成。',
+            labelIcon: '可选的图标组件，显示在标签文本之前。',
+            label: '渲染在字段上方的文本标签。',
+            readonly: '将字段渲染为只读。',
+            required: '将字段标记为必填。',
+            optional: '在标签后添加一个淡色的“（可选）”注释，除非同时设置了 required。',
+            size: '字段的视觉尺寸。',
+            placeholder: '没有标签时显示的占位文本。',
+            suggestions: '在字段下方列表中提供的标签，会随输入内容筛选。',
+            separators: '输入时用于结束一个标签的字符，也会与换行符一起拆分粘贴的文本。',
+            maxTags: '字段最多接受的标签数量。',
+            validateTag: '在添加前检查每个标签；返回的消息显示在字段下方。',
+            value: '字段中的标签，可通过 [(value)] 双向绑定。',
+            changed: '用户添加或移除标签时触发，附带完整列表。',
+            focused: '焦点进入字段时触发。',
+            blurred: '焦点离开字段时触发。',
+          },
           lightbox: {
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             size: '控件和说明文字的视觉尺寸。',
@@ -3366,6 +3415,10 @@ export const zhCN: WebMessages = {
             select: '以编程方式选择给定选项。',
           },
           tree: {
+            multiple:
+              '为每个节点提供复选框，可同时勾选多个；勾选分支会勾选其中所有内容。',
+            selectedIds:
+              'multiple 树中已勾选节点的 id，可通过 [(selectedIds)] 双向绑定。',
             ariaLabel: '树形控件的无障碍标签。',
             ariaLabelledby:
               '其文本为字段命名的元素的 id，例如组件外部的标签，转发到原生 aria-labelledby 属性。',
@@ -3479,6 +3532,11 @@ export const zhCN: WebMessages = {
         },
         direction: '方向',
         knobDefaults: {
+          'tag-input': {
+            label: '食材',
+            placeholder: '输入一项后按 Enter',
+            hint: '多项之间用逗号分隔。',
+          },
           lightbox: {
             ariaLabel: '旅行照片',
           },

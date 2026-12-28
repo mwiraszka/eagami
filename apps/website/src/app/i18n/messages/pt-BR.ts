@@ -689,6 +689,7 @@ export const ptBR: WebMessages = {
         switch: 'Interruptor',
         tabs: 'Abas',
         tag: 'Etiqueta',
+        'tag-input': 'Campo de tags',
         textarea: 'Área de texto',
         'time-picker': 'Seletor de hora',
         timeline: 'Linha do tempo',
@@ -864,6 +865,16 @@ export const ptBR: WebMessages = {
         imageSource: 'Origem da imagem',
       },
       demos: {
+        tagInput: {
+          tomatoes: 'Tomates',
+          basil: 'Manjericão',
+          garlic: 'Alho',
+          mozzarella: 'Muçarela',
+          oliveOil: 'Azeite de oliva',
+          oregano: 'Orégano',
+          suggestions: 'Sugestões',
+          tooShort: (tag, min) => `${tag} tem menos de ${min} caracteres`,
+        },
         lightbox: {
           thumbnailField: 'Origem da miniatura',
           captionField: 'Legenda',
@@ -1463,6 +1474,20 @@ export const ptBR: WebMessages = {
         twoWayBadge: 'bidirecional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          'tag-input': {
+            label: 'Rótulo',
+            placeholder: 'Espaço reservado',
+            size: 'Tamanho',
+            disabled: 'Desativado',
+            readonly: 'Somente leitura',
+            required: 'Obrigatório',
+            optional: 'Opcional',
+            labelIcon: 'Ícone do rótulo',
+            hint: 'Dica',
+            maxTags: 'Máximo de tags',
+            minTagLength: 'Tag mais curta',
+            separators: 'Separadores',
+          },
           lightbox: {
             ariaLabel: 'Nome acessível',
             size: 'Tamanho',
@@ -2166,6 +2191,7 @@ export const ptBR: WebMessages = {
             headingLevel: 'Nível de título',
           },
           tree: {
+            multiple: 'Múltipla',
             label: 'Rótulo',
             size: 'Tamanho',
             disabled: 'Desativado',
@@ -2190,6 +2216,35 @@ export const ptBR: WebMessages = {
         },
 
         descriptions: {
+          'tag-input': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
+            disabled: 'Desativa o campo.',
+            errorMsg:
+              'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
+            hint: 'Texto auxiliar exibido abaixo do campo, oculto enquanto um erro é exibido.',
+            id: 'id aplicado ao input nativo e ao for do rótulo, gerado automaticamente quando omitido.',
+            labelIcon: 'Componente de ícone opcional exibido antes do texto do rótulo.',
+            label: 'Rótulo de texto renderizado acima do campo.',
+            readonly: 'Renderiza o campo como somente leitura.',
+            required: 'Marca o campo como obrigatório.',
+            optional:
+              'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
+            size: 'Tamanho visual do campo.',
+            placeholder: 'Texto de exemplo exibido enquanto não há tags.',
+            suggestions:
+              'Tags oferecidas em uma lista abaixo do campo, filtradas pelo que é digitado.',
+            separators:
+              'Caracteres que encerram uma tag ao serem digitados e dividem o texto colado, junto com as quebras de linha.',
+            maxTags: 'Número máximo de tags que o campo aceita.',
+            validateTag:
+              'Verifica cada tag antes de adicioná-la; a mensagem retornada aparece abaixo do campo.',
+            value: 'As tags do campo, com vinculação bidirecional via [(value)].',
+            changed:
+              'Disparado com a lista completa sempre que o usuário adiciona ou remove uma tag.',
+            focused: 'Disparado quando o foco entra no campo.',
+            blurred: 'Disparado quando o foco sai do campo.',
+          },
           lightbox: {
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
@@ -3790,6 +3845,10 @@ export const ptBR: WebMessages = {
             select: 'Seleciona programaticamente a opção dada.',
           },
           tree: {
+            multiple:
+              'Dá a cada nó uma caixa de seleção para marcar vários de uma vez; marcar um ramo marca tudo dentro dele.',
+            selectedIds:
+              'Ids dos nós marcados de uma árvore multiple, com vinculação bidirecional via [(selectedIds)].',
             ariaLabel: 'Rótulo acessível para o widget de árvore.',
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
@@ -3940,6 +3999,11 @@ export const ptBR: WebMessages = {
         },
         direction: 'Direção',
         knobDefaults: {
+          'tag-input': {
+            label: 'Ingredientes',
+            placeholder: 'Digite um e pressione Enter',
+            hint: 'Separe vários com vírgulas.',
+          },
           lightbox: {
             ariaLabel: 'Fotos de viagem',
           },

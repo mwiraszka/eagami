@@ -65,6 +65,7 @@ export const Playground: Story = {
         [label]="label"
         [optional]="optional"
         [size]="size"
+        [multiple]="multiple"
         [disabled]="disabled"
         [readonly]="readonly" />
     `,
@@ -86,6 +87,25 @@ export const WithHintAndError: Story = {
           [required]="true"
           [nodes]="nodes" />
       </div>
+    `,
+  }),
+};
+
+export const Multiple: Story = {
+  render: args => ({
+    props: {
+      ...args,
+      expandedIds: ['src', 'app'],
+      selectedIds: ['app.routes.ts', 'assets'],
+    },
+    template: `
+      <ea-tree
+        class="story-medium"
+        label="Files to include"
+        [multiple]="true"
+        [nodes]="nodes"
+        [selectedIds]="selectedIds"
+        [expandedIds]="expandedIds" />
     `,
   }),
 };

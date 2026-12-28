@@ -1,0 +1,115 @@
+<div class="ea-tag-input ea-tag-input--{{ size() }}">
+  @if (label(); as labelText) {
+    <ea-field-label
+      [text]="labelText"
+      [icon]="labelIcon()"
+      [help]="labelHelp()"
+      [forId]="id()"
+      [required]="required()"
+      [optional]="optional()" />
+  }
+
+  <div
+    #wrapperEl
+    class="ea-tag-input__wrapper"
+    [class]="wrapperClasses()"
+    (mousedown)="onWrapperMousedown($event)"
+    (focusin)="onFocusIn($event)"
+    (focusout)="onFocusOut($event)">
+    @if (value().length > 0) {
+      <ul
+        class="ea-tag-input__tags"
+        role="list"
+        [attr.aria-label]="messages().tags">
+        @for (tag of value(); track $index) {
+          <li
+            class="ea-tag-input__tag"
+            (keydown)="onTagKeydown($event, $index)">
+            <ea-tag
+              maxWidth="100%"
+              [size]="size()"
+              [removable]="editable()"
+              [removeLabel]="messages().remove(tag)"
+              (removed)="onTagRemoved($index)">
+              <span dir="auto">{{ tag }}</span>
+            </ea-tag>
+          </li>
+        }
+      </ul>
+    }
+
+    <input
+      #inputEl
+      class="ea-tag-input__input"
+      type="text"
+      dir="auto"
+      autocomplete="off"
+      [id]="id()"
+      [placeholder]="value().length === 0 ? placeholder() : ''"
+      [disabled]="isDisabled()"
+      [readOnly]="readonly()"
+      [value]="draft()"
+      [attr.role]="suggestions().length > 0 ? 'combobox' : null"
+      [attr.aria-label]="label() || ariaLabelledby() ? null : (ariaLabel() ?? null)"
+      [attr.aria-labelledby]="ariaLabelledby() ?? null"
+      [attr.aria-expanded]="suggestions().length > 0 ? showList() : null"
+      [attr.aria-haspopup]="suggestions().length > 0 ? 'listbox' : null"
+      [attr.aria-autocomplete]="suggestions().length > 0 ? 'list' : null"
+      [attr.aria-controls]="suggestions().length > 0 ? id() + '-listbox' : null"
+      [attr.aria-activedescendant]="
+        showList() && activeIndex() >= 0 ? id() + '-option-' + activeIndex() : null
+      "
+      [attr.aria-required]="required() || null"
+      [attr.aria-invalid]="hasError() || null"
+      [attr.aria-describedby]="
+        hasError() ? id() + '-error' : showHint() ? id() + '-hint' : null
+      "
+      (input)="onInput($event)"
+      (paste)="onPaste($event)"
+      (keydown)="onKeydown($event)" />
+  </div>
+
+  @if (suggestions().length > 0) {
+    <ea-popover
+      placement="bottom-start"
+      role="listbox"
+      scrollBehavior="close"
+      [anchor]="wrapperEl"
+      [open]="showList()"
+      [aria-label]="ariaLabelledby() ? undefined : (label() ?? ariaLabel())"
+      [aria-labelledby]="ariaLabelledby()"
+      [surfaceId]="id() + '-listbox'"
+      [matchAnchorWidth]="true"
+      [closeOnEscape]="false"
+      (closeRequested)="closeList()">
+      <div
+        class="ea-tag-input__listbox ea-tag-input__listbox--{{ size() }}"
+        role="presentation">
+        @for (suggestion of matches(); track suggestion) {
+          <div
+            class="ea-tag-input__option"
+            role="option"
+            aria-selected="false"
+            [id]="id() + '-option-' + $index"
+            [class.ea-tag-input__option--active]="$index === activeIndex()"
+            (mousedown)="$event.preventDefault()"
+            (click)="pick(suggestion)"
+            (mouseenter)="activeIndex.set($index)">
+            {{ suggestion }}
+          </div>
+        }
+      </div>
+    </ea-popover>
+  }
+
+  <span
+    class="ea-tag-input__status"
+    role="status">
+    {{ status() }}
+  </span>
+
+  <ea-field-messages
+    [id]="id()"
+    [error]="errorText()"
+    [hint]="showHint() ? hint() : null" />
+</div>

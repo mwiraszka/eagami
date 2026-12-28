@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.125.0] - 2026-12-29
+
+### Added
+
+- Add `ea-tag-input`, a form control for free-form lists, with paste, suggestions, a maximum and per-tag validation.
+- Add `multiple` to `ea-tree`, giving every node a checkbox with `[(selectedIds)]` and a mixed state on partly ticked branches.
+
 ## [5.124.0] - 2026-12-28
 
 ### Added
@@ -2565,6 +2572,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.125.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.124.0...ui-v5.125.0
 [5.124.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.123.0...ui-v5.124.0
 [5.123.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.122.0...ui-v5.123.0
 [5.122.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.121.0...ui-v5.122.0

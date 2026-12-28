@@ -273,6 +273,14 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Fjarlægja',
   },
+  tagInput: {
+    tags: 'Merki',
+    remove: tag => `Fjarlægja ${tag}`,
+    added: tag => `Bætt við: ${tag}`,
+    removed: tag => `Fjarlægt: ${tag}`,
+    duplicate: tag => `${tag} er þegar á listanum`,
+    max: max => `Að hámarki ${max}`,
+  },
   timePicker: {
     placeholder: 'Veldu tíma…',
     dialogLabel: 'Velja tíma',
