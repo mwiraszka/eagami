@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.124.0] - 2026-12-28
+
+### Added
+
+- Add submenus to `ea-menu`: an `ea-menu-item` with `[submenu]` opens another menu on hover, click or the arrow keys.
+- Add `ea-lightbox`, a photo gallery that opens thumbnails full size with previous and next, swipe, arrow keys, zoom and captions.
+- Add `left-start`, `left-end`, `right-start` and `right-end` placements to `ea-popover`.
+- Add `next()` and `previous()` to `ea-carousel`.
+
+### Fixed
+
+- Keep `ea-carousel` on the same slide when it is resized.
+
 ## [5.123.0] - 2026-12-28
 
 ### Added
@@ -2550,6 +2563,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.124.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.123.0...ui-v5.124.0
 [5.123.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.122.0...ui-v5.123.0
 [5.122.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.121.0...ui-v5.122.0
 [5.121.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.120.1...ui-v5.121.0
