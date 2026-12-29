@@ -98,18 +98,49 @@
           </div>
         }
         <div
+          #listEl
           class="ea-dropdown__list"
+          [class.ea-dropdown__list--windowed]="optionWindow.windowed()"
           [attr.id]="searchable() ? listboxId() : null"
           [attr.role]="searchable() ? 'listbox' : 'none'"
           [attr.aria-label]="searchable() ? listboxAriaLabel() : null"
-          [attr.aria-labelledby]="searchable() ? listboxLabelledBy() : null">
-          @for (group of renderedGroups(); track $index) {
+          [attr.aria-labelledby]="searchable() ? listboxLabelledBy() : null"
+          (scroll)="optionWindow.onScroll()">
+          @if (optionWindow.widest(); as widest) {
+            <div
+              class="ea-dropdown__option ea-dropdown__option--sizer"
+              aria-hidden="true">
+              @if (widest.icon; as icon) {
+                <span class="ea-dropdown__option-icon">
+                  <ng-container *ngComponentOutlet="icon" />
+                </span>
+              }
+              <span class="ea-dropdown__option-text">
+                <span>{{ widest.label }}</span>
+                @if (widest.description; as description) {
+                  <span class="ea-dropdown__option-description">{{ description }}</span>
+                }
+              </span>
+            </div>
+            <div
+              #optionsStart
+              aria-hidden="true"
+              [style.height.px]="optionWindow.view().head">
+            </div>
+          }
+          @for (group of optionWindow.view().groups; track group.key) {
+            @if (group.gap) {
+              <div
+                aria-hidden="true"
+                [style.height.px]="group.gap">
+              </div>
+            }
             <div
               class="ea-dropdown__group"
               [class.ea-dropdown__group--ruled]="group.rule"
               [attr.role]="grouped() ? 'group' : 'presentation'"
               [attr.aria-label]="group.label ?? null">
-              @if (group.label; as groupLabel) {
+              @if (group.heading; as groupLabel) {
                 <div
                   class="ea-dropdown__group-label"
                   aria-hidden="true">
@@ -117,6 +148,12 @@
                 </div>
               }
               @for (entry of group.options; track entry.option.value) {
+                @if (entry.gap) {
+                  <div
+                    aria-hidden="true"
+                    [style.height.px]="entry.gap">
+                  </div>
+                }
                 <div
                   class="ea-dropdown__option"
                   [class.ea-dropdown__option--selected]="entry.option.value === value()"
@@ -125,6 +162,10 @@
                   [id]="id() + '-option-' + entry.index"
                   role="option"
                   [attr.aria-selected]="entry.index === selectedIndex()"
+                  [attr.aria-setsize]="
+                    optionWindow.windowed() ? optionWindow.count() : null
+                  "
+                  [attr.aria-posinset]="optionWindow.windowed() ? entry.index + 1 : null"
                   [attr.aria-disabled]="entry.option.disabled || null"
                   [attr.aria-labelledby]="
                     entry.option.description
@@ -159,6 +200,12 @@
                   </span>
                 </div>
               }
+            </div>
+          }
+          @if (optionWindow.view().tail; as tail) {
+            <div
+              aria-hidden="true"
+              [style.height.px]="tail">
             </div>
           }
         </div>

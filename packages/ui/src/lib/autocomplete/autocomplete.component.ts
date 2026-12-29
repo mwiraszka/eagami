@@ -21,6 +21,7 @@ import { injectControlErrorState } from '../forms/control-error-state';
 import { limitOr } from '../forms/limit-input';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { XIconComponent } from '../icons/x.component';
+import { OptionWindow } from '../option-window';
 import { PopoverComponent } from '../popover/popover.component';
 import { type SelectOption, type SelectOptions, isGrouped } from '../select-option';
 import {
@@ -75,6 +76,8 @@ export class AutocompleteComponent
   implements ControlValueAccessor
 {
   private readonly inputEl = viewChild<ElementRef<HTMLInputElement>>('inputEl');
+  private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
+  private readonly optionsStart = viewChild<ElementRef<HTMLElement>>('optionsStart');
   private readonly i18n = inject(EagamiI18nService);
 
   /** Accessible name for the input and suggestion list when no visible label is provided. */
@@ -170,7 +173,7 @@ export class AutocompleteComponent
   );
 
   /** Groups to render, each option carrying its index into `filteredOptions`. */
-  protected readonly renderedGroups = computed(() =>
+  private readonly renderedGroups = computed(() =>
     toRenderedGroups(this.filteredGroups()),
   );
 
@@ -183,6 +186,15 @@ export class AutocompleteComponent
   readonly showList = computed(
     () => this.isOpen() && this.value().length >= this.minLength(),
   );
+
+  protected readonly optionWindow = new OptionWindow({
+    groups: this.renderedGroups,
+    focused: this.focusedIndex,
+    open: this.showList,
+    list: this.listEl,
+    start: this.optionsStart,
+    rowId: index => `${this.id()}-option-${index}`,
+  });
 
   readonly showEmpty = computed(
     () => this.showList() && this.filteredOptions().length === 0,
@@ -351,8 +363,6 @@ export class AutocompleteComponent
       return;
     }
     this.focusedIndex.set(idx);
-    document
-      .getElementById(`${this.id()}-option-${idx}`)
-      ?.scrollIntoView({ block: 'nearest' });
+    this.optionWindow.reveal(idx);
   }
 }

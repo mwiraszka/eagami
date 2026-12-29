@@ -29,6 +29,7 @@ import { EagamiI18nService } from '../i18n/i18n.service';
 import { ChevronDownIconComponent } from '../icons/chevron-down.component';
 import { SearchIconComponent } from '../icons/search.component';
 import { XIconComponent } from '../icons/x.component';
+import { OptionWindow } from '../option-window';
 import { PopoverComponent } from '../popover/popover.component';
 import { type SelectOption, type SelectOptions, isGrouped } from '../select-option';
 import {
@@ -92,6 +93,8 @@ export class DropdownComponent
   private readonly elRef = viewChild<ElementRef<HTMLElement>>('triggerEl');
   private readonly popover = viewChild(PopoverComponent);
   private readonly searchEl = viewChild<ElementRef<HTMLInputElement>>('searchEl');
+  private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
+  private readonly optionsStart = viewChild<ElementRef<HTMLElement>>('optionsStart');
   private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
   private readonly injector = inject(Injector);
@@ -197,9 +200,18 @@ export class DropdownComponent
   );
 
   /** Groups to render, each option carrying its index into the filtered list. */
-  protected readonly renderedGroups = computed(() =>
+  private readonly renderedGroups = computed(() =>
     toRenderedGroups(this.filteredGroups()),
   );
+
+  protected readonly optionWindow = new OptionWindow({
+    groups: this.renderedGroups,
+    focused: this.focusedIndex,
+    open: this.isOpen,
+    list: this.listEl,
+    start: this.optionsStart,
+    rowId: index => `${this.id()}-option-${index}`,
+  });
 
   // A value repeated across groups renders twice, but a single-select listbox
   // may only mark one option selected
@@ -500,7 +512,7 @@ export class DropdownComponent
     const first = this.filteredOptions().findIndex(o => !o.disabled);
     this.focusedIndex.set(first);
     // The matching rows are only in the DOM once the filtered list has rendered
-    afterNextRender(() => this.scrollOptionIntoView(first), { injector: this.injector });
+    afterNextRender(() => this.optionWindow.reveal(first), { injector: this.injector });
   }
 
   private selectFocusedOrOpen(event: KeyboardEvent): void {
@@ -530,13 +542,7 @@ export class DropdownComponent
   /** Keeps the keyboard-focused option visible inside the scrolling listbox. */
   private setFocusedIndex(idx: number): void {
     this.focusedIndex.set(idx);
-    this.scrollOptionIntoView(idx);
-  }
-
-  private scrollOptionIntoView(idx: number): void {
-    document
-      .getElementById(`${this.id()}-option-${idx}`)
-      ?.scrollIntoView({ block: 'nearest' });
+    this.optionWindow.reveal(idx);
   }
 
   private handleTypeahead(event: KeyboardEvent): void {

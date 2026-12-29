@@ -94,3 +94,16 @@ export const GroupedWithoutHeadings: Story = {
 export const LoadingOptions: Story = {
   args: { options: [], searchable: true, remoteSearch: true, loading: true },
 };
+
+/** Thousands of options, of which only the rows in view are drawn. */
+export const ThousandsOfOptions: Story = {
+  args: {
+    label: 'Book',
+    searchable: true,
+    options: Array.from({ length: 5000 }, (_, i) => ({
+      value: `book-${i + 1}`,
+      label: `Book ${i + 1}`,
+      ...(i % 7 === 0 && { description: 'Out on loan' }),
+    })),
+  },
+};
