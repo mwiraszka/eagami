@@ -6,6 +6,7 @@ import {
   type DataTablePin,
   type DataTableRowContextMenuEvent,
   type DataTableSize,
+  type DataTableSortState,
   type DataTableWidths,
   MenuComponent,
   MenuItemComponent,
@@ -32,6 +33,7 @@ import {
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type DemoRowField, valueOptions } from '../_playground/demo-rows';
+import { LOADING_TIME_KNOB, injectDemoRequest } from '../_playground/demo-server';
 import {
   type KnobValue,
   type PlaygroundKnob,
@@ -61,9 +63,13 @@ interface DataTableKnobState {
   rowDetails: boolean;
   loading: boolean;
   loadingRowCount: number;
+  remoteSort: boolean;
+  loadingTime: number;
 }
 
 const SLUG = 'data-table';
+
+const UNSORTED: DataTableSortState = { column: '', direction: null };
 
 type DemoRow = Record<string, string | number>;
 
@@ -123,6 +129,7 @@ export class DataTableDemoPageComponent {
   protected readonly slug = SLUG;
   protected readonly knobs: PlaygroundKnob[] = [
     ...buildKnobs(PLAYGROUND_KNOBS['data-table'], UI_API[SLUG]),
+    LOADING_TIME_KNOB,
     // demoOnly: row details come from a projected template rather than an input
     {
       name: 'rowDetails',
@@ -144,6 +151,7 @@ export class DataTableDemoPageComponent {
     ...(this.state().selectable ? ['[(selection)]="selection"'] : []),
     ...(this.state().rowDetails ? ['[(expanded)]="expanded"'] : []),
     ...(this.state().resizable ? ['[(widths)]="widths"'] : []),
+    ...(this.state().remoteSort ? ['(sorted)="fetchSorted($event)"'] : []),
   ]);
 
   protected readonly childMarkup = computed(() =>
@@ -236,6 +244,30 @@ export class DataTableDemoPageComponent {
     }),
   );
 
+  protected readonly sort = signal<DataTableSortState>(UNSORTED);
+  // The sort the demo's stand-in for a server last answered with
+  private readonly serverSort = signal<DataTableSortState>(UNSORTED);
+  protected readonly server = injectDemoRequest(() => this.state().loadingTime);
+
+  protected readonly shownData = computed<DemoRow[]>(() => {
+    const { column, direction } = this.serverSort();
+    const rows = this.tableData();
+    if (!this.state().remoteSort || !direction) {
+      return rows;
+    }
+    const order = new Intl.Collator(this.i18n.locale(), { numeric: true });
+    const sign = direction === 'asc' ? 1 : -1;
+    return [...rows].sort(
+      (a, b) => sign * order.compare(String(a[column]), String(b[column])),
+    );
+  });
+
+  protected onSorted(sort: DataTableSortState): void {
+    if (this.state().remoteSort) {
+      this.server.send(() => this.serverSort.set(sort));
+    }
+  }
+
   protected readonly dataSnippet = computed(() =>
     [
       dataMember('columns', this.plainColumns()),
@@ -270,6 +302,9 @@ export class DataTableDemoPageComponent {
   }
 
   protected onKnob({ name, value }: KnobChange): void {
+    if (name === 'remoteSort') {
+      this.serverSort.set(this.sort());
+    }
     this.state.update(current => ({ ...current, [name]: value }) as DataTableKnobState);
   }
 
@@ -278,6 +313,8 @@ export class DataTableDemoPageComponent {
     this.selection.set([]);
     this.expanded.set([]);
     this.widths.set({});
+    this.sort.set(UNSORTED);
+    this.serverSort.set(UNSORTED);
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['data-table']) as DataTableKnobState,
     );

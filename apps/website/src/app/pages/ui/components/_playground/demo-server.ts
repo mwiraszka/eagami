@@ -24,17 +24,40 @@ export interface DemoServer {
   search: (text: string) => void;
 }
 
+/** A request a demo pretends to make, whose answer takes effect after `loadingTime`. */
+export interface DemoRequest {
+  pending: Signal<boolean>;
+  /** Drops a request still on its way, so only the latest is answered. */
+  send: (answer: () => void) => void;
+}
+
+export function injectDemoRequest(loadingTime: () => number): DemoRequest {
+  const pending = signal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  inject(DestroyRef).onDestroy(() => clearTimeout(timer));
+
+  return {
+    pending: pending.asReadonly(),
+    send: answer => {
+      clearTimeout(timer);
+      pending.set(true);
+      timer = setTimeout(() => {
+        answer();
+        pending.set(false);
+      }, loadingTime());
+    },
+  };
+}
+
 export function injectDemoServer(
   options: Signal<SelectOptions>,
   loadingTime: () => number,
 ): DemoServer {
   const text = signal('');
-  const searching = signal(false);
-  let request: ReturnType<typeof setTimeout> | undefined;
-  inject(DestroyRef).onDestroy(() => clearTimeout(request));
+  const request = injectDemoRequest(loadingTime);
 
   const results = computed<SelectOptions>(() => {
-    if (searching()) {
+    if (request.pending()) {
       return [];
     }
     const query = text().trim().toLocaleLowerCase();
@@ -50,14 +73,7 @@ export function injectDemoServer(
 
   return {
     results,
-    searching: searching.asReadonly(),
-    search: next => {
-      clearTimeout(request);
-      searching.set(true);
-      request = setTimeout(() => {
-        text.set(next);
-        searching.set(false);
-      }, loadingTime());
-    },
+    searching: request.pending,
+    search: next => request.send(() => text.set(next)),
   };
 }

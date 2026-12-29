@@ -2071,6 +2071,8 @@ export const is: WebMessages = {
             emptyMessage: 'Skilaboð þegar ekkert finnst',
           },
           'data-table': {
+            remoteSort: 'Röðun á þjóni',
+            loadingTime: 'Hleðslutími (ms)',
             resizable: 'Stillanleg dálkabreidd',
             rowDetails: 'Nánar um línur',
             expandOne: 'Ein opin í einu',
@@ -3737,6 +3739,8 @@ export const is: WebMessages = {
             opened: 'Kviknar þegar skúffan hefur verið sýnd.',
           },
           'data-table': {
+            remoteSort:
+              'Lætur forritið um röðun þegar línur koma frá þjóni: línurnar haldast í gefinni röð en hausarnir sýna og tilkynna röðunina áfram. Sæktu línurnar við sorted.',
             resizable:
               'Leyfir notanda að breyta dálkabreidd með handfangi í hverjum haus: með því að draga það, smella á það og síðan þar sem brúnin á að vera, eða með örvalyklum.',
             widths:
