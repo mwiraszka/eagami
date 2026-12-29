@@ -18,6 +18,9 @@ export const DROPDOWN_KNOBS: ComponentKnobs = {
     optional: { control: 'boolean' },
     clearable: { control: 'boolean' },
     searchable: { control: 'boolean' },
+    remoteSearch: { control: 'boolean', if: { arg: 'searchable', eq: true } },
+    loading: { control: 'boolean' },
+    searched: { action: 'searched' },
     changed: { action: 'changed' },
     groupedOptions: { control: 'boolean', demoOnly: true },
     firstGroup: {
@@ -54,6 +57,8 @@ export const DROPDOWN_KNOBS: ComponentKnobs = {
     optional: false,
     clearable: false,
     searchable: false,
+    remoteSearch: false,
+    loading: false,
     groupedOptions: false,
     firstGroup: 'heading',
     firstGroupLabel: 'Recently used',

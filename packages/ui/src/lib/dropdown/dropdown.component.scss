@@ -1,6 +1,7 @@
 @use '../../styles/mixins' as ea;
 
 .ea-dropdown-field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.375em;
@@ -207,6 +208,14 @@
     overscroll-behavior: none;
     flex: 1;
     padding: 0.25em 0;
+  }
+
+  &__loading {
+    padding: 0.5em 0.75em;
+  }
+
+  &__status {
+    @include ea.visually-hidden;
   }
 
   &__empty {

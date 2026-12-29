@@ -8,9 +8,11 @@ import {
   afterNextRender,
   afterRenderEffect,
   computed,
+  effect,
   forwardRef,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -37,6 +39,7 @@ import {
   toRenderedGroups,
 } from '../select-option-list';
 import { type EaSize } from '../sizes';
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { Typeahead, isTypedCharacter } from '../typeahead';
 import { uniqueId } from '../unique-id';
 
@@ -63,6 +66,7 @@ const LIST_KEYS = new Set(['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', 'Esca
     FieldMessagesComponent,
     PopoverComponent,
     SearchIconComponent,
+    SpinnerComponent,
     XIconComponent,
   ],
   templateUrl: './dropdown.component.html',
@@ -108,12 +112,23 @@ export class DropdownComponent
   readonly clearable = input<boolean>(false);
   /** Adds a search field above the options that filters them as the user types. */
   readonly searchable = input<boolean>(false);
+  /** Shows a loading row while there are no options to show, such as during a server-side search. */
+  readonly loading = input<boolean>(false);
+  /**
+   * Leaves matching the search text to the app, for options that come from a server:
+   * `options` are listed as given, and the chosen one keeps its label when a
+   * later search leaves it out of them. Fetch the options on `searched`.
+   */
+  readonly remoteSearch = input<boolean>(false);
   readonly id = input<string>(uniqueId('ea-dropdown'));
 
   readonly value = model<string>('');
 
   /** Fires with the new value when the user selects an option or clears the selection. */
   readonly changed = output<string>();
+
+  /** Fires with the search text as the user types, and with an empty string once it is cleared. */
+  readonly searched = output<string>();
 
   readonly isOpen = signal(false);
   readonly focusedIndex = signal(-1);
@@ -127,6 +142,16 @@ export class DropdownComponent
 
   constructor() {
     super();
+
+    // Options that arrive while the list is open bring new rows for the keyboard to start from
+    effect(() => {
+      this.optionValues();
+      untracked(() => {
+        if (this.isOpen() && (this.remoteSearch() || this.focusedIndex() < 0)) {
+          this.focusFirstMatch();
+        }
+      });
+    });
 
     // The panel stays invisible until the popover has measured itself, and an
     // invisible input cannot take focus, so the focus call waits on that signal
@@ -161,7 +186,7 @@ export class DropdownComponent
   private readonly filteredGroups = computed(() => {
     const term = foldForSearch(this.searchTerm().trim());
     const groups = this.optionGroups();
-    return term
+    return term && !this.remoteSearch()
       ? filterGroups(groups, o => foldForSearch(o.label).includes(term))
       : groups;
   });
@@ -182,9 +207,22 @@ export class DropdownComponent
     this.filteredOptions().findIndex(o => o.value === this.value()),
   );
 
-  private readonly selectedOption = computed(() =>
-    this.flatOptions().find(o => o.value === this.value()),
+  // Changes only when the options do, whatever array they come in
+  private readonly optionValues = computed(() =>
+    JSON.stringify(this.flatOptions().map(o => o.value)),
   );
+
+  private readonly selectedOption = linkedSignal<
+    { value: string; options: readonly SelectOption[] },
+    SelectOption | undefined
+  >({
+    source: () => ({ value: this.value(), options: this.flatOptions() }),
+    computation: ({ value, options }, previous) =>
+      options.find(o => o.value === value) ??
+      (this.remoteSearch() && previous?.value?.value === value
+        ? previous.value
+        : undefined),
+  });
 
   readonly selectedLabel = computed(() => this.selectedOption()?.label ?? '');
 
@@ -218,6 +256,30 @@ export class DropdownComponent
     () =>
       this.clearable() && this.value() !== '' && !this.isDisabled() && !this.readonly(),
   );
+
+  protected readonly showLoading = computed(
+    () => this.loading() && this.filteredOptions().length === 0,
+  );
+
+  protected readonly showEmpty = computed(
+    () => this.searchable() && !this.loading() && this.filteredOptions().length === 0,
+  );
+
+  protected readonly loadingText = computed(
+    () => this.i18n.messages().autocomplete.loading,
+  );
+
+  // A listbox may only hold options and groups, so what stands in for them is announced
+  // from a status region beside it that exists before the text does
+  protected readonly statusText = computed(() => {
+    if (!this.isOpen()) {
+      return '';
+    }
+    if (this.showLoading()) {
+      return this.loadingText();
+    }
+    return this.showEmpty() ? this.i18n.messages().dropdown.searchEmpty : '';
+  });
 
   protected readonly listboxId = computed(() => `${this.id()}-listbox`);
 
@@ -294,7 +356,7 @@ export class DropdownComponent
     const searching = !!searchEl && this.document.activeElement === searchEl;
     this.isOpen.set(false);
     this.focusedIndex.set(-1);
-    this.searchTerm.set('');
+    this.search('');
     this.typeahead.reset();
     if (searching) {
       this.focus();
@@ -386,7 +448,7 @@ export class DropdownComponent
   }
 
   protected onSearchInput(term: string): void {
-    this.searchTerm.set(term);
+    this.search(term);
     this.focusFirstMatch();
   }
 
@@ -407,8 +469,17 @@ export class DropdownComponent
     }
   }
 
+  private search(term: string): void {
+    if (term !== this.searchTerm()) {
+      this.searchTerm.set(term);
+      this.searched.emit(term);
+    }
+  }
+
   private commit(value: string): void {
     this.value.set(value);
+    // Read while the option is still among `options`, which a listener may replace
+    this.selectedOption();
     this.onChange(value);
     this.onTouched();
     this.changed.emit(value);
@@ -421,7 +492,7 @@ export class DropdownComponent
     }
     event.preventDefault();
     this.isOpen.set(true);
-    this.searchTerm.update(term => term + event.key);
+    this.search(this.searchTerm() + event.key);
     this.focusFirstMatch();
   }
 

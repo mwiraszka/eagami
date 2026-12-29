@@ -68,6 +68,7 @@
         searchable() ? i18n.messages().dropdown.dialogLabel : listboxAriaLabel()
       "
       [aria-labelledby]="searchable() ? undefined : listboxLabelledBy()"
+      [aria-busy]="loading()"
       [matchAnchorWidth]="true"
       [closeOnEscape]="false"
       [scrollBehavior]="searchable() ? 'reposition' : 'close'"
@@ -161,16 +162,30 @@
             </div>
           }
         </div>
-        @if (searchable() && filteredOptions().length === 0) {
+        @if (showLoading()) {
+          <div
+            class="ea-dropdown__loading"
+            aria-hidden="true">
+            <ea-spinner
+              [size]="size()"
+              [label]="loadingText()" />
+          </div>
+        } @else if (showEmpty()) {
           <div
             class="ea-dropdown__empty"
-            role="status">
+            aria-hidden="true">
             {{ i18n.messages().dropdown.searchEmpty }}
           </div>
         }
       </div>
     </ea-popover>
   </div>
+
+  <span
+    class="ea-dropdown__status"
+    role="status">
+    {{ statusText() }}
+  </span>
 
   <ea-field-messages
     [id]="id()"
