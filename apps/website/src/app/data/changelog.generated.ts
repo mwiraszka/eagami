@@ -14,6 +14,26 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.126.0',
+    date: '2026-12-29',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add on-demand children to `ea-tree`: a node with `hasChildren` fires `loadChildren` when opened, and shows a spinner until they arrive.',
+          'Add `pin` to the columns of `ea-data-table`, keeping them in view while the rest of the table scrolls sideways.',
+          'Add `resizable` and `[(widths)]` to `ea-data-table`, so users can resize columns by mouse, touch or keyboard.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Stop the checkboxes of a selectable `ea-data-table` from being clipped in its fixed and sticky-header layouts.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.125.1',
     date: '2026-12-29',
     sections: [
