@@ -24,6 +24,13 @@ export const UI_CHANGELOG: readonly ChangelogRelease[] = [
           'Add `remoteSearch` to `ea-dropdown` and `ea-multi-select`, for options searched on a server; what was chosen stays through later searches.',
         ],
       },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Lighten the empty-list message of `ea-dropdown`, `ea-autocomplete`, `ea-multi-select` and `ea-command-palette` in dark mode so it is easier to read.',
+          'Lighten the group headings of `ea-command-palette` in dark mode.',
+        ],
+      },
     ],
   },
   {
