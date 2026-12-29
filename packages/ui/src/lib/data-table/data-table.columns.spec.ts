@@ -168,7 +168,7 @@ describe('DataTableComponent columns', () => {
         '.ea-data-table__scroll',
       );
 
-      expect(scroll.style.scrollPadding).toBe('0px 100px 0 100px');
+      expect(scroll.style.scrollPadding).toBe('0px 100px 0px 100px');
     });
 
     it('lets go of the columns when they would fill a narrow table', async () => {
