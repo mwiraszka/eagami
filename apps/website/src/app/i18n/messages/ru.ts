@@ -1015,6 +1015,9 @@ export const ru: WebMessages = {
         },
         dataTable: {
           pinField: 'Закрепить',
+          footerField: 'Итоговая строка',
+          footerTotal: value => `Итого: ${value}`,
+          footerAverage: value => `Среднее: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Имя',
           tableColumnLastName: 'Фамилия',

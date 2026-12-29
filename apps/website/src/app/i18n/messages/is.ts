@@ -1017,6 +1017,9 @@ export const is: WebMessages = {
         },
         dataTable: {
           pinField: 'Festa',
+          footerField: 'Síðufótur',
+          footerTotal: value => `Samtals: ${value}`,
+          footerAverage: value => `Meðaltal: ${value}`,
           tableColumnId: 'Auðkenni',
           tableColumnFirstName: 'Eiginnafn',
           tableColumnLastName: 'Eftirnafn',

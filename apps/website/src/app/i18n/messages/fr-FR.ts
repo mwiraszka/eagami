@@ -1042,6 +1042,9 @@ export const frFR: WebMessages = {
         },
         dataTable: {
           pinField: 'Épingler',
+          footerField: 'Pied',
+          footerTotal: value => `Total : ${value}`,
+          footerAverage: value => `Moyenne : ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Prénom',
           tableColumnLastName: 'Nom',

@@ -1010,6 +1010,9 @@ export const uk: WebMessages = {
         },
         dataTable: {
           pinField: 'Закріпити',
+          footerField: 'Підсумковий рядок',
+          footerTotal: value => `Усього: ${value}`,
+          footerAverage: value => `Середнє: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Ім’я',
           tableColumnLastName: 'Прізвище',

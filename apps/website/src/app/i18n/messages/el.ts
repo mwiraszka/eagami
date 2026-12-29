@@ -1037,6 +1037,9 @@ export const el: WebMessages = {
         },
         dataTable: {
           pinField: 'Καρφίτσωμα',
+          footerField: 'Υποσέλιδο',
+          footerTotal: value => `Σύνολο: ${value}`,
+          footerAverage: value => `Μέσος όρος: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Όνομα',
           tableColumnLastName: 'Επώνυμο',

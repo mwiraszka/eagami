@@ -987,6 +987,9 @@ export const ar: WebMessages = {
         },
         dataTable: {
           pinField: 'تثبيت',
+          footerField: 'التذييل',
+          footerTotal: value => `الإجمالي: ${value}`,
+          footerAverage: value => `المتوسط: ${value}`,
           tableColumnId: 'المعرّف',
           tableColumnFirstName: 'الاسم الأول',
           tableColumnLastName: 'اسم العائلة',

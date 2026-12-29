@@ -972,6 +972,9 @@ export const he: WebMessages = {
         },
         dataTable: {
           pinField: 'הצמדה',
+          footerField: 'כותרת תחתונה',
+          footerTotal: value => `סה״כ: ${value}`,
+          footerAverage: value => `ממוצע: ${value}`,
           tableColumnId: 'מזהה',
           tableColumnFirstName: 'שם פרטי',
           tableColumnLastName: 'שם משפחה',

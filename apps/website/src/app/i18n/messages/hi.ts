@@ -981,6 +981,9 @@ export const hi: WebMessages = {
         },
         dataTable: {
           pinField: 'पिन करें',
+          footerField: 'फ़ुटर',
+          footerTotal: value => `कुल: ${value}`,
+          footerAverage: value => `औसत: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'पहला नाम',
           tableColumnLastName: 'अंतिम नाम',

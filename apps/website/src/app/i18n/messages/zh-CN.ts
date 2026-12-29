@@ -957,6 +957,9 @@ export const zhCN: WebMessages = {
         },
         dataTable: {
           pinField: '固定',
+          footerField: '页脚',
+          footerTotal: value => `总计：${value}`,
+          footerAverage: value => `平均：${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: '名',
           tableColumnLastName: '姓',
