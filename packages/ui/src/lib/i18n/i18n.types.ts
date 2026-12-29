@@ -250,6 +250,8 @@ export interface EagamiMessages {
     zoom: string;
   };
   dataTable: {
+    /** Names the handle that resizes a column. */
+    resizeColumn: (label: string) => string;
     noData: string;
     selectAllRows: string;
     selectRow: (label: string) => string;
@@ -453,6 +455,10 @@ export interface EagamiMessages {
     moved: (count: string, listLabel: string) => string;
   };
   tree: {
+    /** Announced while a node's children are fetched. */
+    loading: (label: string) => string;
+    /** Announced once they are in, with how many there are. */
+    loaded: (label: string, count: number) => string;
     /** Note screen readers hear on the tree when it is read-only. */
     readonly: string;
   };

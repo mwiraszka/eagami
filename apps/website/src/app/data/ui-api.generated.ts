@@ -2271,6 +2271,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'resizable',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'rowHref',
         type: '((row: T) => string | null) | undefined',
         default: 'undefined',
@@ -2339,6 +2346,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         default: 'undefined',
         required: false,
         twoWay: false,
+      },
+      {
+        name: 'widths',
+        type: 'DataTableWidths',
+        default: '',
+        required: false,
+        twoWay: true,
       },
     ],
     outputs: [
@@ -8292,6 +8306,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
     outputs: [
+      {
+        name: 'loadChildren',
+        type: 'TreeNode',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
       {
         name: 'nodeClick',
         type: 'TreeNode',

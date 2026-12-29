@@ -836,6 +836,7 @@ export const hi: WebMessages = {
         imageSource: 'छवि स्रोत',
       },
       demos: {
+        tree: { onDemand: 'ज़रूरत पर लोड' },
         tagInput: {
           tomatoes: 'टमाटर',
           basil: 'तुलसी',
@@ -979,6 +980,7 @@ export const hi: WebMessages = {
           opaqueOnlyLabel: 'ठोस रंग',
         },
         dataTable: {
+          pinField: 'पिन करें',
           tableColumnId: 'ID',
           tableColumnFirstName: 'पहला नाम',
           tableColumnLastName: 'अंतिम नाम',
@@ -2021,6 +2023,7 @@ export const hi: WebMessages = {
             emptyMessage: 'कोई परिणाम न होने का संदेश',
           },
           'data-table': {
+            resizable: 'आकार बदलने योग्य कॉलम',
             rowDetails: 'पंक्ति विवरण',
             expandOne: 'एक बार में एक खुला',
             caption: 'कैप्शन',
@@ -2157,6 +2160,7 @@ export const hi: WebMessages = {
             headingLevel: 'शीर्षक स्तर',
           },
           tree: {
+            loadingTime: 'लोड होने का समय (ms)',
             multiple: 'एकाधिक',
             label: 'लेबल',
             size: 'आकार',
@@ -3582,6 +3586,10 @@ export const hi: WebMessages = {
             opened: 'ड्रॉअर दिखने के बाद ट्रिगर होता है।',
           },
           'data-table': {
+            resizable:
+              'हर हेडर सेल के हैंडल से कॉलम की चौड़ाई बदलने देता है: उसे खींचकर, उस पर और फिर किनारे की जगह पर क्लिक करके, या तीर कुंजियों से।',
+            widths:
+              'कॉलम key के अनुसार px में चौड़ाई, [(widths)] से दो-तरफ़ा बाइंड करने योग्य; पहली बार कॉलम बदलने तक खाली।',
             expanded:
               'उन पंक्तियों के trackBy मान जिनका #rowDetail टेम्पलेट दिख रहा है, [(expanded)] के ज़रिए दो-तरफ़ा बाइंड करने योग्य।',
             expandOne:
@@ -3678,6 +3686,8 @@ export const hi: WebMessages = {
             select: 'दिए गए विकल्प को प्रोग्रामेटिक रूप से चुनता है।',
           },
           tree: {
+            loadChildren:
+              'जब hasChildren वाला लेकिन अभी बिना children का नोड खोला जाता है तब ट्रिगर होता है, ताकि ऐप उन्हें ला सके।',
             multiple:
               'हर नोड को चेकबॉक्स देता है ताकि एक साथ कई चुने जा सकें; शाखा चुनने पर उसके अंदर सब कुछ चुन जाता है।',
             selectedIds:

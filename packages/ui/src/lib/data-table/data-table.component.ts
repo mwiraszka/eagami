@@ -7,6 +7,7 @@ import {
   PLATFORM_ID,
   type TemplateRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
   contentChild,
   effect,
@@ -16,6 +17,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 
@@ -35,6 +37,7 @@ import { type PopoverAnchorPoint } from '../popover/popover-positioning';
 import { type EaSize } from '../sizes';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { uniqueId } from '../unique-id';
+import { DataTableResizeHandleDirective } from './data-table-resize-handle.directive';
 
 /** Vertical density preset for table rows and header cells. */
 export type DataTableDensity = 'compact' | 'comfortable' | 'spacious';
@@ -47,6 +50,30 @@ export type DataTableLayout = 'auto' | 'fixed';
 
 /** Sort direction; `null` means no sort is applied. */
 export type DataTableSortDirection = 'asc' | 'desc' | null;
+
+/** Edge of the table a pinned column stays in view at, following the reading direction. */
+export type DataTablePin = 'start' | 'end';
+
+/** Column widths in px by column `key`. */
+export type DataTableWidths = Readonly<Record<string, number>>;
+
+const DEFAULT_MIN_WIDTH = 64;
+const MAX_WIDTH = 2000;
+
+// Pinned columns let go once they would take up more of the visible table than this
+const MAX_PINNED_SHARE = 0.6;
+
+/** What the table draws a column's cells with, worked out once for all of them. */
+interface ColumnLook {
+  classes: string;
+  width: string | null;
+  insetStart: string | null;
+  insetEnd: string | null;
+}
+
+function sameNumbers(a: readonly number[], b: readonly number[]): boolean {
+  return a.length === b.length && a.every((value, i) => value === b[i]);
+}
 
 function isModifiedClick(event: MouseEvent): boolean {
   return (
@@ -79,6 +106,16 @@ export interface DataTableColumn<T = Record<string, unknown>> {
   sortable?: boolean;
   align?: 'left' | 'center' | 'right';
   width?: string;
+  /**
+   * Keeps the column in view at the start or end of the table while the rest scrolls
+   * sideways. Meant for the first or last columns; on a table too narrow to spare the
+   * room, pinned columns scroll with the others.
+   */
+  pin?: DataTablePin;
+  /** Set to `false` to leave the column out of a `resizable` table's resizing. */
+  resizable?: boolean;
+  /** Narrowest the user can make the column, in px; 64 by default. */
+  minWidth?: number;
   format?: (value: unknown) => string;
   cellTemplate?: TemplateRef<{ $implicit: T; value: unknown }>;
   headerTemplate?: TemplateRef<{ $implicit: DataTableColumn<T> }>;
@@ -135,6 +172,7 @@ export interface DataTableSortState {
     ArrowDownIconComponent,
     ArrowUpIconComponent,
     CheckboxComponent,
+    DataTableResizeHandleDirective,
     ChevronRightIconComponent,
     ChevronsUpDownIconComponent,
     NgTemplateOutlet,
@@ -152,6 +190,8 @@ export interface DataTableSortState {
 export class DataTableComponent<T = Record<string, unknown>> {
   private readonly i18n = inject(EagamiI18nService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly scrollEl = viewChild.required<ElementRef<HTMLElement>>('scrollEl');
+  private readonly headCells = viewChildren<ElementRef<HTMLElement>>('headCell');
   private readonly rowEls = viewChildren<ElementRef<HTMLElement>>('rowEl');
 
   // Roving-tabindex active cell for grid navigation. Row 0 is the header row;
@@ -201,6 +241,11 @@ export class DataTableComponent<T = Record<string, unknown>> {
    * or truncate. Moot with `stickyHeader`, whose rows always lay out this way.
    */
   readonly layout = input<DataTableLayout>('auto');
+  /**
+   * Lets the user resize columns from a handle at each header cell's edge: by dragging
+   * it, by clicking it and then where the edge should go, or with the arrow keys.
+   */
+  readonly resizable = input<boolean>(false);
   readonly noDataText = input<string | undefined>(undefined);
   /** Enables grid keyboard navigation: `role="grid"`, roving tabindex, and arrow-key cell movement. */
   readonly navigable = input<boolean>(false);
@@ -242,6 +287,12 @@ export class DataTableComponent<T = Record<string, unknown>> {
    * via `[(expanded)]`.
    */
   readonly expanded = model<readonly T[keyof T][]>([]);
+  /**
+   * Column widths in px by column `key`, two-way bindable via `[(widths)]` to save and
+   * restore them. Empty until the user first resizes a column, which records them all;
+   * a column listed here is held at that width, ahead of its own `width`.
+   */
+  readonly widths = model<DataTableWidths>({});
   /** Keeps one row's detail open at a time; opening another closes the one before. */
   readonly expandOne = input<boolean>(false);
 
@@ -349,6 +400,99 @@ export class DataTableComponent<T = Record<string, unknown>> {
     () => this.i18n.messages().dataTable.detailsColumn,
   );
 
+  protected readonly maxWidth = MAX_WIDTH;
+  protected readonly headIdPrefix = uniqueId('ea-data-table-head');
+
+  // Measured from the header cells, the detail and selection ones included
+  private readonly headWidths = signal<readonly number[]>([], { equal: sameNumbers });
+  private readonly headHeight = signal(0);
+  private readonly viewWidth = signal(0);
+
+  private readonly hasPins = computed(() => this.columns().some(col => col.pin));
+
+  // The detail toggles and selection boxes stay with the columns pinned at the start
+  private readonly pins = computed<(DataTablePin | null)[]>(() => {
+    const leads = this.columns().some(col => col.pin === 'start') ? 'start' : null;
+    return [
+      ...Array.from({ length: this.dataColumnOffset() }, () => leads),
+      ...this.columns().map(col => col.pin ?? null),
+    ];
+  });
+
+  private pinnedWidth(pin: DataTablePin, from: number, to: number): number {
+    const pins = this.pins();
+    return this.headWidths()
+      .slice(from, to)
+      .reduce((sum, width, i) => (pins[from + i] === pin ? sum + width : sum), 0);
+  }
+
+  private readonly pinnedStart = computed(() =>
+    this.pinnedWidth('start', 0, this.pins().length),
+  );
+  private readonly pinnedEnd = computed(() =>
+    this.pinnedWidth('end', 0, this.pins().length),
+  );
+
+  private readonly pinning = computed(
+    () =>
+      this.hasPins() &&
+      this.pinnedStart() + this.pinnedEnd() <=
+        (this.viewWidth() || Infinity) * MAX_PINNED_SHARE,
+  );
+
+  // Every column has a width of its own, so the table is exactly as wide as they add up to
+  private readonly sized = computed(() =>
+    this.columns().every(col => this.widths()[col.key] !== undefined),
+  );
+  private readonly anySized = computed(() =>
+    this.columns().some(col => this.widths()[col.key] !== undefined),
+  );
+
+  private readonly overflows = computed(
+    () => this.headWidths().reduce((sum, width) => sum + width, 0) > this.viewWidth() + 1,
+  );
+
+  // Keeps a cell that takes focus from ending up underneath the pinned ones
+  protected readonly scrollPadding = computed(() =>
+    this.pinning()
+      ? `${this.stickyHeader() ? this.headHeight() : 0}px ${this.pinnedEnd()}px 0 ${this.pinnedStart()}px`
+      : null,
+  );
+
+  protected readonly leadLooks = computed(() =>
+    Array.from({ length: this.dataColumnOffset() }, (_, i) => this.lookAt(i, null)),
+  );
+
+  protected readonly looks = computed(() =>
+    this.columns().map((col, i) => {
+      const width = this.widths()[col.key];
+      return this.lookAt(
+        i + this.dataColumnOffset(),
+        width === undefined ? (col.width ?? null) : `${width}px`,
+      );
+    }),
+  );
+
+  private lookAt(index: number, width: string | null): ColumnLook {
+    const pins = this.pins();
+    const pin = this.pinning() ? pins[index] : null;
+    if (!pin) {
+      return { classes: '', width, insetStart: null, insetEnd: null };
+    }
+    const edge = pin === 'start' ? pins.lastIndexOf('start') : pins.indexOf('end');
+    const classes = [
+      'ea-data-table__cell--pinned',
+      index === edge && this.overflows() ? `ea-data-table__cell--pin-edge-${pin}` : '',
+    ];
+    return {
+      classes: classes.join(' '),
+      width,
+      insetStart: pin === 'start' ? `${this.pinnedWidth('start', 0, index)}px` : null,
+      insetEnd:
+        pin === 'end' ? `${this.pinnedWidth('end', index + 1, pins.length)}px` : null,
+    };
+  }
+
   readonly hostClasses = computed(() => ({
     [`ea-data-table--${this.density()}`]: true,
     [`ea-data-table--${this.size()}`]: true,
@@ -358,6 +502,9 @@ export class DataTableComponent<T = Record<string, unknown>> {
     'ea-data-table--bordered': this.bordered(),
     'ea-data-table--nowrap': this.nowrap(),
     'ea-data-table--fixed': this.layout() === 'fixed',
+    'ea-data-table--pinnable': this.hasPins() || this.resizable() || this.anySized(),
+    'ea-data-table--part-sized': this.anySized() && !this.sized(),
+    'ea-data-table--sized': this.anySized() && this.sized(),
     'ea-data-table--navigable': this.navigable(),
     'ea-data-table--clickable': this.clickable(),
     'ea-data-table--linked': !!this.rowHref(),
@@ -374,6 +521,25 @@ export class DataTableComponent<T = Record<string, unknown>> {
       const nextCol = Math.min(col, Math.max(0, cols - 1));
       if (nextRow !== row || nextCol !== col) {
         this.activeCell.set({ row: nextRow, col: nextCol });
+      }
+    });
+
+    afterRenderEffect(onCleanup => {
+      const cells = this.headCells().map(ref => ref.nativeElement);
+      if (!this.hasPins() && !this.resizable()) {
+        return;
+      }
+      const scroll = this.scrollEl().nativeElement;
+      const measure = (): void => {
+        this.headWidths.set(cells.map(cell => cell.getBoundingClientRect().width));
+        this.headHeight.set(cells[0]?.getBoundingClientRect().height ?? 0);
+        this.viewWidth.set(scroll.clientWidth);
+      };
+      untracked(measure);
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(measure);
+        [scroll, ...cells].forEach(element => observer.observe(element));
+        onCleanup(() => observer.disconnect());
       }
     });
 
@@ -419,6 +585,40 @@ export class DataTableComponent<T = Record<string, unknown>> {
       return direction === 'asc' ? comparison : -comparison;
     });
   });
+
+  protected isResizable(col: DataTableColumn<T>): boolean {
+    return this.resizable() && col.resizable !== false;
+  }
+
+  protected minWidthOf(col: DataTableColumn<T>): number {
+    return col.minWidth ?? DEFAULT_MIN_WIDTH;
+  }
+
+  protected widthOf(col: DataTableColumn<T>, index: number): number {
+    return (
+      this.widths()[col.key] ?? this.headWidths()[index + this.dataColumnOffset()] ?? 0
+    );
+  }
+
+  protected resizeLabel(col: DataTableColumn<T>): string {
+    return this.i18n.messages().dataTable.resizeColumn(col.label);
+  }
+
+  // Outside grid mode each handle is a tab stop; within it, only the active header cell's
+  protected resizeTabindex(gridColumn: number): number {
+    return this.headerTabindex(gridColumn) ?? 0;
+  }
+
+  // Records every column at its current width, so the others hold still
+  protected resizeColumn(col: DataTableColumn<T>, width: number): void {
+    const min = this.minWidthOf(col);
+    const next: Record<string, number> = { ...this.widths() };
+    this.columns().forEach((other, i) => {
+      next[other.key] = Math.round(this.widthOf(other, i));
+    });
+    next[col.key] = Math.round(Math.min(Math.max(width, min), MAX_WIDTH));
+    this.widths.set(next);
+  }
 
   getCellValue(row: T, key: string): unknown {
     return (row as Record<string, unknown>)[key];
@@ -750,9 +950,14 @@ export class DataTableComponent<T = Record<string, unknown>> {
   private focusCell(row: number, col: number): void {
     this.activeCell.set({ row, col });
     const host = this.host.nativeElement;
-    (
+    const cell =
       host.querySelector<HTMLElement>(`[data-ea-cell="${row}-${col}"]`) ??
-      host.querySelector<HTMLElement>(`[data-ea-cell="${row}-detail"]`)
-    )?.focus();
+      host.querySelector<HTMLElement>(`[data-ea-cell="${row}-detail"]`);
+    cell?.focus();
+    // Focus alone leaves a cell that shows in part where it is, even with the rest of it
+    // underneath the pinned columns
+    if (this.pinning()) {
+      cell?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 }

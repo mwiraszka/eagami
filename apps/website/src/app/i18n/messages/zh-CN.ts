@@ -812,6 +812,7 @@ export const zhCN: WebMessages = {
         imageSource: '图片来源',
       },
       demos: {
+        tree: { onDemand: '按需加载' },
         tagInput: {
           tomatoes: '番茄',
           basil: '罗勒',
@@ -955,6 +956,7 @@ export const zhCN: WebMessages = {
           opaqueOnlyLabel: '纯色',
         },
         dataTable: {
+          pinField: '固定',
           tableColumnId: 'ID',
           tableColumnFirstName: '名',
           tableColumnLastName: '姓',
@@ -1993,6 +1995,7 @@ export const zhCN: WebMessages = {
             emptyMessage: '无结果消息',
           },
           'data-table': {
+            resizable: '可调整列宽',
             rowDetails: '行详情',
             expandOne: '一次只展开一行',
             caption: '说明文字',
@@ -2129,6 +2132,7 @@ export const zhCN: WebMessages = {
             headingLevel: '标题级别',
           },
           tree: {
+            loadingTime: '加载时间（毫秒）',
             multiple: '多选',
             label: '标签',
             size: '尺寸',
@@ -3336,6 +3340,10 @@ export const zhCN: WebMessages = {
             opened: '当抽屉显示后触发一次。',
           },
           'data-table': {
+            resizable:
+              '用户可通过每个表头单元格的手柄调整列宽：拖动手柄，或点击手柄后再点击边缘的目标位置，或使用方向键。',
+            widths:
+              '按列 key 记录的列宽（px），可通过 [(widths)] 双向绑定；在用户首次调整列宽前为空。',
             expanded:
               '显示了 #rowDetail 模板的行的 trackBy 值，可通过 [(expanded)] 双向绑定。',
             expandOne: '一次只展开一行的详情；展开另一行会收起上一行。',
@@ -3415,6 +3423,8 @@ export const zhCN: WebMessages = {
             select: '以编程方式选择给定选项。',
           },
           tree: {
+            loadChildren:
+              '展开带有 hasChildren 但尚无 children 的节点时触发，以便应用获取它们。',
             multiple:
               '为每个节点提供复选框，可同时勾选多个；勾选分支会勾选其中所有内容。',
             selectedIds:

@@ -889,6 +889,7 @@ export const el: WebMessages = {
         imageSource: 'Πηγή εικόνας',
       },
       demos: {
+        tree: { onDemand: 'Φόρτωση κατ’ απαίτηση' },
         tagInput: {
           tomatoes: 'Ντομάτες',
           basil: 'Βασιλικός',
@@ -1035,6 +1036,7 @@ export const el: WebMessages = {
           opaqueOnlyLabel: 'Συμπαγές χρώμα',
         },
         dataTable: {
+          pinField: 'Καρφίτσωμα',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Όνομα',
           tableColumnLastName: 'Επώνυμο',
@@ -2094,6 +2096,7 @@ export const el: WebMessages = {
             emptyMessage: 'Μήνυμα χωρίς αποτελέσματα',
           },
           'data-table': {
+            resizable: 'Στήλες με αλλαγή πλάτους',
             rowDetails: 'Λεπτομέρειες γραμμών',
             expandOne: 'Ένα ανοιχτό κάθε φορά',
             caption: 'Λεζάντα',
@@ -2230,6 +2233,7 @@ export const el: WebMessages = {
             headingLevel: 'Επίπεδο επικεφαλίδας',
           },
           tree: {
+            loadingTime: 'Χρόνος φόρτωσης (ms)',
             multiple: 'Πολλαπλή επιλογή',
             label: 'Ετικέτα',
             size: 'Μέγεθος',
@@ -3842,6 +3846,10 @@ export const el: WebMessages = {
             opened: 'Εκπέμπεται μόλις το συρτάρι εμφανιστεί.',
           },
           'data-table': {
+            resizable:
+              'Επιτρέπει την αλλαγή πλάτους των στηλών από μια λαβή σε κάθε κελί κεφαλίδας: με σύρσιμο, με κλικ στη λαβή και μετά στη θέση της άκρης ή με τα βέλη.',
+            widths:
+              'Πλάτη στηλών σε px ανά key στήλης, με αμφίδρομη σύνδεση μέσω [(widths)]· κενό μέχρι ο χρήστης να αλλάξει πρώτη φορά μια στήλη.',
             expanded:
               'Οι τιμές trackBy των γραμμών των οποίων εμφανίζεται το πρότυπο #rowDetail, με αμφίδρομη σύνδεση μέσω [(expanded)].',
             expandOne:
@@ -3949,6 +3957,8 @@ export const el: WebMessages = {
             select: 'Επιλέγει μέσω κώδικα την καθορισμένη επιλογή.',
           },
           tree: {
+            loadChildren:
+              'Ενεργοποιείται όταν αναπτύσσεται κόμβος με hasChildren αλλά χωρίς children ακόμη, ώστε η εφαρμογή να τα φέρει.',
             multiple:
               'Δίνει σε κάθε κόμβο πλαίσιο ελέγχου ώστε να επιλέγονται πολλοί μαζί· η επιλογή ενός κλάδου επιλέγει όλα όσα περιέχει.',
             selectedIds:

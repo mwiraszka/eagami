@@ -870,6 +870,7 @@ export const is: WebMessages = {
         imageSource: 'Uppspretta myndar',
       },
       demos: {
+        tree: { onDemand: 'Hleðst eftir þörfum' },
         tagInput: {
           tomatoes: 'Tómatar',
           basil: 'Basilíka',
@@ -1015,6 +1016,7 @@ export const is: WebMessages = {
           opaqueOnlyLabel: 'Heillitur',
         },
         dataTable: {
+          pinField: 'Festa',
           tableColumnId: 'Auðkenni',
           tableColumnFirstName: 'Eiginnafn',
           tableColumnLastName: 'Eftirnafn',
@@ -2069,6 +2071,7 @@ export const is: WebMessages = {
             emptyMessage: 'Skilaboð þegar ekkert finnst',
           },
           'data-table': {
+            resizable: 'Stillanleg dálkabreidd',
             rowDetails: 'Nánar um línur',
             expandOne: 'Ein opin í einu',
             caption: 'Skýringartexti',
@@ -2205,6 +2208,7 @@ export const is: WebMessages = {
             headingLevel: 'Fyrirsagnarstig',
           },
           tree: {
+            loadingTime: 'Hleðslutími (ms)',
             multiple: 'Fjölval',
             label: 'Merkimiði',
             size: 'Stærð',
@@ -3715,6 +3719,10 @@ export const is: WebMessages = {
             opened: 'Kviknar þegar skúffan hefur verið sýnd.',
           },
           'data-table': {
+            resizable:
+              'Leyfir notanda að breyta dálkabreidd með handfangi í hverjum haus: með því að draga það, smella á það og síðan þar sem brúnin á að vera, eða með örvalyklum.',
+            widths:
+              'Dálkabreiddir í px eftir key dálks, tvíátta bindanlegar með [(widths)]; tómt þar til notandi breytir dálki í fyrsta sinn.',
             expanded:
               'trackBy-gildi línanna sem sýna #rowDetail-sniðmátið sitt, tvíátta bindanlegt með [(expanded)].',
             expandOne:
@@ -3819,6 +3827,8 @@ export const is: WebMessages = {
             select: 'Velur gefna valkostinn forritunarlega.',
           },
           tree: {
+            loadChildren:
+              'Sent þegar hnútur með hasChildren en enn án children er opnaður, svo forritið geti sótt þau.',
             multiple:
               'Gefur hverjum hnút gátreit svo haka megi við marga í einu; að haka við grein hakar við allt í henni.',
             selectedIds:

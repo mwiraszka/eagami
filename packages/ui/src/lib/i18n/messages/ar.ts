@@ -130,6 +130,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'لا توجد بيانات متاحة',
+    resizeColumn: label => `تغيير عرض ${label}`,
     selectAllRows: 'تحديد كل الصفوف المعروضة',
     selectRow: label => `تحديد ${label}`,
     detailsColumn: 'التفاصيل',
@@ -320,6 +321,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: 'للقراءة فقط',
+    loading: label => `جارٍ تحميل ${label}`,
+    loaded: (label, count) => `تم تحميل ${label}، عدد العناصر: ${count}`,
   },
   validation: {
     required: 'هذا الحقل مطلوب',

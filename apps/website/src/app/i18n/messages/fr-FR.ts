@@ -893,6 +893,7 @@ export const frFR: WebMessages = {
         imageSource: 'Source de l’image',
       },
       demos: {
+        tree: { onDemand: 'Chargement à la demande' },
         tagInput: {
           tomatoes: 'Tomates',
           basil: 'Basilic',
@@ -1040,6 +1041,7 @@ export const frFR: WebMessages = {
           opaqueOnlyLabel: 'Couleur unie',
         },
         dataTable: {
+          pinField: 'Épingler',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Prénom',
           tableColumnLastName: 'Nom',
@@ -2093,6 +2095,7 @@ export const frFR: WebMessages = {
             emptyMessage: 'Message sans résultat',
           },
           'data-table': {
+            resizable: 'Colonnes redimensionnables',
             rowDetails: 'Détails des lignes',
             expandOne: 'Un seul ouvert à la fois',
             caption: 'Légende',
@@ -2229,6 +2232,7 @@ export const frFR: WebMessages = {
             headingLevel: 'Niveau de titre',
           },
           tree: {
+            loadingTime: 'Temps de chargement (ms)',
             multiple: 'Multiple',
             label: 'Libellé',
             size: 'Taille',
@@ -3793,6 +3797,10 @@ export const frFR: WebMessages = {
             opened: 'Émis une fois le tiroir affiché.',
           },
           'data-table': {
+            resizable:
+              'Permet de redimensionner les colonnes avec une poignée dans chaque cellule d’en-tête : en la faisant glisser, en cliquant dessus puis là où le bord doit aller, ou avec les flèches.',
+            widths:
+              'Largeurs des colonnes en px par key de colonne, liables dans les deux sens via [(widths)] ; vide jusqu’au premier redimensionnement.',
             expanded:
               'Les valeurs trackBy des lignes dont le modèle #rowDetail est affiché, liable en deux sens via [(expanded)].',
             expandOne:
@@ -3900,6 +3908,8 @@ export const frFR: WebMessages = {
             select: 'Sélectionne l’option donnée par programmation.',
           },
           tree: {
+            loadChildren:
+              'Émis lorsqu’un nœud avec hasChildren mais encore sans children est déplié, pour que l’application les récupère.',
             multiple:
               'Donne à chaque nœud une case à cocher pour en cocher plusieurs à la fois ; cocher une branche coche tout son contenu.',
             selectedIds:

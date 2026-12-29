@@ -841,6 +841,7 @@ export const en: WebMessages = {
         imageSource: 'Image source',
       },
       demos: {
+        tree: { onDemand: 'Loads on demand' },
         tagInput: {
           tomatoes: 'Tomatoes',
           basil: 'Basil',
@@ -985,6 +986,7 @@ export const en: WebMessages = {
           opaqueOnlyLabel: 'Solid color',
         },
         dataTable: {
+          pinField: 'Pin',
           tableColumnId: 'ID',
           tableColumnFirstName: 'First Name',
           tableColumnLastName: 'Last Name',
@@ -2029,6 +2031,7 @@ export const en: WebMessages = {
             emptyMessage: 'Empty message',
           },
           'data-table': {
+            resizable: 'Resizable columns',
             rowDetails: 'Row details',
             expandOne: 'One open at a time',
             caption: 'Caption',
@@ -2165,6 +2168,7 @@ export const en: WebMessages = {
             headingLevel: 'Heading level',
           },
           tree: {
+            loadingTime: 'Loading time (ms)',
             multiple: 'Multiple',
             label: 'Label',
             size: 'Size',
@@ -3627,6 +3631,10 @@ export const en: WebMessages = {
             opened: 'Fires once the drawer has been shown.',
           },
           'data-table': {
+            resizable:
+              'Lets the user resize columns from a handle at each header cell: by dragging it, by clicking it and then where the edge should go, or with the arrow keys.',
+            widths:
+              'Column widths in px by column key, two-way bindable via [(widths)]; empty until the user first resizes a column.',
             expanded:
               'The trackBy values of the rows whose #rowDetail template is showing, two-way bindable via [(expanded)].',
             expandOne:
@@ -3728,6 +3736,8 @@ export const en: WebMessages = {
             select: 'Programmatically selects the given option.',
           },
           tree: {
+            loadChildren:
+              'Fires when a node with hasChildren but no children yet is expanded, so the app can fetch them.',
             multiple:
               'Gives every node a checkbox, so several can be ticked at once; ticking a branch ticks everything in it.',
             selectedIds:

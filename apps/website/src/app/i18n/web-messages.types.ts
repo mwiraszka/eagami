@@ -627,6 +627,7 @@ export interface WebMessages {
         imageSource: string;
       };
       demos: {
+        tree: { onDemand: string };
         tagInput: {
           tomatoes: string;
           basil: string;
@@ -767,6 +768,7 @@ export interface WebMessages {
           opaqueOnlyLabel: string;
         };
         dataTable: {
+          pinField: string;
           tableColumnId: string;
           tableColumnFirstName: string;
           tableColumnLastName: string;

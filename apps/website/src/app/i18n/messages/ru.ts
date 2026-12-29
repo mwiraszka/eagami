@@ -867,6 +867,7 @@ export const ru: WebMessages = {
         imageSource: 'Источник изображения',
       },
       demos: {
+        tree: { onDemand: 'Загрузка по требованию' },
         tagInput: {
           tomatoes: 'Помидоры',
           basil: 'Базилик',
@@ -1013,6 +1014,7 @@ export const ru: WebMessages = {
           opaqueOnlyLabel: 'Сплошной цвет',
         },
         dataTable: {
+          pinField: 'Закрепить',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Имя',
           tableColumnLastName: 'Фамилия',
@@ -2056,6 +2058,7 @@ export const ru: WebMessages = {
             emptyMessage: 'Сообщение без результатов',
           },
           'data-table': {
+            resizable: 'Изменяемая ширина столбцов',
             rowDetails: 'Подробности строк',
             expandOne: 'Только одна открыта',
             caption: 'Подпись',
@@ -2192,6 +2195,7 @@ export const ru: WebMessages = {
             headingLevel: 'Уровень заголовка',
           },
           tree: {
+            loadingTime: 'Время загрузки (мс)',
             multiple: 'Множественный выбор',
             label: 'Метка',
             size: 'Размер',
@@ -3732,6 +3736,10 @@ export const ru: WebMessages = {
             opened: 'Срабатывает, как только панель показана.',
           },
           'data-table': {
+            resizable:
+              'Позволяет менять ширину столбцов маркером в каждой ячейке заголовка: перетащить его, щёлкнуть по нему, а затем по нужному месту края, или нажимать стрелки.',
+            widths:
+              'Ширина столбцов в px по key столбца, с двусторонней привязкой через [(widths)]; пусто, пока пользователь впервые не изменит столбец.',
             expanded:
               'Значения trackBy строк, у которых показан шаблон #rowDetail, с двусторонней привязкой через [(expanded)].',
             expandOne:
@@ -3841,6 +3849,8 @@ export const ru: WebMessages = {
             select: 'Программно выбирает заданный вариант.',
           },
           tree: {
+            loadChildren:
+              'Срабатывает при раскрытии узла с hasChildren, но ещё без children, чтобы приложение их загрузило.',
             multiple:
               'Даёт каждому узлу флажок, чтобы отмечать несколько сразу; отметка ветви отмечает всё внутри неё.',
             selectedIds:

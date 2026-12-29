@@ -10,7 +10,8 @@ import {
 import { CheckIconComponent } from '../icons/check.component';
 import { ChevronRightIconComponent } from '../icons/chevron-right.component';
 import { MinusIconComponent } from '../icons/minus.component';
-import type { TreeCheck, TreeNode } from './tree.types';
+import { SpinnerComponent } from '../spinner/spinner.component';
+import { type TreeCheck, type TreeNode, isBranch, isUnloaded } from './tree.types';
 
 /**
  * Internal recursive renderer for a single tree node and its descendants.
@@ -28,6 +29,7 @@ import type { TreeCheck, TreeNode } from './tree.types';
     CheckIconComponent,
     ChevronRightIconComponent,
     MinusIconComponent,
+    SpinnerComponent,
   ],
   host: {
     role: 'none',
@@ -64,11 +66,14 @@ export class TreeNodeComponent {
 
   readonly select = output<TreeNode>();
 
-  protected readonly hasChildren = computed(
-    () => (this.node().children?.length ?? 0) > 0,
-  );
+  protected readonly hasChildren = computed(() => isBranch(this.node()));
 
   protected readonly isExpanded = computed(() => this.expandedIds().has(this.node().id));
+
+  /** Expanded, with its children still to come. */
+  protected readonly isLoading = computed(
+    () => this.isExpanded() && isUnloaded(this.node()),
+  );
 
   protected readonly check = computed(() => this.checks()?.get(this.node().id) ?? null);
 

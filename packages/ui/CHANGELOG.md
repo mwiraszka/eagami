@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.126.0] - 2026-12-29
+
+### Added
+
+- Add on-demand children to `ea-tree`: a node with `hasChildren` fires `loadChildren` when opened, and shows a spinner until they arrive.
+- Add `pin` to the columns of `ea-data-table`, keeping them in view while the rest of the table scrolls sideways.
+- Add `resizable` and `[(widths)]` to `ea-data-table`, so users can resize columns by mouse, touch or keyboard.
+
+### Fixed
+
+- Stop the checkboxes of a selectable `ea-data-table` from being clipped in its fixed and sticky-header layouts.
+
 ## [5.125.1] - 2026-12-29
 
 ### Fixed
@@ -2578,6 +2590,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.126.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.125.1...ui-v5.126.0
 [5.125.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.125.0...ui-v5.125.1
 [5.125.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.124.0...ui-v5.125.0
 [5.124.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.123.0...ui-v5.124.0

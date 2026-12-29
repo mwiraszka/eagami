@@ -131,6 +131,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Geen gegevens beschikbaar',
+    resizeColumn: label => `Breedte van ${label} wijzigen`,
     selectAllRows: 'Alle zichtbare rijen selecteren',
     selectRow: label => `${label} selecteren`,
     detailsColumn: 'Details',
@@ -313,6 +314,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: 'Alleen-lezen',
+    loading: label => `${label} wordt geladen`,
+    loaded: (label, count) => `${label} geladen, items: ${count}`,
   },
   validation: {
     required: 'Dit veld is verplicht',

@@ -130,6 +130,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'कोई डेटा उपलब्ध नहीं',
+    resizeColumn: label => `${label} की चौड़ाई बदलें`,
     selectAllRows: 'दिखाई देने वाली सभी पंक्तियाँ चुनें',
     selectRow: label => `${label} चुनें`,
     detailsColumn: 'विवरण',
@@ -312,6 +313,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: 'केवल-पढ़ने योग्य',
+    loading: label => `${label} लोड हो रहा है`,
+    loaded: (label, count) => `${label} लोड हो गया, आइटम: ${count}`,
   },
   validation: {
     required: 'यह फ़ील्ड आवश्यक है',
