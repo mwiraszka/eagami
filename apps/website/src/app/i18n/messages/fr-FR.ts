@@ -2095,6 +2095,8 @@ export const frFR: WebMessages = {
             emptyMessage: 'Message sans résultat',
           },
           'data-table': {
+            remoteSort: 'Tri côté serveur',
+            loadingTime: 'Temps de chargement (ms)',
             resizable: 'Colonnes redimensionnables',
             rowDetails: 'Détails des lignes',
             expandOne: 'Un seul ouvert à la fois',
@@ -3815,6 +3817,8 @@ export const frFR: WebMessages = {
             opened: 'Émis une fois le tiroir affiché.',
           },
           'data-table': {
+            remoteSort:
+              'Laisse le tri à l’application, pour des lignes venant d’un serveur : les lignes gardent l’ordre fourni, et les en-têtes continuent d’afficher et de signaler le tri. Récupérez les lignes sur sorted.',
             resizable:
               'Permet de redimensionner les colonnes avec une poignée dans chaque cellule d’en-tête : en la faisant glisser, en cliquant dessus puis là où le bord doit aller, ou avec les flèches.',
             widths:

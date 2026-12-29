@@ -2031,6 +2031,8 @@ export const en: WebMessages = {
             emptyMessage: 'Empty message',
           },
           'data-table': {
+            remoteSort: 'Server sort',
+            loadingTime: 'Loading time (ms)',
             resizable: 'Resizable columns',
             rowDetails: 'Row details',
             expandOne: 'One open at a time',
@@ -3649,6 +3651,8 @@ export const en: WebMessages = {
             opened: 'Fires once the drawer has been shown.',
           },
           'data-table': {
+            remoteSort:
+              'Leaves sorting to the app, for rows that come from a server: rows stay in the order given while the headers still show and report the sort. Fetch the rows on sorted.',
             resizable:
               'Lets the user resize columns from a handle at each header cell: by dragging it, by clicking it and then where the edge should go, or with the arrow keys.',
             widths:

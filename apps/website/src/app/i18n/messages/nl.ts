@@ -2060,6 +2060,8 @@ export const nl: WebMessages = {
             emptyMessage: 'Melding zonder resultaten',
           },
           'data-table': {
+            remoteSort: 'Sorteren op de server',
+            loadingTime: 'Laadtijd (ms)',
             resizable: 'Aanpasbare kolommen',
             rowDetails: 'Rijdetails',
             expandOne: 'Eén tegelijk open',
@@ -3785,6 +3787,8 @@ export const nl: WebMessages = {
             opened: 'Wordt geactiveerd zodra de lade is getoond.',
           },
           'data-table': {
+            remoteSort:
+              'Laat het sorteren over aan de app, voor rijen die van een server komen: rijen blijven in de gegeven volgorde, terwijl de koppen de sortering blijven tonen en melden. Haal de rijen op bij sorted.',
             resizable:
               'Laat kolommen aanpassen met een greep in elke kopcel: door te slepen, door erop te klikken en daarna waar de rand moet komen, of met de pijltoetsen.',
             widths:

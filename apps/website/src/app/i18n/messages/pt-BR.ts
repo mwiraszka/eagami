@@ -2057,6 +2057,8 @@ export const ptBR: WebMessages = {
             emptyMessage: 'Mensagem sem resultados',
           },
           'data-table': {
+            remoteSort: 'Ordenação no servidor',
+            loadingTime: 'Tempo de carregamento (ms)',
             resizable: 'Colunas redimensionáveis',
             rowDetails: 'Detalhes das linhas',
             expandOne: 'Um aberto por vez',
@@ -3761,6 +3763,8 @@ export const ptBR: WebMessages = {
             opened: 'Dispara assim que a gaveta é exibida.',
           },
           'data-table': {
+            remoteSort:
+              'Deixa a ordenação para o app, para linhas que vêm de um servidor: as linhas ficam na ordem fornecida, e os cabeçalhos continuam mostrando e informando a ordenação. Busque as linhas em sorted.',
             resizable:
               'Permite redimensionar as colunas por uma alça em cada célula do cabeçalho: arrastando, clicando nela e depois onde a borda deve ficar, ou com as setas.',
             widths:

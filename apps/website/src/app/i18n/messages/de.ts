@@ -2071,6 +2071,8 @@ export const de: WebMessages = {
             emptyMessage: 'Meldung ohne Treffer',
           },
           'data-table': {
+            remoteSort: 'Serversortierung',
+            loadingTime: 'Ladezeit (ms)',
             resizable: 'Spaltenbreite änderbar',
             rowDetails: 'Zeilendetails',
             expandOne: 'Immer nur eines offen',
@@ -3816,6 +3818,8 @@ export const de: WebMessages = {
             opened: 'Wird ausgelöst, sobald der Drawer angezeigt wurde.',
           },
           'data-table': {
+            remoteSort:
+              'Überlässt das Sortieren der App, wenn Zeilen von einem Server kommen: Die Zeilen bleiben in der gegebenen Reihenfolge, die Kopfzeilen zeigen und melden die Sortierung weiterhin. Zeilen bei sorted laden.',
             resizable:
               'Lässt Spalten über einen Griff in jeder Kopfzelle anpassen: durch Ziehen, durch Klick auf den Griff und dann auf die gewünschte Stelle oder mit den Pfeiltasten.',
             widths:

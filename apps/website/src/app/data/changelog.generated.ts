@@ -14,6 +14,24 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.128.0',
+    date: '2026-12-29',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `remoteSort` to `ea-data-table`, to keep rows in the order a server sorted them while the headers still show the sort.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Lighten faint text in dark mode, such as weekday names in `ea-date-picker` and labels in `ea-color-picker`, so it is easier to read on raised surfaces.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.127.0',
     date: '2026-12-29',
     sections: [

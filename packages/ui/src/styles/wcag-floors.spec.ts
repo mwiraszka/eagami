@@ -119,4 +119,66 @@ describe('WCAG floors', () => {
       expect(SMALLEST_TIER_PX * 0.8125).toBeLessThan(11);
     });
   });
+
+  describe('SC 1.4.3 Contrast (Minimum)', () => {
+    const tokens = read('src/styles/tokens/_colors.scss');
+    const darkStart = tokens.indexOf('@mixin dark-color-tokens');
+    const light = declarations(tokens.slice(0, darkStart));
+    const dark = new Map([...light, ...declarations(tokens.slice(darkStart))]);
+
+    // The first declaration wins, as the ones after a mixin's block repeat it
+    function declarations(css: string): Map<string, string> {
+      const found = new Map<string, string>();
+      for (const [, name, value] of css.matchAll(/(--color-[\w-]+):\s*([^;]+);/g)) {
+        if (!found.has(name)) {
+          found.set(name, value.replace(/\s+/g, ' ').trim());
+        }
+      }
+      return found;
+    }
+
+    function resolve(value: string, theme: Map<string, string>): number[] {
+      const reference = /^var\((--[\w-]+)\)$/.exec(value);
+      if (reference) {
+        return resolve(theme.get(reference[1]) ?? '', theme);
+      }
+      const mix =
+        /^color-mix\( ?in srgb, (var\([^)]+\))(?: ([\d.]+)%)?, (var\([^)]+\)) ?\)$/.exec(
+          value,
+        );
+      if (mix) {
+        const share = Number(mix[2] ?? 50) / 100;
+        const second = resolve(mix[3], theme);
+        return resolve(mix[1], theme).map((c, i) => c * share + second[i] * (1 - share));
+      }
+      const hex = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(value);
+      if (!hex) {
+        throw new Error(`Cannot read the colour "${value}"`);
+      }
+      return hex.slice(1).map(channel => parseInt(channel, 16));
+    }
+
+    function luminance(rgb: number[]): number {
+      const [r, g, b] = rgb
+        .map(c => c / 255)
+        .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function contrast(text: string, surface: string, theme: Map<string, string>): number {
+      const [lighter, darker] = [text, surface]
+        .map(name => luminance(resolve(`var(--color-${name})`, theme)))
+        .sort((a, b) => b - a);
+      return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    const pairs = ['text-primary', 'text-secondary', 'text-tertiary'].flatMap(text =>
+      ['bg-canvas', 'bg-base', 'bg-elevated'].map(surface => [text, surface] as const),
+    );
+
+    it.each(pairs)('keeps %s readable on %s in both themes', (text, surface) => {
+      expect(contrast(text, surface, light)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(text, surface, dark)).toBeGreaterThanOrEqual(4.5);
+    });
+  });
 });

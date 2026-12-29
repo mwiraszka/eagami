@@ -2075,6 +2075,8 @@ export const esES: WebMessages = {
             emptyMessage: 'Mensaje sin resultados',
           },
           'data-table': {
+            remoteSort: 'Orden en el servidor',
+            loadingTime: 'Tiempo de carga (ms)',
             resizable: 'Columnas redimensionables',
             rowDetails: 'Detalles de fila',
             expandOne: 'Uno abierto a la vez',
@@ -3820,6 +3822,8 @@ export const esES: WebMessages = {
             opened: 'Se emite una vez que el cajón se ha mostrado.',
           },
           'data-table': {
+            remoteSort:
+              'Deja el orden a la aplicación, para filas que vienen de un servidor: las filas conservan el orden dado y las cabeceras siguen mostrando y comunicando el orden. Obtén las filas en sorted.',
             resizable:
               'Permite cambiar el ancho de las columnas desde un tirador en cada celda de cabecera: arrastrándolo, haciendo clic en él y luego donde deba quedar el borde, o con las flechas.',
             widths:

@@ -193,7 +193,12 @@
 @mixin dark-color-tokens {
   --color-text-primary: var(--color-neutral-50);
   --color-text-secondary: var(--color-neutral-300);
-  --color-text-tertiary: var(--color-neutral-400);
+  // Between two shades: the darker one falls short of 4.5:1 on elevated surfaces
+  --color-text-tertiary: color-mix(
+    in srgb,
+    var(--color-neutral-300),
+    var(--color-neutral-400)
+  );
   --color-text-disabled: var(--color-neutral-500);
   --color-text-inverse: var(--color-neutral-900);
   --color-text-link: var(--color-primary-300);

@@ -2067,6 +2067,8 @@ export const pl: WebMessages = {
             emptyMessage: 'Komunikat o braku wyników',
           },
           'data-table': {
+            remoteSort: 'Sortowanie na serwerze',
+            loadingTime: 'Czas wczytywania (ms)',
             resizable: 'Zmienna szerokość kolumn',
             rowDetails: 'Szczegóły wierszy',
             expandOne: 'Jeden otwarty naraz',
@@ -3738,6 +3740,8 @@ export const pl: WebMessages = {
             opened: 'Emitowane po wyświetleniu szuflady.',
           },
           'data-table': {
+            remoteSort:
+              'Pozostawia sortowanie aplikacji, gdy wiersze pochodzą z serwera: wiersze zachowują podaną kolejność, a nagłówki nadal pokazują i zgłaszają sortowanie. Pobierz wiersze przy sorted.',
             resizable:
               'Pozwala zmieniać szerokość kolumn uchwytem w każdej komórce nagłówka: przeciągając go, klikając go, a potem miejsce na krawędź, lub strzałkami.',
             widths:

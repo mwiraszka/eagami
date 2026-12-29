@@ -17,7 +17,7 @@
       class="demo-data-table"
       [class.demo-sticky-table]="state().stickyHeader"
       [columns]="tableColumns()"
-      [data]="tableData()"
+      [data]="shownData()"
       [sizingRows]="tableData()"
       [caption]="state().caption"
       [density]="state().density"
@@ -37,7 +37,10 @@
       [(selection)]="selection"
       [expandOne]="state().expandOne"
       [(expanded)]="expanded"
-      [loading]="state().loading"
+      [loading]="state().loading || server.pending()"
+      [remoteSort]="state().remoteSort"
+      [(sort)]="sort"
+      (sorted)="onSorted($event)"
       [loadingRowCount]="state().loadingRowCount"
       (rowContextMenu)="openRowMenu(rowMenu, $event)">
       @if (state().rowDetails) {

@@ -1995,6 +1995,8 @@ export const zhCN: WebMessages = {
             emptyMessage: '无结果消息',
           },
           'data-table': {
+            remoteSort: '服务器排序',
+            loadingTime: '加载时间（毫秒）',
             resizable: '可调整列宽',
             rowDetails: '行详情',
             expandOne: '一次只展开一行',
@@ -3354,6 +3356,8 @@ export const zhCN: WebMessages = {
             opened: '当抽屉显示后触发一次。',
           },
           'data-table': {
+            remoteSort:
+              '行数据来自服务器时，由应用负责排序：行保持给定的顺序，表头仍显示并报告排序状态。在 sorted 时获取数据行。',
             resizable:
               '用户可通过每个表头单元格的手柄调整列宽：拖动手柄，或点击手柄后再点击边缘的目标位置，或使用方向键。',
             widths:
