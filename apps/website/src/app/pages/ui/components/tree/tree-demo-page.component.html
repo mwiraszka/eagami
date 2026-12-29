@@ -19,7 +19,8 @@
       [readonly]="state().readonly"
       [size]="state().size"
       [multiple]="state().multiple"
-      [(expandedIds)]="expanded" />
+      [(expandedIds)]="expanded"
+      (loadChildren)="fetchChildren($event)" />
 
     <div
       customControls
@@ -39,6 +40,10 @@
             [label]="messages().ui.component.common.disabled"
             [checked]="row.disabled"
             (changed)="updateRow(row.id, { disabled: $event })" />
+          <ea-checkbox
+            [label]="messages().ui.component.demos.tree.onDemand"
+            [checked]="row.onDemand"
+            (changed)="setOnDemand(row.id, $event)" />
           <ea-button
             variant="ghost"
             size="sm"

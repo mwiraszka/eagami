@@ -865,6 +865,7 @@ export const ptBR: WebMessages = {
         imageSource: 'Origem da imagem',
       },
       demos: {
+        tree: { onDemand: 'Carrega sob demanda' },
         tagInput: {
           tomatoes: 'Tomates',
           basil: 'Manjericão',
@@ -1010,6 +1011,7 @@ export const ptBR: WebMessages = {
           opaqueOnlyLabel: 'Cor sólida',
         },
         dataTable: {
+          pinField: 'Fixar',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Nome',
           tableColumnLastName: 'Sobrenome',
@@ -2055,6 +2057,7 @@ export const ptBR: WebMessages = {
             emptyMessage: 'Mensagem sem resultados',
           },
           'data-table': {
+            resizable: 'Colunas redimensionáveis',
             rowDetails: 'Detalhes das linhas',
             expandOne: 'Um aberto por vez',
             caption: 'Legenda',
@@ -2191,6 +2194,7 @@ export const ptBR: WebMessages = {
             headingLevel: 'Nível de título',
           },
           tree: {
+            loadingTime: 'Tempo de carregamento (ms)',
             multiple: 'Múltipla',
             label: 'Rótulo',
             size: 'Tamanho',
@@ -3739,6 +3743,10 @@ export const ptBR: WebMessages = {
             opened: 'Dispara assim que a gaveta é exibida.',
           },
           'data-table': {
+            resizable:
+              'Permite redimensionar as colunas por uma alça em cada célula do cabeçalho: arrastando, clicando nela e depois onde a borda deve ficar, ou com as setas.',
+            widths:
+              'Larguras das colunas em px por key da coluna, com vinculação bidirecional via [(widths)]; vazio até o usuário redimensionar uma coluna pela primeira vez.',
             expanded:
               'Os valores de trackBy das linhas cujo template #rowDetail está visível, vinculável nos dois sentidos via [(expanded)].',
             expandOne:
@@ -3845,6 +3853,8 @@ export const ptBR: WebMessages = {
             select: 'Seleciona programaticamente a opção dada.',
           },
           tree: {
+            loadChildren:
+              'Disparado quando um nó com hasChildren, mas ainda sem children, é expandido, para que o app os busque.',
             multiple:
               'Dá a cada nó uma caixa de seleção para marcar vários de uma vez; marcar um ramo marca tudo dentro dele.',
             selectedIds:

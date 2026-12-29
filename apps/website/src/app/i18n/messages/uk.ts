@@ -862,6 +862,7 @@ export const uk: WebMessages = {
         imageSource: 'Джерело зображення',
       },
       demos: {
+        tree: { onDemand: 'Завантаження на вимогу' },
         tagInput: {
           tomatoes: 'Помідори',
           basil: 'Базилік',
@@ -1008,6 +1009,7 @@ export const uk: WebMessages = {
           opaqueOnlyLabel: 'Суцільний колір',
         },
         dataTable: {
+          pinField: 'Закріпити',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Ім’я',
           tableColumnLastName: 'Прізвище',
@@ -2053,6 +2055,7 @@ export const uk: WebMessages = {
             emptyMessage: 'Повідомлення без результатів',
           },
           'data-table': {
+            resizable: 'Змінна ширина стовпців',
             rowDetails: 'Подробиці рядків',
             expandOne: 'Лише один відкритий',
             caption: 'Підпис',
@@ -2189,6 +2192,7 @@ export const uk: WebMessages = {
             headingLevel: 'Рівень заголовка',
           },
           tree: {
+            loadingTime: 'Час завантаження (мс)',
             multiple: 'Множинний вибір',
             label: 'Мітка',
             size: 'Розмір',
@@ -3719,6 +3723,10 @@ export const uk: WebMessages = {
             opened: 'Спрацьовує, щойно висувну панель показано.',
           },
           'data-table': {
+            resizable:
+              'Дає змогу змінювати ширину стовпців маркером у кожній клітинці заголовка: перетягнути його, клацнути його, а потім потрібне місце краю, або натискати стрілки.',
+            widths:
+              'Ширина стовпців у px за key стовпця, з двобічним зв’язуванням через [(widths)]; порожньо, доки користувач уперше не змінить стовпець.',
             expanded:
               'Значення trackBy рядків, у яких показано шаблон #rowDetail, із двобічною прив’язкою через [(expanded)].',
             expandOne:
@@ -3826,6 +3834,8 @@ export const uk: WebMessages = {
             select: 'Програмно обирає заданий варіант.',
           },
           tree: {
+            loadChildren:
+              'Спрацьовує під час розгортання вузла з hasChildren, але ще без children, щоб застосунок їх завантажив.',
             multiple:
               'Дає кожному вузлу прапорець, щоб позначати кілька одразу; позначення гілки позначає все в ній.',
             selectedIds:

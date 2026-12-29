@@ -867,6 +867,7 @@ export const nl: WebMessages = {
         imageSource: 'Afbeeldingsbron',
       },
       demos: {
+        tree: { onDemand: 'Laadt op aanvraag' },
         tagInput: {
           tomatoes: 'Tomaten',
           basil: 'Basilicum',
@@ -1013,6 +1014,7 @@ export const nl: WebMessages = {
           opaqueOnlyLabel: 'Effen kleur',
         },
         dataTable: {
+          pinField: 'Vastzetten',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Voornaam',
           tableColumnLastName: 'Achternaam',
@@ -2058,6 +2060,7 @@ export const nl: WebMessages = {
             emptyMessage: 'Melding zonder resultaten',
           },
           'data-table': {
+            resizable: 'Aanpasbare kolommen',
             rowDetails: 'Rijdetails',
             expandOne: 'Eén tegelijk open',
             caption: 'Bijschrift',
@@ -2194,6 +2197,7 @@ export const nl: WebMessages = {
             headingLevel: 'Kopniveau',
           },
           tree: {
+            loadingTime: 'Laadtijd (ms)',
             multiple: 'Meervoudig',
             label: 'Label',
             size: 'Grootte',
@@ -3763,6 +3767,10 @@ export const nl: WebMessages = {
             opened: 'Wordt geactiveerd zodra de lade is getoond.',
           },
           'data-table': {
+            resizable:
+              'Laat kolommen aanpassen met een greep in elke kopcel: door te slepen, door erop te klikken en daarna waar de rand moet komen, of met de pijltoetsen.',
+            widths:
+              'Kolombreedtes in px per kolom-key, tweerichtingsbinding via [(widths)]; leeg tot de gebruiker voor het eerst een kolom aanpast.',
             expanded:
               'De trackBy-waarden van de rijen waarvan het #rowDetail-sjabloon wordt getoond, tweerichtings te binden via [(expanded)].',
             expandOne:
@@ -3874,6 +3882,8 @@ export const nl: WebMessages = {
             select: 'Selecteert programmatisch de gegeven optie.',
           },
           tree: {
+            loadChildren:
+              'Wordt geactiveerd als een knooppunt met hasChildren maar nog zonder children wordt uitgeklapt, zodat de app ze kan ophalen.',
             multiple:
               'Geeft elk knooppunt een selectievakje, zodat er meerdere tegelijk kunnen worden aangevinkt; een tak vinkt alles erin aan.',
             selectedIds:

@@ -3,8 +3,10 @@ import {
   DataTableComponent,
   type DataTableDensity,
   type DataTableLayout,
+  type DataTablePin,
   type DataTableRowContextMenuEvent,
   type DataTableSize,
+  type DataTableWidths,
   MenuComponent,
   MenuItemComponent,
   ToastService,
@@ -49,6 +51,7 @@ interface DataTableKnobState {
   bordered: boolean;
   nowrap: boolean;
   layout: DataTableLayout;
+  resizable: boolean;
   hoverable: boolean;
   stickyHeader: boolean;
   navigable: boolean;
@@ -68,7 +71,10 @@ interface TableColumn {
   label: string;
   align: NonNullable<DataTableColumn['align']>;
   sortable: boolean;
+  pin: DataTablePin | 'none';
 }
+
+const PINS = valueOptions(['none', 'start', 'end'] satisfies TableColumn['pin'][]);
 
 const ALIGNMENTS = valueOptions([
   'left',
@@ -137,6 +143,7 @@ export class DataTableDemoPageComponent {
     ...(this.state().selectable || this.state().rowDetails ? ['trackBy="id"'] : []),
     ...(this.state().selectable ? ['[(selection)]="selection"'] : []),
     ...(this.state().rowDetails ? ['[(expanded)]="expanded"'] : []),
+    ...(this.state().resizable ? ['[(widths)]="widths"'] : []),
   ]);
 
   protected readonly childMarkup = computed(() =>
@@ -154,17 +161,18 @@ export class DataTableDemoPageComponent {
   protected readonly trackBy = 'id';
   protected readonly selection = signal<readonly (string | number)[]>([]);
   protected readonly expanded = signal<readonly (string | number)[]>([]);
+  protected readonly widths = signal<DataTableWidths>({});
 
   protected readonly grid = new DemoGrid<TableColumn>({
     seed: () => {
       const m = this.messages().ui.component.demos.dataTable;
       return {
         columns: [
-          { label: m.tableColumnId, align: 'center', sortable: true },
-          { label: m.tableColumnFirstName, align: 'left', sortable: true },
-          { label: m.tableColumnLastName, align: 'left', sortable: true },
-          { label: m.tableColumnAdmin, align: 'center', sortable: true },
-          { label: m.tableColumnPosts, align: 'right', sortable: true },
+          { label: m.tableColumnId, align: 'center', sortable: true, pin: 'start' },
+          { label: m.tableColumnFirstName, align: 'left', sortable: true, pin: 'none' },
+          { label: m.tableColumnLastName, align: 'left', sortable: true, pin: 'none' },
+          { label: m.tableColumnAdmin, align: 'center', sortable: true, pin: 'none' },
+          { label: m.tableColumnPosts, align: 'right', sortable: true, pin: 'none' },
         ],
         rows: PEOPLE.map(cells => ({ label: '', cells })),
       };
@@ -173,6 +181,7 @@ export class DataTableDemoPageComponent {
       label: this.messages().ui.component.common.newItem,
       align: 'left',
       sortable: true,
+      pin: 'none',
     }),
     newRow: (_, columnCount) => ({ label: '', cells: Array(columnCount).fill('') }),
   });
@@ -182,6 +191,12 @@ export class DataTableDemoPageComponent {
     return [
       { key: 'align', label: common.alignment, control: 'select', options: ALIGNMENTS },
       { key: 'sortable', label: common.sortable, control: 'checkbox' },
+      {
+        key: 'pin',
+        label: this.messages().ui.component.demos.dataTable.pinField,
+        control: 'select',
+        options: PINS,
+      },
     ];
   });
 
@@ -194,11 +209,12 @@ export class DataTableDemoPageComponent {
   );
 
   private readonly plainColumns = computed<DataTableColumn<DemoRow>[]>(() =>
-    this.grid.columns().map(({ label, align, sortable }, c) => ({
+    this.grid.columns().map(({ label, align, sortable, pin }, c) => ({
       key: this.columnKeys()[c],
       label,
       align,
       sortable,
+      ...(pin !== 'none' && { pin }),
     })),
   );
 
@@ -261,6 +277,7 @@ export class DataTableDemoPageComponent {
     this.grid.reset();
     this.selection.set([]);
     this.expanded.set([]);
+    this.widths.set({});
     this.state.set(
       initialKnobState(this.knobs, PLAYGROUND_KNOBS['data-table']) as DataTableKnobState,
     );

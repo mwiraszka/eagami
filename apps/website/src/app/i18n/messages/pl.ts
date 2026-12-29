@@ -867,6 +867,7 @@ export const pl: WebMessages = {
         imageSource: 'Źródło obrazu',
       },
       demos: {
+        tree: { onDemand: 'Wczytywane na żądanie' },
         tagInput: {
           tomatoes: 'Pomidory',
           basil: 'Bazylia',
@@ -1012,6 +1013,7 @@ export const pl: WebMessages = {
           opaqueOnlyLabel: 'Kolor pełny',
         },
         dataTable: {
+          pinField: 'Przypnij',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Imię',
           tableColumnLastName: 'Nazwisko',
@@ -2065,6 +2067,7 @@ export const pl: WebMessages = {
             emptyMessage: 'Komunikat o braku wyników',
           },
           'data-table': {
+            resizable: 'Zmienna szerokość kolumn',
             rowDetails: 'Szczegóły wierszy',
             expandOne: 'Jeden otwarty naraz',
             caption: 'Podpis',
@@ -2201,6 +2204,7 @@ export const pl: WebMessages = {
             headingLevel: 'Poziom nagłówka',
           },
           tree: {
+            loadingTime: 'Czas wczytywania (ms)',
             multiple: 'Wielokrotny wybór',
             label: 'Etykieta',
             size: 'Rozmiar',
@@ -3716,6 +3720,10 @@ export const pl: WebMessages = {
             opened: 'Emitowane po wyświetleniu szuflady.',
           },
           'data-table': {
+            resizable:
+              'Pozwala zmieniać szerokość kolumn uchwytem w każdej komórce nagłówka: przeciągając go, klikając go, a potem miejsce na krawędź, lub strzałkami.',
+            widths:
+              'Szerokości kolumn w px według key kolumny, z dwukierunkowym wiązaniem przez [(widths)]; puste do pierwszej zmiany szerokości.',
             expanded:
               'Wartości trackBy wierszy, których szablon #rowDetail jest widoczny, z wiązaniem dwukierunkowym przez [(expanded)].',
             expandOne:
@@ -3821,6 +3829,8 @@ export const pl: WebMessages = {
             select: 'Programowo zaznacza podaną opcję.',
           },
           tree: {
+            loadChildren:
+              'Emitowane po rozwinięciu węzła z hasChildren, ale jeszcze bez children, aby aplikacja mogła je pobrać.',
             multiple:
               'Daje każdemu węzłowi pole wyboru, aby zaznaczać kilka naraz; zaznaczenie gałęzi zaznacza całą jej zawartość.',
             selectedIds:

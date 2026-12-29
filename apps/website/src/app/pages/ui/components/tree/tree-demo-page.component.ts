@@ -14,6 +14,7 @@ import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -30,7 +31,7 @@ import {
   type KnobChange,
 } from '../_playground/component-playground.component';
 import { injectKnobState } from '../_playground/demo-state';
-import { type KnobValue, buildKnobs } from '../_playground/knob';
+import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 import { dataMember } from '../_playground/snippet';
 
 interface TreeKnobState {
@@ -42,6 +43,7 @@ interface TreeKnobState {
   readonly: boolean;
   optional: boolean;
   triggerError: boolean;
+  loadingTime: number;
 }
 
 const SLUG = 'tree';
@@ -52,6 +54,8 @@ interface OutlineRow {
   depth: number;
   label: string;
   disabled: boolean;
+  /** Holds back what is inside the node until it is opened. */
+  onDemand: boolean;
 }
 
 const SEED_ROWS: readonly OutlineRow[] = [
@@ -67,7 +71,12 @@ const SEED_ROWS: readonly OutlineRow[] = [
   { depth: 1, label: 'index.html' },
   { depth: 0, label: 'package.json' },
   { depth: 0, label: 'tsconfig.json' },
-].map((row, index) => ({ ...row, id: index + 1, disabled: false }));
+].map((row, index) => ({
+  ...row,
+  id: index + 1,
+  disabled: false,
+  onDemand: row.label === 'assets',
+}));
 const SEED_EXPANDED = [nodeId(1)];
 
 function nodeId(id: number): string {
@@ -80,17 +89,20 @@ function branchLength(rows: readonly OutlineRow[], start: number): number {
   return (next === -1 ? rows.length : next) - start;
 }
 
-function nest(rows: readonly OutlineRow[]): TreeNode[] {
+function nest(rows: readonly OutlineRow[], loaded: ReadonlySet<string>): TreeNode[] {
   const nodes: TreeNode[] = [];
   for (let i = 0; i < rows.length;) {
     const length = branchLength(rows, i);
-    const { id, label, disabled } = rows[i];
-    const children = nest(rows.slice(i + 1, i + length));
+    const { id, label, disabled, onDemand } = rows[i];
+    const children = nest(rows.slice(i + 1, i + length), loaded);
+    const heldBack = onDemand && !loaded.has(nodeId(id));
     nodes.push({
       id: nodeId(id),
       label,
       ...(disabled && { disabled }),
-      ...(children.length > 0 && { children }),
+      ...(heldBack
+        ? { hasChildren: true }
+        : (children.length > 0 || onDemand) && { children }),
     });
     i += length;
   }
@@ -118,7 +130,20 @@ export class TreeDemoPageComponent {
   protected readonly messages = inject(WebI18nService).messages;
 
   protected readonly slug = SLUG;
-  protected readonly knobs = buildKnobs(PLAYGROUND_KNOBS['tree'], UI_API[SLUG]);
+  protected readonly knobs: PlaygroundKnob[] = [
+    ...buildKnobs(PLAYGROUND_KNOBS['tree'], UI_API[SLUG]),
+    // demoOnly: how long the demo's stand-in for a server takes
+    {
+      name: 'loadingTime',
+      control: 'number',
+      options: [],
+      default: 1200,
+      min: 0,
+      max: 10000,
+      maxLength: 5,
+      demoOnly: true,
+    },
+  ];
   protected readonly state = injectKnobState<TreeKnobState>(
     SLUG,
     this.knobs,
@@ -130,7 +155,9 @@ export class TreeDemoPageComponent {
   private nextId = SEED_ROWS.length + 1;
   protected readonly rows = signal<readonly OutlineRow[]>(SEED_ROWS);
   protected readonly expanded = signal<readonly string[]>(SEED_EXPANDED);
-  protected readonly nodes = computed(() => nest(this.rows()));
+  private readonly loaded = signal<ReadonlySet<string>>(new Set());
+  private readonly requests = new Set<ReturnType<typeof setTimeout>>();
+  protected readonly nodes = computed(() => nest(this.rows(), this.loaded()));
   protected readonly nodesSnippet = computed(() => dataMember('nodes', this.nodes()));
 
   protected readonly control = new FormControl<string | readonly string[] | null>(null, {
@@ -139,6 +166,8 @@ export class TreeDemoPageComponent {
 
   // File paths are universal proper nouns, so this stays untranslated
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.dropRequests());
+
     // The demo-only `triggerError` knob forces a validation error for as long
     // as it stays on, so the localized message persists whichever node is picked.
     effect(() => {
@@ -166,10 +195,32 @@ export class TreeDemoPageComponent {
 
   protected reset(): void {
     this.nextId = SEED_ROWS.length + 1;
+    this.dropRequests();
+    this.loaded.set(new Set());
     this.rows.set(SEED_ROWS);
     this.expanded.set(SEED_EXPANDED);
     this.control.reset();
     this.state.reset();
+  }
+
+  // Stands in for a request to a server
+  protected fetchChildren({ id }: TreeNode): void {
+    const request = setTimeout(() => {
+      this.requests.delete(request);
+      this.loaded.update(ids => new Set([...ids, id]));
+    }, this.state().loadingTime);
+    this.requests.add(request);
+  }
+
+  private dropRequests(): void {
+    this.requests.forEach(clearTimeout);
+    this.requests.clear();
+  }
+
+  protected setOnDemand(id: number, onDemand: boolean): void {
+    this.expanded.update(ids => ids.filter(expanded => expanded !== nodeId(id)));
+    this.loaded.update(ids => new Set([...ids].filter(loaded => loaded !== nodeId(id))));
+    this.updateRow(id, { onDemand });
   }
 
   protected updateRow(id: number, patch: Partial<OutlineRow>): void {
@@ -202,6 +253,6 @@ export class TreeDemoPageComponent {
 
   private newRow(depth: number): OutlineRow {
     const label = this.messages().ui.component.common.newItem;
-    return { id: this.nextId++, depth, label, disabled: false };
+    return { id: this.nextId++, depth, label, disabled: false, onDemand: false };
   }
 }

@@ -826,6 +826,7 @@ export const he: WebMessages = {
         imageSource: 'מקור תמונה',
       },
       demos: {
+        tree: { onDemand: 'נטען לפי דרישה' },
         tagInput: {
           tomatoes: 'עגבניות',
           basil: 'בזיליקום',
@@ -970,6 +971,7 @@ export const he: WebMessages = {
           opaqueOnlyLabel: 'צבע מלא',
         },
         dataTable: {
+          pinField: 'הצמדה',
           tableColumnId: 'מזהה',
           tableColumnFirstName: 'שם פרטי',
           tableColumnLastName: 'שם משפחה',
@@ -2011,6 +2013,7 @@ export const he: WebMessages = {
             emptyMessage: 'הודעה ללא תוצאות',
           },
           'data-table': {
+            resizable: 'עמודות שניתן לשנות את רוחבן',
             rowDetails: 'פרטי שורות',
             expandOne: 'אחד פתוח בכל פעם',
             caption: 'כיתוב',
@@ -2147,6 +2150,7 @@ export const he: WebMessages = {
             headingLevel: 'רמת כותרת',
           },
           tree: {
+            loadingTime: 'זמן טעינה (מ״ש)',
             multiple: 'בחירה מרובה',
             label: 'תווית',
             size: 'גודל',
@@ -3504,6 +3508,10 @@ export const he: WebMessages = {
             opened: 'נורה ברגע שהמגירה הוצגה.',
           },
           'data-table': {
+            resizable:
+              'מאפשר לשנות את רוחב העמודות מידית בכל תא כותרת: בגרירה, בלחיצה עליה ואז במקום הרצוי לקצה, או במקשי החצים.',
+            widths:
+              'רוחבי העמודות בפיקסלים לפי key של העמודה, עם קישור דו-כיווני דרך [(widths)]; ריק עד שהמשתמש משנה עמודה לראשונה.',
             expanded:
               'ערכי trackBy של השורות שתבנית ה־#rowDetail שלהן מוצגת, ניתן לקישור דו־כיווני דרך [(expanded)].',
             expandOne:
@@ -3600,6 +3608,8 @@ export const he: WebMessages = {
             select: 'בוחר תכנותית את האפשרות הנתונה.',
           },
           tree: {
+            loadChildren:
+              'נורה כשמרחיבים צומת עם hasChildren שעדיין אין לו children, כדי שהאפליקציה תביא אותם.',
             multiple:
               'נותן לכל צומת תיבת סימון כדי לסמן כמה בבת אחת; סימון ענף מסמן את כל מה שבתוכו.',
             selectedIds:

@@ -871,6 +871,7 @@ export const de: WebMessages = {
         imageSource: 'Bildquelle',
       },
       demos: {
+        tree: { onDemand: 'Lädt bei Bedarf' },
         tagInput: {
           tomatoes: 'Tomaten',
           basil: 'Basilikum',
@@ -1017,6 +1018,7 @@ export const de: WebMessages = {
           opaqueOnlyLabel: 'Deckende Farbe',
         },
         dataTable: {
+          pinField: 'Fixieren',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Vorname',
           tableColumnLastName: 'Nachname',
@@ -2069,6 +2071,7 @@ export const de: WebMessages = {
             emptyMessage: 'Meldung ohne Treffer',
           },
           'data-table': {
+            resizable: 'Spaltenbreite änderbar',
             rowDetails: 'Zeilendetails',
             expandOne: 'Immer nur eines offen',
             caption: 'Tabellenbeschriftung',
@@ -2205,6 +2208,7 @@ export const de: WebMessages = {
             headingLevel: 'Überschriftsebene',
           },
           tree: {
+            loadingTime: 'Ladezeit (ms)',
             multiple: 'Mehrfachauswahl',
             label: 'Beschriftung',
             size: 'Größe',
@@ -3794,6 +3798,10 @@ export const de: WebMessages = {
             opened: 'Wird ausgelöst, sobald der Drawer angezeigt wurde.',
           },
           'data-table': {
+            resizable:
+              'Lässt Spalten über einen Griff in jeder Kopfzelle anpassen: durch Ziehen, durch Klick auf den Griff und dann auf die gewünschte Stelle oder mit den Pfeiltasten.',
+            widths:
+              'Spaltenbreiten in px nach Spalten-key, bidirektional bindbar über [(widths)]; leer, bis zum ersten Mal eine Spalte angepasst wird.',
             expanded:
               'Die trackBy-Werte der Zeilen, deren #rowDetail-Vorlage angezeigt wird, bidirektional bindbar über [(expanded)].',
             expandOne:
@@ -3903,6 +3911,8 @@ export const de: WebMessages = {
             select: 'Wählt programmatisch die gegebene Option aus.',
           },
           tree: {
+            loadChildren:
+              'Wird ausgelöst, wenn ein Knoten mit hasChildren, aber noch ohne children, aufgeklappt wird, damit die App sie laden kann.',
             multiple:
               'Gibt jedem Knoten ein Kontrollkästchen, sodass mehrere gleichzeitig gewählt werden können; ein Zweig wählt alles darin mit aus.',
             selectedIds:

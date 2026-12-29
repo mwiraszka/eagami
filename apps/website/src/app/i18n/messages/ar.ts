@@ -840,6 +840,7 @@ export const ar: WebMessages = {
         imageSource: 'مصدر الصورة',
       },
       demos: {
+        tree: { onDemand: 'تحميل عند الطلب' },
         tagInput: {
           tomatoes: 'طماطم',
           basil: 'ريحان',
@@ -985,6 +986,7 @@ export const ar: WebMessages = {
           opaqueOnlyLabel: 'لون صلب',
         },
         dataTable: {
+          pinField: 'تثبيت',
           tableColumnId: 'المعرّف',
           tableColumnFirstName: 'الاسم الأول',
           tableColumnLastName: 'اسم العائلة',
@@ -2027,6 +2029,7 @@ export const ar: WebMessages = {
             emptyMessage: 'رسالة عدم وجود نتائج',
           },
           'data-table': {
+            resizable: 'أعمدة قابلة لتغيير العرض',
             rowDetails: 'تفاصيل الصفوف',
             expandOne: 'واحد مفتوح في كل مرة',
             caption: 'الشرح',
@@ -2163,6 +2166,7 @@ export const ar: WebMessages = {
             headingLevel: 'مستوى العنوان',
           },
           tree: {
+            loadingTime: 'مدة التحميل (مللي ثانية)',
             multiple: 'متعدد',
             label: 'التسمية',
             size: 'الحجم',
@@ -3516,6 +3520,10 @@ export const ar: WebMessages = {
             opened: 'يُطلَق بمجرد عرض الدرج.',
           },
           'data-table': {
+            resizable:
+              'يتيح للمستخدم تغيير عرض الأعمدة من مقبض في كل خلية رأس: بالسحب، أو بالنقر عليه ثم على الموضع المطلوب للحافة، أو بمفاتيح الأسهم.',
+            widths:
+              'عروض الأعمدة بالبكسل حسب مفتاح العمود، مع ربط ثنائي الاتجاه عبر [(widths)]؛ فارغة حتى يغيّر المستخدم عرض عمود لأول مرة.',
             expanded:
               'قيم trackBy للصفوف التي يظهر قالب #rowDetail الخاص بها، قابلة للربط الثنائي عبر [(expanded)].',
             expandOne: 'يُبقي تفاصيل صف واحد مفتوحة في كل مرة؛ فتح صف آخر يغلق السابق.',
@@ -3608,6 +3616,8 @@ export const ar: WebMessages = {
             select: 'يختار الخيار المعطى برمجيًا.',
           },
           tree: {
+            loadChildren:
+              'يُطلَق عند توسيع عقدة لها hasChildren دون children بعد، ليتمكن التطبيق من جلبها.',
             multiple:
               'يمنح كل عقدة مربع اختيار ليمكن تحديد عدة عقد معًا، وتحديد فرع يحدد كل ما بداخله.',
             selectedIds:

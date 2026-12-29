@@ -876,6 +876,7 @@ export const esES: WebMessages = {
         imageSource: 'Origen de la imagen',
       },
       demos: {
+        tree: { onDemand: 'Carga bajo demanda' },
         tagInput: {
           tomatoes: 'Tomates',
           basil: 'Albahaca',
@@ -1021,6 +1022,7 @@ export const esES: WebMessages = {
           opaqueOnlyLabel: 'Color sólido',
         },
         dataTable: {
+          pinField: 'Fijar',
           tableColumnId: 'ID',
           tableColumnFirstName: 'Nombre',
           tableColumnLastName: 'Apellido',
@@ -2073,6 +2075,7 @@ export const esES: WebMessages = {
             emptyMessage: 'Mensaje sin resultados',
           },
           'data-table': {
+            resizable: 'Columnas redimensionables',
             rowDetails: 'Detalles de fila',
             expandOne: 'Uno abierto a la vez',
             caption: 'Leyenda',
@@ -2209,6 +2212,7 @@ export const esES: WebMessages = {
             headingLevel: 'Nivel de encabezado',
           },
           tree: {
+            loadingTime: 'Tiempo de carga (ms)',
             multiple: 'Múltiple',
             label: 'Etiqueta',
             size: 'Tamaño',
@@ -3798,6 +3802,10 @@ export const esES: WebMessages = {
             opened: 'Se emite una vez que el cajón se ha mostrado.',
           },
           'data-table': {
+            resizable:
+              'Permite cambiar el ancho de las columnas desde un tirador en cada celda de cabecera: arrastrándolo, haciendo clic en él y luego donde deba quedar el borde, o con las flechas.',
+            widths:
+              'Anchos de columna en px por key de columna, con enlace bidireccional mediante [(widths)]; vacío hasta que el usuario cambia una columna por primera vez.',
             expanded:
               'Los valores de trackBy de las filas cuya plantilla #rowDetail se muestra, enlazable en ambos sentidos mediante [(expanded)].',
             expandOne:
@@ -3909,6 +3917,8 @@ export const esES: WebMessages = {
             select: 'Selecciona la opción indicada mediante programación.',
           },
           tree: {
+            loadChildren:
+              'Se emite al expandir un nodo con hasChildren pero aún sin children, para que la aplicación los obtenga.',
             multiple:
               'Da a cada nodo una casilla para marcar varios a la vez; marcar una rama marca todo lo que contiene.',
             selectedIds:
