@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.127.0] - 2026-12-29
+
+### Added
+
+- Add `loading` and `searched` to `ea-dropdown` and `ea-multi-select`, to show a loading row and report the search text.
+- Add `remoteSearch` to `ea-dropdown` and `ea-multi-select`, for options searched on a server; what was chosen stays through later searches.
+
 ## [5.126.0] - 2026-12-29
 
 ### Added
@@ -2590,6 +2597,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.127.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.126.0...ui-v5.127.0
 [5.126.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.125.1...ui-v5.126.0
 [5.125.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.125.0...ui-v5.125.1
 [5.125.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.124.0...ui-v5.125.0
