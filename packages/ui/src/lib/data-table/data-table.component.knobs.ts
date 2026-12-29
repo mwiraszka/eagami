@@ -39,6 +39,7 @@ export const DATA_TABLE_KNOBS: ComponentKnobs = {
       maxLength: 2,
       if: { arg: 'loading', eq: true },
     },
+    remoteSort: { control: 'boolean' },
     sorted: { action: 'sorted' },
     rowActivate: { action: 'rowActivate' },
     rowContextMenu: { action: 'rowContextMenu' },
@@ -60,5 +61,6 @@ export const DATA_TABLE_KNOBS: ComponentKnobs = {
     expandOne: false,
     loading: false,
     loadingRowCount: 5,
+    remoteSort: false,
   },
 };

@@ -902,6 +902,25 @@ describe('DataTableComponent', () => {
       expect(ages).toEqual(['25', '30', '35']);
     });
 
+    it('keeps the order given under remoteSort, still showing and reporting the sort', () => {
+      const names = () =>
+        Array.from<HTMLElement>(
+          fixture.nativeElement.querySelectorAll('tbody tr td:nth-child(2)'),
+        ).map(cell => cell.textContent?.trim());
+      const given = component.data().map(row => row.name);
+      const spy = vi.fn();
+      component.sorted.subscribe(spy);
+      fixture.componentRef.setInput('remoteSort', true);
+
+      getSortButtons()[1].click();
+      getSortButtons()[1].click();
+      fixture.detectChanges();
+
+      expect(names()).toEqual(given);
+      expect(getHeaderCells()[1].getAttribute('aria-sort')).toBe('descending');
+      expect(spy).toHaveBeenLastCalledWith({ column: 'name', direction: 'desc' });
+    });
+
     it('emits sorted on header click', () => {
       const spy = vi.fn();
       component.sorted.subscribe(spy);

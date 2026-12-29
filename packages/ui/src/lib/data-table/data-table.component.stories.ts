@@ -221,3 +221,12 @@ export const PinnedAndResizable: Story = {
     ),
   },
 };
+
+/** A page as a server sorted it, by posts: the rows keep that order. */
+export const SortedByServer: Story = {
+  args: {
+    remoteSort: true,
+    sort: { column: 'posts', direction: 'desc' },
+    data: [...sampleData].sort((a, b) => b.posts - a.posts).slice(0, 4),
+  },
+};

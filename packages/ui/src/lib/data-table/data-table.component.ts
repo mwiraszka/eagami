@@ -275,6 +275,13 @@ export class DataTableComponent<T = Record<string, unknown>> {
   /** Names a row in its selection checkbox's label; defaults to the row's first column. */
   readonly rowLabel = input<((row: T) => string) | undefined>(undefined);
 
+  /**
+   * Leaves sorting to the app, for rows that come from a server: they stay in the order
+   * `data` gives them, while the headers still show the sort and report it through
+   * `sorted`. Without it a page of server-sorted rows would be sorted again by itself.
+   */
+  readonly remoteSort = input<boolean>(false);
+
   readonly sort = model<DataTableSortState>({ column: '', direction: null });
 
   /**
@@ -555,7 +562,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
   readonly sortedData = computed(() => {
     const items = this.data();
     const { column, direction } = this.sort();
-    if (!column || !direction) {
+    if (!column || !direction || this.remoteSort()) {
       return items;
     }
 
