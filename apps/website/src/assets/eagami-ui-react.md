@@ -1,7 +1,7 @@
 ---
 title: 'Eagami UI: React Integration'
-version: 5.127.0
-source: '@eagami/ui@5.127.0 (https://github.com/mwiraszka/eagami)'
+version: 5.128.0
+source: '@eagami/ui@5.128.0 (https://github.com/mwiraszka/eagami)'
 last-synced: 2026-12-29
 audience: human developers and AI coding agents
 purpose: >
@@ -212,7 +212,7 @@ In light mode (default) and dark mode (`@media (prefers-color-scheme: dark)`, or
 | --------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `--color-text-primary`            | `--color-neutral-900`                                                  | `--color-neutral-50`                                                     |
 | `--color-text-secondary`          | `--color-neutral-600`                                                  | `--color-neutral-300`                                                    |
-| `--color-text-tertiary`           | `--color-neutral-500`                                                  | `--color-neutral-400`                                                    |
+| `--color-text-tertiary`           | `--color-neutral-500`                                                  | `color-mix(in srgb, var(--color-neutral-300), var(--color-neutral-400))` |
 | `--color-text-disabled`           | `--color-neutral-400`                                                  | `--color-neutral-500`                                                    |
 | `--color-text-inverse`            | `--color-neutral-0`                                                    | `--color-neutral-900`                                                    |
 | `--color-text-link`               | `--color-primary-600`                                                  | `--color-primary-300`                                                    |
@@ -531,7 +531,7 @@ Copy the block below to `src/styles/eagami-tokens.css` in the consuming project 
 ```css
 /* ---------------------------------------------------------------------------
  * Eagami UI: CSS tokens
- * Generated from @eagami/ui@5.127.0 (packages/ui/src/styles/tokens/*.scss)
+ * Generated from @eagami/ui@5.128.0 (packages/ui/src/styles/tokens/*.scss)
  * by scripts/sync-integration-guides.mjs. Do not edit by hand.
  * ------------------------------------------------------------------------- */
 
@@ -916,7 +916,7 @@ Copy the block below to `src/styles/eagami-tokens.css` in the consuming project 
   :root:not([data-theme='light']) {
     --color-text-primary: var(--color-neutral-50);
     --color-text-secondary: var(--color-neutral-300);
-    --color-text-tertiary: var(--color-neutral-400);
+    --color-text-tertiary: color-mix(in srgb, var(--color-neutral-300), var(--color-neutral-400));
     --color-text-disabled: var(--color-neutral-500);
     --color-text-inverse: var(--color-neutral-900);
     --color-text-link: var(--color-primary-300);
@@ -1006,7 +1006,7 @@ Copy the block below to `src/styles/eagami-tokens.css` in the consuming project 
 
   --color-text-primary: var(--color-neutral-50);
   --color-text-secondary: var(--color-neutral-300);
-  --color-text-tertiary: var(--color-neutral-400);
+  --color-text-tertiary: color-mix(in srgb, var(--color-neutral-300), var(--color-neutral-400));
   --color-text-disabled: var(--color-neutral-500);
   --color-text-inverse: var(--color-neutral-900);
   --color-text-link: var(--color-primary-300);
@@ -1112,7 +1112,7 @@ For JS access (CSS-in-JS, Tailwind config, runtime theming), create `src/theme/e
 ```ts
 /**
  * Eagami UI: TypeScript tokens
- * Generated from @eagami/ui@5.127.0 by scripts/sync-integration-guides.mjs.
+ * Generated from @eagami/ui@5.128.0 by scripts/sync-integration-guides.mjs.
  * Do not edit by hand.
  */
 
