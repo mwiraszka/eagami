@@ -152,9 +152,15 @@
     opacity: 1;
   }
 
+  // The tint is a property of its own so that a pinned cell, which has to be opaque, can
+  // lay it over the table's background. Reset on every row, or a table inside a row's
+  // detail would take on the row's
   &__row {
+    --_ea-data-table-row-tint: transparent;
+
     border-bottom: var(--border-width-thin) solid
       var(--ea-data-table-row-border-color, var(--color-border-subtle));
+    background-color: var(--_ea-data-table-row-tint);
     transition: var(--transition-colors);
 
     // Only the width goes, so the colour has nothing to animate from when a sort moves the row
@@ -270,7 +276,7 @@
   }
 
   &--striped &__body &__row--even {
-    background-color: var(
+    --_ea-data-table-row-tint: var(
       --ea-data-table-row-stripe-background-color,
       var(--color-bg-stripe-subtle)
     );
@@ -279,7 +285,7 @@
   // A selected row keeps its tint over the stripes
   &__body &__row--selected,
   &--striped &__body &__row--selected.ea-data-table__row--even {
-    background-color: var(
+    --_ea-data-table-row-tint: var(
       --ea-data-table-row-selected-background-color,
       var(--color-brand-subtle)
     );
@@ -290,13 +296,13 @@
     &__row:not(&__row--empty):not(&__row--inert):not(&__row--placeholder):not(
       &__row--detail
     ):hover {
-    background-color: var(
+    --_ea-data-table-row-tint: var(
       --ea-data-table-row-hover-background-color,
       var(--color-state-hover)
     );
 
     @media (forced-colors: active) {
-      background-color: Highlight;
+      --_ea-data-table-row-tint: Highlight;
       color: HighlightText;
 
       // a sorted cell sets its own brand color, so re-pair it with the row
@@ -340,8 +346,10 @@
   }
 
   // Sized against the table scale rather than em, since a header cell's own font is
-  // smaller, so the column lines up from header to body
+  // smaller, so the column lines up from header to body. The width is the box's alone,
+  // with the cell's padding on top, whatever box model the page resets elements to
   &__cell--select {
+    box-sizing: content-box;
     width: calc(var(--ea-data-table-font-size) * 1.25);
     line-height: 1;
   }
@@ -352,6 +360,7 @@
   }
 
   &__cell--toggle {
+    box-sizing: content-box;
     width: calc(var(--ea-data-table-font-size) * 1.75);
     line-height: 1;
   }
@@ -439,5 +448,153 @@
   // A row spans the scrolling table edge to edge, so its ring sits inside it
   &__body &__row:focus-visible {
     @include ea.focus-ring-inset;
+  }
+
+  // Pinning and resizing need the header and body to be one table with one scroller, in
+  // place of the row-by-row layout a sticky header otherwise has
+  &--sticky#{&}--pinnable &__scroll {
+    overflow: auto;
+  }
+
+  &--sticky#{&}--pinnable &__table {
+    display: table;
+    table-layout: fixed;
+    height: auto;
+    max-height: none;
+  }
+
+  &--sticky#{&}--pinnable &__head {
+    display: table-header-group;
+  }
+
+  &--sticky#{&}--pinnable &__body {
+    display: table-row-group;
+  }
+
+  &--sticky#{&}--pinnable &__head &__row--header,
+  &--sticky#{&}--pinnable &__body &__row {
+    display: table-row;
+  }
+
+  &--sticky#{&}--pinnable &__cell--header {
+    z-index: 2;
+    position: sticky;
+    top: 0;
+    background: var(--_ea-data-table-opaque-header);
+  }
+
+  &__head {
+    --_ea-data-table-opaque-header:
+      linear-gradient(
+        var(--ea-data-table-header-background-color, var(--color-bg-stripe)) 0 0
+      ),
+      var(--ea-data-table-background-color, var(--color-bg-base));
+  }
+
+  // The rows' own rule is left behind by a cell that stays put, so it draws one itself
+  & &__cell--pinned {
+    z-index: 1;
+    position: sticky;
+    background:
+      linear-gradient(var(--_ea-data-table-row-tint) 0 0),
+      var(--ea-data-table-background-color, var(--color-bg-base));
+  }
+
+  & &__cell--header#{&}__cell--pinned {
+    z-index: 3;
+    background: var(--_ea-data-table-opaque-header);
+  }
+
+  &__cell--pin-edge-start::before,
+  &__cell--pin-edge-end::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--border-width-thin);
+    background-color: var(--color-border-default);
+    pointer-events: none;
+    content: '';
+  }
+
+  &__cell--pin-edge-start::before {
+    inset-inline-end: 0;
+  }
+
+  &__cell--pin-edge-end::before {
+    inset-inline-start: 0;
+  }
+
+  &--part-sized &__table,
+  &--sized &__table {
+    table-layout: fixed;
+  }
+
+  // A fixed table is never narrower than its columns, so this makes it exactly as wide
+  &--sized &__table {
+    width: 1px;
+    min-width: 0;
+  }
+
+  &--part-sized &__cell,
+  &--sized &__cell {
+    &:not(&--select, &--toggle, &--detail, &--empty) {
+      overflow: hidden;
+      box-sizing: border-box;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // Sits beside the header's content rather than over it, so neither is hit for the other
+  & &__cell--resizable {
+    padding-inline-end: ea.$target-size-min;
+  }
+
+  & &__cell--resizable-leading {
+    padding-inline: ea.$target-size-min calc(var(--ea-data-table-font-size) * 0.75);
+  }
+
+  &__resize {
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    width: ea.$target-size-min;
+    outline: none;
+    cursor: col-resize;
+    touch-action: none;
+
+    &--leading {
+      inset-inline: 0 auto;
+    }
+
+    &::after {
+      position: absolute;
+      top: 25%;
+      bottom: 25%;
+      inset-inline-end: 0;
+      width: 2px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-border-strong);
+      transition: var(--transition-colors);
+      content: '';
+    }
+
+    &--leading::after {
+      inset-inline: 0 auto;
+    }
+
+    &:hover::after,
+    &:focus-visible::after,
+    &--active::after {
+      top: 0;
+      bottom: 0;
+      background-color: var(--color-brand-default);
+    }
+
+    &:focus-visible {
+      @include ea.focus-ring-inset;
+    }
   }
 }

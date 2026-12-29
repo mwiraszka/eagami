@@ -16,7 +16,10 @@
 <div
   class="ea-data-table"
   [class]="hostClasses()">
-  <div class="ea-data-table__scroll">
+  <div
+    #scrollEl
+    class="ea-data-table__scroll"
+    [style.scroll-padding]="scrollPadding()">
     <table
       class="ea-data-table__table"
       [attr.role]="navigable() ? 'grid' : null"
@@ -38,8 +41,12 @@
           [attr.role]="navigable() ? 'row' : null">
           @if (detailColumn()) {
             <th
+              #headCell
               scope="col"
               class="ea-data-table__cell ea-data-table__cell--header ea-data-table__cell--toggle"
+              [class]="leadLooks()[0].classes"
+              [style.inset-inline-start]="leadLooks()[0].insetStart"
+              [style.inset-inline-end]="leadLooks()[0].insetEnd"
               [attr.role]="navigable() ? 'columnheader' : null"
               [attr.data-ea-cell]="navigable() ? '0-0' : null"
               [attr.tabindex]="headerTabindex(0)"
@@ -49,8 +56,12 @@
           }
           @if (selectionColumn()) {
             <th
+              #headCell
               scope="col"
               class="ea-data-table__cell ea-data-table__cell--header ea-data-table__cell--select"
+              [class]="leadLooks()[selectColumnIndex()].classes"
+              [style.inset-inline-start]="leadLooks()[selectColumnIndex()].insetStart"
+              [style.inset-inline-end]="leadLooks()[selectColumnIndex()].insetEnd"
               [attr.role]="navigable() ? 'columnheader' : null">
               <span class="ea-data-table__select">
                 <input
@@ -77,6 +88,7 @@
           }
           @for (col of columns(); track col.key; let colIndex = $index) {
             <th
+              #headCell
               scope="col"
               class="ea-data-table__cell ea-data-table__cell--header"
               [attr.role]="navigable() ? 'columnheader' : null"
@@ -84,12 +96,20 @@
                 navigable() ? '0-' + (colIndex + dataColumnOffset()) : null
               "
               [class.ea-data-table__cell--sortable]="col.sortable"
+              [class.ea-data-table__cell--resizable]="isResizable(col)"
+              [class.ea-data-table__cell--resizable-leading]="
+                isResizable(col) && col.pin === 'end'
+              "
+              [attr.aria-labelledby]="isResizable(col) ? headIdPrefix + $index : null"
               [class.ea-data-table__cell--sorted]="
                 sort().column === col.key && sort().direction
               "
               [class.ea-data-table__cell--align-center]="col.align === 'center'"
               [class.ea-data-table__cell--align-right]="col.align === 'right'"
-              [style.width]="col.width ?? null"
+              [class]="looks()[$index].classes"
+              [style.width]="looks()[$index].width"
+              [style.inset-inline-start]="looks()[$index].insetStart"
+              [style.inset-inline-end]="looks()[$index].insetEnd"
               [attr.aria-sort]="
                 sort().column === col.key && sort().direction === 'asc'
                   ? 'ascending'
@@ -105,6 +125,7 @@
                 <button
                   type="button"
                   class="ea-data-table__sort-button"
+                  [attr.id]="isResizable(col) ? headIdPrefix + $index : null"
                   [attr.tabindex]="navigable() ? -1 : null"
                   (click)="onHeaderClick(col)"
                   (focus)="onCellFocus(0, colIndex + dataColumnOffset())">
@@ -128,11 +149,31 @@
                   </span>
                 </button>
               } @else if (col.headerTemplate) {
-                <ng-container
-                  [ngTemplateOutlet]="col.headerTemplate"
-                  [ngTemplateOutletContext]="{ $implicit: col }" />
+                <span [attr.id]="isResizable(col) ? headIdPrefix + $index : null">
+                  <ng-container
+                    [ngTemplateOutlet]="col.headerTemplate"
+                    [ngTemplateOutletContext]="{ $implicit: col }" />
+                </span>
               } @else {
-                <span class="ea-data-table__header-text">{{ col.label }}</span>
+                <span
+                  class="ea-data-table__header-text"
+                  [attr.id]="isResizable(col) ? headIdPrefix + $index : null">
+                  {{ col.label }}
+                </span>
+              }
+              @if (isResizable(col)) {
+                <span
+                  class="ea-data-table__resize"
+                  [class.ea-data-table__resize--leading]="col.pin === 'end'"
+                  [eaDataTableResizeHandle]="widthOf(col, colIndex)"
+                  [min]="minWidthOf(col)"
+                  [max]="maxWidth"
+                  [leading]="col.pin === 'end'"
+                  [attr.aria-label]="resizeLabel(col)"
+                  [attr.tabindex]="resizeTabindex(colIndex + dataColumnOffset())"
+                  (focus)="onCellFocus(0, colIndex + dataColumnOffset())"
+                  (resized)="resizeColumn(col, $event)">
+                </span>
               }
             </th>
           }
@@ -146,18 +187,27 @@
             <tr class="ea-data-table__row ea-data-table__row--sizing">
               @if (detailColumn()) {
                 <td
-                  class="ea-data-table__cell ea-data-table__cell--sizing ea-data-table__cell--toggle">
+                  class="ea-data-table__cell ea-data-table__cell--sizing ea-data-table__cell--toggle"
+                  [class]="leadLooks()[0].classes"
+                  [style.inset-inline-start]="leadLooks()[0].insetStart"
+                  [style.inset-inline-end]="leadLooks()[0].insetEnd">
                 </td>
               }
               @if (selectionColumn()) {
                 <td
-                  class="ea-data-table__cell ea-data-table__cell--sizing ea-data-table__cell--select">
+                  class="ea-data-table__cell ea-data-table__cell--sizing ea-data-table__cell--select"
+                  [class]="leadLooks()[selectColumnIndex()].classes"
+                  [style.inset-inline-start]="leadLooks()[selectColumnIndex()].insetStart"
+                  [style.inset-inline-end]="leadLooks()[selectColumnIndex()].insetEnd">
                 </td>
               }
               @for (col of columns(); track col.key) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--sizing"
-                  [style.width]="col.width ?? null">
+                  [class]="looks()[$index].classes"
+                  [style.width]="looks()[$index].width"
+                  [style.inset-inline-start]="looks()[$index].insetStart"
+                  [style.inset-inline-end]="looks()[$index].insetEnd">
                   <div class="ea-data-table__sizing-content">
                     <ng-container
                       [ngTemplateOutlet]="cellContent"
@@ -179,12 +229,18 @@
               @if (detailColumn()) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--toggle"
+                  [class]="leadLooks()[0].classes"
+                  [style.inset-inline-start]="leadLooks()[0].insetStart"
+                  [style.inset-inline-end]="leadLooks()[0].insetEnd"
                   [attr.role]="navigable() ? 'gridcell' : null">
                 </td>
               }
               @if (selectionColumn()) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--select"
+                  [class]="leadLooks()[selectColumnIndex()].classes"
+                  [style.inset-inline-start]="leadLooks()[selectColumnIndex()].insetStart"
+                  [style.inset-inline-end]="leadLooks()[selectColumnIndex()].insetEnd"
                   [attr.role]="navigable() ? 'gridcell' : null">
                 </td>
               }
@@ -193,7 +249,10 @@
                   class="ea-data-table__cell"
                   [class.ea-data-table__cell--align-center]="col.align === 'center'"
                   [class.ea-data-table__cell--align-right]="col.align === 'right'"
-                  [style.width]="col.width ?? null"
+                  [class]="looks()[$index].classes"
+                  [style.width]="looks()[$index].width"
+                  [style.inset-inline-start]="looks()[$index].insetStart"
+                  [style.inset-inline-end]="looks()[$index].insetEnd"
                   [attr.role]="navigable() ? 'gridcell' : null">
                   @if (col.placeholderTemplate) {
                     <ng-container
@@ -252,6 +311,9 @@
               @if (detailColumn()) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--toggle"
+                  [class]="leadLooks()[0].classes"
+                  [style.inset-inline-start]="leadLooks()[0].insetStart"
+                  [style.inset-inline-end]="leadLooks()[0].insetEnd"
                   [attr.role]="navigable() ? 'gridcell' : null">
                   <button
                     type="button"
@@ -271,6 +333,9 @@
               @if (selectionColumn()) {
                 <td
                   class="ea-data-table__cell ea-data-table__cell--select"
+                  [class]="leadLooks()[selectColumnIndex()].classes"
+                  [style.inset-inline-start]="leadLooks()[selectColumnIndex()].insetStart"
+                  [style.inset-inline-end]="leadLooks()[selectColumnIndex()].insetEnd"
                   [attr.role]="navigable() ? 'gridcell' : null">
                   <span class="ea-data-table__select">
                     <input
@@ -301,7 +366,10 @@
                   class="ea-data-table__cell"
                   [class.ea-data-table__cell--align-center]="col.align === 'center'"
                   [class.ea-data-table__cell--align-right]="col.align === 'right'"
-                  [style.width]="col.width ?? null"
+                  [class]="looks()[$index].classes"
+                  [style.width]="looks()[$index].width"
+                  [style.inset-inline-start]="looks()[$index].insetStart"
+                  [style.inset-inline-end]="looks()[$index].insetEnd"
                   [attr.role]="navigable() ? 'gridcell' : null"
                   [attr.data-ea-cell]="
                     navigable()

@@ -205,3 +205,19 @@ export const RowDetails: Story = {
     `,
   }),
 };
+
+/** The ID stays in view at the start and the posts at the end; every column resizes. */
+export const PinnedAndResizable: Story = {
+  args: {
+    selectable: true,
+    resizable: true,
+    widths: { id: 72, firstName: 320, lastName: 320, admin: 240, posts: 140 },
+    columns: columns.map(column =>
+      column.key === 'id'
+        ? { ...column, pin: 'start' as const }
+        : column.key === 'posts'
+          ? { ...column, pin: 'end' as const }
+          : column,
+    ),
+  },
+};
