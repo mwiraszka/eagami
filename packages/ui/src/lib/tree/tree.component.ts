@@ -11,6 +11,7 @@ import {
   model,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -29,6 +30,8 @@ import {
   type TreeCheck,
   type TreeNode,
   enabledLeafIds,
+  isBranch,
+  isUnloaded,
   treeChecks,
   visibleNodeIds,
   walkTree,
@@ -53,6 +56,9 @@ function hasShortcutKey(event: KeyboardEvent): boolean {
  * ticking a branch ticks everything in it, a branch with only some of its nodes
  * ticked shows a mixed state, and the ticked ids are `selectedIds` and the form
  * value.
+ *
+ * A node can hold back its children until it is opened: mark it `hasChildren`, and
+ * fetch them on `loadChildren`.
  *
  * The component implements the ARIA `tree` pattern:
  * - The outer `<ul>` carries `role="tree"`
@@ -124,6 +130,13 @@ export class TreeComponent
 
   readonly nodeClick = output<TreeNode>();
 
+  /**
+   * Fires when a node with `hasChildren` but no `children` yet is expanded. Fetch them
+   * and set the node's `children` in `nodes`; should that fail, take the node out of
+   * `expandedIds` and expanding it again asks once more.
+   */
+  readonly loadChildren = output<TreeNode>();
+
   private readonly _formDisabled = signal(false);
   private onChange: (value: string | readonly string[] | null) => void = () => {};
   private onTouched: () => void = () => {};
@@ -165,6 +178,16 @@ export class TreeComponent
     () => new Set(this.expandedIds()),
   );
 
+  // The expanded nodes in view whose children have yet to arrive
+  private readonly loadingIds = computed<readonly string[]>(() =>
+    visibleNodeIds(this.nodes(), this.expandedSet()).filter(id => {
+      const node = this.expandedSet().has(id) ? this.findNode(id) : null;
+      return !!node && isUnloaded(node);
+    }),
+  );
+  private requestedIds: readonly string[] = [];
+  protected readonly loadStatus = signal('');
+
   /** Checkbox state of every node, or null in a tree that selects one node at a time. */
   protected readonly checks: Signal<ReadonlyMap<string, TreeCheck> | null> = computed(
     () =>
@@ -197,6 +220,10 @@ export class TreeComponent
 
   constructor() {
     super();
+    effect(() => {
+      const loading = this.loadingIds();
+      untracked(() => this.followLoading(loading));
+    });
     /* When the consumer passes a `selectedId` for a node that is not yet
        expanded into view, expand the chain so the selection becomes visible.
        Only runs on `selectedId` changes (not on every nodes update). */
@@ -262,6 +289,26 @@ export class TreeComponent
     }
     this.onTouched();
     this.nodeClick.emit(node);
+  }
+
+  // Asks for the children of nodes newly waiting for them, and announces those that came
+  private followLoading(loading: readonly string[]): void {
+    const before = this.requestedIds;
+    this.requestedIds = loading;
+    const messages = this.i18n.messages().tree;
+    for (const id of before.filter(previous => !loading.includes(previous))) {
+      const node = this.findNode(id);
+      this.loadStatus.set(
+        node?.children ? messages.loaded(node.label, node.children.length) : '',
+      );
+    }
+    for (const id of loading.filter(next => !before.includes(next))) {
+      const node = this.findNode(id);
+      if (node) {
+        this.loadStatus.set(messages.loading(node.label));
+        this.loadChildren.emit(node);
+      }
+    }
   }
 
   private allTicked(leafIds: readonly string[]): boolean {
@@ -389,7 +436,7 @@ export class TreeComponent
         if (!node) {
           return;
         }
-        const hasChildren = (node.children?.length ?? 0) > 0;
+        const hasChildren = isBranch(node);
         if (!hasChildren) {
           return;
         }
@@ -412,7 +459,7 @@ export class TreeComponent
         if (!node) {
           return;
         }
-        const hasChildren = (node.children?.length ?? 0) > 0;
+        const hasChildren = isBranch(node);
         if (hasChildren && this.expandedSet().has(currentId)) {
           this.onNodeToggle(currentId);
         } else {

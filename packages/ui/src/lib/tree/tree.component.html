@@ -49,6 +49,12 @@
     }
   </ul>
 
+  <span
+    class="ea-tree__status"
+    role="status">
+    {{ loadStatus() }}
+  </span>
+
   <ea-field-messages
     [id]="id()"
     [error]="errorText()"

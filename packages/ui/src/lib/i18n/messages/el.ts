@@ -131,6 +131,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Δεν υπάρχουν διαθέσιμα δεδομένα',
+    resizeColumn: label => `Αλλαγή πλάτους: ${label}`,
     selectAllRows: 'Επιλογή όλων των ορατών γραμμών',
     selectRow: label => `Επιλογή ${label}`,
     detailsColumn: 'Λεπτομέρειες',
@@ -313,6 +314,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: 'Μόνο για ανάγνωση',
+    loading: label => `Φόρτωση: ${label}`,
+    loaded: (label, count) => `Φορτώθηκε: ${label}, στοιχεία: ${count}`,
   },
   validation: {
     required: 'Αυτό το πεδίο είναι υποχρεωτικό',

@@ -10,6 +10,7 @@
   [attr.aria-checked]="check()"
   [attr.aria-expanded]="hasChildren() ? isExpanded() : null"
   [attr.aria-disabled]="isDisabled() || null"
+  [attr.aria-busy]="isLoading() || null"
   [attr.tabindex]="isFocused() ? 0 : -1"
   [class.ea-tree-node--selected]="isSelected()"
   [class.ea-tree-node--disabled]="isDisabled()"
@@ -18,7 +19,14 @@
   <div
     class="ea-tree-node__row"
     (click)="onRowClick()">
-    @if (hasChildren()) {
+    @if (isLoading()) {
+      <span
+        class="ea-tree-node__spinner"
+        aria-hidden="true"
+        (click)="onChevronClick($event)">
+        <ea-spinner label="" />
+      </span>
+    } @else if (hasChildren()) {
       <span
         class="ea-tree-node__chevron"
         [class.ea-tree-node__chevron--open]="isExpanded()"
@@ -59,7 +67,7 @@
     </span>
   </div>
 
-  @if (hasChildren() && isExpanded()) {
+  @if (node().children?.length && isExpanded()) {
     <ul
       class="ea-tree-node__children"
       role="group">

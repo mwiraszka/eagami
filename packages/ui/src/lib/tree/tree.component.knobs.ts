@@ -17,6 +17,7 @@ export const TREE_KNOBS: ComponentKnobs = {
     optional: { control: 'boolean' },
     triggerError: { control: 'boolean', demoOnly: true },
     nodeClick: { action: 'nodeClick' },
+    loadChildren: { action: 'loadChildren' },
   },
   args: {
     label: 'File tree',

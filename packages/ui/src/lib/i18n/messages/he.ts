@@ -130,6 +130,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'אין נתונים זמינים',
+    resizeColumn: label => `שינוי הרוחב של ${label}`,
     selectAllRows: 'בחירת כל השורות המוצגות',
     selectRow: label => `בחירת ${label}`,
     detailsColumn: 'פרטים',
@@ -312,6 +313,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: 'קריאה בלבד',
+    loading: label => `טוען: ${label}`,
+    loaded: (label, count) => `נטען: ${label}, פריטים: ${count}`,
   },
   validation: {
     required: 'שדה זה הוא חובה',

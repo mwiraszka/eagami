@@ -131,6 +131,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Нет доступных данных',
+    resizeColumn: label => `Изменить ширину: ${label}`,
     selectAllRows: 'Выбрать все видимые строки',
     selectRow: label => `Выбрать ${label}`,
     detailsColumn: 'Подробности',
@@ -313,6 +314,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: 'Только для чтения',
+    loading: label => `Загрузка: ${label}`,
+    loaded: (label, count) => `Загружено: ${label}, элементов: ${count}`,
   },
   validation: {
     required: 'Это поле обязательно для заполнения',

@@ -129,6 +129,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: '暂无数据',
+    resizeColumn: label => `调整${label}的宽度`,
     selectAllRows: '选择所有可见行',
     selectRow: label => `选择 ${label}`,
     detailsColumn: '详情',
@@ -311,6 +312,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: '只读',
+    loading: label => `正在加载${label}`,
+    loaded: (label, count) => `${label}已加载，项目数：${count}`,
   },
   validation: {
     required: '此字段为必填项',

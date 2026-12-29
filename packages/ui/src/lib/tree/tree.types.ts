@@ -16,6 +16,13 @@ export interface TreeNode<T = unknown> {
   /** Child nodes. Omit (or empty array) to render as a leaf. */
   children?: readonly TreeNode<T>[];
 
+  /**
+   * Marks a node whose `children` are yet to be fetched, so it can be expanded without
+   * them: the tree then fires `loadChildren` and shows a spinner until `children` is
+   * set. An empty array makes it a leaf after all.
+   */
+  hasChildren?: boolean;
+
   /** Optional leading-icon component class (e.g. `FolderIconComponent`). */
   icon?: Type<unknown>;
 
@@ -24,6 +31,16 @@ export interface TreeNode<T = unknown> {
 
   /** Arbitrary consumer-defined payload, passed through to `(nodeClick)`. */
   data?: T;
+}
+
+// Whether the node waits for children the app has not fetched yet
+export function isUnloaded(node: TreeNode): boolean {
+  return !!node.hasChildren && node.children === undefined;
+}
+
+// Whether the node can be expanded
+export function isBranch(node: TreeNode): boolean {
+  return isUnloaded(node) || (node.children?.length ?? 0) > 0;
 }
 
 /**

@@ -110,6 +110,27 @@ export const Multiple: Story = {
   }),
 };
 
+export const LoadingOnDemand: Story = {
+  render: args => ({
+    props: {
+      ...args,
+      nodes: [
+        { id: 'photos', label: 'Photos', hasChildren: true },
+        { id: 'music', label: 'Music', hasChildren: true },
+        { id: 'notes', label: 'Notes.txt' },
+      ],
+      expandedIds: ['photos'],
+    },
+    template: `
+      <ea-tree
+        class="story-medium"
+        label="Backup"
+        [nodes]="nodes"
+        [expandedIds]="expandedIds" />
+    `,
+  }),
+};
+
 export const LabelledByExternalLabel: Story = {
   render: args => ({
     props: args,

@@ -131,6 +131,7 @@ const messages: EagamiMessages = {
   },
   dataTable: {
     noData: 'Engin gögn til staðar',
+    resizeColumn: label => `Breyta breidd: ${label}`,
     selectAllRows: 'Velja allar sýnilegar línur',
     selectRow: label => `Velja ${label}`,
     detailsColumn: 'Nánar',
@@ -313,6 +314,8 @@ const messages: EagamiMessages = {
   },
   tree: {
     readonly: 'Skrifvarið',
+    loading: label => `Hleð: ${label}`,
+    loaded: (label, count) => `Hlaðið: ${label}, atriði: ${count}`,
   },
   validation: {
     required: 'Þennan reit þarf að fylla út',
