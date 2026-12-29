@@ -2107,6 +2107,9 @@ export const pl: WebMessages = {
             labelIcon: 'Ikona etykiety',
           },
           dropdown: {
+            loading: 'Ładowanie',
+            loadingTime: 'Czas wczytywania (ms)',
+            remoteSearch: 'Wyszukiwanie na serwerze',
             label: 'Etykieta',
             placeholder: 'Tekst zastępczy',
             size: 'Rozmiar',
@@ -2142,6 +2145,9 @@ export const pl: WebMessages = {
             buttonIcon: 'Ikona przycisku',
           },
           'multi-select': {
+            loading: 'Ładowanie',
+            loadingTime: 'Czas wczytywania (ms)',
+            remoteSearch: 'Wyszukiwanie na serwerze',
             label: 'Etykieta',
             placeholder: 'Tekst zastępczy',
             size: 'Rozmiar',
@@ -3501,6 +3507,12 @@ export const pl: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Pokazuje wiersz ładowania zamiast komunikatu o pustej liście podczas pobierania wyników, na przykład przy wyszukiwaniu po stronie serwera.',
+            remoteSearch:
+              'Pozostawia aplikacji dopasowanie szukanego tekstu, gdy opcje pochodzą z serwera: są pokazywane tak, jak je podano, a wybrane pozostają zaznaczone, gdy późniejsze wyszukiwanie je pominie.',
+            searched:
+              'Emitowane z szukanym tekstem podczas pisania, a po jego wyczyszczeniu z pustym tekstem.',
             created:
               'Zgłaszane z wpisanym tekstem, gdy użytkownik wybierze wiersz tworzenia.',
             allowCreate:
@@ -3551,6 +3563,12 @@ export const pl: WebMessages = {
               'Zaznacza wszystkie przefiltrowane opcje, jeśli którakolwiek jest odznaczona, albo odznacza wszystkie, jeśli są zaznaczone.',
           },
           dropdown: {
+            loading:
+              'Pokazuje wiersz ładowania zamiast komunikatu o pustej liście podczas pobierania wyników, na przykład przy wyszukiwaniu po stronie serwera.',
+            remoteSearch:
+              'Pozostawia aplikacji dopasowanie szukanego tekstu, gdy opcje pochodzą z serwera: są pokazywane tak, jak je podano, a wybrana zachowuje etykietę, gdy późniejsze wyszukiwanie ją pominie.',
+            searched:
+              'Emitowane z szukanym tekstem podczas pisania, a po jego wyczyszczeniu z pustym tekstem.',
             disabled: 'Wyłącza listę rozwijaną.',
             errorMsg:
               'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',

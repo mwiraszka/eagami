@@ -2071,6 +2071,9 @@ export const en: WebMessages = {
             labelIcon: 'Label icon',
           },
           dropdown: {
+            loading: 'Loading',
+            loadingTime: 'Loading time (ms)',
+            remoteSearch: 'Server search',
             label: 'Label',
             placeholder: 'Placeholder',
             size: 'Size',
@@ -2106,6 +2109,9 @@ export const en: WebMessages = {
             buttonIcon: 'Button icon',
           },
           'multi-select': {
+            loading: 'Loading',
+            loadingTime: 'Loading time (ms)',
+            remoteSearch: 'Server search',
             label: 'Label',
             placeholder: 'Placeholder',
             size: 'Size',
@@ -3420,6 +3426,12 @@ export const en: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Shows a loading row in place of the empty message while results are fetched, such as during a server-side search.',
+            remoteSearch:
+              'Leaves matching the search text to the app, for options that come from a server: options are listed as given, and a chosen one stays selected when a later search leaves it out.',
+            searched:
+              'Fires with the search text as the user types, and with an empty string once it is cleared.',
             created: 'Fires with the typed text when the user takes the Create row.',
             allowCreate: 'Offers a Create row when the search text matches no option.',
             disabled: 'Disables the multi-select.',
@@ -3468,6 +3480,12 @@ export const en: WebMessages = {
               'Selects all filtered options if any are unselected, or deselects all filtered options if all are selected.',
           },
           dropdown: {
+            loading:
+              'Shows a loading row in place of the empty message while results are fetched, such as during a server-side search.',
+            remoteSearch:
+              'Leaves matching the search text to the app, for options that come from a server: options are listed as given, and the chosen one keeps its label when a later search leaves it out.',
+            searched:
+              'Fires with the search text as the user types, and with an empty string once it is cleared.',
             disabled: 'Disables the dropdown.',
             errorMsg:
               'Error message shown below the field, replacing the hint and flagging the field invalid.',

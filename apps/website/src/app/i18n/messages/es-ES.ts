@@ -2115,6 +2115,9 @@ export const esES: WebMessages = {
             labelIcon: 'Icono de la etiqueta',
           },
           dropdown: {
+            loading: 'Cargando',
+            loadingTime: 'Tiempo de carga (ms)',
+            remoteSearch: 'Búsqueda en el servidor',
             label: 'Etiqueta',
             placeholder: 'Marcador de posición',
             size: 'Tamaño',
@@ -2150,6 +2153,9 @@ export const esES: WebMessages = {
             buttonIcon: 'Icono del botón',
           },
           'multi-select': {
+            loading: 'Cargando',
+            loadingTime: 'Tiempo de carga (ms)',
+            remoteSearch: 'Búsqueda en el servidor',
             label: 'Etiqueta',
             placeholder: 'Marcador de posición',
             size: 'Tamaño',
@@ -3572,6 +3578,12 @@ export const esES: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Muestra una fila de carga en lugar del mensaje de lista vacía mientras se obtienen los resultados, como en una búsqueda en el servidor.',
+            remoteSearch:
+              'Deja a la aplicación comparar el texto de búsqueda, para opciones que vienen de un servidor: se muestran tal cual, y las elegidas siguen seleccionadas si una búsqueda posterior no las incluye.',
+            searched:
+              'Se emite con el texto de búsqueda mientras el usuario escribe y con una cadena vacía al borrarlo.',
             created: 'Se emite con el texto escrito cuando se elige la fila de creación.',
             allowCreate:
               'Ofrece una fila de creación cuando el texto de búsqueda no coincide con ninguna opción.',
@@ -3624,6 +3636,12 @@ export const esES: WebMessages = {
               'Selecciona todas las opciones filtradas si alguna está deseleccionada, o deselecciona todas si están todas seleccionadas.',
           },
           dropdown: {
+            loading:
+              'Muestra una fila de carga en lugar del mensaje de lista vacía mientras se obtienen los resultados, como en una búsqueda en el servidor.',
+            remoteSearch:
+              'Deja a la aplicación comparar el texto de búsqueda, para opciones que vienen de un servidor: se muestran tal cual, y la elegida conserva su etiqueta si una búsqueda posterior no la incluye.',
+            searched:
+              'Se emite con el texto de búsqueda mientras el usuario escribe y con una cadena vacía al borrarlo.',
             disabled: 'Deshabilita el desplegable.',
             errorMsg:
               'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',

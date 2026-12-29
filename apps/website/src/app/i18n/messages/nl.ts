@@ -2100,6 +2100,9 @@ export const nl: WebMessages = {
             labelIcon: 'Labelicoon',
           },
           dropdown: {
+            loading: 'Laden',
+            loadingTime: 'Laadtijd (ms)',
+            remoteSearch: 'Zoeken op de server',
             label: 'Label',
             placeholder: 'Plaatsaanduiding',
             size: 'Grootte',
@@ -2135,6 +2138,9 @@ export const nl: WebMessages = {
             buttonIcon: 'Knopicoon',
           },
           'multi-select': {
+            loading: 'Laden',
+            loadingTime: 'Laadtijd (ms)',
+            remoteSearch: 'Zoeken op de server',
             label: 'Label',
             placeholder: 'Plaatsaanduiding',
             size: 'Grootte',
@@ -3536,6 +3542,12 @@ export const nl: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Toont een laadregel in plaats van de lege-lijstmelding terwijl resultaten worden opgehaald, zoals bij zoeken op de server.',
+            remoteSearch:
+              'Laat het vergelijken met de zoektekst over aan de app, voor opties die van een server komen: ze worden getoond zoals aangeleverd, en gekozen opties blijven geselecteerd als een latere zoekopdracht ze weglaat.',
+            searched:
+              'Wordt geactiveerd met de zoektekst tijdens het typen, en met een lege tekst zodra die is gewist.',
             created:
               'Wordt met de getypte tekst gemeld wanneer de aanmaakrij wordt gekozen.',
             allowCreate:
@@ -3590,6 +3602,12 @@ export const nl: WebMessages = {
               'Selecteert alle gefilterde opties als er ongeselecteerde zijn, of deselecteert alle gefilterde opties als ze allemaal geselecteerd zijn.',
           },
           dropdown: {
+            loading:
+              'Toont een laadregel in plaats van de lege-lijstmelding terwijl resultaten worden opgehaald, zoals bij zoeken op de server.',
+            remoteSearch:
+              'Laat het vergelijken met de zoektekst over aan de app, voor opties die van een server komen: ze worden getoond zoals aangeleverd, en de gekozen optie houdt haar label als een latere zoekopdracht haar weglaat.',
+            searched:
+              'Wordt geactiveerd met de zoektekst tijdens het typen, en met een lege tekst zodra die is gewist.',
             disabled: 'Schakelt de dropdown uit.',
             errorMsg:
               'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',

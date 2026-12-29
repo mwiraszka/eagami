@@ -2111,6 +2111,9 @@ export const is: WebMessages = {
             labelIcon: 'Táknmynd merkimiða',
           },
           dropdown: {
+            loading: 'Hleður',
+            loadingTime: 'Hleðslutími (ms)',
+            remoteSearch: 'Leit á þjóni',
             label: 'Merkimiði',
             placeholder: 'Staðgengill',
             size: 'Stærð',
@@ -2146,6 +2149,9 @@ export const is: WebMessages = {
             buttonIcon: 'Táknmynd hnapps',
           },
           'multi-select': {
+            loading: 'Hleður',
+            loadingTime: 'Hleðslutími (ms)',
+            remoteSearch: 'Leit á þjóni',
             label: 'Merkimiði',
             placeholder: 'Staðgengill',
             size: 'Stærð',
@@ -3500,6 +3506,12 @@ export const is: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Sýnir hleðslulínu í stað tilkynningar um tóman lista á meðan niðurstöður eru sóttar, til dæmis við leit á þjóni.',
+            remoteSearch:
+              'Lætur forritið um að bera saman leitartextann þegar valkostir koma frá þjóni: þeir birtast eins og þeir eru gefnir og valdir valkostir haldast valdir þó síðari leit sleppi þeim.',
+            searched:
+              'Sent með leitartextanum á meðan slegið er inn og með tómum streng þegar hann er hreinsaður.',
             created: 'Kviknar með innslegnum texta þegar stofnlínan er valin.',
             allowCreate:
               'Býður upp á línu til að stofna gildi þegar leitartextinn passar við enga valmöguleika.',
@@ -3549,6 +3561,12 @@ export const is: WebMessages = {
               'Velur alla síaða valkosti ef einhverjir eru óvaldir, eða afvelur alla síaða valkosti ef allir eru valdir.',
           },
           dropdown: {
+            loading:
+              'Sýnir hleðslulínu í stað tilkynningar um tóman lista á meðan niðurstöður eru sóttar, til dæmis við leit á þjóni.',
+            remoteSearch:
+              'Lætur forritið um að bera saman leitartextann þegar valkostir koma frá þjóni: þeir birtast eins og þeir eru gefnir og sá valdi heldur merki sínu þó síðari leit sleppi honum.',
+            searched:
+              'Sent með leitartextanum á meðan slegið er inn og með tómum streng þegar hann er hreinsaður.',
             disabled: 'Gerir fellilistann óvirkan.',
             errorMsg:
               'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
