@@ -2135,6 +2135,9 @@ export const frFR: WebMessages = {
             labelIcon: 'Icône du libellé',
           },
           dropdown: {
+            loading: 'Chargement',
+            loadingTime: 'Temps de chargement (ms)',
+            remoteSearch: 'Recherche côté serveur',
             label: 'Libellé',
             placeholder: 'Texte indicatif',
             size: 'Taille',
@@ -2170,6 +2173,9 @@ export const frFR: WebMessages = {
             buttonIcon: 'Icône du bouton',
           },
           'multi-select': {
+            loading: 'Chargement',
+            loadingTime: 'Temps de chargement (ms)',
+            remoteSearch: 'Recherche côté serveur',
             label: 'Libellé',
             placeholder: 'Texte indicatif',
             size: 'Taille',
@@ -3571,6 +3577,12 @@ export const frFR: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Affiche une ligne de chargement à la place du message de liste vide pendant la récupération des résultats, par exemple lors d’une recherche côté serveur.',
+            remoteSearch:
+              'Laisse à l’application la correspondance avec le texte recherché, pour des options venant d’un serveur : elles sont listées telles quelles, et les options choisies restent sélectionnées si une recherche suivante les omet.',
+            searched:
+              'Émis avec le texte recherché pendant la saisie, et avec une chaîne vide une fois effacé.',
             created: 'Émis avec le texte saisi lorsque la ligne de création est choisie.',
             allowCreate:
               'Propose une ligne de création lorsque le texte saisi ne correspond à aucune option.',
@@ -3623,6 +3635,12 @@ export const frFR: WebMessages = {
               'Sélectionne toutes les options filtrées si certaines sont désélectionnées, ou désélectionne toutes les options filtrées si toutes sont sélectionnées.',
           },
           dropdown: {
+            loading:
+              'Affiche une ligne de chargement à la place du message de liste vide pendant la récupération des résultats, par exemple lors d’une recherche côté serveur.',
+            remoteSearch:
+              'Laisse à l’application la correspondance avec le texte recherché, pour des options venant d’un serveur : elles sont listées telles quelles, et l’option choisie garde son libellé si une recherche suivante l’omet.',
+            searched:
+              'Émis avec le texte recherché pendant la saisie, et avec une chaîne vide une fois effacé.',
             disabled: 'Désactive le menu déroulant.',
             errorMsg:
               'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',

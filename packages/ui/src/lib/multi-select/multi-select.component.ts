@@ -9,9 +9,11 @@ import {
   afterNextRender,
   afterRenderEffect,
   computed,
+  effect,
   forwardRef,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -46,6 +48,7 @@ import {
   toRenderedGroups,
 } from '../select-option-list';
 import { type EaSize } from '../sizes';
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { TagComponent } from '../tag/tag.component';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { isTruncated } from '../truncation';
@@ -81,6 +84,7 @@ export type MultiSelectSize = EaSize;
     PlusIconComponent,
     PopoverComponent,
     SearchIconComponent,
+    SpinnerComponent,
     TagComponent,
     TooltipDirective,
     XIconComponent,
@@ -150,6 +154,14 @@ export class MultiSelectComponent
    * the field's own width so a long option truncates instead of widening it.
    */
   readonly popoverMaxWidth = input<PopoverMaxWidth>('anchor');
+  /** Shows a loading row while there are no options to show, such as during a server-side search. */
+  readonly loading = input<boolean>(false);
+  /**
+   * Leaves matching the search text to the app, for options that come from a server:
+   * `options` are listed as given, and a chosen one keeps its chip and its place in the value when a
+   * later search leaves it out of them. Fetch the options on `searched`.
+   */
+  readonly remoteSearch = input<boolean>(false);
   readonly id = input<string>(uniqueId('ea-multi-select'));
 
   /** Selected option values, in the original options order. */
@@ -158,6 +170,9 @@ export class MultiSelectComponent
   readonly changed = output<readonly string[]>();
   /** Fires with the typed text when the user takes the `allowCreate` row. */
   readonly created = output<string>();
+
+  /** Fires with the search text as the user types, and with an empty string once it is cleared. */
+  readonly searched = output<string>();
 
   readonly isOpen = signal(false);
   readonly searchTerm = signal('');
@@ -192,7 +207,7 @@ export class MultiSelectComponent
   private readonly filteredGroups = computed<readonly SelectOptionGroup[]>(() => {
     const term = foldForSearch(this.searchTerm().trim());
     const groups = this.optionGroups();
-    if (!term) {
+    if (!term || this.remoteSearch()) {
       return groups;
     }
     return filterGroups(groups, o => foldForSearch(o.label).includes(term));
@@ -210,7 +225,31 @@ export class MultiSelectComponent
 
   /** Currently selected options, ordered to match the input `options`. */
   readonly selectedOptions = computed<readonly SelectOption[]>(() =>
-    this.optionsFor(this.selectedSet()),
+    this.remoteSearch()
+      ? this.value().flatMap(value => this.chosen().get(value) ?? [])
+      : this.optionsFor(this.selectedSet()),
+  );
+
+  // The option behind each selected value, kept while a server search leaves it out
+  private readonly chosen = linkedSignal<
+    { value: readonly string[]; options: readonly SelectOption[] },
+    ReadonlyMap<string, SelectOption>
+  >({
+    source: () => ({ value: this.value(), options: this.flatOptions() }),
+    computation: ({ value, options }, previous) => {
+      const listed = new Map(options.map(option => [option.value, option]));
+      return new Map(
+        value.flatMap(v => {
+          const option = listed.get(v) ?? previous?.value.get(v);
+          return option ? [[v, option] as const] : [];
+        }),
+      );
+    },
+  });
+
+  // Changes only when the options do, whatever array they come in
+  private readonly optionValues = computed(() =>
+    JSON.stringify(this.flatOptions().map(o => o.value)),
   );
 
   readonly hasValue = computed(() => this.value().length > 0);
@@ -228,7 +267,8 @@ export class MultiSelectComponent
   /** The text a Create row would carry, or `''` when no such row is offered. */
   protected readonly creatableText = computed(() => {
     const term = this.searchTerm().trim();
-    if (!this.allowCreate() || !term) {
+    // Until the options are in, there is no telling whether the text is among them
+    if (!this.allowCreate() || !term || this.loading()) {
       return '';
     }
     const taken = foldForSearch(term);
@@ -254,6 +294,27 @@ export class MultiSelectComponent
   protected readonly selectAllAriaChecked = computed(() => {
     const state = this.selectAllState();
     return state === 'some' ? 'mixed' : state === 'all' ? 'true' : 'false';
+  });
+
+  private readonly nothingToList = computed(
+    () => this.filteredOptions().length === 0 && !this.creatableText(),
+  );
+  protected readonly showLoading = computed(() => this.loading() && this.nothingToList());
+  protected readonly showEmpty = computed(() => !this.loading() && this.nothingToList());
+
+  protected readonly loadingText = computed(
+    () => this.i18n.messages().autocomplete.loading,
+  );
+
+  // Announced from a status region that exists before the text does
+  protected readonly statusText = computed(() => {
+    if (!this.isOpen()) {
+      return '';
+    }
+    if (this.showLoading()) {
+      return this.loadingText();
+    }
+    return this.showEmpty() ? this.i18n.messages().multiSelect.searchEmpty : '';
   });
 
   /** Id of the keyboard-focused option, for `aria-activedescendant`. */
@@ -328,6 +389,16 @@ export class MultiSelectComponent
 
   constructor() {
     super();
+    // Rows found on a server arrive after the text that asked for them
+    effect(() => {
+      this.optionValues();
+      untracked(() => {
+        if (this.isOpen() && this.remoteSearch()) {
+          this.focusedIndex.set(this.searchTerm() ? this.soleOptionRow() : -1);
+        }
+      });
+    });
+
     // The panel is portaled, so a consumer has no element to hang a tooltip on
     // and no event path back here; the component resolves its own truncation.
     afterRenderEffect(() => {
@@ -484,7 +555,7 @@ export class MultiSelectComponent
 
   onSearchInput(event: Event): void {
     const target = event.target as HTMLInputElement;
-    this.searchTerm.set(target.value);
+    this.search(target.value);
     this.focusedIndex.set(this.soleOptionRow());
   }
 
@@ -505,7 +576,7 @@ export class MultiSelectComponent
     if (!this.searchTerm()) {
       return;
     }
-    this.searchTerm.set('');
+    this.search('');
     this.focusedIndex.set(-1);
     this.restoreTypingFocus();
   }
@@ -613,13 +684,19 @@ export class MultiSelectComponent
       return;
     }
     this.created.emit(text);
-    this.searchTerm.set('');
+    this.search('');
     this.focusedIndex.set(-1);
     this.restoreTypingFocus();
   }
 
-  /** Reorder a value-set against the input `options` array. */
+  /**
+   * Reorder a value-set against the input `options` array, or leave it in the order
+   * chosen when a server search means the options are only some of those there are.
+   */
   private orderedValues(set: Set<string>): readonly string[] {
+    if (this.remoteSearch()) {
+      return [...set];
+    }
     return this.optionsFor(set).map(o => o.value);
   }
 
@@ -639,12 +716,21 @@ export class MultiSelectComponent
   }
 
   private resetEditState(): void {
-    this.searchTerm.set('');
+    this.search('');
     this.focusedIndex.set(-1);
+  }
+
+  private search(term: string): void {
+    if (term !== this.searchTerm()) {
+      this.searchTerm.set(term);
+      this.searched.emit(term);
+    }
   }
 
   private commit(next: readonly string[]): void {
     this.value.set(next);
+    // Read while the options are still in `options`, which a listener may replace
+    this.chosen();
     this.onChange(next);
     this.onTouched();
     this.changed.emit(next);

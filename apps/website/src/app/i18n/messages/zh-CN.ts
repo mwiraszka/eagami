@@ -2035,6 +2035,9 @@ export const zhCN: WebMessages = {
             labelIcon: '标签图标',
           },
           dropdown: {
+            loading: '加载中',
+            loadingTime: '加载时间（毫秒）',
+            remoteSearch: '服务器搜索',
             label: '标签',
             placeholder: '占位符',
             size: '尺寸',
@@ -2070,6 +2073,9 @@ export const zhCN: WebMessages = {
             buttonIcon: '按钮图标',
           },
           'multi-select': {
+            loading: '加载中',
+            loadingTime: '加载时间（毫秒）',
+            remoteSearch: '服务器搜索',
             label: '标签',
             placeholder: '占位符',
             size: '尺寸',
@@ -3163,6 +3169,10 @@ export const zhCN: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading: '在获取结果时显示加载行代替空列表提示，例如进行服务端搜索时。',
+            remoteSearch:
+              '选项来自服务器时，由应用负责匹配搜索文本：选项按原样列出，即使之后的搜索结果不含已选项，它们仍保持选中。',
+            searched: '用户输入时触发并附带搜索文本，清空后附带空字符串。',
             created: '选择“创建”行时，携带输入的文本触发。',
             allowCreate: '当搜索文本与任何选项都不匹配时提供“创建”行。',
             disabled: '禁用该多选。',
@@ -3202,6 +3212,10 @@ export const zhCN: WebMessages = {
               '如果有任何筛选选项未被选中则全选筛选选项，如果全部已选则取消全选筛选选项。',
           },
           dropdown: {
+            loading: '在获取结果时显示加载行代替空列表提示，例如进行服务端搜索时。',
+            remoteSearch:
+              '选项来自服务器时，由应用负责匹配搜索文本：选项按原样列出，即使之后的搜索结果不含已选项，其标签也会保留。',
+            searched: '用户输入时触发并附带搜索文本，清空后附带空字符串。',
             disabled: '禁用该下拉框。',
             errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
             hint: '显示在字段下方的辅助文本，在显示错误时隐藏。',

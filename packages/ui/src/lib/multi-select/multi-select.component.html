@@ -81,6 +81,7 @@
       [open]="isOpen()"
       placement="bottom-start"
       [aria-label]="i18n.messages().multiSelect.dialogLabel"
+      [aria-busy]="loading()"
       [matchAnchorWidth]="true"
       [maxWidth]="popoverMaxWidth()"
       [closeOnEscape]="false"
@@ -242,16 +243,30 @@
             </li>
           }
         </ul>
-        @if (filteredOptions().length === 0 && !creatableText()) {
+        @if (showLoading()) {
+          <div
+            class="ea-multi-select__loading"
+            aria-hidden="true">
+            <ea-spinner
+              [size]="size()"
+              [label]="loadingText()" />
+          </div>
+        } @else if (showEmpty()) {
           <div
             class="ea-multi-select__empty"
-            role="status">
+            aria-hidden="true">
             {{ i18n.messages().multiSelect.searchEmpty }}
           </div>
         }
       </div>
     </ea-popover>
   </div>
+
+  <span
+    class="ea-multi-select__status"
+    role="status">
+    {{ statusText() }}
+  </span>
 
   <ea-field-messages
     [id]="id()"

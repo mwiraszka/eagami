@@ -90,3 +90,7 @@ export const GroupedWithoutHeadings: Story = {
     options: [{ options: [fruitOptions[2]] }, { options: fruitOptions }],
   },
 };
+
+export const LoadingOptions: Story = {
+  args: { options: [], searchable: true, remoteSearch: true, loading: true },
+};

@@ -2097,6 +2097,9 @@ export const ptBR: WebMessages = {
             labelIcon: 'Ícone do rótulo',
           },
           dropdown: {
+            loading: 'Carregando',
+            loadingTime: 'Tempo de carregamento (ms)',
+            remoteSearch: 'Busca no servidor',
             label: 'Rótulo',
             placeholder: 'Espaço reservado',
             size: 'Tamanho',
@@ -2132,6 +2135,9 @@ export const ptBR: WebMessages = {
             buttonIcon: 'Ícone do botão',
           },
           'multi-select': {
+            loading: 'Carregando',
+            loadingTime: 'Tempo de carregamento (ms)',
+            remoteSearch: 'Busca no servidor',
             label: 'Rótulo',
             placeholder: 'Espaço reservado',
             size: 'Tamanho',
@@ -3519,6 +3525,12 @@ export const ptBR: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Mostra uma linha de carregamento no lugar da mensagem de lista vazia enquanto os resultados são buscados, como em uma pesquisa no servidor.',
+            remoteSearch:
+              'Deixa para o app a comparação com o texto buscado, para opções que vêm de um servidor: elas são listadas como fornecidas, e as escolhidas continuam selecionadas quando uma busca posterior não as inclui.',
+            searched:
+              'Disparado com o texto buscado enquanto o usuário digita e com uma string vazia quando ele é apagado.',
             created:
               'Emitido com o texto digitado quando a linha de criação é escolhida.',
             allowCreate:
@@ -3570,6 +3582,12 @@ export const ptBR: WebMessages = {
               'Seleciona todas as opções filtradas se alguma estiver desmarcada, ou desmarca todas as opções filtradas se todas estiverem selecionadas.',
           },
           dropdown: {
+            loading:
+              'Mostra uma linha de carregamento no lugar da mensagem de lista vazia enquanto os resultados são buscados, como em uma pesquisa no servidor.',
+            remoteSearch:
+              'Deixa para o app a comparação com o texto buscado, para opções que vêm de um servidor: elas são listadas como fornecidas, e a escolhida mantém seu rótulo quando uma busca posterior não a inclui.',
+            searched:
+              'Disparado com o texto buscado enquanto o usuário digita e com uma string vazia quando ele é apagado.',
             disabled: 'Desativa o dropdown.',
             errorMsg:
               'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',

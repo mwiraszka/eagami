@@ -72,3 +72,7 @@ export const LabelledByExternalLabel: Story = {
     template: `<span id="fruits-label">Fruits</span><ea-multi-select aria-labelledby="fruits-label" [options]="options" class="story-narrow"></ea-multi-select>`,
   }),
 };
+
+export const LoadingOptions: Story = {
+  args: { options: [], searchable: true, remoteSearch: true, loading: true },
+};

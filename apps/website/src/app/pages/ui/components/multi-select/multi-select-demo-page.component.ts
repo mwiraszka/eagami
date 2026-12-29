@@ -16,6 +16,7 @@ import {
   type KnobChange,
 } from '../_playground/component-playground.component';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
+import { LOADING_TIME_KNOB, injectDemoServer } from '../_playground/demo-server';
 import { injectKnobState } from '../_playground/demo-state';
 import { ICON_NONE, labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
@@ -31,6 +32,9 @@ interface MultiSelectKnobState {
   placeholder: string;
   size: MultiSelectSize;
   searchable: boolean;
+  remoteSearch: boolean;
+  loading: boolean;
+  loadingTime: number;
   allowCreate: boolean;
   disabled: boolean;
   readonly: boolean;
@@ -64,6 +68,7 @@ export class MultiSelectDemoPageComponent {
   protected readonly slug = SLUG;
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS[SLUG], UI_API[SLUG]),
+    LOADING_TIME_KNOB,
     labelIconKnob(),
   ];
   protected readonly state = injectKnobState<MultiSelectKnobState>(
@@ -80,7 +85,15 @@ export class MultiSelectDemoPageComponent {
     return state.groupedOptions ? demoOptionGroups(options, state) : options;
   });
 
-  protected readonly extraAttributes = computed(() => [optionsAttribute(this.options())]);
+  protected readonly server = injectDemoServer(
+    this.options,
+    () => this.state().loadingTime,
+  );
+
+  protected readonly extraAttributes = computed(() => [
+    optionsAttribute(this.options()),
+    ...(this.state().remoteSearch ? ['(searched)="search($event)"'] : []),
+  ]);
 
   protected readonly control = new FormControl<readonly string[]>([], {
     nonNullable: true,

@@ -1,6 +1,7 @@
 @use '../../styles/mixins' as ea;
 
 .ea-multi-select-field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.375em;
@@ -362,11 +363,19 @@
     white-space: nowrap;
   }
 
+  &__loading {
+    padding: 0.5em 0.75em;
+  }
+
+  &__status {
+    @include ea.visually-hidden;
+  }
+
   &__empty {
     padding: 0.75em;
     font-size: inherit;
     text-align: center;
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     list-style: none;
   }
 }

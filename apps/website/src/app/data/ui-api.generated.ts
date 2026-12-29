@@ -2935,6 +2935,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'optional',
         type: 'boolean',
         default: 'false',
@@ -2957,6 +2964,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'readonly',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'remoteSearch',
         type: 'boolean',
         default: 'false',
         required: false,
@@ -3001,6 +3015,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
     outputs: [
       {
         name: 'changed',
+        type: 'string',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'searched',
         type: 'string',
         default: '',
         required: false,
@@ -4603,6 +4624,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'maxChipWidth',
         type: 'string | undefined',
         default: "'200px'",
@@ -4653,6 +4681,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'readonly',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'remoteSearch',
         type: 'boolean',
         default: 'false',
         required: false,
@@ -4718,6 +4753,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'created',
+        type: 'string',
+        default: '',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'searched',
         type: 'string',
         default: '',
         required: false,

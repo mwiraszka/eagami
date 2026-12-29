@@ -12,7 +12,7 @@
     <ea-dropdown
       [formControl]="control"
       class="playground-field demo-reserve-messages"
-      [options]="options()"
+      [options]="state().remoteSearch ? server.results() : options()"
       [label]="state().label"
       [labelIcon]="labelIconComponent()"
       [placeholder]="state().placeholder"
@@ -21,7 +21,10 @@
       [required]="state().required"
       [optional]="state().optional"
       [clearable]="state().clearable"
-      [searchable]="state().searchable" />
+      [searchable]="state().searchable"
+      [remoteSearch]="state().remoteSearch"
+      [loading]="state().loading || (state().remoteSearch && server.searching())"
+      (searched)="server.search($event)" />
 
     <web-demo-rows-editor
       customControls

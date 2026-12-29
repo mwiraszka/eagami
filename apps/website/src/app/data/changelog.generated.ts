@@ -14,6 +14,26 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.127.0',
+    date: '2026-12-29',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `loading` and `searched` to `ea-dropdown` and `ea-multi-select`, to show a loading row and report the search text.',
+          'Add `remoteSearch` to `ea-dropdown` and `ea-multi-select`, for options searched on a server; what was chosen stays through later searches.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Lighten the empty-list message of `ea-dropdown`, `ea-autocomplete`, `ea-multi-select` and `ea-command-palette` in dark mode so it is easier to read.',
+          'Lighten the group headings of `ea-command-palette` in dark mode.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.126.0',
     date: '2026-12-29',
     sections: [

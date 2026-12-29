@@ -30,6 +30,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { LOADING_TIME_KNOB } from '../_playground/demo-server';
 import { injectKnobState } from '../_playground/demo-state';
 import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
 import { dataMember } from '../_playground/snippet';
@@ -132,17 +133,7 @@ export class TreeDemoPageComponent {
   protected readonly slug = SLUG;
   protected readonly knobs: PlaygroundKnob[] = [
     ...buildKnobs(PLAYGROUND_KNOBS['tree'], UI_API[SLUG]),
-    // demoOnly: how long the demo's stand-in for a server takes
-    {
-      name: 'loadingTime',
-      control: 'number',
-      options: [],
-      default: 1200,
-      min: 0,
-      max: 10000,
-      maxLength: 5,
-      demoOnly: true,
-    },
+    LOADING_TIME_KNOB,
   ];
   protected readonly state = injectKnobState<TreeKnobState>(
     SLUG,

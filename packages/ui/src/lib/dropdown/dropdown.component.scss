@@ -1,6 +1,7 @@
 @use '../../styles/mixins' as ea;
 
 .ea-dropdown-field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.375em;
@@ -209,10 +210,18 @@
     padding: 0.25em 0;
   }
 
+  &__loading {
+    padding: 0.5em 0.75em;
+  }
+
+  &__status {
+    @include ea.visually-hidden;
+  }
+
   &__empty {
     padding: 0.75em;
     text-align: center;
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
   }
 
   &__group {

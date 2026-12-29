@@ -2111,6 +2111,9 @@ export const de: WebMessages = {
             labelIcon: 'Beschriftungssymbol',
           },
           dropdown: {
+            loading: 'Ladezustand',
+            loadingTime: 'Ladezeit (ms)',
+            remoteSearch: 'Serversuche',
             label: 'Beschriftung',
             placeholder: 'Platzhalter',
             size: 'Größe',
@@ -2146,6 +2149,9 @@ export const de: WebMessages = {
             buttonIcon: 'Symbol des Buttons',
           },
           'multi-select': {
+            loading: 'Ladezustand',
+            loadingTime: 'Ladezeit (ms)',
+            remoteSearch: 'Serversuche',
             label: 'Beschriftung',
             placeholder: 'Platzhalter',
             size: 'Größe',
@@ -3567,6 +3573,12 @@ export const de: WebMessages = {
           },
           'menu-separator': {},
           'multi-select': {
+            loading:
+              'Zeigt eine Ladezeile anstelle der Leermeldung, während Ergebnisse abgerufen werden, etwa bei einer serverseitigen Suche.',
+            remoteSearch:
+              'Überlässt den Abgleich mit dem Suchtext der App, wenn Optionen von einem Server kommen: Sie werden unverändert gelistet, und gewählte bleiben ausgewählt, wenn eine spätere Suche sie auslässt.',
+            searched:
+              'Wird beim Tippen mit dem Suchtext ausgelöst und mit einem leeren String, sobald er gelöscht ist.',
             created:
               'Wird mit dem eingegebenen Text ausgelöst, wenn die Anlegen-Zeile gewählt wird.',
             allowCreate:
@@ -3620,6 +3632,12 @@ export const de: WebMessages = {
               'Wählt alle gefilterten Optionen aus, wenn welche nicht ausgewählt sind, oder hebt die Auswahl aller gefilterten Optionen auf, wenn alle ausgewählt sind.',
           },
           dropdown: {
+            loading:
+              'Zeigt eine Ladezeile anstelle der Leermeldung, während Ergebnisse abgerufen werden, etwa bei einer serverseitigen Suche.',
+            remoteSearch:
+              'Überlässt den Abgleich mit dem Suchtext der App, wenn Optionen von einem Server kommen: Sie werden unverändert gelistet, und die gewählte behält ihre Beschriftung, wenn eine spätere Suche sie auslässt.',
+            searched:
+              'Wird beim Tippen mit dem Suchtext ausgelöst und mit einem leeren String, sobald er gelöscht ist.',
             disabled: 'Deaktiviert das Dropdown.',
             errorMsg:
               'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
