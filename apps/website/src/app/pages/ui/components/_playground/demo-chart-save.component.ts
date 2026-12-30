@@ -18,16 +18,7 @@ import { WebI18nService } from '@app/i18n/web-i18n.service';
       </ea-button>
     }
   `,
-  styles: `
-    :host {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      margin-top: 16px;
-    }
-  `,
+  styleUrl: './demo-chart-save.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DemoChartSaveComponent {
