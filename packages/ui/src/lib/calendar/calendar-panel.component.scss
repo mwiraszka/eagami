@@ -178,14 +178,19 @@
     &--selected {
       font-weight: var(--font-weight-medium);
       background-color: var(--color-brand-default);
-      color: var(--color-text-inverse);
+      color: var(--color-neutral-0);
 
-      &:hover {
+      // Matches the specificity of the hover every day has, which would replace the fill
+      &:hover:not([aria-disabled='true']) {
         background-color: var(--color-brand-hover);
       }
 
       @media (forced-colors: active) {
-        background-color: Highlight;
+        &,
+        &:hover:not([aria-disabled='true']) {
+          background-color: Highlight;
+        }
+
         border-color: Highlight;
         color: HighlightText;
       }
