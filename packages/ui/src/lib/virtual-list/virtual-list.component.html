@@ -1,6 +1,7 @@
 <div
   #viewport
   class="ea-virtual-list__viewport"
+  [class.ea-virtual-list__viewport--variable]="variableHeight()"
   [attr.tabindex]="viewportTabindex"
   [attr.role]="regionLabel() ? 'region' : null"
   [attr.aria-label]="regionLabel() || null"
@@ -11,7 +12,9 @@
     [style]="spacerStyle()">
     @for (entry of visibleItems(); track entry.index) {
       <div
+        #itemEl
         class="ea-virtual-list__item"
+        [attr.data-index]="variableHeight() ? entry.index : null"
         [style]="itemStyle(entry.index)">
         <ng-container
           *ngTemplateOutlet="

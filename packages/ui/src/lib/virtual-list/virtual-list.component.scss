@@ -13,6 +13,11 @@
   // Isolate to its own layer to avoid full-page repaints during fast scrolls
   contain: strict;
 
+  // The list holds its own place as rows are measured
+  &--variable {
+    overflow-anchor: none;
+  }
+
   &:focus-visible {
     outline: none;
     @include ea.focus-ring;
