@@ -11,6 +11,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-heatmap
+      #chart
       class="playground-fill"
       [rows]="rows()"
       [columns]="columns()"
@@ -26,6 +27,7 @@
       [showValues]="state().showValues"
       [showLegend]="state().showLegend"
       [xLabelOrientation]="state().xLabelOrientation" />
+    <web-demo-chart-save [chart]="chart" />
 
     <web-demo-grid-editor
       customControls

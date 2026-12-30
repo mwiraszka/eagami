@@ -106,7 +106,7 @@
                   class="ea-line-chart__series"
                   [class.ea-line-chart__series--dimmed]="isDimmed(s)"
                   [style.--ea-chart-color]="line.color">
-                  @if (showArea()) {
+                  @if (showArea() || stacked()) {
                     @for (area of line.areas; track $index) {
                       <path
                         class="ea-line-chart__area"
@@ -158,6 +158,7 @@
                 [class.ea-line-chart__tooltip-row--active]="row.active">
                 <span
                   class="ea-line-chart__swatch"
+                  [class.ea-line-chart__swatch--none]="row.color === null"
                   [style.--ea-chart-color]="row.color">
                 </span>
                 <span class="ea-line-chart__tooltip-name">{{ row.name }}</span>
@@ -180,6 +181,9 @@
               @for (s of series(); track $index) {
                 <th scope="col">{{ s.name }}</th>
               }
+              @if (stacked()) {
+                <th scope="col">{{ i18n.messages().chart.total }}</th>
+              }
             </tr>
           </thead>
           <tbody>
@@ -189,6 +193,9 @@
 
                 @for (s of series(); track $index) {
                   <td>{{ tableValue(s.data[i]) }}</td>
+                }
+                @if (stacked()) {
+                  <td>{{ tableValue(totalAt(i)) }}</td>
                 }
               </tr>
             }

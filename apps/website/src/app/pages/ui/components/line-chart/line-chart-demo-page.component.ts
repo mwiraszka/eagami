@@ -24,6 +24,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoChartSaveComponent } from '../_playground/demo-chart-save.component';
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
@@ -41,6 +42,7 @@ interface LineChartKnobState {
   animationDuration: number;
   height: number;
   showArea: boolean;
+  stacked: boolean;
   showPoints: boolean;
   showGrid: boolean;
   showLegend: boolean;
@@ -83,6 +85,7 @@ function dateOfDay(day: number): Date {
   imports: [
     LineChartComponent,
     UiComponentDemoLayoutComponent,
+    DemoChartSaveComponent,
     ComponentPlaygroundComponent,
     DemoGridEditorComponent,
     DemoRowsEditorComponent,

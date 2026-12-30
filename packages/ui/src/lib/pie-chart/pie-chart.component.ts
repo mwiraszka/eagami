@@ -15,6 +15,7 @@ import {
   injectChartFormatter,
   injectChartViewport,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { formatPercent } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
@@ -108,7 +109,7 @@ function slicePath(
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class PieChartComponent {
+export class PieChartComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The slices to draw, clockwise from twelve o'clock. */
@@ -152,6 +153,11 @@ export class PieChartComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.pieChart,
   );
+
+  protected exportTable(): ChartTable {
+    const { category, value } = this.i18n.messages().chart;
+    return [[category, value], ...this.data().map(slice => [slice.label, slice.value])];
+  }
 
   protected readonly total = computed(() =>
     this.data().reduce((sum, slice) => sum + this.sliceValue(slice), 0),

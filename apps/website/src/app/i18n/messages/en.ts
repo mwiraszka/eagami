@@ -842,6 +842,7 @@ export const en: WebMessages = {
         initials: 'Initials',
         altText: 'Alt text',
         imageSource: 'Image source',
+        saveAs: format => `Save as ${format}`,
       },
       demos: {
         splitter: {
@@ -1478,6 +1479,9 @@ export const en: WebMessages = {
         ariaLabelDescription:
           'Accessible name announced by assistive technology when the component renders no visible label.',
         focusDescription: 'Moves keyboard focus to the control.',
+        saveDescription:
+          'Downloads the chart as it looks now, as a png or svg image with its legend, colors and fonts, or downloads its data as csv.',
+        toFileDescription: 'Gives what save would download, to upload or share instead.',
         labelHelpDescription:
           'Help revealed by an info button beside the label, as plain text or a template.',
         triggerErrorLabel: 'Trigger error',
@@ -1689,6 +1693,7 @@ export const en: WebMessages = {
             sizeTitle: 'Size title',
           },
           'line-chart': {
+            stacked: 'Stacked',
             curve: 'Curve',
             size: 'Size',
             animation: 'Animation',
@@ -2595,6 +2600,8 @@ export const en: WebMessages = {
               'Fires when the highlighted point changes by pointer or keyboard, with null once cleared.',
           },
           'line-chart': {
+            stacked:
+              'Lays each series on top of the ones before it as a filled area, so the height of the stack is their total.',
             ariaLabelledby:
               'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
             labels:

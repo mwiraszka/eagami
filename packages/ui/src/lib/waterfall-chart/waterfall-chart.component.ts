@@ -25,6 +25,7 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
@@ -107,7 +108,7 @@ const MAX_BAR_RATIO = 0.6;
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class WaterfallChartComponent {
+export class WaterfallChartComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The steps to draw, in order. */
@@ -160,6 +161,17 @@ export class WaterfallChartComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.waterfallChart,
   );
+
+  protected exportTable(): ChartTable {
+    const { category, change, runningTotal } = this.i18n.messages().chart;
+    return [
+      [category, change, runningTotal],
+      ...this.data().map((step, i) => {
+        const resolved = this.steps()[i];
+        return [step.label, resolved?.change, resolved?.end];
+      }),
+    ];
+  }
 
   // Each step's place in the running total, or `null` for a change with no value
   protected readonly steps = computed<(ResolvedStep | null)[]>(() => {

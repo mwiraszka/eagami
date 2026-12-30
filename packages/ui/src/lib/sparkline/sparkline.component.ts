@@ -17,6 +17,7 @@ import {
   injectChartFormatter,
   injectChartViewport,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { uniqueId } from '../unique-id';
@@ -79,7 +80,7 @@ const MIN_BAR_PX = 1;
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class SparklineComponent {
+export class SparklineComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The values to plot, oldest first; `null` leaves a gap. */
@@ -123,6 +124,10 @@ export class SparklineComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.trend,
   );
+
+  protected exportTable(): ChartTable {
+    return [[this.i18n.messages().chart.value], ...this.data().map(value => [value])];
+  }
 
   private readonly values = computed(() =>
     this.data().map(value => (value != null && isFinite(value) ? value : null)),

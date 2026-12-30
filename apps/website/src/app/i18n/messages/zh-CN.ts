@@ -813,6 +813,7 @@ export const zhCN: WebMessages = {
         initials: '首字母',
         altText: '替代文本',
         imageSource: '图片来源',
+        saveAs: format => `保存为 ${format}`,
       },
       demos: {
         splitter: {
@@ -1442,6 +1443,9 @@ export const zhCN: WebMessages = {
           '设置验证错误何时显示：change（默认）在用户修改字段并离开后显示，blur 在用户离开字段时立即显示，即使未作修改，touch 与 blur 相同但在编辑时也实时显示；未设置时沿用 provideEagamiUi 的全局 forms 选项。',
         ariaLabelDescription: '当组件未渲染可见标签时，由辅助技术播报的无障碍名称。',
         focusDescription: '将键盘焦点移至该控件。',
+        saveDescription:
+          '将图表按当前外观下载为 png 或 svg 图片（包含图例、颜色和字体），或将其数据下载为 csv。',
+        toFileDescription: '返回 save 会下载的内容，以便上传或分享。',
         labelHelpDescription: '通过标签旁的信息按钮显示的帮助内容，可以是纯文本或模板。',
         triggerErrorLabel: '触发错误',
         requiredBadge: '必填',
@@ -1652,6 +1656,7 @@ export const zhCN: WebMessages = {
             sizeTitle: '大小标题',
           },
           'line-chart': {
+            stacked: '堆叠',
             curve: '曲线',
             size: '尺寸',
             animation: '动画',
@@ -2490,6 +2495,7 @@ export const zhCN: WebMessages = {
               '当通过指针或键盘改变高亮数据点时触发，清除高亮后传出 null。',
           },
           'line-chart': {
+            stacked: '将每个系列以填充区域叠放在之前的系列之上，堆叠高度即为它们的总和。',
             ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
             labels:
               '每个点的名称，每个值一个，用作其提示框和数据表行的标题；未设置 xTicks 时也用作 x 轴标签。',

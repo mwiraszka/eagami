@@ -10,6 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-bar-chart
+      #chart
       class="playground-fill"
       [labels]="labels()"
       [series]="series()"
@@ -25,6 +26,7 @@
       [showAxisBreak]="state().showAxisBreak"
       [xLabelOrientation]="state().xLabelOrientation"
       [referenceLines]="references.lines()" />
+    <web-demo-chart-save [chart]="chart" />
 
     <web-demo-grid-editor
       customControls

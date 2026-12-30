@@ -83,3 +83,20 @@ export const Empty: Story = {
     template: `<ea-line-chart ${argsToTemplate(args)} />`,
   }),
 };
+
+/** Each series on top of the ones before it, so the height of the stack is their total. */
+export const StackedAreas: Story = {
+  args: { stacked: true, visibleXSpan: null },
+  render: args => ({
+    props: {
+      ...args,
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      series: [
+        { name: 'Walking', data: [20, 35, 25, 30, 20, 60, 45] },
+        { name: 'Cycling', data: [40, 0, 45, null, 30, 90, 60] },
+        { name: 'Swimming', data: [0, 30, 0, 30, null, 45, 0] },
+      ],
+    },
+    template: `<ea-line-chart ${argsToTemplate(args)} [labels]="labels" [series]="series" />`,
+  }),
+};

@@ -10,6 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-scatter-chart
+      #chart
       class="playground-fill"
       [series]="series()"
       [xTitle]="state().xTitle"
@@ -27,6 +28,7 @@
       [maxBubbleRadius]="state().maxBubbleRadius"
       [showGrid]="state().showGrid"
       [showLegend]="state().showLegend" />
+    <web-demo-chart-save [chart]="chart" />
 
     <div
       customControls

@@ -16,6 +16,7 @@ import {
   injectChartFormatter,
   injectChartViewport,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { formatPercent } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
@@ -149,7 +150,7 @@ function squarify(areas: readonly number[], box: Box): Box[] {
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class TreemapComponent {
+export class TreemapComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The items to draw, each sized by its value. */
@@ -201,6 +202,19 @@ export class TreemapComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.treemap,
   );
+
+  protected exportTable(): ChartTable {
+    const { category, value, change } = this.i18n.messages().chart;
+    const changes = this.hasChanges();
+    return [
+      [category, value, ...(changes ? [change] : [])],
+      ...this.data().map(item => [
+        item.label,
+        item.value,
+        ...(changes ? [item.change] : []),
+      ]),
+    ];
+  }
 
   // Indices of the items that draw a tile, largest first, which is also the
   // order the keyboard steps through them

@@ -11,6 +11,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-candlestick-chart
+      #chart
       class="playground-fill"
       [data]="data()"
       [size]="state().size"
@@ -23,6 +24,7 @@
       [xLabelOrientation]="state().xLabelOrientation"
       [visibleXSpan]="state().visibleXSpan"
       [referenceLines]="referenceLines()" />
+    <web-demo-chart-save [chart]="chart" />
 
     <web-demo-grid-editor
       customControls

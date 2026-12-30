@@ -868,6 +868,7 @@ export const nl: WebMessages = {
         initials: 'Initialen',
         altText: 'Alternatieve tekst',
         imageSource: 'Afbeeldingsbron',
+        saveAs: format => `Opslaan als ${format}`,
       },
       demos: {
         splitter: {
@@ -1507,6 +1508,9 @@ export const nl: WebMessages = {
         ariaLabelDescription:
           'Toegankelijke naam aangekondigd door hulptechnologie wanneer de component geen zichtbaar label rendert.',
         focusDescription: 'Verplaatst de toetsenbordfocus naar het besturingselement.',
+        saveDescription:
+          'Downloadt de grafiek zoals die er nu uitziet, als png- of svg-afbeelding met legenda, kleuren en lettertypen, of de gegevens als csv.',
+        toFileDescription: 'Geeft wat save zou downloaden, om te uploaden of te delen.',
         labelHelpDescription:
           'Hulp die via een infoknop naast het label wordt getoond, als platte tekst of als template.',
         triggerErrorLabel: 'Fout activeren',
@@ -1718,6 +1722,7 @@ export const nl: WebMessages = {
             sizeTitle: 'Titel van de grootte',
           },
           'line-chart': {
+            stacked: 'Gestapeld',
             curve: 'Curve',
             size: 'Grootte',
             animation: 'Animatie',
@@ -2635,6 +2640,8 @@ export const nl: WebMessages = {
               'Wordt geactiveerd wanneer het gemarkeerde punt via aanwijzer of toetsenbord verandert, met null zodra de markering is gewist.',
           },
           'line-chart': {
+            stacked:
+              'Legt elke reeks als gevuld vlak op de vorige, zodat de hoogte van de stapel hun totaal is.',
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
             labels:

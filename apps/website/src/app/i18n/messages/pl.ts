@@ -868,6 +868,7 @@ export const pl: WebMessages = {
         initials: 'Inicjały',
         altText: 'Tekst alternatywny',
         imageSource: 'Źródło obrazu',
+        saveAs: format => `Zapisz jako ${format}`,
       },
       demos: {
         splitter: {
@@ -1513,6 +1514,9 @@ export const pl: WebMessages = {
         ariaLabelDescription:
           'Dostępna nazwa ogłaszana przez technologie wspomagające, gdy komponent nie renderuje widocznej etykiety.',
         focusDescription: 'Przenosi fokus klawiatury na kontrolkę.',
+        saveDescription:
+          'Pobiera wykres tak, jak teraz wygląda, jako obraz png lub svg z legendą, kolorami i czcionkami, albo jego dane jako csv.',
+        toFileDescription: 'Daje to, co pobrałoby save, do przesłania lub udostępnienia.',
         labelHelpDescription:
           'Pomoc wyświetlana przez przycisk informacji obok etykiety, jako zwykły tekst lub szablon.',
         triggerErrorLabel: 'Wywołaj błąd',
@@ -1724,6 +1728,7 @@ export const pl: WebMessages = {
             sizeTitle: 'Tytuł rozmiaru',
           },
           'line-chart': {
+            stacked: 'Skumulowany',
             curve: 'Krzywa',
             size: 'Rozmiar',
             animation: 'Animacja',
@@ -2635,6 +2640,8 @@ export const pl: WebMessages = {
               'Emitowane, gdy wyróżniony punkt zmieni się za pomocą wskaźnika lub klawiatury, z null po wyczyszczeniu.',
           },
           'line-chart': {
+            stacked:
+              'Układa każdą serię na poprzednich jako wypełniony obszar, tak że wysokość stosu to ich suma.',
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
             labels:

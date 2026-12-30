@@ -837,6 +837,7 @@ export const hi: WebMessages = {
         initials: 'आद्याक्षर',
         altText: 'वैकल्पिक टेक्स्ट',
         imageSource: 'छवि स्रोत',
+        saveAs: format => `${format} के रूप में सहेजें`,
       },
       demos: {
         splitter: {
@@ -1469,6 +1470,10 @@ export const hi: WebMessages = {
         ariaLabelDescription:
           'सहायक तकनीक द्वारा घोषित सुलभ नाम जब कंपोनेंट कोई दृश्य लेबल रेंडर नहीं करता।',
         focusDescription: 'कीबोर्ड फ़ोकस को कंट्रोल पर ले जाता है।',
+        saveDescription:
+          'चार्ट को जैसा अभी दिखता है वैसा ही, लेजेंड, रंगों और फ़ॉन्ट सहित png या svg इमेज के रूप में, या उसका डेटा csv के रूप में डाउनलोड करता है।',
+        toFileDescription:
+          'वही देता है जो save डाउनलोड करता, ताकि उसे अपलोड या साझा किया जा सके।',
         labelHelpDescription:
           'लेबल के पास एक जानकारी बटन से दिखाई जाने वाली सहायता, सादे टेक्स्ट या टेम्पलेट के रूप में।',
         triggerErrorLabel: 'त्रुटि ट्रिगर करें',
@@ -1680,6 +1685,7 @@ export const hi: WebMessages = {
             sizeTitle: 'आकार शीर्षक',
           },
           'line-chart': {
+            stacked: 'स्टैक्ड',
             curve: 'वक्र',
             size: 'आकार',
             animation: 'एनिमेशन',
@@ -2576,6 +2582,8 @@ export const hi: WebMessages = {
               'जब पॉइंटर या कीबोर्ड से हाइलाइट किया गया बिंदु बदलता है तो ट्रिगर होता है, हाइलाइट हटने पर null के साथ।',
           },
           'line-chart': {
+            stacked:
+              'हर सीरीज़ को पिछली सीरीज़ के ऊपर भरे हुए क्षेत्र के रूप में रखता है, ताकि ढेर की ऊंचाई उनका योग हो।',
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
             labels:

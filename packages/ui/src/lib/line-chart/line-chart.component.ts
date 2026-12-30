@@ -37,6 +37,7 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { type ChartDomain, ChartPanZoom } from '../chart/chart-pan-zoom';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
@@ -67,7 +68,6 @@ interface PlotPoint {
   x: number;
   y: number;
   index: number;
-  value: number;
 }
 
 interface PlotSeries {
@@ -78,6 +78,14 @@ interface PlotSeries {
   points: PlotPoint[];
 }
 
+interface TooltipRow {
+  name: string;
+  /** The series' color, or null for a stack's total. */
+  color: string | null;
+  value: string;
+  active: boolean;
+}
+
 interface ActivePoint {
   series: number;
   index: number;
@@ -86,7 +94,10 @@ interface ActivePoint {
 interface DataPoint {
   index: number;
   position: number;
+  /** Where the point is drawn: its value, or on a stack the running total it brings. */
   value: number;
+  /** A value missing from a stack, which its line passes through without a point. */
+  missing?: boolean;
 }
 
 interface XLabel {
@@ -140,7 +151,7 @@ let nextId = 0;
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class LineChartComponent {
+export class LineChartComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /**
@@ -174,6 +185,11 @@ export class LineChartComponent {
   readonly curve = input<LineChartCurve>('linear');
   /** Fills the area beneath each line with a light wash of its color. */
   readonly showArea = input<boolean>(false);
+  /**
+   * Lays each series on top of the ones before it as a filled area, so the height of
+   * the stack is their total. Meant for values of one sign; a missing one adds nothing.
+   */
+  readonly stacked = input<boolean>(false);
   /** Marks every value with a point. */
   readonly showPoints = input<boolean>(true);
   /**
@@ -252,9 +268,42 @@ export class LineChartComponent {
     () => this.ariaLabel() || this.i18n.messages().chart.lineChart,
   );
 
+  protected exportTable(): ChartTable {
+    const { category, total } = this.i18n.messages().chart;
+    const series = this.series();
+    return [
+      [category, ...series.map(s => s.name), ...(this.stacked() ? [total] : [])],
+      ...Array.from({ length: this.count() }, (_, i) => [
+        this.labels()[i] ?? this.xValues()?.[i],
+        ...series.map(s => s.data[i]),
+        ...(this.stacked() ? [this.totalAt(i)] : []),
+      ]),
+    ];
+  }
+
   protected readonly count = computed(() =>
     Math.max(this.labels().length, ...this.series().map(s => s.data.length), 0),
   );
+
+  // The running total each series brings a stack to at each index, or null where no
+  // series has a value
+  private readonly stackLevels = computed<(number | null)[][] | null>(() => {
+    if (!this.stacked()) {
+      return null;
+    }
+    const totals: (number | null)[] = Array.from({ length: this.count() }, (_, i) =>
+      this.series().some(s => this.isValue(s.data[i])) ? 0 : null,
+    );
+    return this.series().map(s =>
+      totals.map((total, i) => {
+        const value = s.data[i];
+        if (total !== null && this.isValue(value)) {
+          totals[i] = total + value;
+        }
+        return totals[i];
+      }),
+    );
+  });
 
   protected readonly hasData = computed(() =>
     this.series().some(s => s.data.some(v => this.isValue(v))),
@@ -303,6 +352,7 @@ export class LineChartComponent {
     this.labels();
     this.series();
     this.xValues();
+    this.stacked();
     this.animation();
     this.animationDuration();
     return [{}];
@@ -311,6 +361,7 @@ export class LineChartComponent {
   protected readonly hostClasses = computed(() => ({
     [`ea-line-chart--${this.size()}`]: true,
     [`ea-line-chart--animate-${this.animation()}`]: true,
+    'ea-line-chart--stacked': this.stacked(),
     'ea-line-chart--pannable': this.windowed(),
     'ea-line-chart--panning': this.panZoom.panning(),
   }));
@@ -319,11 +370,13 @@ export class LineChartComponent {
   private readonly runs = computed(() => {
     const positions = this.positions();
     const connectGaps = this.connectGaps();
-    return this.series().map(s => {
+    const levels = this.stackLevels();
+    return this.series().map((s, seriesIndex) => {
       const runs: DataPoint[][] = [];
       let run: DataPoint[] = [];
       positions.forEach((position, index) => {
-        const value = s.data[index];
+        const own = s.data[index];
+        const value = levels ? levels[seriesIndex][index] : own;
         if (!this.isValue(value) || !isFinite(position)) {
           if (!connectGaps && run.length) {
             runs.push(run);
@@ -331,7 +384,7 @@ export class LineChartComponent {
           }
           return;
         }
-        run.push({ index, position, value });
+        run.push({ index, position, value, missing: !this.isValue(own) });
       });
       if (run.length) {
         runs.push(run);
@@ -402,17 +455,26 @@ export class LineChartComponent {
     const curve = CHART_CURVES[this.curve()];
     const series: PlotSeries[] = this.series().map((s, seriesIndex) => {
       const runs = this.runs()[seriesIndex].map(run =>
-        run.map(p => ({ x: x(p.index), y: y(p.value), index: p.index, value: p.value })),
+        run.map(p => ({
+          x: x(p.index),
+          y: y(p.value),
+          index: p.index,
+          missing: p.missing,
+        })),
       );
+      // A stacked area ends on the one beneath it, whose runs cover the same points
+      const beneath = this.stacked() ? this.runs()[seriesIndex - 1] : undefined;
       return {
         name: s.name,
         color: chartColor(seriesIndex, s.color),
         paths: runs.map(curve),
-        areas: runs.map(
-          seg =>
-            `${curve(seg)}L${seg[seg.length - 1].x},${baselineY}L${seg[0].x},${baselineY}Z`,
-        ),
-        points: runs.flat(),
+        areas: runs.map((seg, i) => {
+          const floor = beneath
+            ? curve(beneath[i].map(p => ({ x: x(p.index), y: y(p.value) })).reverse())
+            : `M${seg[seg.length - 1].x},${baselineY}L${seg[0].x},${baselineY}`;
+          return `${curve(seg)}L${floor.slice(1)}Z`;
+        }),
+        points: runs.flat().filter(point => !point.missing),
       };
     });
 
@@ -521,8 +583,8 @@ export class LineChartComponent {
     }
     const layout = this.layout();
     const x = layout.x(active.index);
-    const activeValue = this.series()[active.series]?.data[active.index];
-    const rows = this.series().map((s, i) => {
+    const level = this.levelAt(active.series, active.index);
+    const rows: TooltipRow[] = this.series().map((s, i) => {
       const value = s.data[active.index];
       return {
         name: s.name,
@@ -531,9 +593,17 @@ export class LineChartComponent {
         active: i === active.series,
       };
     });
+    if (this.stacked()) {
+      rows.push({
+        name: this.i18n.messages().chart.total,
+        color: null,
+        value: this.tableValue(this.totalAt(active.index)),
+        active: false,
+      });
+    }
     return {
       x,
-      y: this.isValue(activeValue) ? layout.y(activeValue) : layout.top,
+      y: level === null ? layout.top : layout.y(level),
       title: this.labels()[active.index] ?? '',
       rows,
       key: `${active.series}-${active.index}`,
@@ -548,11 +618,16 @@ export class LineChartComponent {
 
   protected readonly announcement = computed(() => {
     const event = this.eventFor(this.active());
-    return event
-      ? this.i18n
-          .messages()
-          .chart.point(event.seriesName, event.label, this.format()(event.value))
-      : '';
+    if (!event) {
+      return '';
+    }
+    const { point, total } = this.i18n.messages().chart;
+    const format = this.format();
+    const sum = this.stacked() ? this.totalAt(event.index) : null;
+    return [
+      point(event.seriesName, event.label, format(event.value)),
+      ...(sum === null ? [] : [point(total, event.label, format(sum))]),
+    ].join('. ');
   });
 
   protected readonly showsLegend = computed(
@@ -560,6 +635,7 @@ export class LineChartComponent {
   );
 
   constructor() {
+    super();
     inject(DestroyRef).onDestroy(() => this.endTapHold());
   }
 
@@ -606,14 +682,18 @@ export class LineChartComponent {
     const index = this.indexAt(event.clientX - rect.left);
     const py = event.clientY - rect.top;
     const layout = this.layout();
+    const plotSpan = layout.height;
     let series = -1;
     let nearest = Infinity;
     this.series().forEach((_, i) => {
-      const value = this.valueAt(i, index);
-      if (value == null) {
+      const level = this.valueAt(i, index) == null ? null : this.levelAt(i, index);
+      if (level === null) {
         return;
       }
-      const distance = Math.abs(layout.y(value) - py);
+      const above = py - layout.y(level);
+      // Anywhere in a stacked area is on it, so only the lines above the pointer count,
+      // unless it is above them all
+      const distance = this.stacked() && above < 0 ? plotSpan - above : Math.abs(above);
       if (distance < nearest) {
         nearest = distance;
         series = i;
@@ -714,6 +794,17 @@ export class LineChartComponent {
     this.setActive(target);
   }
 
+  // Where a series' point is drawn on the y scale
+  private levelAt(series: number, index: number): number | null {
+    const levels = this.stackLevels();
+    const level = levels ? levels[series]?.[index] : this.series()[series]?.data[index];
+    return this.isValue(level) ? level : null;
+  }
+
+  protected totalAt(index: number): number | null {
+    return this.levelAt(this.series().length - 1, index);
+  }
+
   private isValue(value: number | null | undefined): value is number {
     return value != null && isFinite(value);
   }
@@ -743,7 +834,8 @@ export class LineChartComponent {
     let lo = yMin ?? dataMin;
     let hi = yMax ?? dataMax;
     // An area fill keeps its zero baseline, so a lowest value of zero may rest on it
-    const zeroFloor = this.showArea() && yMin === undefined && !(dataMin < 0);
+    const zeroFloor =
+      (this.showArea() || this.stacked()) && yMin === undefined && !(dataMin < 0);
     if (zeroFloor) {
       lo = Math.min(lo, 0);
     }

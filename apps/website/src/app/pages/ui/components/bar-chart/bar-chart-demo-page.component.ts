@@ -24,6 +24,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoChartSaveComponent } from '../_playground/demo-chart-save.component';
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
@@ -66,6 +67,7 @@ const SEED_GOAL = 8;
   imports: [
     BarChartComponent,
     UiComponentDemoLayoutComponent,
+    DemoChartSaveComponent,
     ComponentPlaygroundComponent,
     DemoGridEditorComponent,
     DemoRowsEditorComponent,

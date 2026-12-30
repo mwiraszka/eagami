@@ -10,6 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-gauge
+      #chart
       class="playground-fill"
       [value]="state().value"
       [min]="state().min"
@@ -23,6 +24,7 @@
       [animation]="state().animation"
       [animationDuration]="state().animationDuration"
       [color]="state().color || undefined" />
+    <web-demo-chart-save [chart]="chart" />
 
     <web-demo-rows-editor
       customControls

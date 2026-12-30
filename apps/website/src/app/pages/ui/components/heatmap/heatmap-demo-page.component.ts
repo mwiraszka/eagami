@@ -23,6 +23,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoChartSaveComponent } from '../_playground/demo-chart-save.component';
 import { DemoGrid, cellNumber } from '../_playground/demo-grid';
 import { DemoGridEditorComponent } from '../_playground/demo-grid-editor.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
@@ -64,6 +65,7 @@ const DEPARTURES: (number | null)[][] = [
   imports: [
     HeatmapComponent,
     UiComponentDemoLayoutComponent,
+    DemoChartSaveComponent,
     ComponentPlaygroundComponent,
     DemoGridEditorComponent,
   ],

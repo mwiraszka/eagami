@@ -871,6 +871,7 @@ export const is: WebMessages = {
         initials: 'Upphafsstafir',
         altText: 'Staðgengilstexti',
         imageSource: 'Uppspretta myndar',
+        saveAs: format => `Vista sem ${format}`,
       },
       demos: {
         splitter: {
@@ -1517,6 +1518,9 @@ export const is: WebMessages = {
         ariaLabelDescription:
           'Aðgengilegt nafn tilkynnt hjálpartækni þegar einingin birtir engan sýnilegan merkimiða.',
         focusDescription: 'Færir lyklaborðsfókus á stýringuna.',
+        saveDescription:
+          'Sækir grafið eins og það lítur út núna, sem png- eða svg-mynd með skýringum, litum og letri, eða gögn þess sem csv.',
+        toFileDescription: 'Gefur það sem save myndi sækja, til að hlaða upp eða deila.',
         labelHelpDescription:
           'Hjálp sem birtist með upplýsingahnappi við hlið merkimiðans, sem hreinn texti eða sniðmát.',
         triggerErrorLabel: 'Sýna villu',
@@ -1728,6 +1732,7 @@ export const is: WebMessages = {
             sizeTitle: 'Titill stærðar',
           },
           'line-chart': {
+            stacked: 'Staflað',
             curve: 'Ferill',
             size: 'Stærð',
             animation: 'Hreyfimynd',
@@ -2644,6 +2649,8 @@ export const is: WebMessages = {
               'Kviknar þegar auðkenndi punkturinn breytist með bendli eða lyklaborði, með null þegar auðkenning er hreinsuð.',
           },
           'line-chart': {
+            stacked:
+              'Leggur hverja röð ofan á þær fyrri sem fyllt svæði, svo hæð staflans er samtala þeirra.',
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
             labels:
