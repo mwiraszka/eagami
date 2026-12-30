@@ -274,6 +274,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Удалить',
   },
+  sortableList: {
+    handle: label => `Переместить: ${label}`,
+    instructions:
+      'Нажмите пробел, чтобы взять, стрелки, чтобы переместить, пробел, чтобы отпустить, и Escape для отмены. Или щёлкните здесь, а затем по пункту, место которого он должен занять.',
+    lifted: (label, position, count) =>
+      `Взято: ${label}, позиция ${position} из ${count}`,
+    moved: (label, position, count) => `${label}, позиция ${position} из ${count}`,
+    dropped: (label, position, count) =>
+      `Отпущено: ${label}, позиция ${position} из ${count}`,
+    cancelled: (label, position, count) =>
+      `Возвращено: ${label}, позиция ${position} из ${count}`,
+  },
   tagInput: {
     tags: 'Теги',
     remove: tag => `Удалить ${tag}`,

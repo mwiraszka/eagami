@@ -273,6 +273,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Remove',
   },
+  sortableList: {
+    handle: label => `Move ${label}`,
+    instructions:
+      'Press Space to pick up, the arrow keys to move, Space to drop, and Escape to cancel. Or click here, then click the item whose place it should take.',
+    lifted: (label, position, count) =>
+      `${label} picked up, position ${position} of ${count}`,
+    moved: (label, position, count) => `${label}, position ${position} of ${count}`,
+    dropped: (label, position, count) =>
+      `${label} dropped, position ${position} of ${count}`,
+    cancelled: (label, position, count) =>
+      `${label} put back, position ${position} of ${count}`,
+  },
   tagInput: {
     tags: 'Tags',
     remove: tag => `Remove ${tag}`,

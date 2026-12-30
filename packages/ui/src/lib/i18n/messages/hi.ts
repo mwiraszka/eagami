@@ -273,6 +273,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'हटाएं',
   },
+  sortableList: {
+    handle: label => `${label} को खिसकाएं`,
+    instructions:
+      'उठाने के लिए Space, खिसकाने के लिए तीर कुंजियां, छोड़ने के लिए Space और रद्द करने के लिए Escape दबाएं। या यहां क्लिक करें, फिर उस आइटम पर जिसकी जगह इसे लेनी है।',
+    lifted: (label, position, count) =>
+      `${label} उठाया गया, ${count} में से स्थान ${position}`,
+    moved: (label, position, count) => `${label}, ${count} में से स्थान ${position}`,
+    dropped: (label, position, count) =>
+      `${label} छोड़ा गया, ${count} में से स्थान ${position}`,
+    cancelled: (label, position, count) =>
+      `${label} वापस रखा गया, ${count} में से स्थान ${position}`,
+  },
   tagInput: {
     tags: 'टैग',
     remove: tag => `${tag} हटाएं`,

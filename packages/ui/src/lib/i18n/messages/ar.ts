@@ -281,6 +281,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'إزالة',
   },
+  sortableList: {
+    handle: label => `نقل ${label}`,
+    instructions:
+      'اضغط مفتاح المسافة للالتقاط، ومفاتيح الأسهم للنقل، والمسافة للإفلات، وEscape للإلغاء. أو انقر هنا ثم انقر العنصر الذي ينبغي أن يأخذ مكانه.',
+    lifted: (label, position, count) =>
+      `تم التقاط ${label}، الموضع ${position} من ${count}`,
+    moved: (label, position, count) => `${label}، الموضع ${position} من ${count}`,
+    dropped: (label, position, count) =>
+      `تم إفلات ${label}، الموضع ${position} من ${count}`,
+    cancelled: (label, position, count) =>
+      `أُعيد ${label}، الموضع ${position} من ${count}`,
+  },
   tagInput: {
     tags: 'الوسوم',
     remove: tag => `إزالة ${tag}`,

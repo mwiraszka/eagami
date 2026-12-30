@@ -46,6 +46,7 @@ import { SCATTER_CHART_KNOBS } from './lib/scatter-chart/scatter-chart.component
 import { SEGMENTED_KNOBS } from './lib/segmented/segmented.component.knobs';
 import { SKELETON_KNOBS } from './lib/skeleton/skeleton.component.knobs';
 import { SLIDER_KNOBS } from './lib/slider/slider.component.knobs';
+import { SORTABLE_LIST_KNOBS } from './lib/sortable-list/sortable-list.component.knobs';
 import { SPARKLINE_KNOBS } from './lib/sparkline/sparkline.component.knobs';
 import { SPINNER_KNOBS } from './lib/spinner/spinner.component.knobs';
 import { STAT_KNOBS } from './lib/stat/stat.component.knobs';
@@ -128,6 +129,7 @@ export const PLAYGROUND_KNOBS = {
   segmented: SEGMENTED_KNOBS,
   skeleton: SKELETON_KNOBS,
   slider: SLIDER_KNOBS,
+  'sortable-list': SORTABLE_LIST_KNOBS,
   sparkline: SPARKLINE_KNOBS,
   spinner: SPINNER_KNOBS,
   stat: STAT_KNOBS,

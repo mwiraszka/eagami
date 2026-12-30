@@ -39,6 +39,7 @@ import { RatingComponent } from './rating/rating.component';
 import { ScatterChartComponent } from './scatter-chart/scatter-chart.component';
 import { SegmentedComponent } from './segmented/segmented.component';
 import { SliderComponent } from './slider/slider.component';
+import { SortableListComponent } from './sortable-list/sortable-list.component';
 import { SparklineComponent } from './sparkline/sparkline.component';
 import { SwitchComponent } from './switch/switch.component';
 import { TabsComponent } from './tabs/tabs.component';
@@ -61,6 +62,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
 @Component({
   imports: [
     AutocompleteComponent,
+    SortableListComponent,
     TagInputComponent,
     AvatarGroupComponent,
     BarChartComponent,
@@ -109,6 +111,9 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
   ],
   template: `
     <ea-autocomplete aria-label="Name" />
+    <ea-sortable-list
+      aria-label="Name"
+      [items]="[]" />
     <ea-tag-input aria-label="Name" />
     <ea-avatar-group aria-label="Name" />
     <ea-bar-chart aria-label="Name" />

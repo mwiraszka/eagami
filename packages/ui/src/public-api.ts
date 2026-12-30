@@ -85,6 +85,7 @@ export * from './lib/segmented/segmented.component';
 export * from './lib/select-option';
 export * from './lib/skeleton/skeleton.component';
 export * from './lib/slider/slider.component';
+export * from './lib/sortable-list/sortable-list.component';
 export * from './lib/sparkline/sparkline.component';
 export * from './lib/spinner/spinner.component';
 export * from './lib/stat/stat.component';
