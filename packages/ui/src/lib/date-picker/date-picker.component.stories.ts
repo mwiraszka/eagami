@@ -73,3 +73,26 @@ export const LabelledByExternalLabel: Story = {
     template: `<label id="start-date-label" for="start-date">Start date</label><ea-date-picker aria-labelledby="start-date-label" [id]="'start-date'" class="story-narrow"></ea-date-picker>`,
   }),
 };
+
+export const Shortcuts: Story = {
+  render: () => ({
+    props: {
+      shortcuts: [
+        'today',
+        'thisWeek',
+        'last7Days',
+        'last30Days',
+        'thisMonth',
+        'lastMonth',
+        {
+          label: 'Summer holidays',
+          value: () => {
+            const year = new Date().getFullYear();
+            return { start: new Date(year, 6, 1), end: new Date(year, 7, 31) };
+          },
+        },
+      ],
+    },
+    template: `<ea-date-picker label="Photos taken" mode="range" [shortcuts]="shortcuts" class="story-narrow"></ea-date-picker>`,
+  }),
+};

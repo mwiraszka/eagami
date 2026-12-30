@@ -76,7 +76,27 @@
         class="ea-date-picker__popover"
         [class]="popoverClasses()"
         (keydown)="onPopoverKeydown($event)">
-        <ea-calendar-panel [state]="calendar" />
+        @if (shortcutOptions().length) {
+          <div
+            class="ea-date-picker__shortcuts"
+            role="group"
+            [attr.aria-label]="i18n.messages().datePicker.shortcutsLabel">
+            @for (option of shortcutOptions(); track $index) {
+              <button
+                type="button"
+                class="ea-date-picker__shortcut"
+                [class.ea-date-picker__shortcut--active]="option.isActive"
+                [disabled]="!option.dates"
+                [attr.aria-pressed]="option.isActive"
+                (click)="pickShortcut(option)">
+                {{ option.label }}
+              </button>
+            }
+          </div>
+        }
+        <ea-calendar-panel
+          class="ea-date-picker__calendar"
+          [state]="calendar" />
       </div>
     </ea-popover>
   </div>
