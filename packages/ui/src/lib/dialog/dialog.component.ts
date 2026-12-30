@@ -79,6 +79,7 @@ const boundRefs = new WeakSet<DialogRef<unknown>>();
 export class DialogComponent implements AfterContentChecked {
   private readonly dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl');
   private readonly headerEl = viewChild<ElementRef<HTMLElement>>('headerEl');
+  private readonly bodyEl = viewChild<ElementRef<HTMLElement>>('bodyEl');
   private previouslyFocused: HTMLElement | null = null;
   private readonly document = inject(DOCUMENT);
   protected readonly i18n = inject(EagamiI18nService);
@@ -167,6 +168,7 @@ export class DialogComponent implements AfterContentChecked {
           } else {
             dialogRef.show();
           }
+          this.measureGutter();
           this.opened.emit();
         }
       } else {
@@ -187,6 +189,16 @@ export class DialogComponent implements AfterContentChecked {
         this.dropScroll();
       }
     });
+  }
+
+  // How much room a scrollbar takes is up to the platform and its settings, and none
+  // of it can be read from a stylesheet
+  private measureGutter(): void {
+    const body = this.bodyEl()?.nativeElement;
+    body?.style.setProperty(
+      '--_ea-dialog-gutter',
+      `${body.offsetWidth - body.clientWidth}px`,
+    );
   }
 
   private closeSurface(): void {

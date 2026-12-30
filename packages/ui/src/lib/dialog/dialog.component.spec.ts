@@ -492,6 +492,21 @@ describe('DialogComponent', () => {
     });
   });
 
+  describe('Scrollbar gutter', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('takes the room the scrollbar holds out of the body padding', () => {
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(400);
+      vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(385);
+
+      host.isOpen.set(true);
+      fixture.detectChanges();
+
+      const body = fixture.nativeElement.querySelector('.ea-dialog__body') as HTMLElement;
+      expect(body.style.getPropertyValue('--_ea-dialog-gutter')).toBe('15px');
+    });
+  });
+
   describe('Content projection', () => {
     it('projects status content between the body and the footer', () => {
       host.isOpen.set(true);
