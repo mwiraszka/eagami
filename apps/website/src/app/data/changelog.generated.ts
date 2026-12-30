@@ -14,6 +14,22 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.130.1',
+    date: '2026-12-30',
+    sections: [
+      {
+        heading: 'Changed',
+        entries: [
+          'Highlight the caret of an `ea-tree` row on its own only in `multiple` trees, where the rest of the row does something else.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: ['Let a branch of `ea-tree` that holds the selected node be collapsed.'],
+      },
+    ],
+  },
+  {
     version: '5.130.0',
     date: '2026-12-30',
     sections: [
