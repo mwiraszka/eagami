@@ -22,6 +22,7 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
@@ -123,7 +124,7 @@ const HIT_SLOP = 8;
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class ScatterChartComponent {
+export class ScatterChartComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The series to plot, each with its own color. */
@@ -185,6 +186,24 @@ export class ScatterChartComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.scatterChart,
   );
+
+  protected exportTable(): ChartTable {
+    const multiple = this.series().length > 1;
+    const labelled = this.labelled();
+    const bubbles = this.bubbles();
+    return [
+      this.tableColumns(),
+      ...this.series().flatMap(s =>
+        s.points.map(point => [
+          ...(multiple ? [s.name] : []),
+          ...(labelled ? [point.label] : []),
+          point.x,
+          point.y,
+          ...(bubbles ? [point.size] : []),
+        ]),
+      ),
+    ];
+  }
 
   protected readonly xName = computed(
     () => this.xTitle() || this.i18n.messages().chart.xValue,

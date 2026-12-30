@@ -30,6 +30,7 @@ export type {
   ChartSeries,
   ChartSize,
 } from './lib/chart/chart';
+export * from './lib/chart/chart-export.directive';
 export * from './lib/carousel/carousel.component';
 export * from './lib/carousel/carousel-slide.component';
 export * from './lib/checkbox/checkbox.component';

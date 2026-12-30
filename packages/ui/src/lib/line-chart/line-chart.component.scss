@@ -79,6 +79,10 @@ ea-line-chart {
     fill-opacity: 0.12;
   }
 
+  &--stacked .ea-line-chart__area {
+    fill-opacity: 0.4;
+  }
+
   &__line {
     fill: none;
     stroke: var(--ea-chart-color);
@@ -119,6 +123,11 @@ ea-line-chart {
 
   &__swatch {
     @include chart.chart-swatch;
+
+    // Holds the total's name in line with those above it
+    &--none {
+      visibility: hidden;
+    }
   }
 
   &__legend {

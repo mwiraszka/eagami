@@ -21,6 +21,7 @@ import {
   labelLine,
   labelRoom,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
@@ -89,7 +90,7 @@ interface PlotCell {
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class HeatmapComponent {
+export class HeatmapComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** Row labels, top to bottom; each names one array of `values`. */
@@ -153,6 +154,16 @@ export class HeatmapComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.heatmap,
   );
+
+  protected exportTable(): ChartTable {
+    return [
+      ['', ...this.columns()],
+      ...this.rows().map((row, i) => [
+        row,
+        ...this.columns().map((_, j) => this.values()[i]?.[j]),
+      ]),
+    ];
+  }
 
   // The grid is as large as its labels; values outside it are ignored
   protected readonly grid = computed<(number | null)[][]>(() => {

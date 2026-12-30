@@ -31,6 +31,7 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
@@ -122,7 +123,7 @@ function truncate(text: string, maxWidth: number, fontPx: number): string {
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class BarChartComponent {
+export class BarChartComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** Category labels along the category axis, one per value. */
@@ -180,6 +181,17 @@ export class BarChartComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.barChart,
   );
+
+  protected exportTable(): ChartTable {
+    const series = this.series();
+    return [
+      [this.i18n.messages().chart.category, ...series.map(s => s.name)],
+      ...Array.from({ length: this.count() }, (_, i) => [
+        this.labels()[i],
+        ...series.map(s => s.data[i]),
+      ]),
+    ];
+  }
 
   protected readonly count = computed(() =>
     Math.max(this.labels().length, ...this.series().map(s => s.data.length), 0),

@@ -25,6 +25,7 @@ import {
   plottableReferenceLines,
   tickLength,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { type ChartDomain, ChartPanZoom } from '../chart/chart-pan-zoom';
 import { formatGroupedNumber } from '../i18n/format-number';
 import { EagamiI18nService } from '../i18n/i18n.service';
@@ -200,7 +201,7 @@ let nextId = 0;
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class CandlestickChartComponent {
+export class CandlestickChartComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /**
@@ -299,6 +300,22 @@ export class CandlestickChartComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.i18n.messages().chart.candlestickChart,
   );
+
+  protected exportTable(): ChartTable {
+    const { period, open, high, low, close, volume } = this.i18n.messages().chart;
+    const volumes = this.hasVolume();
+    return [
+      [period, open, high, low, close, ...(volumes ? [volume] : [])],
+      ...this.data().map(candle => [
+        candle.label,
+        candle.open,
+        candle.high,
+        candle.low,
+        candle.close,
+        ...(volumes ? [candle.volume] : []),
+      ]),
+    ];
+  }
 
   // Each candle's prices, with its high and low widened past any open or close
   // beyond them, or `null` where a price is missing

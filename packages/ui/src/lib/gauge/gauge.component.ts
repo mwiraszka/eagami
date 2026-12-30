@@ -14,6 +14,7 @@ import {
   injectChartFormatter,
   injectChartViewport,
 } from '../chart/chart';
+import { ChartExport, type ChartTable } from '../chart/chart-export.directive';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { uniqueId } from '../unique-id';
 
@@ -77,7 +78,7 @@ function arcPath(cx: number, cy: number, r: number, start: number, end: number):
   },
   encapsulation: ViewEncapsulation.None,
 })
-export class GaugeComponent {
+export class GaugeComponent extends ChartExport {
   protected readonly i18n = inject(EagamiI18nService);
 
   /** The value to show; one outside the scale fills the arc to the nearer end. */
@@ -124,6 +125,10 @@ export class GaugeComponent {
   protected readonly label = computed(
     () => this.ariaLabel() || this.caption() || this.i18n.messages().chart.gauge,
   );
+
+  protected exportTable(): ChartTable {
+    return [[this.i18n.messages().chart.value], [this.value()]];
+  }
 
   // A fresh object whenever the animation changes re-creates the arc, which is
   // what replays its entrance; a new value eases the arc instead
