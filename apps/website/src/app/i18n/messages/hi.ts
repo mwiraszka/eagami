@@ -656,9 +656,11 @@ export const hi: WebMessages = {
         'sortable-list': 'क्रमबद्ध करने योग्य सूची',
         sparkline: 'स्पार्कलाइन',
         spinner: 'स्पिनर',
+        splitter: 'स्प्लिटर',
         stat: 'आँकड़ा',
         stepper: 'स्टेपर',
         switch: 'स्विच',
+        'table-of-contents': 'विषय सूची',
         tabs: 'टैब',
         tag: 'टैग',
         'tag-input': 'टैग इनपुट',
@@ -837,6 +839,27 @@ export const hi: WebMessages = {
         imageSource: 'छवि स्रोत',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'फ़ोल्डर',
+          messagesLabel: 'संदेश',
+          readingLabel: 'पढ़ना',
+          foldersText: 'इनबॉक्स, ड्राफ़्ट और भेजे गए',
+          messagesText: 'रविवार को पिकनिक',
+          readingText: 'दोपहर में झील के पास मिलें? ब्रेड और चीज़ मेरी ओर से।',
+          minField: 'सबसे छोटा आकार (%)',
+          collapsibleField: 'बंद हो सकता है',
+        },
+        tableOfContents: {
+          article: 'द्वीप पर एक सप्ताहांत',
+          travel: 'वहां कैसे पहुंचें',
+          ferry: 'फ़ेरी से',
+          bicycle: 'साइकिल से',
+          sights: 'क्या देखें',
+          food: 'कहां खाएं',
+          paragraph:
+            'पहली फ़ेरी आठ बजे निकलती है और पार करने में एक घंटा लगता है, रास्ते भर समुद्री पक्षी साथ रहते हैं। स्वेटर लाएं, क्योंकि हवा दिखने से तेज़ होती है, और पढ़ने के लिए कुछ।',
+          levelField: 'स्तर',
+        },
         sortableList: {
           plants: 'पौधों को पानी देना',
           dog: 'कुत्ते को घुमाना',
@@ -1453,6 +1476,17 @@ export const hi: WebMessages = {
         twoWayBadge: 'दो-तरफ़ा',
         rangeHint: { between: 'से', min: 'न्यूनतम', max: 'अधिकतम' },
         knobLabels: {
+          splitter: {
+            orientation: 'अभिविन्यास',
+            disabled: 'अक्षम',
+          },
+          'table-of-contents': {
+            size: 'आकार',
+            heading: 'शीर्षक',
+            minLevel: 'सबसे ऊंचा स्तर',
+            maxLevel: 'सबसे निचला स्तर',
+            offset: 'ऊपर से दूरी',
+          },
           'sortable-list': {
             label: 'लेबल',
             hint: 'संकेत',
@@ -2213,6 +2247,34 @@ export const hi: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'पैनल अगल-बगल हैं या एक के ऊपर एक।',
+            disabled: 'पैनलों को उनके मौजूदा आकार पर रखता है।',
+            paneSizes:
+              'हर पैनल का प्रतिशत, [(paneSizes)] से दो-तरफ़ा बाइंड करने योग्य; जब तक हर एक का आकार न दिया हो, पैनल बराबर बंटते हैं।',
+            changed: 'उपयोगकर्ता के हैंडल खिसकाना पूरा करने पर आकारों के साथ ट्रिगर होता है।',
+          },
+          'splitter-pane': {
+            label: 'हैंडल के लेबल में पैनल का नाम देता है।',
+            minSize: 'पैनल का सबसे छोटा आकार, प्रतिशत में।',
+            maxSize: 'पैनल का सबसे बड़ा आकार, प्रतिशत में।',
+            collapsible:
+              'पैनल को पूरी तरह बंद होने देता है, हैंडल को minSize से काफ़ी आगे ले जाकर या उस पर Enter दबाकर।',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'उन तत्वों की id जिनका टेक्स्ट कंपोनेंट को नाम देता है, जैसे कोई शीर्षक, ariaLabel की जगह इस्तेमाल होती हैं।',
+            target: 'शीर्षकों वाला एलिमेंट; डिफ़ॉल्ट रूप से पेज का main।',
+            minLevel: 'सूची में सबसे ऊंचा शीर्षक स्तर, h2 के लिए 2।',
+            maxLevel: 'सूची में सबसे निचला शीर्षक स्तर, h3 के लिए 3।',
+            offset:
+              'ऊपर के हिस्से को ढकने वाली चीज़ की px में ऊंचाई, जैसे स्थिर हेडर, जिसके नीचे शीर्षक रुकें।',
+            size: 'लिंक का दृश्य आकार।',
+            heading:
+              'लिंक के ऊपर का शीर्षक, नहीं तो सक्रिय भाषा का; खाली स्ट्रिंग कोई नहीं दिखाती।',
+            activeChange:
+              'जिस शीर्षक का खंड दिखने लगे उसकी id के साथ, या पहले से ऊपर null के साथ ट्रिगर होता है।',
+          },
           'sortable-list': {
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट फ़ील्ड को नाम देता है, जैसे कंपोनेंट के बाहर का लेबल, नेटिव aria-labelledby विशेषता को भेजी जाती हैं।',
@@ -3901,6 +3963,9 @@ export const hi: WebMessages = {
         },
         direction: 'दिशा',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'इस पेज पर',
+          },
           'sortable-list': {
             label: 'आज की योजना',
             hint: 'सबसे ज़रूरी चीज़ पहले रखें।',

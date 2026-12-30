@@ -661,9 +661,11 @@ export const en: WebMessages = {
         'sortable-list': 'Sortable List',
         sparkline: 'Sparkline',
         spinner: 'Spinner',
+        splitter: 'Splitter',
         stat: 'Stat',
         stepper: 'Stepper',
         switch: 'Switch',
+        'table-of-contents': 'Table of Contents',
         tabs: 'Tabs',
         tag: 'Tag',
         'tag-input': 'Tag Input',
@@ -842,6 +844,28 @@ export const en: WebMessages = {
         imageSource: 'Image source',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Folders',
+          messagesLabel: 'Messages',
+          readingLabel: 'Reading',
+          foldersText: 'Inbox, drafts and sent mail',
+          messagesText: 'Picnic on Sunday',
+          readingText:
+            'Shall we meet by the lake at noon? I will bring the bread and cheese.',
+          minField: 'Smallest size (%)',
+          collapsibleField: 'Can close',
+        },
+        tableOfContents: {
+          article: 'A weekend on the island',
+          travel: 'Getting there',
+          ferry: 'By ferry',
+          bicycle: 'By bicycle',
+          sights: 'What to see',
+          food: 'Where to eat',
+          paragraph:
+            'The first ferry leaves at eight and the crossing takes an hour, with gulls the whole way. Bring a jumper, as it is windier than it looks, and something to read.',
+          levelField: 'Level',
+        },
         sortableList: {
           plants: 'Water the plants',
           dog: 'Walk the dog',
@@ -1461,6 +1485,17 @@ export const en: WebMessages = {
         twoWayBadge: 'two-way',
         rangeHint: { between: 'to', min: 'Min', max: 'Max' },
         knobLabels: {
+          splitter: {
+            orientation: 'Orientation',
+            disabled: 'Disabled',
+          },
+          'table-of-contents': {
+            size: 'Size',
+            heading: 'Title',
+            minLevel: 'Highest level',
+            maxLevel: 'Lowest level',
+            offset: 'Top offset',
+          },
           'sortable-list': {
             label: 'Label',
             hint: 'Hint',
@@ -2224,6 +2259,35 @@ export const en: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Whether the panes sit side by side or one above the other.',
+            disabled: 'Holds the panes at the sizes they have.',
+            paneSizes:
+              'Percent of the splitter each pane takes, two-way bindable via [(paneSizes)]; the panes share it equally until it lists one size for each.',
+            changed: 'Fires with the sizes once the user has finished moving a handle.',
+          },
+          'splitter-pane': {
+            label: 'Names the pane in the label of its handle.',
+            minSize: 'Smallest the pane gets, in percent.',
+            maxSize: 'Largest the pane gets, in percent.',
+            collapsible:
+              'Lets the pane close altogether, by moving its handle well past minSize or pressing Enter on it.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the component, such as a heading, used in place of ariaLabel.',
+            target:
+              'Element holding the headings; the main element of the page by default.',
+            minLevel: 'Highest heading level listed, 2 for h2.',
+            maxLevel: 'Lowest heading level listed, 3 for h3.',
+            offset:
+              'Height in px of what covers the top of the view, such as a sticky header, for headings to stop below.',
+            size: 'Visual size of the links.',
+            heading:
+              'Title above the links, falling back to the active locale; an empty string shows none.',
+            activeChange:
+              'Fires with the id of the heading whose section comes into view, or null above the first.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
@@ -3955,6 +4019,9 @@ export const en: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'On this page',
+          },
           'sortable-list': {
             label: 'Plan for the day',
             hint: 'Put what matters most first.',

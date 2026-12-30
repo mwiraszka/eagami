@@ -632,9 +632,11 @@ export const zhCN: WebMessages = {
         'sortable-list': '可排序列表',
         sparkline: '迷你图',
         spinner: '加载指示器',
+        splitter: '分隔面板',
         stat: '统计数值',
         stepper: '步骤条',
         switch: '开关',
+        'table-of-contents': '目录',
         tabs: '标签页',
         tag: '标签',
         'tag-input': '标签输入框',
@@ -813,6 +815,27 @@ export const zhCN: WebMessages = {
         imageSource: '图片来源',
       },
       demos: {
+        splitter: {
+          foldersLabel: '文件夹',
+          messagesLabel: '邮件',
+          readingLabel: '阅读',
+          foldersText: '收件箱、草稿和已发送',
+          messagesText: '周日野餐',
+          readingText: '中午在湖边见面好吗？我带面包和奶酪。',
+          minField: '最小尺寸（%）',
+          collapsibleField: '可关闭',
+        },
+        tableOfContents: {
+          article: '岛上的周末',
+          travel: '如何前往',
+          ferry: '乘渡轮',
+          bicycle: '骑自行车',
+          sights: '看什么',
+          food: '去哪里吃',
+          paragraph:
+            '第一班渡轮八点出发，航程一小时，一路有海鸥相伴。请带上毛衣，风比看起来大，再带点读物。',
+          levelField: '级别',
+        },
         sortableList: {
           plants: '给植物浇水',
           dog: '遛狗',
@@ -1425,6 +1448,17 @@ export const zhCN: WebMessages = {
         twoWayBadge: '双向',
         rangeHint: { between: '至', min: '最小', max: '最大' },
         knobLabels: {
+          splitter: {
+            orientation: '方向',
+            disabled: '禁用',
+          },
+          'table-of-contents': {
+            size: '尺寸',
+            heading: '标题',
+            minLevel: '最高级别',
+            maxLevel: '最低级别',
+            offset: '顶部偏移',
+          },
           'sortable-list': {
             label: '标签',
             hint: '提示',
@@ -2185,6 +2219,31 @@ export const zhCN: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: '窗格是左右并排还是上下排列。',
+            disabled: '将窗格保持在当前尺寸。',
+            paneSizes:
+              '每个窗格所占的百分比，可通过 [(paneSizes)] 双向绑定；在为每个窗格给出尺寸之前平均分配。',
+            changed: '用户完成手柄移动后触发，附带各窗格尺寸。',
+          },
+          'splitter-pane': {
+            label: '在手柄的标签中为窗格命名。',
+            minSize: '窗格的最小尺寸（百分比）。',
+            maxSize: '窗格的最大尺寸（百分比）。',
+            collapsible:
+              '允许窗格完全关闭：将手柄移过 minSize 很多，或在手柄上按 Enter。',
+          },
+          'table-of-contents': {
+            ariaLabelledby: '其文本为组件命名的元素的 id，例如标题，用于替代 ariaLabel。',
+            target: '包含标题的元素；默认为页面的 main 元素。',
+            minLevel: '列出的最高标题级别，h2 为 2。',
+            maxLevel: '列出的最低标题级别，h3 为 3。',
+            offset: '遮挡视图顶部内容（如固定页眉）的高度（px），标题会停在其下方。',
+            size: '链接的视觉尺寸。',
+            heading: '链接上方的标题，默认使用当前语言；空字符串则不显示。',
+            activeChange:
+              '当某个标题的章节进入视图时触发，附带其 id；位于第一个标题之上时为 null。',
+          },
           'sortable-list': {
             ariaLabelledby:
               '其文本为字段命名的元素的 id，例如组件外部的标签，转发到原生 aria-labelledby 属性。',
@@ -3602,6 +3661,9 @@ export const zhCN: WebMessages = {
         },
         direction: '方向',
         knobDefaults: {
+          'table-of-contents': {
+            heading: '本页内容',
+          },
           'sortable-list': {
             label: '今日计划',
             hint: '把最重要的放在最前面。',

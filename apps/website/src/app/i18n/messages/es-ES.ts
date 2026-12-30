@@ -696,9 +696,11 @@ export const esES: WebMessages = {
         'sortable-list': 'Lista ordenable',
         sparkline: 'Minigráfico',
         spinner: 'Indicador de carga',
+        splitter: 'Divisor de paneles',
         stat: 'Estadística',
         stepper: 'Pasos',
         switch: 'Interruptor',
+        'table-of-contents': 'Tabla de contenidos',
         tabs: 'Pestañas',
         tag: 'Etiqueta',
         'tag-input': 'Campo de etiquetas',
@@ -877,6 +879,27 @@ export const esES: WebMessages = {
         imageSource: 'Origen de la imagen',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Carpetas',
+          messagesLabel: 'Mensajes',
+          readingLabel: 'Lectura',
+          foldersText: 'Recibidos, borradores y enviados',
+          messagesText: 'Pícnic el domingo',
+          readingText: '¿Quedamos junto al lago a mediodía? Yo llevo el pan y el queso.',
+          minField: 'Tamaño mínimo (%)',
+          collapsibleField: 'Se puede cerrar',
+        },
+        tableOfContents: {
+          article: 'Un fin de semana en la isla',
+          travel: 'Cómo llegar',
+          ferry: 'En ferri',
+          bicycle: 'En bicicleta',
+          sights: 'Qué ver',
+          food: 'Dónde comer',
+          paragraph:
+            'El primer ferri sale a las ocho y la travesía dura una hora, con gaviotas todo el camino. Lleva un jersey, porque hace más viento del que parece, y algo para leer.',
+          levelField: 'Nivel',
+        },
         sortableList: {
           plants: 'Regar las plantas',
           dog: 'Pasear al perro',
@@ -1505,6 +1528,17 @@ export const esES: WebMessages = {
         twoWayBadge: 'bidireccional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          splitter: {
+            orientation: 'Orientación',
+            disabled: 'Deshabilitado',
+          },
+          'table-of-contents': {
+            size: 'Tamaño',
+            heading: 'Título',
+            minLevel: 'Nivel más alto',
+            maxLevel: 'Nivel más bajo',
+            offset: 'Margen superior',
+          },
           'sortable-list': {
             label: 'Etiqueta',
             hint: 'Ayuda',
@@ -2268,6 +2302,36 @@ export const esES: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Si los paneles van uno al lado del otro o uno encima de otro.',
+            disabled: 'Mantiene los paneles en el tamaño que tienen.',
+            paneSizes:
+              'Porcentaje que ocupa cada panel, con enlace bidireccional mediante [(paneSizes)]; se reparten por igual hasta que haya un tamaño para cada uno.',
+            changed:
+              'Se emite con los tamaños cuando el usuario termina de mover un tirador.',
+          },
+          'splitter-pane': {
+            label: 'Nombra el panel en la etiqueta de su tirador.',
+            minSize: 'Tamaño mínimo del panel, en porcentaje.',
+            maxSize: 'Tamaño máximo del panel, en porcentaje.',
+            collapsible:
+              'Permite cerrar el panel del todo, moviendo su tirador muy por debajo de minSize o pulsando Intro en él.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
+            target:
+              'Elemento que contiene los encabezados; por defecto, el main de la página.',
+            minLevel: 'Nivel de encabezado más alto incluido, 2 para h2.',
+            maxLevel: 'Nivel de encabezado más bajo incluido, 3 para h3.',
+            offset:
+              'Altura en px de lo que cubre la parte superior, como una cabecera fija, para que los encabezados paren debajo.',
+            size: 'Tamaño visual de los enlaces.',
+            heading:
+              'Título sobre los enlaces, o el del idioma activo; una cadena vacía no muestra ninguno.',
+            activeChange:
+              'Se emite con el id del encabezado cuya sección entra en vista, o null por encima del primero.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el campo, como una etiqueta fuera del componente, reenviados al atributo nativo aria-labelledby.',
@@ -4146,6 +4210,9 @@ export const esES: WebMessages = {
         },
         direction: 'Dirección',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'En esta página',
+          },
           'sortable-list': {
             label: 'Plan del día',
             hint: 'Pon primero lo más importante.',

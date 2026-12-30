@@ -446,6 +446,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/splitter',
+        loadComponent: () =>
+          import('./pages/ui/components/splitter/splitter-demo-page.component').then(
+            c => c.SplitterDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/stat',
         loadComponent: () =>
           import('./pages/ui/components/stat/stat-demo-page.component').then(
@@ -464,6 +471,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/ui/components/switch/switch-demo-page.component').then(
             c => c.SwitchDemoPageComponent,
+          ),
+      },
+      {
+        path: 'components/table-of-contents',
+        loadComponent: () =>
+          import('./pages/ui/components/table-of-contents/table-of-contents-demo-page.component').then(
+            c => c.TableOfContentsDemoPageComponent,
           ),
       },
       {

@@ -687,9 +687,11 @@ export const nl: WebMessages = {
         'sortable-list': 'Sorteerbare lijst',
         sparkline: 'Sparkline',
         spinner: 'Laadindicator',
+        splitter: 'Splitter',
         stat: 'Kengetal',
         stepper: 'Stappenindicator',
         switch: 'Schakelaar',
+        'table-of-contents': 'Inhoudsopgave',
         tabs: 'Tabbladen',
         tag: 'Label',
         'tag-input': 'Taginvoer',
@@ -868,6 +870,28 @@ export const nl: WebMessages = {
         imageSource: 'Afbeeldingsbron',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Mappen',
+          messagesLabel: 'Berichten',
+          readingLabel: 'Lezen',
+          foldersText: 'Inbox, concepten en verzonden',
+          messagesText: 'Picknick op zondag',
+          readingText:
+            'Zullen we rond het middaguur bij het meer afspreken? Ik neem brood en kaas mee.',
+          minField: 'Kleinste grootte (%)',
+          collapsibleField: 'Kan dicht',
+        },
+        tableOfContents: {
+          article: 'Een weekend op het eiland',
+          travel: 'Ernaartoe',
+          ferry: 'Met de veerboot',
+          bicycle: 'Met de fiets',
+          sights: 'Wat te zien',
+          food: 'Waar te eten',
+          paragraph:
+            'De eerste veerboot vertrekt om acht uur en de overtocht duurt een uur, met de hele weg meeuwen. Neem een trui mee, want het waait harder dan het lijkt, en iets om te lezen.',
+          levelField: 'Niveau',
+        },
         sortableList: {
           plants: 'Planten water geven',
           dog: 'De hond uitlaten',
@@ -1490,6 +1514,17 @@ export const nl: WebMessages = {
         twoWayBadge: 'tweerichtings',
         rangeHint: { between: 'tot', min: 'Min', max: 'Max' },
         knobLabels: {
+          splitter: {
+            orientation: 'Oriëntatie',
+            disabled: 'Uitgeschakeld',
+          },
+          'table-of-contents': {
+            size: 'Grootte',
+            heading: 'Titel',
+            minLevel: 'Hoogste niveau',
+            maxLevel: 'Laagste niveau',
+            offset: 'Afstand boven',
+          },
           'sortable-list': {
             label: 'Label',
             hint: 'Hint',
@@ -2253,6 +2288,35 @@ export const nl: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Of de panelen naast elkaar of boven elkaar staan.',
+            disabled: 'Houdt de panelen op hun huidige grootte.',
+            paneSizes:
+              'Percentage dat elk paneel inneemt, tweerichtingsbinding via [(paneSizes)]; gelijk verdeeld tot er voor elk een grootte is.',
+            changed:
+              'Wordt geactiveerd met de groottes zodra de gebruiker klaar is met het verplaatsen van een greep.',
+          },
+          'splitter-pane': {
+            label: 'Benoemt het paneel in het label van zijn greep.',
+            minSize: 'Kleinste grootte van het paneel, in procenten.',
+            maxSize: 'Grootste grootte van het paneel, in procenten.',
+            collapsible:
+              'Laat het paneel helemaal sluiten, door zijn greep ver voorbij minSize te bewegen of er Enter op te drukken.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst de component benoemt, zoals een kop, gebruikt in plaats van ariaLabel.',
+            target: 'Element met de koppen; standaard het main-element van de pagina.',
+            minLevel: 'Hoogste kopniveau in de lijst, 2 voor h2.',
+            maxLevel: 'Laagste kopniveau in de lijst, 3 voor h3.',
+            offset:
+              'Hoogte in px van wat de bovenkant bedekt, zoals een vaste kop, waar koppen onder stoppen.',
+            size: 'Visuele grootte van de links.',
+            heading:
+              'Titel boven de links, anders die van de actieve taal; een lege tekst toont er geen.',
+            activeChange:
+              'Wordt geactiveerd met de id van de kop waarvan de sectie in beeld komt, of null boven de eerste.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
@@ -4111,6 +4175,9 @@ export const nl: WebMessages = {
         },
         direction: 'Richting',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'Op deze pagina',
+          },
           'sortable-list': {
             label: 'Plan voor vandaag',
             hint: 'Zet het belangrijkste bovenaan.',

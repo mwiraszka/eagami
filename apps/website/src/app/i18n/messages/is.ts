@@ -690,9 +690,11 @@ export const is: WebMessages = {
         'sortable-list': 'Raðanlegur listi',
         sparkline: 'Smárit',
         spinner: 'Biðvísir',
+        splitter: 'Skiptir',
         stat: 'Lykiltala',
         stepper: 'Skrefaleiðsögn',
         switch: 'Rofi',
+        'table-of-contents': 'Efnisyfirlit',
         tabs: 'Flipar',
         tag: 'Merkimiði',
         'tag-input': 'Merkjareitur',
@@ -871,6 +873,27 @@ export const is: WebMessages = {
         imageSource: 'Uppspretta myndar',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Möppur',
+          messagesLabel: 'Skilaboð',
+          readingLabel: 'Lestur',
+          foldersText: 'Innhólf, drög og sent',
+          messagesText: 'Lautarferð á sunnudag',
+          readingText: 'Hittumst við vatnið á hádegi? Ég kem með brauð og ost.',
+          minField: 'Minnsta stærð (%)',
+          collapsibleField: 'Má loka',
+        },
+        tableOfContents: {
+          article: 'Helgi á eyjunni',
+          travel: 'Að komast þangað',
+          ferry: 'Með ferju',
+          bicycle: 'Á hjóli',
+          sights: 'Hvað á að skoða',
+          food: 'Hvar á að borða',
+          paragraph:
+            'Fyrsta ferjan fer klukkan átta og siglingin tekur klukkutíma, með máva alla leiðina. Taktu með peysu, því það er hvassara en það lítur út fyrir, og eitthvað að lesa.',
+          levelField: 'Stig',
+        },
         sortableList: {
           plants: 'Vökva plönturnar',
           dog: 'Fara út með hundinn',
@@ -1501,6 +1524,17 @@ export const is: WebMessages = {
         twoWayBadge: 'tvíátta',
         rangeHint: { between: 'til', min: 'Lágm.', max: 'Hám.' },
         knobLabels: {
+          splitter: {
+            orientation: 'Stefna',
+            disabled: 'Óvirkt',
+          },
+          'table-of-contents': {
+            size: 'Stærð',
+            heading: 'Titill',
+            minLevel: 'Efsta stig',
+            maxLevel: 'Neðsta stig',
+            offset: 'Bil að ofan',
+          },
           'sortable-list': {
             label: 'Merkimiði',
             hint: 'Vísbending',
@@ -2264,6 +2298,34 @@ export const is: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Hvort hlutarnir eru hlið við hlið eða hver ofan á öðrum.',
+            disabled: 'Heldur hlutunum í núverandi stærð.',
+            paneSizes:
+              'Hlutfall sem hver hluti tekur, tvíátta bindanlegt með [(paneSizes)]; hlutarnir skipta jafnt þar til stærð er gefin fyrir hvern.',
+            changed: 'Sent með stærðunum þegar notandi hefur lokið við að færa handfang.',
+          },
+          'splitter-pane': {
+            label: 'Nefnir hlutann í merki handfangsins.',
+            minSize: 'Minnsta stærð hlutans, í prósentum.',
+            maxSize: 'Mesta stærð hlutans, í prósentum.',
+            collapsible:
+              'Leyfir hlutanum að lokast alveg, með því að færa handfangið langt framhjá minSize eða ýta á Enter á því.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa íhlutnum heiti með texta sínum, til dæmis fyrirsögn, notuð í stað ariaLabel.',
+            target: 'Einingin með fyrirsögnunum; sjálfgefið main á síðunni.',
+            minLevel: 'Efsta fyrirsagnastig í listanum, 2 fyrir h2.',
+            maxLevel: 'Neðsta fyrirsagnastig í listanum, 3 fyrir h3.',
+            offset:
+              'Hæð í px á því sem hylur efri hluta sýnarinnar, eins og föstum haus, sem fyrirsagnir stöðvast fyrir neðan.',
+            size: 'Sýnileg stærð tenglanna.',
+            heading:
+              'Titill yfir tenglunum, annars á virka tungumálinu; tómur strengur sýnir engan.',
+            activeChange:
+              'Sent með id fyrirsagnarinnar sem kemur í sýn, eða null fyrir ofan þá fyrstu.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
@@ -4050,6 +4112,9 @@ export const is: WebMessages = {
         },
         direction: 'Stefna',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'Á þessari síðu',
+          },
           'sortable-list': {
             label: 'Áætlun dagsins',
             hint: 'Settu það mikilvægasta fremst.',
