@@ -660,9 +660,11 @@ export const ar: WebMessages = {
         'sortable-list': 'قائمة قابلة للترتيب',
         sparkline: 'مخطط مصغّر',
         spinner: 'مؤشر تحميل',
+        splitter: 'مقسّم',
         stat: 'إحصائية',
         stepper: 'خطوات',
         switch: 'مفتاح تبديل',
+        'table-of-contents': 'جدول المحتويات',
         tabs: 'علامات تبويب',
         tag: 'وسم',
         'tag-input': 'إدخال الوسوم',
@@ -841,6 +843,27 @@ export const ar: WebMessages = {
         imageSource: 'مصدر الصورة',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'المجلدات',
+          messagesLabel: 'الرسائل',
+          readingLabel: 'القراءة',
+          foldersText: 'الوارد والمسودات والمرسل',
+          messagesText: 'نزهة يوم الأحد',
+          readingText: 'هل نلتقي عند البحيرة ظهرًا؟ سأحضر الخبز والجبن.',
+          minField: 'أصغر حجم (%)',
+          collapsibleField: 'قابل للإغلاق',
+        },
+        tableOfContents: {
+          article: 'عطلة على الجزيرة',
+          travel: 'الوصول إلى هناك',
+          ferry: 'بالعبّارة',
+          bicycle: 'بالدراجة',
+          sights: 'ما يستحق المشاهدة',
+          food: 'أين تأكل',
+          paragraph:
+            'تغادر أول عبّارة في الثامنة ويستغرق العبور ساعة برفقة النوارس. أحضر سترة فالريح أشد مما تبدو، وشيئًا تقرؤه.',
+          levelField: 'المستوى',
+        },
         sortableList: {
           plants: 'سقي النباتات',
           dog: 'تمشية الكلب',
@@ -1459,6 +1482,17 @@ export const ar: WebMessages = {
         twoWayBadge: 'ثنائي الاتجاه',
         rangeHint: { between: 'إلى', min: 'الأدنى', max: 'الأقصى' },
         knobLabels: {
+          splitter: {
+            orientation: 'الاتجاه',
+            disabled: 'معطّل',
+          },
+          'table-of-contents': {
+            size: 'الحجم',
+            heading: 'العنوان',
+            minLevel: 'أعلى مستوى',
+            maxLevel: 'أدنى مستوى',
+            offset: 'إزاحة علوية',
+          },
           'sortable-list': {
             label: 'التسمية',
             hint: 'تلميح',
@@ -2219,6 +2253,33 @@ export const ar: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'ما إذا كانت الأجزاء متجاورة أو بعضها فوق بعض.',
+            disabled: 'يثبّت الأجزاء على أحجامها الحالية.',
+            paneSizes:
+              'النسبة المئوية التي يشغلها كل جزء، مع ربط ثنائي الاتجاه عبر [(paneSizes)]؛ وتتقاسمها الأجزاء بالتساوي ما لم يُذكر حجم لكل منها.',
+            changed: 'يُطلَق مع الأحجام بعد أن ينتهي المستخدم من تحريك مقبض.',
+          },
+          'splitter-pane': {
+            label: 'يسمّي الجزء في تسمية مقبضه.',
+            minSize: 'أصغر حجم للجزء بالنسبة المئوية.',
+            maxSize: 'أكبر حجم للجزء بالنسبة المئوية.',
+            collapsible:
+              'يتيح إغلاق الجزء كليًا بتحريك مقبضه بعيدًا عن minSize أو بضغط Enter عليه.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
+            target: 'العنصر الذي يضم العناوين؛ وهو عنصر main في الصفحة افتراضيًا.',
+            minLevel: 'أعلى مستوى عناوين مدرج، 2 لـ h2.',
+            maxLevel: 'أدنى مستوى عناوين مدرج، 3 لـ h3.',
+            offset:
+              'ارتفاع ما يغطي أعلى العرض بالبكسل، مثل رأس ثابت، لتتوقف العناوين أسفله.',
+            size: 'الحجم المرئي للروابط.',
+            heading:
+              'العنوان فوق الروابط، ويعود إلى اللغة النشطة؛ والنص الفارغ لا يعرض شيئًا.',
+            activeChange: 'يُطلَق مع id العنوان الذي يظهر قسمه، أو null فوق أولها.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها الحقل، مثل تسمية خارج المكوّن، تُمرَّر إلى خاصية aria-labelledby الأصلية.',
@@ -3823,6 +3884,9 @@ export const ar: WebMessages = {
         },
         direction: 'الاتجاه',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'في هذه الصفحة',
+          },
           'sortable-list': {
             label: 'خطة اليوم',
             hint: 'ضع الأهم أولًا.',

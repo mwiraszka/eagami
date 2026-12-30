@@ -685,9 +685,11 @@ export const ptBR: WebMessages = {
         'sortable-list': 'Lista ordenável',
         sparkline: 'Minigráfico',
         spinner: 'Indicador de carregamento',
+        splitter: 'Divisor de painéis',
         stat: 'Estatística',
         stepper: 'Etapas',
         switch: 'Interruptor',
+        'table-of-contents': 'Sumário',
         tabs: 'Abas',
         tag: 'Etiqueta',
         'tag-input': 'Campo de tags',
@@ -866,6 +868,28 @@ export const ptBR: WebMessages = {
         imageSource: 'Origem da imagem',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Pastas',
+          messagesLabel: 'Mensagens',
+          readingLabel: 'Leitura',
+          foldersText: 'Entrada, rascunhos e enviados',
+          messagesText: 'Piquenique no domingo',
+          readingText:
+            'Vamos nos encontrar no lago ao meio-dia? Eu levo o pão e o queijo.',
+          minField: 'Tamanho mínimo (%)',
+          collapsibleField: 'Pode fechar',
+        },
+        tableOfContents: {
+          article: 'Um fim de semana na ilha',
+          travel: 'Como chegar',
+          ferry: 'De balsa',
+          bicycle: 'De bicicleta',
+          sights: 'O que ver',
+          food: 'Onde comer',
+          paragraph:
+            'A primeira balsa sai às oito e a travessia leva uma hora, com gaivotas por todo o caminho. Leve um casaco, pois venta mais do que parece, e algo para ler.',
+          levelField: 'Nível',
+        },
         sortableList: {
           plants: 'Regar as plantas',
           dog: 'Passear com o cachorro',
@@ -1487,6 +1511,17 @@ export const ptBR: WebMessages = {
         twoWayBadge: 'bidirecional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          splitter: {
+            orientation: 'Orientação',
+            disabled: 'Desativado',
+          },
+          'table-of-contents': {
+            size: 'Tamanho',
+            heading: 'Título',
+            minLevel: 'Nível mais alto',
+            maxLevel: 'Nível mais baixo',
+            offset: 'Distância do topo',
+          },
           'sortable-list': {
             label: 'Rótulo',
             hint: 'Dica',
@@ -2250,6 +2285,35 @@ export const ptBR: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Se os painéis ficam lado a lado ou um acima do outro.',
+            disabled: 'Mantém os painéis no tamanho que têm.',
+            paneSizes:
+              'Porcentagem que cada painel ocupa, com vinculação bidirecional via [(paneSizes)]; dividida igualmente até haver um tamanho para cada um.',
+            changed:
+              'Disparado com os tamanhos quando o usuário termina de mover uma alça.',
+          },
+          'splitter-pane': {
+            label: 'Nomeia o painel no rótulo de sua alça.',
+            minSize: 'Menor tamanho do painel, em porcentagem.',
+            maxSize: 'Maior tamanho do painel, em porcentagem.',
+            collapsible:
+              'Permite fechar o painel por completo, movendo sua alça bem além de minSize ou pressionando Enter nela.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
+            target: 'Elemento que contém os títulos; por padrão, o main da página.',
+            minLevel: 'Nível de título mais alto listado, 2 para h2.',
+            maxLevel: 'Nível de título mais baixo listado, 3 para h3.',
+            offset:
+              'Altura em px do que cobre o topo da visualização, como um cabeçalho fixo, abaixo do qual os títulos param.',
+            size: 'Tamanho visual dos links.',
+            heading:
+              'Título acima dos links, ou o do idioma ativo; uma string vazia não mostra nenhum.',
+            activeChange:
+              'Disparado com o id do título cuja seção entra em vista, ou null acima do primeiro.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
@@ -4077,6 +4141,9 @@ export const ptBR: WebMessages = {
         },
         direction: 'Direção',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'Nesta página',
+          },
           'sortable-list': {
             label: 'Plano do dia',
             hint: 'Coloque o mais importante primeiro.',

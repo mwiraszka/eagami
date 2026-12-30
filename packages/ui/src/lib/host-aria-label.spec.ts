@@ -42,6 +42,7 @@ import { SliderComponent } from './slider/slider.component';
 import { SortableListComponent } from './sortable-list/sortable-list.component';
 import { SparklineComponent } from './sparkline/sparkline.component';
 import { SwitchComponent } from './switch/switch.component';
+import { TableOfContentsComponent } from './table-of-contents/table-of-contents.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { TagInputComponent } from './tag-input/tag-input.component';
 import { TextareaComponent } from './textarea/textarea.component';
@@ -63,6 +64,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
   imports: [
     AutocompleteComponent,
     SortableListComponent,
+    TableOfContentsComponent,
     TagInputComponent,
     AvatarGroupComponent,
     BarChartComponent,
@@ -114,6 +116,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
     <ea-sortable-list
       aria-label="Name"
       [items]="[]" />
+    <ea-table-of-contents aria-label="Name" />
     <ea-tag-input aria-label="Name" />
     <ea-avatar-group aria-label="Name" />
     <ea-bar-chart aria-label="Name" />

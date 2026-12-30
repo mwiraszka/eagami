@@ -691,9 +691,11 @@ export const de: WebMessages = {
         'sortable-list': 'Sortierbare Liste',
         sparkline: 'Sparkline',
         spinner: 'Ladeanzeige',
+        splitter: 'Splitter',
         stat: 'Kennzahl',
         stepper: 'Schrittfolge',
         switch: 'Schalter',
+        'table-of-contents': 'Inhaltsverzeichnis',
         tabs: 'Registerkarten',
         tag: 'Tag',
         'tag-input': 'Tag-Eingabe',
@@ -872,6 +874,27 @@ export const de: WebMessages = {
         imageSource: 'Bildquelle',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Ordner',
+          messagesLabel: 'Nachrichten',
+          readingLabel: 'Lesebereich',
+          foldersText: 'Posteingang, Entwürfe und Gesendet',
+          messagesText: 'Picknick am Sonntag',
+          readingText: 'Treffen wir uns mittags am See? Ich bringe Brot und Käse mit.',
+          minField: 'Kleinste Größe (%)',
+          collapsibleField: 'Schließbar',
+        },
+        tableOfContents: {
+          article: 'Ein Wochenende auf der Insel',
+          travel: 'Anreise',
+          ferry: 'Mit der Fähre',
+          bicycle: 'Mit dem Fahrrad',
+          sights: 'Sehenswertes',
+          food: 'Essen gehen',
+          paragraph:
+            'Die erste Fähre legt um acht ab, die Überfahrt dauert eine Stunde, immer begleitet von Möwen. Nimm einen Pullover mit, es ist windiger, als es aussieht, und etwas zu lesen.',
+          levelField: 'Ebene',
+        },
         sortableList: {
           plants: 'Pflanzen gießen',
           dog: 'Mit dem Hund gehen',
@@ -1501,6 +1524,17 @@ export const de: WebMessages = {
         twoWayBadge: 'bidirektional',
         rangeHint: { between: 'bis', min: 'Min.', max: 'Max.' },
         knobLabels: {
+          splitter: {
+            orientation: 'Ausrichtung',
+            disabled: 'Deaktiviert',
+          },
+          'table-of-contents': {
+            size: 'Größe',
+            heading: 'Titel',
+            minLevel: 'Höchste Ebene',
+            maxLevel: 'Tiefste Ebene',
+            offset: 'Abstand oben',
+          },
           'sortable-list': {
             label: 'Beschriftung',
             hint: 'Hinweis',
@@ -2264,6 +2298,36 @@ export const de: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Ob die Bereiche neben- oder übereinander liegen.',
+            disabled: 'Hält die Bereiche in ihrer aktuellen Größe.',
+            paneSizes:
+              'Anteil jedes Bereichs in Prozent, bidirektional bindbar über [(paneSizes)]; die Bereiche teilen sich den Platz gleichmäßig, bis für jeden eine Größe angegeben ist.',
+            changed:
+              'Wird mit den Größen ausgelöst, sobald ein Griff fertig verschoben ist.',
+          },
+          'splitter-pane': {
+            label: 'Benennt den Bereich im Label seines Griffs.',
+            minSize: 'Kleinste Größe des Bereichs in Prozent.',
+            maxSize: 'Größte Größe des Bereichs in Prozent.',
+            collapsible:
+              'Lässt den Bereich ganz schließen, indem sein Griff weit über minSize hinaus bewegt oder Enter darauf gedrückt wird.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
+            target:
+              'Element mit den Überschriften; standardmäßig das main-Element der Seite.',
+            minLevel: 'Höchste gelistete Überschriftenebene, 2 für h2.',
+            maxLevel: 'Tiefste gelistete Überschriftenebene, 3 für h3.',
+            offset:
+              'Höhe in px dessen, was oben die Ansicht verdeckt, etwa eine fixierte Kopfzeile, unter der Überschriften anhalten.',
+            size: 'Visuelle Größe der Links.',
+            heading:
+              'Titel über den Links, sonst die Übersetzung der aktiven Sprache; ein leerer String zeigt keinen.',
+            activeChange:
+              'Wird mit der id der Überschrift ausgelöst, deren Abschnitt sichtbar wird, oder null oberhalb der ersten.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
@@ -4142,6 +4206,9 @@ export const de: WebMessages = {
         },
         direction: 'Richtung',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'Auf dieser Seite',
+          },
           'sortable-list': {
             label: 'Plan für den Tag',
             hint: 'Das Wichtigste zuerst.',

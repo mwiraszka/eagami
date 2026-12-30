@@ -283,6 +283,13 @@ const messages: EagamiMessages = {
     cancelled: (label, position, count) =>
       `${label} הוחזר, מיקום ${position} מתוך ${count}`,
   },
+  splitter: {
+    resize: label => `שינוי הגודל של ${label}`,
+    pane: n => `חלונית ${n}`,
+  },
+  tableOfContents: {
+    heading: 'בעמוד זה',
+  },
   tagInput: {
     tags: 'תגיות',
     remove: tag => `הסרת ${tag}`,

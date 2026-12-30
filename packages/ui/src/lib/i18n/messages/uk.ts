@@ -285,6 +285,13 @@ const messages: EagamiMessages = {
     cancelled: (label, position, count) =>
       `Повернено: ${label}, позиція ${position} з ${count}`,
   },
+  splitter: {
+    resize: label => `Змінити розмір: ${label}`,
+    pane: n => `панель ${n}`,
+  },
+  tableOfContents: {
+    heading: 'На цій сторінці',
+  },
   tagInput: {
     tags: 'Теги',
     remove: tag => `Видалити ${tag}`,

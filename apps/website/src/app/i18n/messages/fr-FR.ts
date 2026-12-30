@@ -713,9 +713,11 @@ export const frFR: WebMessages = {
         'sortable-list': 'Liste ordonnable',
         sparkline: 'Sparkline',
         spinner: 'Indicateur de chargement',
+        splitter: 'Séparateur de volets',
         stat: 'Statistique',
         stepper: 'Étapes',
         switch: 'Interrupteur',
+        'table-of-contents': 'Table des matières',
         tabs: 'Onglets',
         tag: 'Étiquette',
         'tag-input': 'Champ d’étiquettes',
@@ -894,6 +896,28 @@ export const frFR: WebMessages = {
         imageSource: 'Source de l’image',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Dossiers',
+          messagesLabel: 'Messages',
+          readingLabel: 'Lecture',
+          foldersText: 'Réception, brouillons et envoyés',
+          messagesText: 'Pique-nique dimanche',
+          readingText:
+            'On se retrouve au bord du lac à midi ? J’apporte le pain et le fromage.',
+          minField: 'Taille minimale (%)',
+          collapsibleField: 'Refermable',
+        },
+        tableOfContents: {
+          article: 'Un week-end sur l’île',
+          travel: 'S’y rendre',
+          ferry: 'En ferry',
+          bicycle: 'À vélo',
+          sights: 'À voir',
+          food: 'Où manger',
+          paragraph:
+            'Le premier ferry part à huit heures et la traversée dure une heure, avec des mouettes tout du long. Prenez un pull, car il y a plus de vent qu’il n’y paraît, et de quoi lire.',
+          levelField: 'Niveau',
+        },
         sortableList: {
           plants: 'Arroser les plantes',
           dog: 'Promener le chien',
@@ -1525,6 +1549,17 @@ export const frFR: WebMessages = {
         twoWayBadge: 'bidirectionnel',
         rangeHint: { between: 'à', min: 'Min', max: 'Max' },
         knobLabels: {
+          splitter: {
+            orientation: 'Orientation',
+            disabled: 'Désactivé',
+          },
+          'table-of-contents': {
+            size: 'Taille',
+            heading: 'Titre',
+            minLevel: 'Niveau le plus haut',
+            maxLevel: 'Niveau le plus bas',
+            offset: 'Décalage en haut',
+          },
           'sortable-list': {
             label: 'Libellé',
             hint: 'Indication',
@@ -2288,6 +2323,35 @@ export const frFR: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Si les volets sont côte à côte ou l’un au-dessus de l’autre.',
+            disabled: 'Garde les volets à leur taille actuelle.',
+            paneSizes:
+              'Pourcentage occupé par chaque volet, liable dans les deux sens via [(paneSizes)] ; réparti également tant qu’il n’y a pas une taille pour chacun.',
+            changed:
+              'Émis avec les tailles une fois qu’une poignée a fini d’être déplacée.',
+          },
+          'splitter-pane': {
+            label: 'Nomme le volet dans le libellé de sa poignée.',
+            minSize: 'Taille minimale du volet, en pourcentage.',
+            maxSize: 'Taille maximale du volet, en pourcentage.',
+            collapsible:
+              'Permet de refermer entièrement le volet, en déplaçant sa poignée bien au-delà de minSize ou en appuyant sur Entrée.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
+            target: 'Élément contenant les titres ; par défaut, le main de la page.',
+            minLevel: 'Niveau de titre le plus haut listé, 2 pour h2.',
+            maxLevel: 'Niveau de titre le plus bas listé, 3 pour h3.',
+            offset:
+              'Hauteur en px de ce qui couvre le haut de la vue, comme un en-tête fixe, sous lequel les titres s’arrêtent.',
+            size: 'Taille visuelle des liens.',
+            heading:
+              'Titre au-dessus des liens, sinon celui de la langue active ; une chaîne vide n’en affiche aucun.',
+            activeChange:
+              'Émis avec l’id du titre dont la section apparaît, ou null au-dessus du premier.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
@@ -4139,6 +4203,9 @@ export const frFR: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'Sur cette page',
+          },
           'sortable-list': {
             label: 'Programme du jour',
             hint: 'Placez le plus important en premier.',

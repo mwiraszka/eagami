@@ -687,9 +687,11 @@ export const pl: WebMessages = {
         'sortable-list': 'Lista do porządkowania',
         sparkline: 'Wykres sparkline',
         spinner: 'Wskaźnik ładowania',
+        splitter: 'Podział paneli',
         stat: 'Statystyka',
         stepper: 'Kroki',
         switch: 'Przełącznik',
+        'table-of-contents': 'Spis treści',
         tabs: 'Karty',
         tag: 'Tag',
         'tag-input': 'Pole tagów',
@@ -868,6 +870,27 @@ export const pl: WebMessages = {
         imageSource: 'Źródło obrazu',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'Foldery',
+          messagesLabel: 'Wiadomości',
+          readingLabel: 'Podgląd',
+          foldersText: 'Odebrane, szkice i wysłane',
+          messagesText: 'Piknik w niedzielę',
+          readingText: 'Spotkamy się w południe nad jeziorem? Przyniosę chleb i ser.',
+          minField: 'Najmniejszy rozmiar (%)',
+          collapsibleField: 'Można zamknąć',
+        },
+        tableOfContents: {
+          article: 'Weekend na wyspie',
+          travel: 'Jak dotrzeć',
+          ferry: 'Promem',
+          bicycle: 'Rowerem',
+          sights: 'Co zobaczyć',
+          food: 'Gdzie zjeść',
+          paragraph:
+            'Pierwszy prom odpływa o ósmej, a rejs trwa godzinę, z mewami przez całą drogę. Weź sweter, bo wieje mocniej, niż się wydaje, i coś do czytania.',
+          levelField: 'Poziom',
+        },
         sortableList: {
           plants: 'Podlać rośliny',
           dog: 'Wyprowadzić psa',
@@ -1497,6 +1520,17 @@ export const pl: WebMessages = {
         twoWayBadge: 'dwukierunkowe',
         rangeHint: { between: 'do', min: 'Min', max: 'Maks' },
         knobLabels: {
+          splitter: {
+            orientation: 'Orientacja',
+            disabled: 'Wyłączone',
+          },
+          'table-of-contents': {
+            size: 'Rozmiar',
+            heading: 'Tytuł',
+            minLevel: 'Najwyższy poziom',
+            maxLevel: 'Najniższy poziom',
+            offset: 'Odstęp od góry',
+          },
           'sortable-list': {
             label: 'Etykieta',
             hint: 'Podpowiedź',
@@ -2260,6 +2294,34 @@ export const pl: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'Czy panele leżą obok siebie, czy jeden nad drugim.',
+            disabled: 'Utrzymuje panele w ich obecnym rozmiarze.',
+            paneSizes:
+              'Procent zajmowany przez każdy panel, z dwukierunkowym wiązaniem przez [(paneSizes)]; panele dzielą miejsce po równo, dopóki nie podano rozmiaru każdego.',
+            changed: 'Emitowane z rozmiarami, gdy użytkownik skończy przesuwać uchwyt.',
+          },
+          'splitter-pane': {
+            label: 'Nazywa panel w etykiecie jego uchwytu.',
+            minSize: 'Najmniejszy rozmiar panelu w procentach.',
+            maxSize: 'Największy rozmiar panelu w procentach.',
+            collapsible:
+              'Pozwala całkiem zamknąć panel, przesuwając uchwyt daleko poza minSize lub naciskając na nim Enter.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa komponent, na przykład nagłówka, używane zamiast ariaLabel.',
+            target: 'Element z nagłówkami; domyślnie main strony.',
+            minLevel: 'Najwyższy poziom nagłówków na liście, 2 dla h2.',
+            maxLevel: 'Najniższy poziom nagłówków na liście, 3 dla h3.',
+            offset:
+              'Wysokość w px tego, co zasłania górę widoku, np. przypiętego nagłówka, pod którym zatrzymują się nagłówki.',
+            size: 'Rozmiar wizualny linków.',
+            heading:
+              'Tytuł nad linkami, w innym razie z aktywnego języka; pusty tekst nie pokazuje żadnego.',
+            activeChange:
+              'Emitowane z id nagłówka, którego sekcja pojawia się w widoku, lub null powyżej pierwszego.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
@@ -4052,6 +4114,9 @@ export const pl: WebMessages = {
         },
         direction: 'Kierunek',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'Na tej stronie',
+          },
           'sortable-list': {
             label: 'Plan dnia',
             hint: 'Najważniejsze na początku.',

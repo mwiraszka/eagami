@@ -1,0 +1,50 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    [extraSnippet]="articleSnippet()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <div class="demo-article">
+      <article
+        #article
+        class="demo-article__text"
+        tabindex="0"
+        [attr.aria-label]="messages().ui.component.demos.tableOfContents.article">
+        @for (section of sections.items(); track section.id) {
+          @switch (section.level) {
+            @case ('2') {
+              <h2>{{ section.title }}</h2>
+            }
+            @case ('3') {
+              <h3>{{ section.title }}</h3>
+            }
+            @default {
+              <h4>{{ section.title }}</h4>
+            }
+          }
+          <p>{{ section.text }}</p>
+        }
+      </article>
+      <ea-table-of-contents
+        class="demo-article__contents"
+        [target]="article"
+        [heading]="state().heading"
+        [size]="state().size"
+        [minLevel]="state().minLevel"
+        [maxLevel]="state().maxLevel"
+        [offset]="state().offset" />
+    </div>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="sections"
+      [fields]="fields()"
+      [minRows]="1" />
+  </web-component-playground>
+</web-ui-component-demo-layout>

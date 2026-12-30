@@ -301,6 +301,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://eagami.com/ui/components/splitter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://eagami.com/ui/components/stat</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -312,6 +317,11 @@
   </url>
   <url>
     <loc>https://eagami.com/ui/components/switch</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eagami.com/ui/components/table-of-contents</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -1,0 +1,38 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    [childMarkup]="childMarkup()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <div class="demo-splitter">
+      <ea-splitter
+        [orientation]="state().orientation"
+        [disabled]="state().disabled"
+        [(paneSizes)]="sizes">
+        @for (pane of panes.items(); track pane.id) {
+          <ea-splitter-pane
+            [label]="pane.label"
+            [minSize]="+pane.minSize"
+            [collapsible]="pane.collapsible">
+            <div class="demo-splitter__pane">
+              <strong>{{ pane.label }}</strong>
+              <p>{{ pane.text }}</p>
+            </div>
+          </ea-splitter-pane>
+        }
+      </ea-splitter>
+    </div>
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="panes"
+      [fields]="fields()"
+      [minRows]="2" />
+  </web-component-playground>
+</web-ui-component-demo-layout>

@@ -1,0 +1,21 @@
+.demo-article {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  width: 100%;
+}
+
+.demo-article__text {
+  overflow-y: auto;
+  flex: 3 1 240px;
+  box-sizing: border-box;
+  height: 220px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-base);
+}
+
+.demo-article__contents {
+  flex: 1 1 160px;
+}

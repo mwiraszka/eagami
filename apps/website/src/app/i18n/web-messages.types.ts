@@ -627,6 +627,26 @@ export interface WebMessages {
         imageSource: string;
       };
       demos: {
+        splitter: {
+          foldersLabel: string;
+          messagesLabel: string;
+          readingLabel: string;
+          foldersText: string;
+          messagesText: string;
+          readingText: string;
+          minField: string;
+          collapsibleField: string;
+        };
+        tableOfContents: {
+          article: string;
+          travel: string;
+          ferry: string;
+          bicycle: string;
+          sights: string;
+          food: string;
+          paragraph: string;
+          levelField: string;
+        };
         sortableList: {
           plants: string;
           dog: string;

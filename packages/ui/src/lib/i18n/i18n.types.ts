@@ -423,6 +423,16 @@ export interface EagamiMessages {
     dropped: (label: string, position: number, count: number) => string;
     cancelled: (label: string, position: number, count: number) => string;
   };
+  splitter: {
+    /** Names the handle that resizes a pane. */
+    resize: (label: string) => string;
+    /** Stands in for the name of a pane that has none. */
+    pane: (n: number) => string;
+  };
+  tableOfContents: {
+    /** Title over the links, when it is given none. */
+    heading: string;
+  };
   tagInput: {
     /** Names the list of tags already added. */
     tags: string;

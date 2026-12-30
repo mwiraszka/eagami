@@ -284,6 +284,13 @@ const messages: EagamiMessages = {
     cancelled: (label, position, count) =>
       `已放回${label}，第 ${position} 项，共 ${count} 项`,
   },
+  splitter: {
+    resize: label => `调整${label}的大小`,
+    pane: n => `窗格 ${n}`,
+  },
+  tableOfContents: {
+    heading: '本页内容',
+  },
   tagInput: {
     tags: '标签',
     remove: tag => `移除 ${tag}`,

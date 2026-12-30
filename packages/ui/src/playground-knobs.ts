@@ -49,9 +49,11 @@ import { SLIDER_KNOBS } from './lib/slider/slider.component.knobs';
 import { SORTABLE_LIST_KNOBS } from './lib/sortable-list/sortable-list.component.knobs';
 import { SPARKLINE_KNOBS } from './lib/sparkline/sparkline.component.knobs';
 import { SPINNER_KNOBS } from './lib/spinner/spinner.component.knobs';
+import { SPLITTER_KNOBS } from './lib/splitter/splitter.component.knobs';
 import { STAT_KNOBS } from './lib/stat/stat.component.knobs';
 import { STEPPER_KNOBS } from './lib/stepper/stepper.component.knobs';
 import { SWITCH_KNOBS } from './lib/switch/switch.component.knobs';
+import { TABLE_OF_CONTENTS_KNOBS } from './lib/table-of-contents/table-of-contents.component.knobs';
 import { TABS_KNOBS } from './lib/tabs/tabs.component.knobs';
 import { TAG_INPUT_KNOBS } from './lib/tag-input/tag-input.component.knobs';
 import { TAG_KNOBS } from './lib/tag/tag.component.knobs';
@@ -132,9 +134,11 @@ export const PLAYGROUND_KNOBS = {
   'sortable-list': SORTABLE_LIST_KNOBS,
   sparkline: SPARKLINE_KNOBS,
   spinner: SPINNER_KNOBS,
+  splitter: SPLITTER_KNOBS,
   stat: STAT_KNOBS,
   stepper: STEPPER_KNOBS,
   switch: SWITCH_KNOBS,
+  'table-of-contents': TABLE_OF_CONTENTS_KNOBS,
   tabs: TABS_KNOBS,
   tag: TAG_KNOBS,
   'tag-input': TAG_INPUT_KNOBS,

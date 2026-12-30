@@ -1,0 +1,41 @@
+@if (entries().length > 0) {
+  <nav
+    class="ea-table-of-contents ea-table-of-contents--{{ size() }}"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-label]="navLabel()">
+    @if (title()) {
+      <p
+        class="ea-table-of-contents__heading"
+        [id]="headingId">
+        {{ title() }}
+      </p>
+    }
+    <ng-container
+      [ngTemplateOutlet]="list"
+      [ngTemplateOutletContext]="{ $implicit: entries() }" />
+  </nav>
+}
+
+<ng-template
+  #list
+  let-entries>
+  <ul class="ea-table-of-contents__list">
+    @for (entry of entries; track entry.id) {
+      <li>
+        <a
+          class="ea-table-of-contents__link"
+          [class.ea-table-of-contents__link--active]="entry.id === activeId()"
+          [href]="entry.href"
+          [attr.aria-current]="entry.id === activeId() ? 'location' : null"
+          (click)="goTo($event, entry)">
+          {{ entry.label }}
+        </a>
+        @if (entry.children.length > 0) {
+          <ng-container
+            [ngTemplateOutlet]="list"
+            [ngTemplateOutletContext]="{ $implicit: entry.children }" />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

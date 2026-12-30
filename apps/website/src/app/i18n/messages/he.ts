@@ -646,9 +646,11 @@ export const he: WebMessages = {
         'sortable-list': 'רשימה ניתנת לסידור',
         sparkline: 'תרשים זעיר',
         spinner: 'סמן טעינה',
+        splitter: 'מפצל חלוניות',
         stat: 'נתון',
         stepper: 'שלבים',
         switch: 'מתג',
+        'table-of-contents': 'תוכן עניינים',
         tabs: 'לשוניות',
         tag: 'תגית',
         'tag-input': 'שדה תגיות',
@@ -827,6 +829,27 @@ export const he: WebMessages = {
         imageSource: 'מקור תמונה',
       },
       demos: {
+        splitter: {
+          foldersLabel: 'תיקיות',
+          messagesLabel: 'הודעות',
+          readingLabel: 'קריאה',
+          foldersText: 'דואר נכנס, טיוטות ונשלח',
+          messagesText: 'פיקניק ביום ראשון',
+          readingText: 'ניפגש ליד האגם בצהריים? אביא לחם וגבינה.',
+          minField: 'גודל מזערי (%)',
+          collapsibleField: 'ניתן לסגירה',
+        },
+        tableOfContents: {
+          article: 'סוף שבוע באי',
+          travel: 'איך מגיעים',
+          ferry: 'במעבורת',
+          bicycle: 'באופניים',
+          sights: 'מה לראות',
+          food: 'איפה לאכול',
+          paragraph:
+            'המעבורת הראשונה יוצאת בשמונה וההפלגה נמשכת שעה, עם שחפים לאורך כל הדרך. קחו סוודר, הרוח חזקה מכפי שנראה, ומשהו לקרוא.',
+          levelField: 'רמה',
+        },
         sortableList: {
           plants: 'להשקות את הצמחים',
           dog: 'לטייל עם הכלב',
@@ -1443,6 +1466,17 @@ export const he: WebMessages = {
         twoWayBadge: 'דו-כיווני',
         rangeHint: { between: 'עד', min: 'מינ', max: 'מקס' },
         knobLabels: {
+          splitter: {
+            orientation: 'כיוון',
+            disabled: 'מושבת',
+          },
+          'table-of-contents': {
+            size: 'גודל',
+            heading: 'כותרת',
+            minLevel: 'הרמה הגבוהה ביותר',
+            maxLevel: 'הרמה הנמוכה ביותר',
+            offset: 'היסט עליון',
+          },
           'sortable-list': {
             label: 'תווית',
             hint: 'רמז',
@@ -2206,6 +2240,34 @@ export const he: WebMessages = {
         },
 
         descriptions: {
+          splitter: {
+            orientation: 'האם החלוניות זו לצד זו או זו מעל זו.',
+            disabled: 'משאיר את החלוניות בגודלן הנוכחי.',
+            paneSizes:
+              'האחוז שכל חלונית תופסת, עם קישור דו-כיווני דרך [(paneSizes)]; החלוניות מתחלקות שווה בשווה עד שיש גודל לכל אחת.',
+            changed: 'נורה עם הגדלים לאחר שהמשתמש סיים להזיז ידית.',
+          },
+          'splitter-pane': {
+            label: 'נותן לחלונית שם בתווית של הידית שלה.',
+            minSize: 'הגודל המזערי של החלונית, באחוזים.',
+            maxSize: 'הגודל המרבי של החלונית, באחוזים.',
+            collapsible:
+              'מאפשר לסגור את החלונית לגמרי, בהזזת הידית הרבה מעבר ל-minSize או בהקשה על Enter.',
+          },
+          'table-of-contents': {
+            ariaLabelledby:
+              'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
+            target: 'האלמנט שמכיל את הכותרות; כברירת מחדל ה-main של העמוד.',
+            minLevel: 'רמת הכותרת הגבוהה ביותר ברשימה, 2 עבור h2.',
+            maxLevel: 'רמת הכותרת הנמוכה ביותר ברשימה, 3 עבור h3.',
+            offset:
+              'הגובה בפיקסלים של מה שמכסה את ראש התצוגה, כמו כותרת קבועה, שמתחתיו הכותרות נעצרות.',
+            size: 'הגודל החזותי של הקישורים.',
+            heading:
+              'כותרת מעל הקישורים, או זו של השפה הפעילה; מחרוזת ריקה אינה מציגה כותרת.',
+            activeChange:
+              'נורה עם ה-id של הכותרת שהמקטע שלה נכנס לתצוגה, או null מעל הראשונה.',
+          },
           'sortable-list': {
             ariaLabelledby:
               'מזהי הרכיבים שהטקסט שלהם נותן לשדה את שמו, כמו תווית מחוץ לרכיב, מועברים למאפיין aria-labelledby המקורי.',
@@ -3810,6 +3872,9 @@ export const he: WebMessages = {
         },
         direction: 'כיוון',
         knobDefaults: {
+          'table-of-contents': {
+            heading: 'בעמוד זה',
+          },
           'sortable-list': {
             label: 'תוכנית להיום',
             hint: 'שימו את החשוב ביותר ראשון.',
