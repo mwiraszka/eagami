@@ -53,6 +53,27 @@ describe('DropdownComponent', () => {
     document.querySelectorAll('.ea-popover__surface').forEach(node => node.remove());
   });
 
+  it('scrolls to the selected option once the list has opened', async () => {
+    const scrolled: string[] = [];
+    vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      scrolled.push(this.textContent?.trim() ?? '');
+    });
+    component.value.set('b');
+    fixture.detectChanges();
+
+    getTrigger().click();
+    fixture.detectChanges();
+    const beforeShown = [...scrolled];
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    fixture.detectChanges();
+
+    expect(beforeShown).toEqual([]);
+    expect(scrolled).toEqual(['Beta']);
+    vi.restoreAllMocks();
+  });
+
   describe('Rendering', () => {
     it('renders a trigger button', () => {
       expect(getTrigger()).toBeTruthy();

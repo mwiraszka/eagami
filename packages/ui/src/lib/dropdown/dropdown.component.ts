@@ -163,6 +163,17 @@ export class DropdownComponent
         untracked(() => this.searchEl()?.nativeElement.focus());
       }
     });
+
+    // Opens at the selected option, which cannot be scrolled to until the panel shows
+    afterRenderEffect(() => {
+      if (this.popover()?.isPositioned()) {
+        untracked(() => {
+          if (this.focusedIndex() >= 0) {
+            this.optionWindow.reveal(this.focusedIndex());
+          }
+        });
+      }
+    });
   }
 
   readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
