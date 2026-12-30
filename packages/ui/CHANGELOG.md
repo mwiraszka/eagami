@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.133.0] - 2026-12-30
+
+### Added
+
+- Add `shortcuts` to `ea-date-picker`, for dates and ranges such as Today and Last 7 days beside the calendar.
+- Show image thumbnails in the list of `ea-file-uploader`, unless `showThumbnails` is off.
+- Accept files pasted into `ea-file-uploader`.
+
 ## [5.132.0] - 2026-12-30
 
 ### Added
@@ -2657,6 +2665,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.133.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.132.0...ui-v5.133.0
 [5.132.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.131.0...ui-v5.132.0
 [5.131.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.130.1...ui-v5.131.0
 [5.130.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.130.0...ui-v5.130.1
