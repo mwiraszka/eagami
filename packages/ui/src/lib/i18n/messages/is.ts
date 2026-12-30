@@ -285,6 +285,13 @@ const messages: EagamiMessages = {
     cancelled: (label, position, count) =>
       `Sett til baka: ${label}, sæti ${position} af ${count}`,
   },
+  splitter: {
+    resize: label => `Breyta stærð: ${label}`,
+    pane: n => `hluti ${n}`,
+  },
+  tableOfContents: {
+    heading: 'Á þessari síðu',
+  },
   tagInput: {
     tags: 'Merki',
     remove: tag => `Fjarlægja ${tag}`,

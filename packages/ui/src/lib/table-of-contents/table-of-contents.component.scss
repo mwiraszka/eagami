@@ -1,0 +1,74 @@
+@use '../../styles/mixins' as ea;
+
+:host {
+  display: block;
+}
+
+// Size sets only the font-size; everything else is em-based and scales from it
+.ea-table-of-contents {
+  @each $size in (2xs, xs, sm, md, lg, xl) {
+    &--#{$size} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
+
+  &__heading {
+    margin: 0 0 0.5em;
+    font-size: 0.875em;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__list &__list {
+    padding-inline-start: 1em;
+  }
+
+  // The outer list alone draws the rule, for the marked link's own to sit on
+  > .ea-table-of-contents__list {
+    border-inline-start: var(--border-width-thin) solid var(--color-border-default);
+  }
+
+  &__link {
+    position: relative;
+    display: block;
+    padding: 0.25em 0.75em;
+    font-size: 0.875em;
+    line-height: var(--line-height-normal);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    transition: var(--transition-colors);
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &:focus-visible {
+      outline: none;
+      @include ea.focus-ring-inset;
+    }
+
+    &--active,
+    &--active:hover {
+      font-weight: var(--font-weight-medium);
+      color: var(--color-brand-text);
+    }
+
+    &--active::before {
+      position: absolute;
+      top: 0.25em;
+      bottom: 0.25em;
+      inset-inline-start: 0;
+      width: 2px;
+      background-color: currentcolor;
+      content: '';
+    }
+  }
+}

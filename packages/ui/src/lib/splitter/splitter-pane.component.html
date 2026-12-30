@@ -1,0 +1,29 @@
+<div
+  #paneEl
+  class="ea-splitter-pane"
+  [class.ea-splitter-pane--collapsed]="size() === 0"
+  [id]="paneId"
+  [style.flex-grow]="size()"
+  [attr.inert]="size() === 0 ? '' : null">
+  <ng-content />
+</div>
+@if (!isLast()) {
+  <div
+    class="ea-splitter-handle"
+    role="separator"
+    [class.ea-splitter-handle--vertical]="vertical()"
+    [class.ea-splitter-handle--active]="edge.active()"
+    [class.ea-splitter-handle--disabled]="disabled()"
+    [attr.tabindex]="disabled() ? -1 : 0"
+    [attr.aria-disabled]="disabled() || null"
+    [attr.aria-orientation]="vertical() ? 'horizontal' : 'vertical'"
+    [attr.aria-label]="handleLabel()"
+    [attr.aria-controls]="paneId"
+    [attr.aria-valuenow]="rounded().now"
+    [attr.aria-valuemin]="rounded().min"
+    [attr.aria-valuemax]="rounded().max"
+    (pointerdown)="onPointerDown($event)"
+    (click)="edge.onClick($event)"
+    (keydown)="onKeydown($event)">
+  </div>
+}

@@ -286,6 +286,13 @@ const messages: EagamiMessages = {
     cancelled: (label, position, count) =>
       `Επέστρεψε: ${label}, θέση ${position} από ${count}`,
   },
+  splitter: {
+    resize: label => `Αλλαγή μεγέθους: ${label}`,
+    pane: n => `τμήμα ${n}`,
+  },
+  tableOfContents: {
+    heading: 'Σε αυτή τη σελίδα',
+  },
   tagInput: {
     tags: 'Ετικέτες',
     remove: tag => `Αφαίρεση ${tag}`,

@@ -286,6 +286,13 @@ const messages: EagamiMessages = {
     cancelled: (label, position, count) =>
       `${label} teruggezet, positie ${position} van ${count}`,
   },
+  splitter: {
+    resize: label => `Grootte van ${label} wijzigen`,
+    pane: n => `paneel ${n}`,
+  },
+  tableOfContents: {
+    heading: 'Op deze pagina',
+  },
   tagInput: {
     tags: 'Tags',
     remove: tag => `${tag} verwijderen`,

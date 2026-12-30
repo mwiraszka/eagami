@@ -285,6 +285,13 @@ const messages: EagamiMessages = {
     cancelled: (label, position, count) =>
       `${label} put back, position ${position} of ${count}`,
   },
+  splitter: {
+    resize: label => `Resize ${label}`,
+    pane: n => `pane ${n}`,
+  },
+  tableOfContents: {
+    heading: 'On this page',
+  },
   tagInput: {
     tags: 'Tags',
     remove: tag => `Remove ${tag}`,
