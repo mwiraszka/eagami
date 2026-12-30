@@ -1,18 +1,11 @@
 name: i18n - Key Drift Check
 
-# Fires whenever a PR (or push to main) touches a message file in either
+# Fires whenever a PR touches a message file in either
 # package, so a new key added to en.ts but forgotten in fr-FR / pl / etc.
 # gets flagged before merge instead of degrading the non-default locales
 # silently.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'packages/ui/src/lib/i18n/messages/**'
-      - 'apps/website/src/app/i18n/messages/**'
-      - 'packages/ui/scripts/check-i18n-drift.mjs'
-      - '.github/workflows/i18n-check.yml'
   pull_request:
     paths:
       - 'packages/ui/src/lib/i18n/messages/**'
@@ -20,11 +13,10 @@ on:
       - 'packages/ui/scripts/check-i18n-drift.mjs'
       - '.github/workflows/i18n-check.yml'
 
-# A newer push to a pull request supersedes its run still in progress. Runs on main
-# are grouped by commit, so none of them is ever cancelled or left waiting
+# A newer push to a pull request supersedes its run still in progress
 concurrency:
-  group: i18n-check-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: i18n-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   check:
