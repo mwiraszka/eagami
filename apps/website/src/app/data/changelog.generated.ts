@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.132.0',
+    date: '2026-12-30',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `save()` and `toFile()` to every chart, for a PNG or SVG image with its legend, colors and fonts, or its data as CSV.',
+          'Add `stacked` to `ea-line-chart`, to lay its series on top of each other as areas, with their total in the tooltip.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.131.0',
     date: '2026-12-30',
     sections: [
