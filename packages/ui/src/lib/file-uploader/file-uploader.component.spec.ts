@@ -401,6 +401,7 @@ describe('FileUploaderComponent', () => {
 
   describe('File type icons', () => {
     function iconFor(name: string, type: string): string {
+      fixture.componentRef.setInput('showThumbnails', false);
       Object.defineProperty(getFileInput(), 'files', {
         value: fileList(makeFile(name, 10, type)),
         configurable: true,

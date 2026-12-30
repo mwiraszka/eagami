@@ -88,3 +88,26 @@ export const ReadOnly: Story = {
     `,
   }),
 };
+
+function sampleImage(name: string, sky: string, land: string): File {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="${sky}"/><path d="M0 40V28L14 14l10 12 6-6 10 10v10z" fill="${land}"/></svg>`;
+  return new File([svg], name, { type: 'image/svg+xml' });
+}
+
+export const Thumbnails: Story = {
+  render: () => ({
+    props: {
+      files: [
+        sampleImage('ridge-at-dawn.svg', 'gold', 'seagreen'),
+        sampleImage('lake-at-dusk.svg', 'plum', 'midnightblue'),
+        new File(['Tent, stove, map'], 'packing-list.txt', { type: 'text/plain' }),
+      ],
+    },
+    template: `
+      <ea-file-uploader
+        class="story-medium"
+        label="Hike photos"
+        [value]="files" />
+    `,
+  }),
+};
