@@ -1,6 +1,6 @@
 name: UI - CI
 
-# Merges are not checked again here: UI - Publish lints and tests main before it releases
+# The only checks a release gets: nothing repeats them once it is merged
 on:
   pull_request:
     paths:

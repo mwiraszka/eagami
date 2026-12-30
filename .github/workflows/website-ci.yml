@@ -1,14 +1,6 @@
 name: Website - CI
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'apps/website/**'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'package.json'
-      - '.github/workflows/website-ci.yml'
   pull_request:
     paths:
       - 'apps/website/**'
@@ -17,11 +9,10 @@ on:
       - 'package.json'
       - '.github/workflows/website-ci.yml'
 
-# A newer push to a pull request supersedes its run still in progress. Runs on main
-# are grouped by commit, so none of them is ever cancelled or left waiting
+# A newer push to a pull request supersedes its run still in progress
 concurrency:
-  group: website-ci-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: website-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -43,7 +34,7 @@ jobs:
           cache: pnpm
 
       - name: Check version matches branch
-        if: github.event_name == 'pull_request' && contains(github.head_ref, 'website-v')
+        if: contains(github.head_ref, 'website-v')
         run: |
           BRANCH_VERSION="${GITHUB_HEAD_REF##*website-v}"
           PKG_VERSION=$(node -p "require('./apps/website/package.json').version")

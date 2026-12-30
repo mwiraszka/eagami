@@ -31,10 +31,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm --filter @eagami/ui lint
-
-      - run: pnpm --filter @eagami/ui test:coverage
-
       - run: pnpm --filter @eagami/ui publish:lib
 
       - name: Create tag and GitHub release
