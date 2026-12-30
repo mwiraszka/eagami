@@ -66,6 +66,7 @@ export const Playground: Story = {
         [optional]="optional"
         [size]="size"
         [multiple]="multiple"
+        [selectionStyle]="selectionStyle"
         [disabled]="disabled"
         [readonly]="readonly" />
     `,
@@ -102,6 +103,26 @@ export const Multiple: Story = {
       <ea-tree
         class="story-medium"
         label="Files to include"
+        [multiple]="true"
+        [nodes]="nodes"
+        [selectedIds]="selectedIds"
+        [expandedIds]="expandedIds" />
+    `,
+  }),
+};
+
+export const MultipleHighlighted: Story = {
+  render: args => ({
+    props: {
+      ...args,
+      expandedIds: ['src', 'app'],
+      selectedIds: ['app.component.ts', 'app.component.html', 'assets'],
+    },
+    template: `
+      <ea-tree
+        class="story-medium"
+        label="Files to move"
+        selectionStyle="highlight"
         [multiple]="true"
         [nodes]="nodes"
         [selectedIds]="selectedIds"

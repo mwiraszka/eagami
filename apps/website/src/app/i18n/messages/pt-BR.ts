@@ -2269,6 +2269,7 @@ export const ptBR: WebMessages = {
           tree: {
             loadingTime: 'Tempo de carregamento (ms)',
             multiple: 'Múltipla',
+            selectionStyle: 'Estilo de seleção',
             label: 'Rótulo',
             size: 'Tamanho',
             disabled: 'Desativado',
@@ -4000,7 +4001,9 @@ export const ptBR: WebMessages = {
             loadChildren:
               'Disparado quando um nó com hasChildren, mas ainda sem children, é expandido, para que o app os busque.',
             multiple:
-              'Dá a cada nó uma caixa de seleção para marcar vários de uma vez; marcar um ramo marca tudo dentro dele.',
+              'Permite selecionar vários nós de uma vez, da forma definida por selectionStyle.',
+            selectionStyle:
+              'Como se seleciona em uma árvore multiple: checkbox dá a cada nó uma caixa de seleção, e um ramo representa tudo dentro dele; highlight seleciona linhas como um gerenciador de arquivos, com Ctrl, Cmd e Shift.',
             selectedIds:
               'Ids dos nós marcados de uma árvore multiple, com vinculação bidirecional via [(selectedIds)].',
             ariaLabel: 'Rótulo acessível para o widget de árvore.',

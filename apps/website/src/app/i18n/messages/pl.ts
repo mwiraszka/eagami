@@ -2278,6 +2278,7 @@ export const pl: WebMessages = {
           tree: {
             loadingTime: 'Czas wczytywania (ms)',
             multiple: 'Wielokrotny wybór',
+            selectionStyle: 'Styl zaznaczania',
             label: 'Etykieta',
             size: 'Rozmiar',
             disabled: 'Wyłączone',
@@ -3973,7 +3974,9 @@ export const pl: WebMessages = {
             loadChildren:
               'Emitowane po rozwinięciu węzła z hasChildren, ale jeszcze bez children, aby aplikacja mogła je pobrać.',
             multiple:
-              'Daje każdemu węzłowi pole wyboru, aby zaznaczać kilka naraz; zaznaczenie gałęzi zaznacza całą jej zawartość.',
+              'Pozwala zaznaczyć kilka węzłów naraz, w sposób określony przez selectionStyle.',
+            selectionStyle:
+              'Sposób zaznaczania w drzewie multiple: checkbox daje każdemu węzłowi pole wyboru, a gałąź oznacza całą swoją zawartość; highlight zaznacza wiersze jak menedżer plików, z klawiszami Ctrl, Cmd i Shift.',
             selectedIds:
               'Identyfikatory zaznaczonych węzłów drzewa multiple, z dwukierunkowym wiązaniem przez [(selectedIds)].',
             ariaLabel: 'Dostępna etykieta widżetu drzewa.',

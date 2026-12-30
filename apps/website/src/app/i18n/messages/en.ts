@@ -2243,6 +2243,7 @@ export const en: WebMessages = {
           tree: {
             loadingTime: 'Loading time (ms)',
             multiple: 'Multiple',
+            selectionStyle: 'Selection style',
             label: 'Label',
             size: 'Size',
             disabled: 'Disabled',
@@ -3883,9 +3884,11 @@ export const en: WebMessages = {
             loadChildren:
               'Fires when a node with hasChildren but no children yet is expanded, so the app can fetch them.',
             multiple:
-              'Gives every node a checkbox, so several can be ticked at once; ticking a branch ticks everything in it.',
+              'Lets several nodes be selected at once, in the way selectionStyle sets.',
+            selectionStyle:
+              'How a multiple tree is selected in: checkbox gives every node a checkbox, a branch standing for everything in it; highlight selects rows as a file manager does, with Ctrl, Cmd and Shift.',
             selectedIds:
-              'Ids of the ticked nodes of a multiple tree, two-way bindable via [(selectedIds)].',
+              'Ids of the selected nodes of a multiple tree, two-way bindable via [(selectedIds)].',
             ariaLabel: 'Accessible label for the tree widget.',
             ariaLabelledby:
               'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',

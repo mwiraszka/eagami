@@ -39,13 +39,13 @@
         [level]="0"
         [posInSet]="i + 1"
         [setSize]="nodes().length"
-        [selectedId]="selectedId()"
+        [selectedIds]="highlightedIds()"
         [checks]="checks()"
         [focusedId]="focusedId()"
         [expandedIds]="expandedSet()"
         [disabled]="isDisabled()"
         (toggle)="onNodeToggle($event)"
-        (select)="onNodeSelect($event)" />
+        (press)="onNodePress($event)" />
     }
   </ul>
 

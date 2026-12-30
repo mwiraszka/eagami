@@ -2267,6 +2267,7 @@ export const uk: WebMessages = {
           tree: {
             loadingTime: 'Час завантаження (мс)',
             multiple: 'Множинний вибір',
+            selectionStyle: 'Стиль вибору',
             label: 'Мітка',
             size: 'Розмір',
             disabled: 'Вимкнено',
@@ -3981,7 +3982,9 @@ export const uk: WebMessages = {
             loadChildren:
               'Спрацьовує під час розгортання вузла з hasChildren, але ще без children, щоб застосунок їх завантажив.',
             multiple:
-              'Дає кожному вузлу прапорець, щоб позначати кілька одразу; позначення гілки позначає все в ній.',
+              'Дозволяє вибирати кілька вузлів одразу у спосіб, заданий у selectionStyle.',
+            selectionStyle:
+              'Спосіб вибору в дереві multiple: checkbox дає кожному вузлу прапорець, а гілка означає все в ній; highlight виділяє рядки, як у файловому менеджері, з Ctrl, Cmd і Shift.',
             selectedIds:
               'Ідентифікатори позначених вузлів дерева multiple, з двобічним зв’язуванням через [(selectedIds)].',
             ariaLabel: 'Доступна мітка для віджета дерева.',

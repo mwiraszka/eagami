@@ -2286,6 +2286,7 @@ export const esES: WebMessages = {
           tree: {
             loadingTime: 'Tiempo de carga (ms)',
             multiple: 'Múltiple',
+            selectionStyle: 'Estilo de selección',
             label: 'Etiqueta',
             size: 'Tamaño',
             disabled: 'Deshabilitado',
@@ -4065,7 +4066,9 @@ export const esES: WebMessages = {
             loadChildren:
               'Se emite al expandir un nodo con hasChildren pero aún sin children, para que la aplicación los obtenga.',
             multiple:
-              'Da a cada nodo una casilla para marcar varios a la vez; marcar una rama marca todo lo que contiene.',
+              'Permite seleccionar varios nodos a la vez, de la forma que indica selectionStyle.',
+            selectionStyle:
+              'Cómo se selecciona en un árbol multiple: checkbox da a cada nodo una casilla, y una rama representa todo lo que contiene; highlight selecciona filas como un gestor de archivos, con Ctrl, Cmd y Mayús.',
             selectedIds:
               'Ids de los nodos marcados de un árbol multiple, con enlace bidireccional mediante [(selectedIds)].',
             ariaLabel: 'Etiqueta accesible para el widget de árbol.',
