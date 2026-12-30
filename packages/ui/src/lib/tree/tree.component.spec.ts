@@ -144,6 +144,31 @@ describe('TreeComponent', () => {
     expect(getItemById('spinach')).not.toBeNull();
   });
 
+  it('lets a branch holding the selected node be collapsed', async () => {
+    host.selectedId.set('spinach');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    clickChevron('vegetables');
+    await fixture.whenStable();
+
+    expect(host.expandedIds()).toEqual(['leafy']);
+    expect(host.selectedId()).toBe('spinach');
+  });
+
+  it('keeps a collapsed branch collapsed when the nodes are updated', async () => {
+    host.selectedId.set('spinach');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    clickChevron('vegetables');
+
+    host.nodes.set([...SAMPLE_TREE, { id: 'grains', label: 'Grains' }]);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(host.expandedIds()).toEqual(['leafy']);
+  });
+
   it('renders aria-level, aria-posinset, and aria-setsize correctly', () => {
     clickChevron('fruits');
 
