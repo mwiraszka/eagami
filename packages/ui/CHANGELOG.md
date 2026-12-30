@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Highlight the caret of an `ea-tree` row on its own only in `multiple` trees, where the rest of the row does something else.
+- Limit the separate highlight on the caret of an `ea-tree` row to `multiple` trees, where the rest of the row does something else.
 
 ### Fixed
 

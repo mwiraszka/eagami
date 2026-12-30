@@ -20,7 +20,7 @@ export const UI_CHANGELOG: readonly ChangelogRelease[] = [
       {
         heading: 'Changed',
         entries: [
-          'Highlight the caret of an `ea-tree` row on its own only in `multiple` trees, where the rest of the row does something else.',
+          'Limit the separate highlight on the caret of an `ea-tree` row to `multiple` trees, where the rest of the row does something else.',
         ],
       },
       {
