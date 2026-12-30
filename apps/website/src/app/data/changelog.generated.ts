@@ -14,6 +14,31 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.135.0',
+    date: '2026-12-31',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `selectionStyle` to `ea-tree`, where `highlight` lets a `multiple` tree select rows with Ctrl, Cmd and Shift as a file manager does, instead of with checkboxes.',
+        ],
+      },
+      {
+        heading: 'Changed',
+        entries: [
+          'Improve the highlight of the selected row in `ea-tree`, which was hard to see in the dark theme.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Align the content of `ea-dialog` with its header and footer where scrollbars take up room.',
+          'Remove the focus ring around the whole of `ea-dialog`.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.133.0',
     date: '2026-12-30',
     sections: [

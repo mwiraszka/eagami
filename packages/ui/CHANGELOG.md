@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.135.0] - 2026-12-31
+
+### Added
+
+- Add `selectionStyle` to `ea-tree`, where `highlight` lets a `multiple` tree select rows with Ctrl, Cmd and Shift as a file manager does, instead of with checkboxes.
+
+### Changed
+
+- Improve the highlight of the selected row in `ea-tree`, which was hard to see in the dark theme.
+
+### Fixed
+
+- Align the content of `ea-dialog` with its header and footer where scrollbars take up room.
+- Remove the focus ring around the whole of `ea-dialog`.
+
 ## [5.133.0] - 2026-12-30
 
 ### Added
@@ -2670,6 +2685,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.135.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.133.0...ui-v5.135.0
 [5.133.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.132.0...ui-v5.133.0
 [5.132.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.131.0...ui-v5.132.0
 [5.131.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.130.1...ui-v5.131.0
