@@ -218,6 +218,15 @@ export class TreeComponent
     this.isDisabled() ? 'ea-tree--disabled' : '',
   ]);
 
+  /** Ids from the root down to the selected node, itself last. */
+  private readonly selectedPath = computed<readonly string[]>(
+    () => {
+      const id = this.selectedId();
+      return id ? [...this.findAncestorIds(id), id] : [];
+    },
+    { equal: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]) },
+  );
+
   constructor() {
     super();
     effect(() => {
@@ -226,26 +235,14 @@ export class TreeComponent
     });
     /* When the consumer passes a `selectedId` for a node that is not yet
        expanded into view, expand the chain so the selection becomes visible.
-       Only runs on `selectedId` changes (not on every nodes update). */
+       Only runs when the selection or its place in the tree changes, which
+       leaves the user free to collapse a branch that holds it. */
     effect(() => {
-      const id = this.selectedId();
-      if (!id) {
-        return;
-      }
-      const ancestors = this.findAncestorIds(id);
-      if (ancestors.length === 0) {
-        return;
-      }
-      const current = new Set(this.expandedIds());
-      let changed = false;
-      for (const ancestorId of ancestors) {
-        if (!current.has(ancestorId)) {
-          current.add(ancestorId);
-          changed = true;
-        }
-      }
-      if (changed) {
-        this.expandedIds.set(Array.from(current));
+      const ancestors = this.selectedPath().slice(0, -1);
+      const expanded = untracked(this.expandedIds);
+      const folded = ancestors.filter(id => !expanded.includes(id));
+      if (folded.length > 0) {
+        this.expandedIds.set([...expanded, ...folded]);
       }
     });
   }
