@@ -86,6 +86,24 @@
     user-select: none;
   }
 
+  &__foot {
+    --_ea-data-table-opaque-footer:
+      linear-gradient(
+        var(--ea-data-table-footer-background-color, var(--color-bg-stripe)) 0 0
+      ),
+      var(--ea-data-table-background-color, var(--color-bg-base));
+    background-color: var(
+      --ea-data-table-footer-background-color,
+      var(--color-bg-stripe)
+    );
+  }
+
+  &__cell--footer {
+    font-weight: var(--font-weight-medium);
+    border-top: var(--border-width-thin) solid var(--color-border-default);
+    color: var(--ea-data-table-footer-color, var(--color-text-primary));
+  }
+
   &__cell--sortable {
     cursor: pointer;
     transition: var(--transition-colors);
@@ -256,6 +274,12 @@
     flex-shrink: 0;
   }
 
+  &--sticky &__foot {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &--sticky &__foot &__row--footer,
   &--sticky &__head &__row--header {
     display: table;
     width: 100%;
@@ -471,6 +495,11 @@
     display: table-row-group;
   }
 
+  &--sticky#{&}--pinnable &__foot {
+    display: table-footer-group;
+  }
+
+  &--sticky#{&}--pinnable &__foot &__row--footer,
   &--sticky#{&}--pinnable &__head &__row--header,
   &--sticky#{&}--pinnable &__body &__row {
     display: table-row;
@@ -481,6 +510,16 @@
     position: sticky;
     top: 0;
     background: var(--_ea-data-table-opaque-header);
+  }
+
+  &--sticky#{&}--pinnable &__cell--footer {
+    z-index: 2;
+    position: sticky;
+    bottom: 0;
+    // A collapsed border stays behind with the table when a cell sticks
+    border-top: none;
+    box-shadow: inset 0 var(--border-width-thin) 0 var(--color-border-default);
+    background: var(--_ea-data-table-opaque-footer);
   }
 
   &__head {
@@ -503,6 +542,11 @@
   & &__cell--header#{&}__cell--pinned {
     z-index: 3;
     background: var(--_ea-data-table-opaque-header);
+  }
+
+  & &__cell--footer#{&}__cell--pinned {
+    z-index: 3;
+    background: var(--_ea-data-table-opaque-footer);
   }
 
   &__cell--pin-edge-start::before,

@@ -78,9 +78,16 @@ interface TableColumn {
   align: NonNullable<DataTableColumn['align']>;
   sortable: boolean;
   pin: DataTablePin | 'none';
+  footer: 'none' | 'total' | 'average';
 }
 
 const PINS = valueOptions(['none', 'start', 'end'] satisfies TableColumn['pin'][]);
+
+const FOOTERS = valueOptions([
+  'none',
+  'total',
+  'average',
+] satisfies TableColumn['footer'][]);
 
 const ALIGNMENTS = valueOptions([
   'left',
@@ -176,11 +183,41 @@ export class DataTableDemoPageComponent {
       const m = this.messages().ui.component.demos.dataTable;
       return {
         columns: [
-          { label: m.tableColumnId, align: 'center', sortable: true, pin: 'start' },
-          { label: m.tableColumnFirstName, align: 'left', sortable: true, pin: 'none' },
-          { label: m.tableColumnLastName, align: 'left', sortable: true, pin: 'none' },
-          { label: m.tableColumnAdmin, align: 'center', sortable: true, pin: 'none' },
-          { label: m.tableColumnPosts, align: 'right', sortable: true, pin: 'none' },
+          {
+            label: m.tableColumnId,
+            align: 'center',
+            sortable: true,
+            pin: 'start',
+            footer: 'none',
+          },
+          {
+            label: m.tableColumnFirstName,
+            align: 'left',
+            sortable: true,
+            pin: 'none',
+            footer: 'none',
+          },
+          {
+            label: m.tableColumnLastName,
+            align: 'left',
+            sortable: true,
+            pin: 'none',
+            footer: 'none',
+          },
+          {
+            label: m.tableColumnAdmin,
+            align: 'center',
+            sortable: true,
+            pin: 'none',
+            footer: 'none',
+          },
+          {
+            label: m.tableColumnPosts,
+            align: 'right',
+            sortable: true,
+            pin: 'none',
+            footer: 'total',
+          },
         ],
         rows: PEOPLE.map(cells => ({ label: '', cells })),
       };
@@ -190,6 +227,7 @@ export class DataTableDemoPageComponent {
       align: 'left',
       sortable: true,
       pin: 'none',
+      footer: 'none',
     }),
     newRow: (_, columnCount) => ({ label: '', cells: Array(columnCount).fill('') }),
   });
@@ -205,6 +243,12 @@ export class DataTableDemoPageComponent {
         control: 'select',
         options: PINS,
       },
+      {
+        key: 'footer',
+        label: this.messages().ui.component.demos.dataTable.footerField,
+        control: 'select',
+        options: FOOTERS,
+      },
     ];
   });
 
@@ -216,15 +260,33 @@ export class DataTableDemoPageComponent {
     }, []),
   );
 
+  private readonly numberFormat = computed(
+    () => new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 1 }),
+  );
+
   private readonly plainColumns = computed<DataTableColumn<DemoRow>[]>(() =>
-    this.grid.columns().map(({ label, align, sortable, pin }, c) => ({
+    this.grid.columns().map(({ label, align, sortable, pin, footer }, c) => ({
       key: this.columnKeys()[c],
       label,
       align,
       sortable,
       ...(pin !== 'none' && { pin }),
+      ...(footer !== 'none' && { footer: this.footerText(footer, c) }),
     })),
   );
+
+  private footerText(footer: 'total' | 'average', column: number): string {
+    const m = this.messages().ui.component.demos.dataTable;
+    const numbers = this.grid
+      .rows()
+      .map(({ cells }) => cellNumber(cells[column]))
+      .filter(value => value !== null);
+    const total = numbers.reduce((sum, value) => sum + value, 0);
+    const { format } = this.numberFormat();
+    return footer === 'total'
+      ? m.footerTotal(format(total))
+      : m.footerAverage(format(total / (numbers.length || 1)));
+  }
 
   protected readonly tableColumns = computed<DataTableColumn<DemoRow>[]>(() => {
     const number = new Intl.NumberFormat(this.i18n.locale());

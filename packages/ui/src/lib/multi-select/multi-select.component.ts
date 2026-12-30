@@ -33,6 +33,7 @@ import { ChevronDownIconComponent } from '../icons/chevron-down.component';
 import { PlusIconComponent } from '../icons/plus.component';
 import { SearchIconComponent } from '../icons/search.component';
 import { XIconComponent } from '../icons/x.component';
+import { OptionWindow } from '../option-window';
 import { PopoverComponent, type PopoverMaxWidth } from '../popover/popover.component';
 import {
   type SelectOption,
@@ -106,6 +107,7 @@ export class MultiSelectComponent
   protected readonly triggerEl = viewChild<ElementRef<HTMLElement>>('triggerEl');
   protected readonly searchEl = viewChild<ElementRef<HTMLInputElement>>('searchEl');
   private readonly listEl = viewChild<ElementRef<HTMLElement>>('listEl');
+  private readonly optionsStart = viewChild<ElementRef<HTMLElement>>('optionsStart');
   private readonly optionLabelEls =
     viewChildren<ElementRef<HTMLElement>>('optionLabelEl');
   private readonly document = inject(DOCUMENT);
@@ -219,7 +221,7 @@ export class MultiSelectComponent
   );
 
   /** Groups to render, each option carrying its index into `filteredOptions`. */
-  protected readonly renderedGroups = computed(() =>
+  private readonly renderedGroups = computed(() =>
     toRenderedGroups(this.filteredGroups()),
   );
 
@@ -284,12 +286,21 @@ export class MultiSelectComponent
     this.creatableText() ? this.filteredOptions().length + this.selectAllOffset() : -1,
   );
 
-  private readonly rowCount = computed(
+  protected readonly rowCount = computed(
     () =>
       this.filteredOptions().length +
       this.selectAllOffset() +
       (this.creatableText() ? 1 : 0),
   );
+
+  protected readonly optionWindow = new OptionWindow({
+    groups: this.renderedGroups,
+    focused: computed(() => this.focusedIndex() - this.selectAllOffset()),
+    open: this.isOpen,
+    list: this.listEl,
+    start: this.optionsStart,
+    rowId: index => `${this.id()}-opt-${index + this.selectAllOffset()}`,
+  });
 
   protected readonly selectAllAriaChecked = computed(() => {
     const state = this.selectAllState();
@@ -651,9 +662,13 @@ export class MultiSelectComponent
 
   private moveFocusedRow(row: number): void {
     this.focusedIndex.set(row);
-    const activeId = this.activeOptionId();
-    if (activeId) {
-      this.document.getElementById(activeId)?.scrollIntoView({ block: 'nearest' });
+    const index = row - this.selectAllOffset();
+    if (index >= 0 && index < this.filteredOptions().length) {
+      this.optionWindow.reveal(index);
+    } else {
+      this.document
+        .getElementById(`${this.id()}-opt-${row}`)
+        ?.scrollIntoView({ block: 'nearest' });
     }
   }
 

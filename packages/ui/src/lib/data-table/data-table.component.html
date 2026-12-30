@@ -426,6 +426,59 @@
           }
         }
       </tbody>
+      @if (hasFooter()) {
+        <tfoot class="ea-data-table__foot">
+          <tr
+            #footRow
+            class="ea-data-table__row ea-data-table__row--footer"
+            [attr.role]="navigable() ? 'row' : null">
+            @for (look of leadLooks(); track $index) {
+              <td
+                class="ea-data-table__cell ea-data-table__cell--footer"
+                [class.ea-data-table__cell--toggle]="detailColumn() && $index === 0"
+                [class.ea-data-table__cell--select]="
+                  selectionColumn() && $index === selectColumnIndex()
+                "
+                [class]="look.classes"
+                [style.inset-inline-start]="look.insetStart"
+                [style.inset-inline-end]="look.insetEnd"
+                [attr.role]="navigable() ? 'gridcell' : null"
+                [attr.data-ea-cell]="navigable() ? footerGridRow() + '-' + $index : null"
+                [attr.tabindex]="bodyCellTabindex(footerGridRow(), $index)"
+                (focus)="onCellFocus(footerGridRow(), $index)">
+              </td>
+            }
+            @for (col of columns(); track col.key; let colIndex = $index) {
+              <td
+                class="ea-data-table__cell ea-data-table__cell--footer"
+                [class.ea-data-table__cell--align-center]="col.align === 'center'"
+                [class.ea-data-table__cell--align-right]="col.align === 'right'"
+                [class]="looks()[$index].classes"
+                [style.width]="looks()[$index].width"
+                [style.inset-inline-start]="looks()[$index].insetStart"
+                [style.inset-inline-end]="looks()[$index].insetEnd"
+                [attr.role]="navigable() ? 'gridcell' : null"
+                [attr.data-ea-cell]="
+                  navigable()
+                    ? footerGridRow() + '-' + (colIndex + dataColumnOffset())
+                    : null
+                "
+                [attr.tabindex]="
+                  bodyCellTabindex(footerGridRow(), colIndex + dataColumnOffset())
+                "
+                (focus)="onCellFocus(footerGridRow(), colIndex + dataColumnOffset())">
+                @if (col.footerTemplate) {
+                  <ng-container
+                    [ngTemplateOutlet]="col.footerTemplate"
+                    [ngTemplateOutletContext]="{ $implicit: col, value: col.footer }" />
+                } @else {
+                  {{ footerText(col) }}
+                }
+              </td>
+            }
+          </tr>
+        </tfoot>
+      }
     </table>
   </div>
   <ng-content select="ea-paginator" />

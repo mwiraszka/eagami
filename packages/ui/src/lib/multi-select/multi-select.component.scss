@@ -378,4 +378,11 @@
     color: var(--color-text-secondary);
     list-style: none;
   }
+
+  &__list--windowed {
+    @include ea.option-window(
+      '.ea-multi-select__group',
+      '.ea-multi-select__option--sizer'
+    );
+  }
 }

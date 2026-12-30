@@ -1015,6 +1015,9 @@ export const nl: WebMessages = {
         },
         dataTable: {
           pinField: 'Vastzetten',
+          footerField: 'Voettekst',
+          footerTotal: value => `Totaal: ${value}`,
+          footerAverage: value => `Gemiddelde: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Voornaam',
           tableColumnLastName: 'Achternaam',

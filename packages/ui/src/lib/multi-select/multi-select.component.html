@@ -114,17 +114,21 @@
         <ul
           #listEl
           class="ea-multi-select__list"
+          [class.ea-multi-select__list--windowed]="optionWindow.windowed()"
           role="listbox"
           aria-multiselectable="true"
           [id]="listboxId()"
           [attr.aria-labelledby]="label() ? null : ariaLabelledby() || null"
-          [attr.aria-label]="label() ?? ariaLabel() ?? null">
+          [attr.aria-label]="label() ?? ariaLabel() ?? null"
+          (scroll)="optionWindow.onScroll()">
           @if (selectAllVisible()) {
             <li
               class="ea-multi-select__option ea-multi-select__option--select-all"
               [class.ea-multi-select__option--focused]="focusedIndex() === 0"
               [id]="id() + '-opt-0'"
               role="option"
+              [attr.aria-setsize]="optionWindow.windowed() ? rowCount() : null"
+              [attr.aria-posinset]="optionWindow.windowed() ? 1 : null"
               [attr.aria-selected]="selectAllState() === 'all'"
               [attr.aria-checked]="selectAllAriaChecked()"
               (click)="onSelectAllClick()">
@@ -139,12 +143,45 @@
               </span>
             </li>
           }
-          @for (group of renderedGroups(); track $index) {
+          @if (optionWindow.widest(); as widest) {
+            <li
+              class="ea-multi-select__option ea-multi-select__option--sizer"
+              aria-hidden="true">
+              <ea-checkbox
+                size="sm"
+                inert />
+              @if (widest.icon; as icon) {
+                <span class="ea-multi-select__option-icon">
+                  <ng-container *ngComponentOutlet="icon" />
+                </span>
+              }
+              <span class="ea-multi-select__option-text">
+                <span>{{ widest.label }}</span>
+                @if (widest.description; as description) {
+                  <span class="ea-multi-select__option-description">{{
+                    description
+                  }}</span>
+                }
+              </span>
+            </li>
+            <li
+              #optionsStart
+              aria-hidden="true"
+              [style.height.px]="optionWindow.view().head">
+            </li>
+          }
+          @for (group of optionWindow.view().groups; track group.key) {
+            @if (group.gap) {
+              <li
+                aria-hidden="true"
+                [style.height.px]="group.gap">
+              </li>
+            }
             <li
               class="ea-multi-select__group"
               [class.ea-multi-select__group--ruled]="group.rule"
               role="presentation">
-              @if (group.label; as groupLabel) {
+              @if (group.heading; as groupLabel) {
                 <span
                   class="ea-multi-select__group-label"
                   aria-hidden="true">
@@ -156,6 +193,12 @@
                 [attr.role]="grouped() ? 'group' : 'presentation'"
                 [attr.aria-label]="group.label ?? null">
                 @for (entry of group.options; track entry.option.value) {
+                  @if (entry.gap) {
+                    <li
+                      aria-hidden="true"
+                      [style.height.px]="entry.gap">
+                    </li>
+                  }
                   <li
                     class="ea-multi-select__option"
                     [class.ea-multi-select__option--focused]="
@@ -165,6 +208,10 @@
                     [id]="id() + '-opt-' + (entry.index + selectAllOffset())"
                     role="option"
                     [attr.aria-selected]="selectedSet().has(entry.option.value)"
+                    [attr.aria-setsize]="optionWindow.windowed() ? rowCount() : null"
+                    [attr.aria-posinset]="
+                      optionWindow.windowed() ? entry.index + selectAllOffset() + 1 : null
+                    "
                     [attr.aria-disabled]="entry.option.disabled || null"
                     [attr.aria-labelledby]="
                       entry.option.description
@@ -226,12 +273,20 @@
               </ul>
             </li>
           }
+          @if (optionWindow.view().tail; as tail) {
+            <li
+              aria-hidden="true"
+              [style.height.px]="tail">
+            </li>
+          }
           @if (creatableText(); as newText) {
             <li
               class="ea-multi-select__option ea-multi-select__option--create"
               [class.ea-multi-select__option--focused]="focusedIndex() === createRow()"
               [id]="id() + '-opt-' + createRow()"
               role="option"
+              [attr.aria-setsize]="optionWindow.windowed() ? rowCount() : null"
+              [attr.aria-posinset]="optionWindow.windowed() ? rowCount() : null"
               [attr.aria-selected]="false"
               (click)="createOption()">
               <ea-icon-plus

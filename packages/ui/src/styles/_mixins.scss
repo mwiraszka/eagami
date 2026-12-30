@@ -248,6 +248,24 @@ $target-size-min: 24px;
   }
 }
 
+// A long select-like list draws only the rows in view, so its width comes from one
+// unseen row holding its longest text. The scroll position is the component's to keep.
+@mixin option-window($group, $sizer) {
+  overflow-anchor: none;
+
+  #{$group} {
+    contain: inline-size;
+  }
+
+  #{$sizer} {
+    overflow: hidden;
+    visibility: hidden;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
 // Heading above a labelled section, sized in em so it scales with the host
 // component's `size`.
 @mixin option-group-label {

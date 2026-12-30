@@ -1012,6 +1012,9 @@ export const ptBR: WebMessages = {
         },
         dataTable: {
           pinField: 'Fixar',
+          footerField: 'Rodapé',
+          footerTotal: value => `Total: ${value}`,
+          footerAverage: value => `Média: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Nome',
           tableColumnLastName: 'Sobrenome',

@@ -230,3 +230,35 @@ export const SortedByServer: Story = {
     data: [...sampleData].sort((a, b) => b.posts - a.posts).slice(0, 4),
   },
 };
+
+/** A count and a total in the footer row, which a sticky header keeps in view. */
+export const FooterRow: Story = {
+  render: args => ({
+    props: args,
+    moduleMetadata: { imports: [DataTableComponent] },
+    template: `
+      <ea-data-table
+        class="story-short"
+        [stickyHeader]="stickyHeader"
+        [resizable]="resizable"
+        [selectable]="selectable"
+        [navigable]="navigable"
+        trackBy="id"
+        [columns]="columns"
+        [data]="data" />
+    `,
+  }),
+  args: {
+    stickyHeader: true,
+    columns: columns.map(column =>
+      column.key === 'admin'
+        ? {
+            ...column,
+            footer: `${sampleData.filter(({ admin }) => admin).length} admins`,
+          }
+        : column.key === 'posts'
+          ? { ...column, footer: sampleData.reduce((sum, { posts }) => sum + posts, 0) }
+          : column,
+    ),
+  },
+};

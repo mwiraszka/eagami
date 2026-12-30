@@ -14,6 +14,30 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.129.0',
+    date: '2026-12-30',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `footer` and `footerTemplate` to the columns of `ea-data-table`, for a row of totals or averages that a sticky header keeps in view.',
+        ],
+      },
+      {
+        heading: 'Changed',
+        entries: [
+          'Draw only the options in view in `ea-dropdown`, `ea-multi-select` and `ea-autocomplete` lists of more than 100, so thousands stay fast.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Open `ea-dropdown` at the selected option when it is far down the list.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.128.0',
     date: '2026-12-29',
     sections: [

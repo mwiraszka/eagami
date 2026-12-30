@@ -1019,6 +1019,9 @@ export const de: WebMessages = {
         },
         dataTable: {
           pinField: 'Fixieren',
+          footerField: 'Fußzeile',
+          footerTotal: value => `Summe: ${value}`,
+          footerAverage: value => `Durchschnitt: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Vorname',
           tableColumnLastName: 'Nachname',

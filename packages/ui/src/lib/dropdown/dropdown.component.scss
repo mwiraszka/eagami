@@ -288,4 +288,8 @@
   &__option--disabled &__option-description {
     color: inherit;
   }
+
+  &__list--windowed {
+    @include ea.option-window('.ea-dropdown__group', '.ea-dropdown__option--sizer');
+  }
 }

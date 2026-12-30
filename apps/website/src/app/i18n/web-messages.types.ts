@@ -769,6 +769,9 @@ export interface WebMessages {
         };
         dataTable: {
           pinField: string;
+          footerField: string;
+          footerTotal: (value: string) => string;
+          footerAverage: (value: string) => string;
           tableColumnId: string;
           tableColumnFirstName: string;
           tableColumnLastName: string;

@@ -1023,6 +1023,9 @@ export const esES: WebMessages = {
         },
         dataTable: {
           pinField: 'Fijar',
+          footerField: 'Pie',
+          footerTotal: value => `Total: ${value}`,
+          footerAverage: value => `Media: ${value}`,
           tableColumnId: 'ID',
           tableColumnFirstName: 'Nombre',
           tableColumnLastName: 'Apellido',

@@ -69,3 +69,16 @@ export const GroupedWithoutHeadings: Story = {
     options: [{ options: countries.slice(0, 2) }, { options: countries }],
   },
 };
+
+/** Thousands of options, of which only the rows in view are drawn. */
+export const ThousandsOfOptions: Story = {
+  args: {
+    label: 'Book',
+    maxResults: 5000,
+    options: Array.from({ length: 5000 }, (_, i) => ({
+      value: `book-${i + 1}`,
+      label: `Book ${i + 1}`,
+      ...(i % 7 === 0 && { description: 'Out on loan' }),
+    })),
+  },
+};

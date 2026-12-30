@@ -214,4 +214,11 @@
     font-style: italic;
     color: var(--color-text-secondary);
   }
+
+  &__listbox--windowed {
+    @include ea.option-window(
+      '.ea-autocomplete__group',
+      '.ea-autocomplete__option--sizer'
+    );
+  }
 }

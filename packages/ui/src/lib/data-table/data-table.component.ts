@@ -122,6 +122,17 @@ export interface DataTableColumn<T = Record<string, unknown>> {
   /** Shown in this column's cells while the table is `loading`, in place of a skeleton bar. */
   placeholderTemplate?: TemplateRef<{ $implicit: DataTableColumn<T>; index: number }>;
   /**
+   * What the column shows in the table's footer row, such as a total or an average. A
+   * number goes through `format`; text is shown as it is. The row appears once any column
+   * has a `footer` or a `footerTemplate`.
+   */
+  footer?: string | number;
+  /** Draws the column's footer cell, in place of the plain `footer` value. */
+  footerTemplate?: TemplateRef<{
+    $implicit: DataTableColumn<T>;
+    value: string | number | undefined;
+  }>;
+  /**
    * Set to `false` for a column whose cells hold links or buttons of their own, to keep
    * them out of the link `rowHref` gives every cell: a link inside a link is invalid, and
    * the row's links after the first are hidden from assistive technology. A click
@@ -162,9 +173,9 @@ export interface DataTableSortState {
 
 /**
  * Table for tabular data with sortable columns, sticky headers, and density
- * presets. Supports striping, borders, hoverable rows, row selection, and custom
- * cell or header templates via `ng-template`. Sort and selection state are
- * exposed as two-way `model()` bindings.
+ * presets. Supports striping, borders, hoverable rows, row selection, a footer row
+ * for totals, and custom cell, header or footer templates via `ng-template`. Sort and
+ * selection state are exposed as two-way `model()` bindings.
  */
 @Component({
   selector: 'ea-data-table',
@@ -193,9 +204,10 @@ export class DataTableComponent<T = Record<string, unknown>> {
   private readonly scrollEl = viewChild.required<ElementRef<HTMLElement>>('scrollEl');
   private readonly headCells = viewChildren<ElementRef<HTMLElement>>('headCell');
   private readonly rowEls = viewChildren<ElementRef<HTMLElement>>('rowEl');
+  private readonly footRow = viewChild<ElementRef<HTMLElement>>('footRow');
 
   // Roving-tabindex active cell for grid navigation. Row 0 is the header row;
-  // body rows are 1..N. Only meaningful while `navigable` is true.
+  // body rows are 1..N, then the footer row. Only meaningful while `navigable` is true.
   private readonly activeCell = signal<{ row: number; col: number }>({ row: 0, col: 0 });
 
   // Rows skipped per PageUp/PageDown within the grid body
@@ -363,6 +375,16 @@ export class DataTableComponent<T = Record<string, unknown>> {
           : 0),
   );
 
+  protected readonly hasFooter = computed(() =>
+    this.columns().some(col => col.footer !== undefined || col.footerTemplate),
+  );
+
+  protected readonly footerGridRow = computed(() => this.bodyRowCount() + 1);
+
+  private readonly lastGridRow = computed(
+    () => this.bodyRowCount() + (this.hasFooter() ? 1 : 0),
+  );
+
   protected readonly selectionColumn = computed(() => {
     if (this.selectable() && this.trackBy() === undefined) {
       throw new Error(SELECTION_NEEDS_TRACK_BY);
@@ -413,6 +435,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
   // Measured from the header cells, the detail and selection ones included
   private readonly headWidths = signal<readonly number[]>([], { equal: sameNumbers });
   private readonly headHeight = signal(0);
+  private readonly footHeight = signal(0);
   private readonly viewWidth = signal(0);
 
   private readonly hasPins = computed(() => this.columns().some(col => col.pin));
@@ -462,7 +485,14 @@ export class DataTableComponent<T = Record<string, unknown>> {
   // Keeps a cell that takes focus from ending up underneath the pinned ones
   protected readonly scrollPadding = computed(() =>
     this.pinning()
-      ? `${this.stickyHeader() ? this.headHeight() : 0}px ${this.pinnedEnd()}px 0 ${this.pinnedStart()}px`
+      ? [
+          this.stickyHeader() ? this.headHeight() : 0,
+          this.pinnedEnd(),
+          this.stickyHeader() ? this.footHeight() : 0,
+          this.pinnedStart(),
+        ]
+          .map(inset => `${inset}px`)
+          .join(' ')
       : null,
   );
 
@@ -521,7 +551,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
     // Keep the active cell in range as columns or row count change (sort, paging,
     // data swaps) so a stale index can't strand focus outside the grid.
     effect(() => {
-      const rows = this.bodyRowCount();
+      const rows = this.lastGridRow();
       const cols = this.gridColumnCount();
       const { row, col } = untracked(this.activeCell);
       const nextRow = Math.min(row, rows);
@@ -533,6 +563,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
 
     afterRenderEffect(onCleanup => {
       const cells = this.headCells().map(ref => ref.nativeElement);
+      const foot = this.footRow()?.nativeElement;
       if (!this.hasPins() && !this.resizable()) {
         return;
       }
@@ -540,12 +571,15 @@ export class DataTableComponent<T = Record<string, unknown>> {
       const measure = (): void => {
         this.headWidths.set(cells.map(cell => cell.getBoundingClientRect().width));
         this.headHeight.set(cells[0]?.getBoundingClientRect().height ?? 0);
+        this.footHeight.set(foot?.getBoundingClientRect().height ?? 0);
         this.viewWidth.set(scroll.clientWidth);
       };
       untracked(measure);
       if (typeof ResizeObserver !== 'undefined') {
         const observer = new ResizeObserver(measure);
-        [scroll, ...cells].forEach(element => observer.observe(element));
+        [scroll, ...cells, ...(foot ? [foot] : [])].forEach(element =>
+          observer.observe(element),
+        );
         onCleanup(() => observer.disconnect());
       }
     });
@@ -625,6 +659,11 @@ export class DataTableComponent<T = Record<string, unknown>> {
     });
     next[col.key] = Math.round(Math.min(Math.max(width, min), MAX_WIDTH));
     this.widths.set(next);
+  }
+
+  protected footerText(col: DataTableColumn<T>): string {
+    const { footer, format } = col;
+    return typeof footer === 'number' && format ? format(footer) : String(footer ?? '');
   }
 
   getCellValue(row: T, key: string): unknown {
@@ -901,7 +940,7 @@ export class DataTableComponent<T = Record<string, unknown>> {
       return;
     }
     const cols = this.gridColumnCount();
-    const rows = this.bodyRowCount();
+    const rows = this.lastGridRow();
     if (cols === 0) {
       return;
     }
