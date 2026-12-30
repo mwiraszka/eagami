@@ -27,6 +27,7 @@ import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { GripVerticalIconComponent } from '../icons/grip-vertical.component';
+import { scrollParent, scrollView } from '../scroll-parent';
 import { type EaSize } from '../sizes';
 import { uniqueId } from '../unique-id';
 
@@ -303,7 +304,7 @@ export class SortableListComponent
     );
     const listTop = list.getBoundingClientRect().top;
     const gap = rects.length > 1 ? rects[1].top - rects[0].bottom : 0;
-    const scroller = this.scrollerOf(list);
+    const scroller = scrollParent(list.parentElement, this.document);
     let pointerY = startY;
     let frame = 0;
 
@@ -326,7 +327,7 @@ export class SortableListComponent
     };
     const scroll = (): void => {
       frame = 0;
-      const { top, bottom } = this.viewOf(scroller);
+      const { top, bottom } = scrollView(scroller);
       const past =
         Math.max(0, pointerY - (bottom - SCROLL_EDGE)) -
         Math.max(0, top + SCROLL_EDGE - pointerY);
@@ -392,27 +393,6 @@ export class SortableListComponent
       this.rearrange(id, () => this.commit(moved(ids, drag.from, drag.to)));
       this.announcement.set(this.messages().dropped(label, drag.to + 1, ids.length));
     }
-  }
-
-  private scrollerOf(list: HTMLElement): Element {
-    for (let el = list.parentElement; el; el = el.parentElement) {
-      if (
-        el.scrollHeight > el.clientHeight &&
-        /auto|scroll/.test(getComputedStyle(el).overflowY)
-      ) {
-        return el;
-      }
-    }
-    return this.document.scrollingElement ?? this.document.documentElement;
-  }
-
-  private viewOf(scroller: Element): { top: number; bottom: number } {
-    const height = this.document.documentElement.clientHeight;
-    if (scroller === this.document.scrollingElement) {
-      return { top: 0, bottom: height };
-    }
-    const { top, bottom } = scroller.getBoundingClientRect();
-    return { top: Math.max(0, top), bottom: Math.min(height, bottom) };
   }
 
   private indexOf(id: string): number {
