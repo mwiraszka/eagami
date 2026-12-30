@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.131.0',
+    date: '2026-12-30',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `ea-splitter`, two or more panes the user can resize by drag, by two clicks or from the keyboard, and close if `collapsible`.',
+          'Add `ea-table-of-contents`, links to the headings of a page or article that mark the section in view.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.130.1',
     date: '2026-12-30',
     sections: [

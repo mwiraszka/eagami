@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.131.0] - 2026-12-30
+
+### Added
+
+- Add `ea-splitter`, two or more panes the user can resize by drag, by two clicks or from the keyboard, and close if `collapsible`.
+- Add `ea-table-of-contents`, links to the headings of a page or article that mark the section in view.
+
 ## [5.130.1] - 2026-12-30
 
 ### Changed
@@ -2643,6 +2650,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.131.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.130.1...ui-v5.131.0
 [5.130.1]: https://github.com/mwiraszka/eagami/compare/ui-v5.130.0...ui-v5.130.1
 [5.130.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.129.0...ui-v5.130.0
 [5.129.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.128.0...ui-v5.129.0
