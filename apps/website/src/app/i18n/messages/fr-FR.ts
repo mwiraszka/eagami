@@ -1090,6 +1090,8 @@ export const frFR: WebMessages = {
           rowMenuToast: (action, name) => `Vous avez choisi « ${action} » pour ${name}.`,
         },
         datePicker: {
+          shortcuts: 'Raccourcis',
+          shortcut: 'Raccourci',
           appointmentLabel: 'Rendez-vous',
           pickDatePlaceholder: 'Choisissez une date…',
           hintAnyFutureDate: 'Sélectionnez n’importe quelle date future',
@@ -2226,6 +2228,7 @@ export const frFR: WebMessages = {
             buttonLabel: 'Libellé du bouton',
             accept: 'Fichiers acceptés',
             multiple: 'Plusieurs fichiers',
+            showThumbnails: 'Afficher les vignettes',
             showFileList: 'Afficher la liste des fichiers',
             showConstraints: 'Afficher les contraintes',
             disabled: 'Désactivé',
@@ -3600,6 +3603,8 @@ export const frFR: WebMessages = {
               'Valeur unique identifiant cet onglet au sein de son groupe ea-tabs parent.',
           },
           'date-picker': {
+            shortcuts:
+              'Dates et périodes à choisir en une étape, à côté du calendrier\u00a0: des préréglages comme today et last7Days, ou un label avec sa propre value. Le mode single écarte les périodes, qui s’arrêtent à minDate et maxDate.',
             disabled: 'Désactive le sélecteur de date.',
             errorMsg:
               'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
@@ -3823,6 +3828,8 @@ export const frFR: WebMessages = {
               'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
             showConstraints:
               'Affiche les types de fichiers acceptés et les limites de taille et de nombre sous le contrôle ; désactivez-le là où ils encombreraient un emplacement compact.',
+            showThumbnails:
+              'Affiche un petit aperçu de chaque image dans la liste des fichiers, à la place de son icône.',
             showFileList:
               'Affiche la liste des fichiers sélectionnés sous la zone de dépôt.',
             size: 'Taille visuelle du téléverseur.',

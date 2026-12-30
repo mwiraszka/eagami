@@ -1067,6 +1067,8 @@ export const de: WebMessages = {
           rowMenuToast: (action, name) => `„${action}“ wurde für ${name} ausgewählt.`,
         },
         datePicker: {
+          shortcuts: 'Schnellauswahl',
+          shortcut: 'Eintrag',
           appointmentLabel: 'Termin',
           pickDatePlaceholder: 'Datum auswählen…',
           hintAnyFutureDate: 'Wählen Sie ein beliebiges zukünftiges Datum',
@@ -2201,6 +2203,7 @@ export const de: WebMessages = {
             buttonLabel: 'Beschriftung des Buttons',
             accept: 'Zulässige Dateien',
             multiple: 'Mehrere Dateien',
+            showThumbnails: 'Vorschaubilder anzeigen',
             showFileList: 'Dateiliste anzeigen',
             showConstraints: 'Einschränkungen anzeigen',
             disabled: 'Deaktiviert',
@@ -3597,6 +3600,8 @@ export const de: WebMessages = {
               'Eindeutiger Wert, der diesen Tab innerhalb seiner übergeordneten ea-tabs-Gruppe identifiziert.',
           },
           'date-picker': {
+            shortcuts:
+              'Daten und Zeiträume, die sich neben dem Kalender in einem Schritt wählen lassen: Vorgaben wie today und last7Days oder ein label mit eigenem value. Im Modus single entfallen Zeiträume, und Zeiträume enden an minDate und maxDate.',
             disabled: 'Deaktiviert die Datumsauswahl.',
             errorMsg:
               'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
@@ -3824,6 +3829,8 @@ export const de: WebMessages = {
               'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
             showConstraints:
               'Zeigt die erlaubten Dateitypen sowie Größen- und Anzahlgrenzen unter dem Steuerelement; ausschalten, wo sie eine kompakte Platzierung überladen würden.',
+            showThumbnails:
+              'Zeigt in der Dateiliste eine kleine Vorschau jedes Bildes anstelle seines Symbols.',
             showFileList: 'Zeigt die Liste der ausgewählten Dateien unter der Dropzone.',
             size: 'Visuelle Größe des Uploaders.',
             variant:

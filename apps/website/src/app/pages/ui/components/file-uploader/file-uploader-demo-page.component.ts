@@ -39,6 +39,7 @@ interface FileUploaderKnobState {
   maxFiles: number;
   maxSize: number;
   showFileList: boolean;
+  showThumbnails: boolean;
   showConstraints: boolean;
   disabled: boolean;
   readonly: boolean;

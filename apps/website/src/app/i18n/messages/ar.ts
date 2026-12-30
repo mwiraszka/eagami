@@ -1034,6 +1034,8 @@ export const ar: WebMessages = {
           rowMenuToast: (action, name) => `اخترت «${action}» لـ ${name}.`,
         },
         datePicker: {
+          shortcuts: 'الاختصارات',
+          shortcut: 'الاختصار',
           appointmentLabel: 'الموعد',
           pickDatePlaceholder: 'اختر تاريخًا…',
           hintAnyFutureDate: 'اختر أي تاريخ مستقبلي',
@@ -2158,6 +2160,7 @@ export const ar: WebMessages = {
             buttonLabel: 'تسمية الزر',
             accept: 'الملفات المقبولة',
             multiple: 'عدة ملفات',
+            showThumbnails: 'إظهار الصور المصغّرة',
             showFileList: 'إظهار قائمة الملفات',
             showConstraints: 'إظهار القيود',
             disabled: 'معطّل',
@@ -3362,6 +3365,8 @@ export const ar: WebMessages = {
             value: 'قيمة فريدة تحدّد علامة التبويب هذه داخل مجموعة ea-tabs الأم.',
           },
           'date-picker': {
+            shortcuts:
+              'تواريخ ونطاقات تُختار بخطوة واحدة وتظهر بجانب التقويم: خيارات جاهزة مثل today وlast7Days، أو تسمية label مع قيمة value خاصة بها. يستبعد وضع single النطاقات، وتتوقف النطاقات عند minDate وmaxDate.',
             disabled: 'يعطّل منتقي التاريخ.',
             errorMsg: 'رسالة خطأ تُعرَض أسفل الحقل، تستبدل التلميح وتُعلِّم الحقل كغير صالح.',
             format: 'تنسيق عرض التاريخ المحدّد (short أو medium أو long).',
@@ -3551,6 +3556,8 @@ export const ar: WebMessages = {
               'يضيف ملاحظة باهتة «(اختياري)» بعد التسمية، ما لم يُضبط required أيضًا.',
             showConstraints:
               'يُظهِر أنواع الملفات المقبولة وحدود الحجم والعدد أسفل عنصر التحكم؛ أوقِفه حيث تزاحم موضعًا مضغوطًا.',
+            showThumbnails:
+              'يعرض معاينة صغيرة لكل صورة في قائمة الملفات بدلًا من أيقونتها.',
             showFileList: 'يُظهِر قائمة الملفات المحدّدة أسفل منطقة الإفلات.',
             size: 'الحجم البصري لأداة التحميل.',
             variant:

@@ -1060,6 +1060,8 @@ export const ptBR: WebMessages = {
           rowMenuToast: (action, name) => `Você escolheu ${action} para ${name}.`,
         },
         datePicker: {
+          shortcuts: 'Atalhos',
+          shortcut: 'Atalho',
           appointmentLabel: 'Compromisso',
           pickDatePlaceholder: 'Escolha uma data…',
           hintAnyFutureDate: 'Selecione qualquer data futura',
@@ -2187,6 +2189,7 @@ export const ptBR: WebMessages = {
             buttonLabel: 'Rótulo do botão',
             accept: 'Arquivos aceitos',
             multiple: 'Vários arquivos',
+            showThumbnails: 'Mostrar miniaturas',
             showFileList: 'Mostrar lista de arquivos',
             showConstraints: 'Mostrar restrições',
             disabled: 'Desativado',
@@ -3550,6 +3553,8 @@ export const ptBR: WebMessages = {
             value: 'Valor único que identifica esta aba dentro de seu grupo ea-tabs pai.',
           },
           'date-picker': {
+            shortcuts:
+              'Datas e intervalos escolhidos em um só passo ao lado do calendário: predefinições como today e last7Days, ou um label com seu próprio value. O modo single omite os intervalos, que param em minDate e maxDate.',
             disabled: 'Desativa o seletor de data.',
             errorMsg:
               'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
@@ -3770,6 +3775,8 @@ export const ptBR: WebMessages = {
               'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
             showConstraints:
               'Mostra os tipos de arquivo aceitos e os limites de tamanho e quantidade abaixo do controle; desative onde eles lotariam um posicionamento compacto.',
+            showThumbnails:
+              'Mostra uma pequena prévia de cada imagem na lista de arquivos, no lugar do ícone.',
             showFileList:
               'Mostra a lista de arquivos selecionados abaixo da área de soltar.',
             size: 'Tamanho visual do enviador.',

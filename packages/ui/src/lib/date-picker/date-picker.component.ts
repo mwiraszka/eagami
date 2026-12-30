@@ -28,6 +28,8 @@ import { focusOnReveal } from '../popover/focus-on-reveal';
 import { PopoverComponent } from '../popover/popover.component';
 import { type EaSize } from '../sizes';
 import { uniqueId } from '../unique-id';
+import type { DatePickerShortcut } from './date-picker-shortcut-types';
+import { clipRange, shortcutDates } from './date-picker-shortcuts';
 import { parseDateInput } from './parse-date';
 
 /** Visual size of the date picker field. */
@@ -44,6 +46,13 @@ export type DatePickerDateRange = CalendarDateRange;
 export type DatePickerMode = 'single' | 'range';
 /** Value reported to Angular forms: a `Date` in `single` mode, a `DatePickerDateRange` in `range` mode. */
 export type DatePickerControlValue = Date | DatePickerDateRange | null;
+
+interface ShortcutOption {
+  label: string;
+  /** Where the shortcut leads, or null when the bounds or disabled dates rule it out. */
+  dates: Date | DatePickerDateRange | null;
+  isActive: boolean;
+}
 
 // A hyphen needs spaces around it, since ISO and some numeric dates contain one
 const RANGE_SEPARATOR = /\s*–\s*|\s+-\s+/;
@@ -124,6 +133,14 @@ export class DatePickerComponent
   readonly id = input<string>(uniqueId('ea-date-picker'));
   /** Picks one date, or a start and end date in `range` mode, where only the two ends need to be available days. */
   readonly mode = input<DatePickerMode>('single');
+
+  /**
+   * Dates and ranges to pick in one step, listed beside the calendar: presets such as
+   * `'today'` and `'last7Days'`, or a `label` with a `value` of its own. In `single`
+   * mode ranges are left out, and in `range` mode a date stands for that one day.
+   * Ranges stop at `minDate` and `maxDate`.
+   */
+  readonly shortcuts = input<readonly DatePickerShortcut[]>([]);
 
   readonly value = model<Date | null>(null);
   /** Selected start and end dates in `range` mode, two-way bindable via `[(range)]`. */
@@ -214,6 +231,26 @@ export class DatePickerComponent
     return this.isRange() ? messages.clearRange : messages.clear;
   });
 
+  // Worked out afresh on each opening, as the day may have changed since the last
+  protected readonly shortcutOptions = computed<ShortcutOption[]>(() => {
+    if (!this.isOpen()) {
+      return [];
+    }
+    const today = startOfDay(new Date());
+    return this.shortcuts().flatMap(shortcut => {
+      const dates = shortcutDates(shortcut, today, this.weekStartsOn());
+      if (!this.isRange() && !(dates instanceof Date)) {
+        return [];
+      }
+      const available = this.availableDates(dates);
+      return {
+        label: this.shortcutLabel(shortcut),
+        dates: available,
+        isActive: !!available && this.isPicked(available),
+      };
+    });
+  });
+
   readonly dialogId = computed(() => `${this.id()}-dialog`);
 
   readonly fieldClasses = computed(() => ({
@@ -228,6 +265,7 @@ export class DatePickerComponent
   // the trigger's font-size; this size class carries the scale over to it.
   readonly popoverClasses = computed(() => ({
     [`ea-date-picker__popover--${this.size()}`]: true,
+    'ea-date-picker__popover--shortcuts': this.shortcutOptions().length > 0,
   }));
 
   readonly displayValue = computed(() => {
@@ -473,6 +511,55 @@ export class DatePickerComponent
     this.onChange(date);
     this.onTouched();
     this.changed.emit(date);
+  }
+
+  protected pickShortcut({ dates }: ShortcutOption): void {
+    if (!dates) {
+      return;
+    }
+    if (dates instanceof Date) {
+      this.applyValue(dates);
+    } else {
+      this.applyRange(dates);
+    }
+    this.closeAndFocusField();
+  }
+
+  private availableDates(
+    dates: Date | DatePickerDateRange,
+  ): Date | DatePickerDateRange | null {
+    if (!this.isRange()) {
+      return dates instanceof Date && !this.calendar.isUnavailable(dates) ? dates : null;
+    }
+    const range = clipRange(
+      dates instanceof Date ? { start: dates, end: dates } : dates,
+      this.minDate(),
+      this.maxDate(),
+    );
+    return range &&
+      !this.calendar.isUnavailable(range.start) &&
+      !this.calendar.isUnavailable(range.end)
+      ? range
+      : null;
+  }
+
+  private isPicked(dates: Date | DatePickerDateRange): boolean {
+    if (dates instanceof Date) {
+      const value = this.value();
+      return !!value && isSameDay(value, dates);
+    }
+    const range = this.range();
+    return (
+      !!range && isSameDay(range.start, dates.start) && isSameDay(range.end, dates.end)
+    );
+  }
+
+  private shortcutLabel(shortcut: DatePickerShortcut): string {
+    if (typeof shortcut !== 'string') {
+      return shortcut.label;
+    }
+    const { today, shortcuts } = this.i18n.messages().datePicker;
+    return shortcut === 'today' ? today : shortcuts[shortcut];
   }
 
   protected onPopoverKeydown(event: KeyboardEvent): void {

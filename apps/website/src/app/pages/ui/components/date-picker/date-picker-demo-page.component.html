@@ -21,8 +21,15 @@
       [weekStartsOn]="weekStartsOn()"
       [disabledWeekdays]="disabledWeekdays()"
       [disabledDates]="disabledDates()"
+      [shortcuts]="shortcuts()"
       [readonly]="state().readonly"
       [required]="state().required"
       [optional]="state().optional" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="shortcutRows"
+      [fields]="shortcutFields()"
+      [heading]="messages().ui.component.demos.datePicker.shortcuts" />
   </web-component-playground>
 </web-ui-component-demo-layout>

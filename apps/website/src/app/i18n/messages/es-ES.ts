@@ -1070,6 +1070,8 @@ export const esES: WebMessages = {
           rowMenuToast: (action, name) => `Has elegido «${action}» para ${name}.`,
         },
         datePicker: {
+          shortcuts: 'Accesos rápidos',
+          shortcut: 'Acceso rápido',
           appointmentLabel: 'Cita',
           pickDatePlaceholder: 'Elige una fecha…',
           hintAnyFutureDate: 'Selecciona cualquier fecha futura',
@@ -2204,6 +2206,7 @@ export const esES: WebMessages = {
             buttonLabel: 'Etiqueta del botón',
             accept: 'Archivos aceptados',
             multiple: 'Varios archivos',
+            showThumbnails: 'Mostrar miniaturas',
             showFileList: 'Mostrar lista de archivos',
             showConstraints: 'Mostrar restricciones',
             disabled: 'Deshabilitado',
@@ -3602,6 +3605,8 @@ export const esES: WebMessages = {
               'Valor único que identifica esta pestaña dentro de su grupo ea-tabs padre.',
           },
           'date-picker': {
+            shortcuts:
+              'Fechas e intervalos que se eligen en un solo paso junto al calendario: predefinidos como today y last7Days, o un label con su propio value. El modo single omite los intervalos, y estos se detienen en minDate y maxDate.',
             disabled: 'Deshabilita el selector de fecha.',
             errorMsg:
               'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',
@@ -3827,6 +3832,8 @@ export const esES: WebMessages = {
               'Añade una nota atenuada «(opcional)» tras la etiqueta, salvo que también se establezca required.',
             showConstraints:
               'Muestra los tipos de archivo admitidos y los límites de tamaño y cantidad bajo el control; desactívalo donde saturarían una ubicación compacta.',
+            showThumbnails:
+              'Muestra una pequeña vista previa de cada imagen en la lista de archivos, en lugar de su icono.',
             showFileList:
               'Muestra la lista de archivos seleccionados bajo la zona de arrastre.',
             size: 'Tamaño visual del cargador.',

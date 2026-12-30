@@ -1063,6 +1063,8 @@ export const nl: WebMessages = {
           rowMenuToast: (action, name) => `Je hebt ${action} gekozen voor ${name}.`,
         },
         datePicker: {
+          shortcuts: 'Snelkeuzes',
+          shortcut: 'Snelkeuze',
           appointmentLabel: 'Afspraak',
           pickDatePlaceholder: 'Kies een datum…',
           hintAnyFutureDate: 'Selecteer een willekeurige toekomstige datum',
@@ -2190,6 +2192,7 @@ export const nl: WebMessages = {
             buttonLabel: 'Knoplabel',
             accept: 'Toegestane bestanden',
             multiple: 'Meerdere bestanden',
+            showThumbnails: 'Miniaturen tonen',
             showFileList: 'Bestandslijst tonen',
             showConstraints: 'Beperkingen tonen',
             disabled: 'Uitgeschakeld',
@@ -3564,6 +3567,8 @@ export const nl: WebMessages = {
               'Unieke waarde die dit tabblad identificeert binnen zijn bovenliggende ea-tabs-groep.',
           },
           'date-picker': {
+            shortcuts:
+              'Datums en periodes die je in één stap kiest naast de kalender: vaste keuzes zoals today en last7Days, of een label met een eigen value. De modus single laat periodes weg, en periodes stoppen bij minDate en maxDate.',
             disabled: 'Schakelt de datumkiezer uit.',
             errorMsg:
               'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
@@ -3792,6 +3797,8 @@ export const nl: WebMessages = {
               'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
             showConstraints:
               'Toont de toegestane bestandstypen en de limieten voor grootte en aantal onder het besturingselement; zet het uit waar ze een compacte plaatsing zouden overvullen.',
+            showThumbnails:
+              'Toont in de bestandslijst een klein voorbeeld van elke afbeelding in plaats van het pictogram.',
             showFileList: 'Toont de lijst van geselecteerde bestanden onder de dropzone.',
             size: 'Visuele grootte van de uploader.',
             variant:

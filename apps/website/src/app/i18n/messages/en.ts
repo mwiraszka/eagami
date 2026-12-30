@@ -1035,6 +1035,8 @@ export const en: WebMessages = {
           rowMenuToast: (action, name) => `You chose ${action} for ${name}.`,
         },
         datePicker: {
+          shortcuts: 'Shortcuts',
+          shortcut: 'Shortcut',
           appointmentLabel: 'Appointment',
           pickDatePlaceholder: 'Pick a date…',
           hintAnyFutureDate: 'Select any future date',
@@ -2161,6 +2163,7 @@ export const en: WebMessages = {
             buttonLabel: 'Button label',
             accept: 'Accepted files',
             multiple: 'Multiple files',
+            showThumbnails: 'Show thumbnails',
             showFileList: 'Show file list',
             showConstraints: 'Show constraints',
             disabled: 'Disabled',
@@ -3457,6 +3460,8 @@ export const en: WebMessages = {
               'Unique value that identifies this tab within its parent ea-tabs group.',
           },
           'date-picker': {
+            shortcuts:
+              'Dates and ranges to pick in one step, listed beside the calendar: presets such as today and last7Days, or a label with a value of its own. Single mode leaves ranges out, and ranges stop at minDate and maxDate.',
             disabled: 'Disables the date picker.',
             errorMsg:
               'Error message shown below the field, replacing the hint and flagging the field invalid.',
@@ -3664,6 +3669,8 @@ export const en: WebMessages = {
               'Adds a muted "(optional)" note after the label, unless required is also set.',
             showConstraints:
               'Shows the accepted file types, size and count limits below the control; turn it off where they would crowd a compact placement.',
+            showThumbnails:
+              'Shows a small preview of each image in the file list, in place of its icon.',
             showFileList: 'Shows the list of selected files below the dropzone.',
             size: 'Visual size of the uploader.',
             variant:

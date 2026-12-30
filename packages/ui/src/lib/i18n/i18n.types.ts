@@ -290,6 +290,19 @@ export interface EagamiMessages {
     rangeStartDay: (day: number) => string;
     rangeEndDay: (day: number) => string;
     chooseEndDate: string;
+    /** Names the list of shortcuts beside the calendar. */
+    shortcutsLabel: string;
+    shortcuts: {
+      yesterday: string;
+      tomorrow: string;
+      thisWeek: string;
+      lastWeek: string;
+      last7Days: string;
+      last30Days: string;
+      thisMonth: string;
+      lastMonth: string;
+      thisYear: string;
+    };
     /** Names the date picker's months, and follows the heading of the button that shows them. */
     chooseMonth: string;
     /** Names the date picker's years, and follows the heading of the button that shows them. */

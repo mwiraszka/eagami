@@ -1064,6 +1064,8 @@ export const is: WebMessages = {
           rowMenuToast: (action, name) => `Þú valdir ${action} fyrir ${name}.`,
         },
         datePicker: {
+          shortcuts: 'Flýtival',
+          shortcut: 'Flýtival',
           appointmentLabel: 'Tímabókun',
           pickDatePlaceholder: 'Veldu dagsetningu…',
           hintAnyFutureDate: 'Veldu hvaða framtíðardagsetningu sem er',
@@ -2200,6 +2202,7 @@ export const is: WebMessages = {
             buttonLabel: 'Merkimiði hnapps',
             accept: 'Leyfðar skrár',
             multiple: 'Margar skrár',
+            showThumbnails: 'Sýna smámyndir',
             showFileList: 'Sýna skráalista',
             showConstraints: 'Sýna takmarkanir',
             disabled: 'Óvirkt',
@@ -3527,6 +3530,8 @@ export const is: WebMessages = {
               'Einkvæmt gildi sem auðkennir þennan flipa innan foreldra ea-tabs hópsins.',
           },
           'date-picker': {
+            shortcuts:
+              'Dagsetningar og tímabil sem velja má í einu skrefi við hlið dagatalsins: tilbúin gildi eins og today og last7Days, eða label með eigið value. Í single-ham er tímabilum sleppt og tímabil stöðvast við minDate og maxDate.',
             disabled: 'Gerir dagsetningarveljuna óvirka.',
             errorMsg:
               'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
@@ -3744,6 +3749,8 @@ export const is: WebMessages = {
               'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
             showConstraints:
               'Sýnir leyfðar skráartegundir og takmörk á stærð og fjölda fyrir neðan stýringuna; slökktu á því þar sem það myndi þrengja að þéttri staðsetningu.',
+            showThumbnails:
+              'Sýnir litla forskoðun af hverri mynd í skráalistanum í stað táknsins.',
             showFileList: 'Sýnir listann yfir valdar skrár fyrir neðan sleppisvæðið.',
             size: 'Sjónræn stærð upphlaðarans.',
             variant:

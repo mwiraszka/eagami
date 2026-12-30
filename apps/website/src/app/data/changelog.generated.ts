@@ -14,6 +14,27 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.133.0',
+    date: '2026-12-30',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `shortcuts` to `ea-date-picker`, for dates and ranges such as Today and Last 7 days beside the calendar.',
+          'Show image thumbnails in the list of `ea-file-uploader`, unless `showThumbnails` is off.',
+          'Accept files pasted into `ea-file-uploader`.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          "Lighten the selected day's number in the dark theme of `ea-calendar` and `ea-date-picker`, which was hard to read.",
+          'Keep the fill of the selected day of `ea-calendar` and `ea-date-picker` under the pointer.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.132.0',
     date: '2026-12-30',
     sections: [

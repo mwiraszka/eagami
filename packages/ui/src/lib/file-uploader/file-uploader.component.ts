@@ -1,15 +1,18 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   type ElementRef,
   type Type,
   computed,
+  effect,
   forwardRef,
   inject,
   input,
   model,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -59,7 +62,7 @@ export interface FileUploaderRejection {
  *
  * Where a dropzone is too large, `variant="button"` swaps it for a compact
  * `ea-button` that opens the file picker, keeping the same validation, file
- * list and outputs.
+ * list and outputs. Either one also takes files pasted while it has focus.
  *
  * @example
  * ```html
@@ -156,6 +159,8 @@ export class FileUploaderComponent
   readonly maxFiles = input<number | undefined>(undefined);
   /** Toggle the file list under the dropzone. */
   readonly showFileList = input<boolean>(true);
+  /** Shows a small preview of each image in the file list, in place of its icon. */
+  readonly showThumbnails = input<boolean>(true);
   /**
    * Toggle the line listing the accepted types, size and file count limits, for a
    * compact placement (an icon button in a toolbar) where it would crowd the control.
@@ -182,6 +187,9 @@ export class FileUploaderComponent
    * reads the state from here rather than from the DOM.
    */
   readonly dragOverChanged = output<boolean>();
+
+  // Object URLs of the previews, empty for an image the browser cannot show
+  protected readonly thumbnails = signal<ReadonlyMap<File, string>>(new Map());
 
   protected readonly isDragOver = signal(false);
   protected readonly isFocused = signal(false);
@@ -293,6 +301,36 @@ export class FileUploaderComponent
       : undefined,
   );
 
+  constructor() {
+    super();
+    effect(() => {
+      const images =
+        this.showFileList() && this.showThumbnails()
+          ? this.value().filter(file => iconForFile(file) === 'image')
+          : [];
+      untracked(() => this.previewOnly(images));
+    });
+    inject(DestroyRef).onDestroy(() => this.previewOnly([]));
+  }
+
+  private previewOnly(images: readonly File[]): void {
+    const current = this.thumbnails();
+    const kept = new Set(images);
+    for (const [file, url] of current) {
+      if (url && !kept.has(file)) {
+        URL.revokeObjectURL(url);
+      }
+    }
+    this.thumbnails.set(
+      new Map(images.map(file => [file, current.get(file) ?? URL.createObjectURL(file)])),
+    );
+  }
+
+  protected onThumbnailError(file: File, url: string): void {
+    URL.revokeObjectURL(url);
+    this.thumbnails.update(thumbnails => new Map(thumbnails).set(file, ''));
+  }
+
   writeValue(value: readonly File[] | null | undefined): void {
     this.value.set(value ?? []);
   }
@@ -391,6 +429,16 @@ export class FileUploaderComponent
     if (files.length) {
       this.acceptFiles(files);
     }
+  }
+
+  // Pasted text is left for the page to handle
+  protected onPaste(event: ClipboardEvent): void {
+    const files = Array.from(event.clipboardData?.files ?? []);
+    if (!files.length || this.isDisabled() || this.readonly()) {
+      return;
+    }
+    event.preventDefault();
+    this.acceptFiles(files);
   }
 
   private setDragOver(next: boolean): void {

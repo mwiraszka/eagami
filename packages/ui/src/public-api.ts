@@ -41,6 +41,7 @@ export * from './lib/color-picker/color-picker.component';
 export * from './lib/context-menu/context-menu-trigger.directive';
 export * from './lib/data-table/data-table.component';
 export * from './lib/code-input/code-input.component';
+export * from './lib/date-picker/date-picker-shortcut-types';
 export * from './lib/date-picker/date-picker.component';
 export * from './lib/dialog/dialog.component';
 export * from './lib/dialog/dialog-ref';

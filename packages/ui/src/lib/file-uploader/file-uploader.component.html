@@ -1,6 +1,7 @@
 <div
   class="ea-file-uploader-field"
-  [class]="hostClasses()">
+  [class]="hostClasses()"
+  (paste)="onPaste($event)">
   @if (label(); as labelText) {
     <ea-field-label
       [text]="labelText"
@@ -95,6 +96,7 @@
   @if (showFileList() && value().length) {
     <ul
       class="ea-file-uploader-field__list"
+      [class.ea-file-uploader-field__list--thumbnails]="thumbnails().size"
       aria-live="polite"
       aria-relevant="additions removals"
       [attr.aria-label]="i18n.messages().fileUploader.fileListLabel">
@@ -103,24 +105,33 @@
           <span
             class="ea-file-uploader-field__type-icon"
             aria-hidden="true">
-            @switch (iconKey(file)) {
-              @case ('image') {
-                <ea-icon-image />
-              }
-              @case ('film') {
-                <ea-icon-film />
-              }
-              @case ('music') {
-                <ea-icon-music />
-              }
-              @case ('archive') {
-                <ea-icon-archive />
-              }
-              @case ('text') {
-                <ea-icon-file-text />
-              }
-              @default {
-                <ea-icon-file />
+            @if (thumbnails().get(file); as url) {
+              <img
+                class="ea-file-uploader-field__thumbnail"
+                alt=""
+                decoding="async"
+                [src]="url"
+                (error)="onThumbnailError(file, url)" />
+            } @else {
+              @switch (iconKey(file)) {
+                @case ('image') {
+                  <ea-icon-image />
+                }
+                @case ('film') {
+                  <ea-icon-film />
+                }
+                @case ('music') {
+                  <ea-icon-music />
+                }
+                @case ('archive') {
+                  <ea-icon-archive />
+                }
+                @case ('text') {
+                  <ea-icon-file-text />
+                }
+                @default {
+                  <ea-icon-file />
+                }
               }
             }
           </span>
