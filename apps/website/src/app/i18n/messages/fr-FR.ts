@@ -710,6 +710,7 @@ export const frFR: WebMessages = {
         segmented: 'Contrôle segmenté',
         skeleton: 'Squelette',
         slider: 'Curseur',
+        'sortable-list': 'Liste ordonnable',
         sparkline: 'Sparkline',
         spinner: 'Indicateur de chargement',
         stat: 'Statistique',
@@ -893,6 +894,13 @@ export const frFR: WebMessages = {
         imageSource: 'Source de l’image',
       },
       demos: {
+        sortableList: {
+          plants: 'Arroser les plantes',
+          dog: 'Promener le chien',
+          breakfast: 'Préparer le petit-déjeuner',
+          letters: 'Répondre au courrier',
+          chapter: 'Lire un chapitre',
+        },
         tree: { onDemand: 'Chargement à la demande' },
         tagInput: {
           tomatoes: 'Tomates',
@@ -1517,6 +1525,16 @@ export const frFR: WebMessages = {
         twoWayBadge: 'bidirectionnel',
         rangeHint: { between: 'à', min: 'Min', max: 'Max' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Libellé',
+            hint: 'Indication',
+            size: 'Taille',
+            disabled: 'Désactivé',
+            readonly: 'Lecture seule',
+            required: 'Requis',
+            optional: 'Facultatif',
+            labelIcon: 'Icône du libellé',
+          },
           'tag-input': {
             label: 'Libellé',
             placeholder: 'Texte indicatif',
@@ -1571,6 +1589,7 @@ export const frFR: WebMessages = {
             max: 'Maximum',
           },
           'virtual-list': {
+            variableHeight: 'Hauteur de ligne variable',
             rowCount: 'Nombre de lignes',
             rowTitle: 'Titre de la ligne',
             rowDetail: 'Détail de la ligne',
@@ -2269,6 +2288,28 @@ export const frFR: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
+            disabled: 'Désactive le champ.',
+            errorMsg:
+              'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
+            hint: 'Texte d’aide affiché sous le champ, masqué en cas d’erreur.',
+            id: 'id appliqué au champ natif et au for du libellé, généré automatiquement si omis.',
+            labelIcon: "Composant d'icône facultatif affiché avant le texte du libellé.",
+            label: 'Libellé affiché au-dessus du champ.',
+            required: 'Marque le champ comme requis.',
+            optional:
+              'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
+            size: 'Taille visuelle du champ.',
+            items:
+              'Les éléments à ordonner, chacun avec un id, un label et éventuellement disabled.',
+            value:
+              'Identifiants des éléments dans l’ordre, liables dans les deux sens via [(value)] ; ceux qui manquent suivent dans l’ordre de items.',
+            changed:
+              'Émis avec les identifiants dans leur nouvel ordre une fois un élément déplacé.',
+            readonly: 'Affiche l’ordre sans permettre de le modifier.',
+          },
           'tag-input': {
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
@@ -4021,7 +4062,9 @@ export const frFR: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Hauteur en pixels de chaque ligne ; toutes les lignes doivent partager la même hauteur fixe.',
+              'Hauteur de chaque ligne en pixels ou, avec variableHeight, une hauteur type pour les lignes pas encore vues.',
+            variableHeight:
+              'Laisse chaque ligne prendre la hauteur de son contenu ; les lignes sont mesurées à leur apparition.',
             items:
               'Tableau complet des données à afficher ; seule la tranche visible est montée à tout moment.',
             overscan:
@@ -4096,6 +4139,10 @@ export const frFR: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Programme du jour',
+            hint: 'Placez le plus important en premier.',
+          },
           'tag-input': {
             label: 'Ingrédients',
             placeholder: 'Saisissez-en un et appuyez sur Entrée',

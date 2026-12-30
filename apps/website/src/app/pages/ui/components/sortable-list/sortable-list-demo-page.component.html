@@ -1,0 +1,31 @@
+<web-ui-component-demo-layout
+  [slug]="slug"
+  [bare]="true">
+  <web-component-playground
+    playgroundHost
+    [slug]="slug"
+    [knobs]="knobs"
+    [state]="state()"
+    [extraAttributes]="extraAttributes"
+    [extraSnippet]="itemsSnippet()"
+    (knobChange)="onKnob($event)"
+    (resetClicked)="reset()">
+    <ea-sortable-list
+      class="playground-field demo-reserve-messages"
+      [formControl]="control"
+      [items]="items()"
+      [label]="state().label"
+      [labelIcon]="labelIconComponent()"
+      [hint]="state().hint"
+      [size]="state().size"
+      [readonly]="state().readonly"
+      [required]="state().required"
+      [optional]="state().optional" />
+
+    <web-demo-rows-editor
+      customControls
+      [rows]="rows"
+      [fields]="fields()"
+      [minRows]="1" />
+  </web-component-playground>
+</web-ui-component-demo-layout>

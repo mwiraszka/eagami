@@ -425,6 +425,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/sortable-list',
+        loadComponent: () =>
+          import('./pages/ui/components/sortable-list/sortable-list-demo-page.component').then(
+            c => c.SortableListDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/sparkline',
         loadComponent: () =>
           import('./pages/ui/components/sparkline/sparkline-demo-page.component').then(

@@ -11,6 +11,14 @@
     background-color: var(--color-bg-stripe-subtle);
   }
 
+  // Rows of varying height are as tall as their text
+  &--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding-block: var(--space-2);
+  }
+
   &--compact {
     font-size: var(--font-size-xs);
   }

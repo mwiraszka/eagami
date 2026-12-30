@@ -688,6 +688,7 @@ export const de: WebMessages = {
         segmented: 'Segmentsteuerung',
         skeleton: 'Ladeplatzhalter',
         slider: 'Schieberegler',
+        'sortable-list': 'Sortierbare Liste',
         sparkline: 'Sparkline',
         spinner: 'Ladeanzeige',
         stat: 'Kennzahl',
@@ -871,6 +872,13 @@ export const de: WebMessages = {
         imageSource: 'Bildquelle',
       },
       demos: {
+        sortableList: {
+          plants: 'Pflanzen gießen',
+          dog: 'Mit dem Hund gehen',
+          breakfast: 'Frühstück machen',
+          letters: 'Briefe beantworten',
+          chapter: 'Ein Kapitel lesen',
+        },
         tree: { onDemand: 'Lädt bei Bedarf' },
         tagInput: {
           tomatoes: 'Tomaten',
@@ -1493,6 +1501,16 @@ export const de: WebMessages = {
         twoWayBadge: 'bidirektional',
         rangeHint: { between: 'bis', min: 'Min.', max: 'Max.' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Beschriftung',
+            hint: 'Hinweis',
+            size: 'Größe',
+            disabled: 'Deaktiviert',
+            readonly: 'Schreibgeschützt',
+            required: 'Erforderlich',
+            optional: 'Optional',
+            labelIcon: 'Beschriftungssymbol',
+          },
           'tag-input': {
             label: 'Beschriftung',
             placeholder: 'Platzhalter',
@@ -1547,6 +1565,7 @@ export const de: WebMessages = {
             max: 'Maximum',
           },
           'virtual-list': {
+            variableHeight: 'Variable Zeilenhöhe',
             rowCount: 'Anzahl der Zeilen',
             rowTitle: 'Zeilentitel',
             rowDetail: 'Zeilendetail',
@@ -2245,6 +2264,29 @@ export const de: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
+            disabled: 'Deaktiviert das Feld.',
+            errorMsg:
+              'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
+            hint: 'Hilfetext unter dem Feld, ausgeblendet, solange ein Fehler angezeigt wird.',
+            id: 'id, die auf das native Input und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
+            labelIcon:
+              'Optionale Icon-Komponente, die vor dem Beschriftungstext gerendert wird.',
+            label: 'Textlabel, das über dem Feld gerendert wird.',
+            required: 'Kennzeichnet das Feld als erforderlich.',
+            optional:
+              'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
+            size: 'Visuelle Größe des Feldes.',
+            items:
+              'Die zu ordnenden Einträge, jeweils mit id, label und optional disabled.',
+            value:
+              'IDs der Einträge in ihrer Reihenfolge, bidirektional bindbar über [(value)]; nicht genannte folgen in der Reihenfolge von items.',
+            changed:
+              'Wird mit den IDs in neuer Reihenfolge ausgelöst, sobald ein Eintrag verschoben wurde.',
+            readonly: 'Zeigt die Reihenfolge, ohne dass sie geändert werden kann.',
+          },
           'tag-input': {
             ariaLabelledby:
               'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
@@ -4026,7 +4068,9 @@ export const de: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Pixelhöhe jeder Zeile; alle Zeilen müssen dieselbe feste Höhe haben.',
+              'Höhe jeder Zeile in Pixeln oder mit variableHeight eine typische, die für noch nicht gezeigte Zeilen gilt.',
+            variableHeight:
+              'Lässt jede Zeile so hoch sein wie ihr Inhalt; Zeilen werden gemessen, sobald sie sichtbar werden.',
             items:
               'Vollständiges Array von Datenelementen zum Rendern; nur der sichtbare Ausschnitt wird jeweils gemountet.',
             overscan:
@@ -4098,6 +4142,10 @@ export const de: WebMessages = {
         },
         direction: 'Richtung',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Plan für den Tag',
+            hint: 'Das Wichtigste zuerst.',
+          },
           'tag-input': {
             label: 'Zutaten',
             placeholder: 'Zutat eingeben und Enter drücken',

@@ -657,6 +657,7 @@ export const ar: WebMessages = {
         segmented: 'عنصر تحكم مقسّم',
         skeleton: 'هيكل تحميل',
         slider: 'شريط تمرير',
+        'sortable-list': 'قائمة قابلة للترتيب',
         sparkline: 'مخطط مصغّر',
         spinner: 'مؤشر تحميل',
         stat: 'إحصائية',
@@ -840,6 +841,13 @@ export const ar: WebMessages = {
         imageSource: 'مصدر الصورة',
       },
       demos: {
+        sortableList: {
+          plants: 'سقي النباتات',
+          dog: 'تمشية الكلب',
+          breakfast: 'إعداد الفطور',
+          letters: 'الرد على الرسائل',
+          chapter: 'قراءة فصل',
+        },
         tree: { onDemand: 'تحميل عند الطلب' },
         tagInput: {
           tomatoes: 'طماطم',
@@ -1451,6 +1459,16 @@ export const ar: WebMessages = {
         twoWayBadge: 'ثنائي الاتجاه',
         rangeHint: { between: 'إلى', min: 'الأدنى', max: 'الأقصى' },
         knobLabels: {
+          'sortable-list': {
+            label: 'التسمية',
+            hint: 'تلميح',
+            size: 'الحجم',
+            disabled: 'معطّل',
+            readonly: 'للقراءة فقط',
+            required: 'مطلوب',
+            optional: 'اختياري',
+            labelIcon: 'أيقونة التسمية',
+          },
           'tag-input': {
             label: 'التسمية',
             placeholder: 'العنصر النائب',
@@ -1505,6 +1523,7 @@ export const ar: WebMessages = {
             max: 'الحد الأقصى',
           },
           'virtual-list': {
+            variableHeight: 'ارتفاع صفوف متغير',
             rowCount: 'عدد الصفوف',
             rowTitle: 'عنوان الصف',
             rowDetail: 'تفاصيل الصف',
@@ -2200,6 +2219,25 @@ export const ar: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'معرّفات العناصر التي يسمّي نصها الحقل، مثل تسمية خارج المكوّن، تُمرَّر إلى خاصية aria-labelledby الأصلية.',
+            disabled: 'يعطّل الحقل.',
+            errorMsg: 'رسالة خطأ تُعرَض أسفل الحقل، تستبدل التلميح وتُعلِّم الحقل كغير صالح.',
+            hint: 'نص مساعد يُعرَض أسفل الحقل، يُخفى عند عرض خطأ.',
+            id: 'معرّف يُطبَّق على input الأصلي وعلى خاصية for للتسمية، يُولَّد تلقائيًا عند حذفه.',
+            labelIcon: 'مكوّن أيقونة اختياري يُعرض قبل نص التسمية.',
+            label: 'تسمية نصية تُعرَض فوق الحقل.',
+            required: 'يُعلِّم الحقل كمطلوب.',
+            optional:
+              'يضيف ملاحظة باهتة «(اختياري)» بعد التسمية، ما لم يُضبط required أيضًا.',
+            size: 'الحجم البصري للحقل.',
+            items: 'العناصر المراد ترتيبها، لكل منها id وlabel وdisabled اختياريًا.',
+            value:
+              'معرّفات العناصر بالترتيب، مع ربط ثنائي الاتجاه عبر [(value)]؛ والعناصر غير المذكورة تتبعها بترتيب items.',
+            changed: 'يُطلَق مع المعرّفات بترتيبها الجديد بعد أن ينقل المستخدم عنصرًا.',
+            readonly: 'يعرض الترتيب دون إمكانية تغييره.',
+          },
           'tag-input': {
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها الحقل، مثل تسمية خارج المكوّن، تُمرَّر إلى خاصية aria-labelledby الأصلية.',
@@ -3718,7 +3756,9 @@ export const ar: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'ارتفاع كل صف بالبكسل؛ يجب أن تتشارك كل الصفوف الارتفاع الثابت نفسه.',
+              'ارتفاع كل صف بالبكسل، أو ارتفاع نموذجي مع variableHeight يُستخدم للصفوف التي لم تظهر بعد.',
+            variableHeight:
+              'يتيح لكل صف أن يكون بارتفاع محتواه؛ وتُقاس الصفوف عند ظهورها.',
             items:
               'المصفوفة الكاملة لعناصر البيانات لعرضها؛ تُركّب الشريحة المرئية فقط في أي وقت.',
             overscan:
@@ -3783,6 +3823,10 @@ export const ar: WebMessages = {
         },
         direction: 'الاتجاه',
         knobDefaults: {
+          'sortable-list': {
+            label: 'خطة اليوم',
+            hint: 'ضع الأهم أولًا.',
+          },
           'tag-input': {
             label: 'المكونات',
             placeholder: 'اكتب مكونًا واضغط Enter',

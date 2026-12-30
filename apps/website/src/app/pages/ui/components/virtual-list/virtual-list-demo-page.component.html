@@ -21,6 +21,7 @@
       class="playground-fill"
       [items]="rows()"
       [itemHeight]="state().itemHeight"
+      [variableHeight]="state().variableHeight"
       [viewportHeight]="state().viewportHeight"
       [overscan]="state().overscan"
       (scrollIndexChange)="onScrollIndex($event)">
@@ -30,7 +31,8 @@
         let-i="index">
         <div
           class="virtual-list-demo__row"
-          [class.virtual-list-demo__row--striped]="i % 2 === 1">
+          [class.virtual-list-demo__row--striped]="i % 2 === 1"
+          [class.virtual-list-demo__row--stacked]="state().variableHeight">
           <strong>{{ row.label }}</strong>
           <span>{{ row.detail }}</span>
         </div>

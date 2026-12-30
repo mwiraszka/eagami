@@ -627,6 +627,13 @@ export interface WebMessages {
         imageSource: string;
       };
       demos: {
+        sortableList: {
+          plants: string;
+          dog: string;
+          breakfast: string;
+          letters: string;
+          chapter: string;
+        };
         tree: { onDemand: string };
         tagInput: {
           tomatoes: string;
