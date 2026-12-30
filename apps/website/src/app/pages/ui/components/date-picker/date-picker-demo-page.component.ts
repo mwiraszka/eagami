@@ -3,6 +3,7 @@ import {
   type DatePickerControlValue,
   type DatePickerFormat,
   type DatePickerMode,
+  type DatePickerShortcutPreset,
   type DatePickerSize,
   type DatePickerWeekStart,
 } from '@eagami/ui';
@@ -17,17 +18,21 @@ import {
   Component,
   computed,
   effect,
+  inject,
   untracked,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { UI_API } from '@app/data/ui-api.generated';
+import { WebI18nService } from '@app/i18n/web-i18n.service';
 
 import { UiComponentDemoLayoutComponent } from '../_layout/ui-component-demo-layout.component';
 import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { type DemoRowField, DemoRows, valueOptions } from '../_playground/demo-rows';
+import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
 import { injectKnobState } from '../_playground/demo-state';
 import { labelIconFor, labelIconKnob } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs } from '../_playground/knob';
@@ -58,6 +63,23 @@ interface DatePickerKnobState {
   triggerError: boolean;
 }
 
+interface ShortcutRow {
+  shortcut: DatePickerShortcutPreset;
+}
+
+const SHORTCUTS: readonly DatePickerShortcutPreset[] = [
+  'today',
+  'yesterday',
+  'tomorrow',
+  'thisWeek',
+  'lastWeek',
+  'last7Days',
+  'last30Days',
+  'thisMonth',
+  'lastMonth',
+  'thisYear',
+];
+
 const SLUG = 'date-picker';
 
 @Component({
@@ -69,9 +91,11 @@ const SLUG = 'date-picker';
     DatePickerComponent,
     UiComponentDemoLayoutComponent,
     ComponentPlaygroundComponent,
+    DemoRowsEditorComponent,
   ],
 })
 export class DatePickerDemoPageComponent {
+  protected readonly messages = inject(WebI18nService).messages;
   protected readonly slug = SLUG;
   protected readonly knobs = [
     ...buildKnobs(PLAYGROUND_KNOBS['date-picker'], UI_API[SLUG]),
@@ -96,6 +120,27 @@ export class DatePickerDemoPageComponent {
     parseDateListKnob(this.state().disabledDates),
   );
 
+  protected readonly shortcutRows = new DemoRows<ShortcutRow>(
+    () =>
+      (['today', 'tomorrow', 'thisWeek', 'last7Days', 'thisMonth'] as const).map(
+        shortcut => ({ shortcut }),
+      ),
+    () => ({ shortcut: 'today' }),
+  );
+  protected readonly shortcutFields = computed<readonly DemoRowField<ShortcutRow>[]>(
+    () => [
+      {
+        key: 'shortcut',
+        label: this.messages().ui.component.demos.datePicker.shortcut,
+        control: 'select',
+        options: valueOptions(SHORTCUTS),
+      },
+    ],
+  );
+  protected readonly shortcuts = computed(() =>
+    this.shortcutRows.items().map(row => row.shortcut),
+  );
+
   protected readonly extraAttributes = computed(() => {
     const attributes: string[] = [];
     if (this.weekStartsOn() === 0) {
@@ -107,6 +152,10 @@ export class DatePickerDemoPageComponent {
     }
     if (this.disabledDates().length > 0) {
       attributes.push('[disabledDates]="disabledDates"');
+    }
+    const shortcuts = this.shortcuts();
+    if (shortcuts.length > 0) {
+      attributes.push(`[shortcuts]="[${shortcuts.map(name => `'${name}'`).join(', ')}]"`);
     }
     return attributes;
   });
@@ -150,5 +199,6 @@ export class DatePickerDemoPageComponent {
 
   protected reset(): void {
     this.state.reset();
+    this.shortcutRows.reset();
   }
 }

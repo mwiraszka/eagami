@@ -812,6 +812,8 @@ export interface WebMessages {
           rowMenuToast: (action: string, name: string) => string;
         };
         datePicker: {
+          shortcuts: string;
+          shortcut: string;
           appointmentLabel: string;
           pickDatePlaceholder: string;
           hintAnyFutureDate: string;

@@ -1019,6 +1019,8 @@ export const he: WebMessages = {
           rowMenuToast: (action, name) => `נבחר „${action}“ עבור ${name}.`,
         },
         datePicker: {
+          shortcuts: 'קיצורים',
+          shortcut: 'קיצור',
           appointmentLabel: 'פגישה',
           pickDatePlaceholder: 'בחרו תאריך…',
           hintAnyFutureDate: 'בחרו כל תאריך עתידי',
@@ -2142,6 +2144,7 @@ export const he: WebMessages = {
             buttonLabel: 'תווית הכפתור',
             accept: 'קבצים מותרים',
             multiple: 'כמה קבצים',
+            showThumbnails: 'הצגת תמונות ממוזערות',
             showFileList: 'הצג רשימת קבצים',
             showConstraints: 'הצג מגבלות',
             disabled: 'מושבת',
@@ -3351,6 +3354,8 @@ export const he: WebMessages = {
             value: 'ערך ייחודי המזהה כרטיסייה זו בתוך קבוצת ea-tabs האב שלה.',
           },
           'date-picker': {
+            shortcuts:
+              'תאריכים וטווחים לבחירה בצעד אחד לצד לוח השנה: ערכים מוכנים כמו today ו-last7Days, או label עם value משלו. מצב single משמיט טווחים, וטווחים נעצרים ב-minDate וב-maxDate.',
             disabled: 'משבית את בורר התאריכים.',
             errorMsg:
               'הודעת שגיאה המוצגת מתחת לשדה, מחליפה את הרמז ומסמנת את השדה כלא תקין.',
@@ -3539,6 +3544,8 @@ export const he: WebMessages = {
               'מוסיף אחרי התווית הערה מעומעמת „(אופציונלי)“, אלא אם גם required מוגדר.',
             showConstraints:
               'מציג את סוגי הקבצים המותרים ואת מגבלות הגודל והכמות מתחת לרכיב; כבו אותו במקום שבו הם יעמיסו על מיקום קומפקטי.',
+            showThumbnails:
+              'מציג תצוגה מקדימה קטנה של כל תמונה ברשימת הקבצים, במקום הסמל שלה.',
             showFileList: 'מציג את רשימת הקבצים הנבחרים מתחת לאזור הגרירה.',
             size: 'גודל ויזואלי של המעלה.',
             variant:

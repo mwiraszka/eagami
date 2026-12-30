@@ -1004,6 +1004,8 @@ export const zhCN: WebMessages = {
           rowMenuToast: (action, name) => `你为 ${name} 选择了“${action}”。`,
         },
         datePicker: {
+          shortcuts: '快捷选项',
+          shortcut: '快捷选项',
           appointmentLabel: '预约',
           pickDatePlaceholder: '选择日期…',
           hintAnyFutureDate: '选择任意将来的日期',
@@ -2124,6 +2126,7 @@ export const zhCN: WebMessages = {
             buttonLabel: '按钮标签',
             accept: '接受的文件',
             multiple: '多个文件',
+            showThumbnails: '显示缩略图',
             showFileList: '显示文件列表',
             showConstraints: '显示限制',
             disabled: '禁用',
@@ -3209,6 +3212,8 @@ export const zhCN: WebMessages = {
             value: '在其父 ea-tabs 组中标识此标签页的唯一值。',
           },
           'date-picker': {
+            shortcuts:
+              '列在日历旁、可一步选定的日期和范围：today 和 last7Days 等预设，或带有自定义 value 的 label。single 模式不显示范围，范围不会超出 minDate 和 maxDate。',
             disabled: '禁用该日期选择器。',
             errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
             format: '所选日期的显示格式（short、medium 或 long）。',
@@ -3374,6 +3379,7 @@ export const zhCN: WebMessages = {
             optional: '在标签后添加一个淡色的“（可选）”注释，除非同时设置了 required。',
             showConstraints:
               '在控件下方显示可接受的文件类型以及大小和数量限制；在会挤占紧凑位置的地方将其关闭。',
+            showThumbnails: '在文件列表中以小预览图代替每张图片的图标。',
             showFileList: '在拖放区下方显示所选文件的列表。',
             size: '上传器的视觉尺寸。',
             variant: '上传器的呈现方式：拖放区，或打开文件选择器的紧凑按钮。',

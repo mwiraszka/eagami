@@ -1061,6 +1061,8 @@ export const pl: WebMessages = {
           rowMenuToast: (action, name) => `Wybrano „${action}” dla: ${name}.`,
         },
         datePicker: {
+          shortcuts: 'Skróty',
+          shortcut: 'Skrót',
           appointmentLabel: 'Spotkanie',
           pickDatePlaceholder: 'Wybierz datę…',
           hintAnyFutureDate: 'Wybierz dowolną przyszłą datę',
@@ -2196,6 +2198,7 @@ export const pl: WebMessages = {
             buttonLabel: 'Etykieta przycisku',
             accept: 'Akceptowane pliki',
             multiple: 'Wiele plików',
+            showThumbnails: 'Pokaż miniatury',
             showFileList: 'Pokaż listę plików',
             showConstraints: 'Pokaż ograniczenia',
             disabled: 'Wyłączone',
@@ -3532,6 +3535,8 @@ export const pl: WebMessages = {
               'Unikalna wartość identyfikująca tę kartę w obrębie nadrzędnej grupy ea-tabs.',
           },
           'date-picker': {
+            shortcuts:
+              'Daty i zakresy wybierane jednym krokiem obok kalendarza: gotowe, takie jak today i last7Days, albo label z własną wartością value. Tryb single pomija zakresy, a zakresy kończą się na minDate i maxDate.',
             disabled: 'Wyłącza selektor daty.',
             errorMsg:
               'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
@@ -3745,6 +3750,8 @@ export const pl: WebMessages = {
               'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
             showConstraints:
               'Wyświetla dozwolone typy plików oraz limity rozmiaru i liczby pod kontrolką; wyłącz, gdy zagracałyby kompaktowe miejsce.',
+            showThumbnails:
+              'Pokazuje na liście plików mały podgląd każdego obrazu zamiast jego ikony.',
             showFileList: 'Wyświetla listę wybranych plików pod strefą upuszczania.',
             size: 'Wizualny rozmiar uploadera.',
             variant:

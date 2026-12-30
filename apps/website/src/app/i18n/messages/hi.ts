@@ -1028,6 +1028,8 @@ export const hi: WebMessages = {
           rowMenuToast: (action, name) => `आपने ${name} के लिए ${action} चुना।`,
         },
         datePicker: {
+          shortcuts: 'शॉर्टकट',
+          shortcut: 'शॉर्टकट',
           appointmentLabel: 'अपॉइंटमेंट',
           pickDatePlaceholder: 'एक तारीख चुनें…',
           hintAnyFutureDate: 'कोई भी भविष्य की तारीख चुनें',
@@ -2153,6 +2155,7 @@ export const hi: WebMessages = {
             buttonLabel: 'बटन का लेबल',
             accept: 'स्वीकृत फ़ाइलें',
             multiple: 'एकाधिक फ़ाइलें',
+            showThumbnails: 'थंबनेल दिखाएं',
             showFileList: 'फ़ाइल सूची दिखाएं',
             showConstraints: 'सीमाएं दिखाएं',
             disabled: 'अक्षम',
@@ -3414,6 +3417,8 @@ export const hi: WebMessages = {
             value: 'अद्वितीय मान जो इस टैब को उसके मूल ea-tabs समूह के भीतर पहचानता है।',
           },
           'date-picker': {
+            shortcuts:
+              'कैलेंडर के बगल में एक ही चरण में चुनने के लिए तारीखें और अवधियां: today और last7Days जैसे प्रीसेट, या अपने value के साथ कोई label। single मोड में अवधियां नहीं दिखतीं, और अवधियां minDate और maxDate पर रुक जाती हैं।',
             disabled: 'डेट पिकर को अक्षम करता है।',
             errorMsg:
               'फ़ील्ड के नीचे दिखाया गया त्रुटि संदेश, संकेत को बदलता है और फ़ील्ड को अमान्य चिह्नित करता है।',
@@ -3616,6 +3621,7 @@ export const hi: WebMessages = {
               'लेबल के बाद एक हल्का "(वैकल्पिक)" नोट जोड़ता है, जब तक कि required भी सेट न हो।',
             showConstraints:
               'नियंत्रण के नीचे स्वीकार्य फ़ाइल प्रकार और आकार व संख्या की सीमाएँ दिखाता है; जहाँ ये किसी संक्षिप्त स्थान को भर दें, वहाँ इसे बंद करें।',
+            showThumbnails: 'फ़ाइल सूची में हर इमेज के आइकन की जगह उसका छोटा प्रीव्यू दिखाता है।',
             showFileList: 'ड्रॉपज़ोन के नीचे चयनित फ़ाइलों की सूची दिखाता है।',
             size: 'अपलोडर का दृश्य आकार।',
             variant:

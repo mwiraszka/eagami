@@ -2567,6 +2567,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'shortcuts',
+        type: 'readonly DatePickerShortcut[]',
+        default: '[]',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'showErrorsOn',
         type: 'EaShowErrorsOn | undefined',
         default: 'undefined',
@@ -3417,6 +3424,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
       {
         name: 'showFileList',
+        type: 'boolean',
+        default: 'true',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'showThumbnails',
         type: 'boolean',
         default: 'true',
         required: false,
