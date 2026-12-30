@@ -5,6 +5,13 @@ All notable changes to eagami.com are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.57.0] - 2026-12-30
+
+### Added
+
+- Add a demo page for the sortable list.
+- Add rows of varying height to the virtual list demo.
+
 ## [3.56.0] - 2026-12-30
 
 ### Added
@@ -2378,6 +2385,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Animated gradient backdrop on home and `/ui` using muted brand-palette colors, with automatic light / dark mode and `prefers-reduced-motion` opt-out.
 - Theme-aware `theme-color` meta tag so the browser chrome matches the active color scheme.
 
+[3.57.0]: https://github.com/mwiraszka/eagami/compare/website-v3.56.0...website-v3.57.0
 [3.56.0]: https://github.com/mwiraszka/eagami/compare/website-v3.55.0...website-v3.56.0
 [3.55.0]: https://github.com/mwiraszka/eagami/compare/website-v3.54.0...website-v3.55.0
 [3.54.0]: https://github.com/mwiraszka/eagami/compare/website-v3.53.0...website-v3.54.0

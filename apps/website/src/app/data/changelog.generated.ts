@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.130.0',
+    date: '2026-12-30',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `ea-sortable-list`, a form control for putting items in order by drag, by two clicks or from the keyboard, with moves announced.',
+          'Add `variableHeight` to `ea-virtual-list`, for rows as tall as their content.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.129.0',
     date: '2026-12-30',
     sections: [
