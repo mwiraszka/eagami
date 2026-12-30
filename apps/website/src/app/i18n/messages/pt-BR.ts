@@ -682,6 +682,7 @@ export const ptBR: WebMessages = {
         segmented: 'Controle segmentado',
         skeleton: 'Esqueleto',
         slider: 'Controle deslizante',
+        'sortable-list': 'Lista ordenável',
         sparkline: 'Minigráfico',
         spinner: 'Indicador de carregamento',
         stat: 'Estatística',
@@ -865,6 +866,13 @@ export const ptBR: WebMessages = {
         imageSource: 'Origem da imagem',
       },
       demos: {
+        sortableList: {
+          plants: 'Regar as plantas',
+          dog: 'Passear com o cachorro',
+          breakfast: 'Preparar o café da manhã',
+          letters: 'Responder cartas',
+          chapter: 'Ler um capítulo',
+        },
         tree: { onDemand: 'Carrega sob demanda' },
         tagInput: {
           tomatoes: 'Tomates',
@@ -1479,6 +1487,16 @@ export const ptBR: WebMessages = {
         twoWayBadge: 'bidirecional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Rótulo',
+            hint: 'Dica',
+            size: 'Tamanho',
+            disabled: 'Desativado',
+            readonly: 'Somente leitura',
+            required: 'Obrigatório',
+            optional: 'Opcional',
+            labelIcon: 'Ícone do rótulo',
+          },
           'tag-input': {
             label: 'Rótulo',
             placeholder: 'Espaço reservado',
@@ -1533,6 +1551,7 @@ export const ptBR: WebMessages = {
             max: 'Máximo',
           },
           'virtual-list': {
+            variableHeight: 'Altura de linha variável',
             rowCount: 'Número de linhas',
             rowTitle: 'Título da linha',
             rowDetail: 'Detalhe da linha',
@@ -2231,6 +2250,28 @@ export const ptBR: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
+            disabled: 'Desativa o campo.',
+            errorMsg:
+              'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
+            hint: 'Texto auxiliar exibido abaixo do campo, oculto enquanto um erro é exibido.',
+            id: 'id aplicado ao input nativo e ao for do rótulo, gerado automaticamente quando omitido.',
+            labelIcon: 'Componente de ícone opcional exibido antes do texto do rótulo.',
+            label: 'Rótulo de texto renderizado acima do campo.',
+            required: 'Marca o campo como obrigatório.',
+            optional:
+              'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
+            size: 'Tamanho visual do campo.',
+            items:
+              'Os itens a ordenar, cada um com id, label e, opcionalmente, disabled.',
+            value:
+              'Ids dos itens em ordem, com vinculação bidirecional via [(value)]; os que faltarem vêm depois na ordem de items.',
+            changed:
+              'Disparado com os ids em sua nova ordem depois que o usuário move um item.',
+            readonly: 'Mostra a ordem sem permitir alterá-la.',
+          },
           'tag-input': {
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
@@ -3963,7 +4004,9 @@ export const ptBR: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Altura em pixels de cada linha; todas as linhas devem compartilhar a mesma altura fixa.',
+              'Altura de cada linha em pixels ou, com variableHeight, uma típica para linhas ainda não vistas.',
+            variableHeight:
+              'Permite que cada linha tenha a altura do seu conteúdo; as linhas são medidas ao aparecer.',
             items:
               'Array completo de itens de dados a renderizar; apenas a fatia visível é montada a cada momento.',
             overscan:
@@ -4034,6 +4077,10 @@ export const ptBR: WebMessages = {
         },
         direction: 'Direção',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Plano do dia',
+            hint: 'Coloque o mais importante primeiro.',
+          },
           'tag-input': {
             label: 'Ingredientes',
             placeholder: 'Digite um e pressione Enter',

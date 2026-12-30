@@ -684,6 +684,7 @@ export const nl: WebMessages = {
         segmented: 'Gesegmenteerde knop',
         skeleton: 'Skelet',
         slider: 'Schuifregelaar',
+        'sortable-list': 'Sorteerbare lijst',
         sparkline: 'Sparkline',
         spinner: 'Laadindicator',
         stat: 'Kengetal',
@@ -867,6 +868,13 @@ export const nl: WebMessages = {
         imageSource: 'Afbeeldingsbron',
       },
       demos: {
+        sortableList: {
+          plants: 'Planten water geven',
+          dog: 'De hond uitlaten',
+          breakfast: 'Ontbijt maken',
+          letters: 'Brieven beantwoorden',
+          chapter: 'Een hoofdstuk lezen',
+        },
         tree: { onDemand: 'Laadt op aanvraag' },
         tagInput: {
           tomatoes: 'Tomaten',
@@ -1482,6 +1490,16 @@ export const nl: WebMessages = {
         twoWayBadge: 'tweerichtings',
         rangeHint: { between: 'tot', min: 'Min', max: 'Max' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Label',
+            hint: 'Hint',
+            size: 'Grootte',
+            disabled: 'Uitgeschakeld',
+            readonly: 'Alleen-lezen',
+            required: 'Verplicht',
+            optional: 'Optioneel',
+            labelIcon: 'Labelicoon',
+          },
           'tag-input': {
             label: 'Label',
             placeholder: 'Plaatsaanduiding',
@@ -1536,6 +1554,7 @@ export const nl: WebMessages = {
             max: 'Maximum',
           },
           'virtual-list': {
+            variableHeight: 'Wisselende rijhoogte',
             rowCount: 'Aantal rijen',
             rowTitle: 'Rijtitel',
             rowDetail: 'Rijdetail',
@@ -2234,6 +2253,28 @@ export const nl: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
+            disabled: 'Schakelt het veld uit.',
+            errorMsg:
+              'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
+            hint: 'Hulptekst onder het veld, verborgen terwijl een fout wordt getoond.',
+            id: 'id toegepast op de native input en het label for, automatisch gegenereerd indien weggelaten.',
+            labelIcon:
+              'Optionele icooncomponent die vóór de labeltekst wordt weergegeven.',
+            label: 'Tekstlabel weergegeven boven het veld.',
+            required: 'Markeert het veld als verplicht.',
+            optional:
+              'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
+            size: 'Visuele grootte van het veld.',
+            items: 'De items om te ordenen, elk met een id, label en optioneel disabled.',
+            value:
+              'Id’s van de items op volgorde, tweerichtingsbinding via [(value)]; ontbrekende volgen in de volgorde van items.',
+            changed:
+              'Wordt geactiveerd met de id’s in hun nieuwe volgorde nadat de gebruiker een item heeft verplaatst.',
+            readonly: 'Toont de volgorde zonder dat die te wijzigen is.',
+          },
           'tag-input': {
             ariaLabelledby:
               'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
@@ -3994,7 +4035,9 @@ export const nl: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Pixelhoogte van elke rij; alle rijen moeten dezelfde vaste hoogte delen.',
+              'Hoogte van elke rij in pixels, of met variableHeight een typische hoogte voor rijen die nog niet zijn getoond.',
+            variableHeight:
+              'Laat elke rij zo hoog zijn als haar inhoud; rijen worden gemeten zodra ze in beeld komen.',
             items:
               'Volledige array van data-items om te renderen; alleen het zichtbare deel wordt op elk moment gemount.',
             overscan:
@@ -4068,6 +4111,10 @@ export const nl: WebMessages = {
         },
         direction: 'Richting',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Plan voor vandaag',
+            hint: 'Zet het belangrijkste bovenaan.',
+          },
           'tag-input': {
             label: 'Ingrediënten',
             placeholder: 'Typ er een en druk op Enter',

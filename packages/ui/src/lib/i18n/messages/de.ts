@@ -274,6 +274,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Entfernen',
   },
+  sortableList: {
+    handle: label => `${label} verschieben`,
+    instructions:
+      'Leertaste zum Aufnehmen, Pfeiltasten zum Verschieben, Leertaste zum Ablegen, Escape zum Abbrechen. Oder hier klicken und dann auf den Eintrag, dessen Platz er einnehmen soll.',
+    lifted: (label, position, count) =>
+      `${label} aufgenommen, Position ${position} von ${count}`,
+    moved: (label, position, count) => `${label}, Position ${position} von ${count}`,
+    dropped: (label, position, count) =>
+      `${label} abgelegt, Position ${position} von ${count}`,
+    cancelled: (label, position, count) =>
+      `${label} zurückgelegt, Position ${position} von ${count}`,
+  },
   tagInput: {
     tags: 'Tags',
     remove: tag => `${tag} entfernen`,

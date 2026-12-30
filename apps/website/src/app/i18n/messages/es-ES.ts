@@ -693,6 +693,7 @@ export const esES: WebMessages = {
         segmented: 'Control segmentado',
         skeleton: 'Esqueleto',
         slider: 'Control deslizante',
+        'sortable-list': 'Lista ordenable',
         sparkline: 'Minigráfico',
         spinner: 'Indicador de carga',
         stat: 'Estadística',
@@ -876,6 +877,13 @@ export const esES: WebMessages = {
         imageSource: 'Origen de la imagen',
       },
       demos: {
+        sortableList: {
+          plants: 'Regar las plantas',
+          dog: 'Pasear al perro',
+          breakfast: 'Preparar el desayuno',
+          letters: 'Responder cartas',
+          chapter: 'Leer un capítulo',
+        },
         tree: { onDemand: 'Carga bajo demanda' },
         tagInput: {
           tomatoes: 'Tomates',
@@ -1497,6 +1505,16 @@ export const esES: WebMessages = {
         twoWayBadge: 'bidireccional',
         rangeHint: { between: 'a', min: 'Mín', max: 'Máx' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Etiqueta',
+            hint: 'Ayuda',
+            size: 'Tamaño',
+            disabled: 'Deshabilitado',
+            readonly: 'Solo lectura',
+            required: 'Obligatorio',
+            optional: 'Opcional',
+            labelIcon: 'Icono de la etiqueta',
+          },
           'tag-input': {
             label: 'Etiqueta',
             placeholder: 'Marcador de posición',
@@ -1551,6 +1569,7 @@ export const esES: WebMessages = {
             max: 'Máximo',
           },
           'virtual-list': {
+            variableHeight: 'Altura de fila variable',
             rowCount: 'Número de filas',
             rowTitle: 'Título de la fila',
             rowDetail: 'Detalle de la fila',
@@ -2249,6 +2268,29 @@ export const esES: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'Identificadores de los elementos cuyo texto nombra el campo, como una etiqueta fuera del componente, reenviados al atributo nativo aria-labelledby.',
+            disabled: 'Deshabilita el campo.',
+            errorMsg:
+              'Mensaje de error mostrado bajo el campo, que sustituye la ayuda y marca el campo como no válido.',
+            hint: 'Texto de ayuda mostrado bajo el campo, oculto cuando hay un error.',
+            id: 'id aplicado al campo nativo y al for de la etiqueta, generado automáticamente si se omite.',
+            labelIcon:
+              'Componente de icono opcional que se muestra antes del texto de la etiqueta.',
+            label: 'Etiqueta mostrada encima del campo.',
+            required: 'Marca el campo como obligatorio.',
+            optional:
+              'Añade una nota atenuada «(opcional)» tras la etiqueta, salvo que también se establezca required.',
+            size: 'Tamaño visual del campo.',
+            items:
+              'Los elementos que se ordenan, cada uno con id, label y, si se quiere, disabled.',
+            value:
+              'Ids de los elementos en orden, con enlace bidireccional mediante [(value)]; los que falten van detrás en el orden de items.',
+            changed:
+              'Se emite con los ids en su nuevo orden cuando el usuario ha movido un elemento.',
+            readonly: 'Muestra el orden sin poder cambiarlo.',
+          },
           'tag-input': {
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el campo, como una etiqueta fuera del componente, reenviados al atributo nativo aria-labelledby.',
@@ -4029,7 +4071,9 @@ export const esES: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Altura en píxeles de cada fila; todas las filas deben compartir la misma altura fija.',
+              'Altura en píxeles de cada fila o, con variableHeight, una típica para las filas aún no vistas.',
+            variableHeight:
+              'Permite que cada fila sea tan alta como su contenido; las filas se miden al aparecer.',
             items:
               'Array completo de elementos de datos a renderizar; solo la porción visible está montada en cada momento.',
             overscan:
@@ -4102,6 +4146,10 @@ export const esES: WebMessages = {
         },
         direction: 'Dirección',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Plan del día',
+            hint: 'Pon primero lo más importante.',
+          },
           'tag-input': {
             label: 'Ingredientes',
             placeholder: 'Escribe uno y pulsa Intro',

@@ -687,6 +687,7 @@ export const is: WebMessages = {
         segmented: 'Skiptur hnappahópur',
         skeleton: 'Beinagrind',
         slider: 'Sleði',
+        'sortable-list': 'Raðanlegur listi',
         sparkline: 'Smárit',
         spinner: 'Biðvísir',
         stat: 'Lykiltala',
@@ -870,6 +871,13 @@ export const is: WebMessages = {
         imageSource: 'Uppspretta myndar',
       },
       demos: {
+        sortableList: {
+          plants: 'Vökva plönturnar',
+          dog: 'Fara út með hundinn',
+          breakfast: 'Búa til morgunmat',
+          letters: 'Svara bréfum',
+          chapter: 'Lesa einn kafla',
+        },
         tree: { onDemand: 'Hleðst eftir þörfum' },
         tagInput: {
           tomatoes: 'Tómatar',
@@ -1493,6 +1501,16 @@ export const is: WebMessages = {
         twoWayBadge: 'tvíátta',
         rangeHint: { between: 'til', min: 'Lágm.', max: 'Hám.' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Merkimiði',
+            hint: 'Vísbending',
+            size: 'Stærð',
+            disabled: 'Óvirkt',
+            readonly: 'Skrifvarið',
+            required: 'Krafist',
+            optional: 'Valfrjálst',
+            labelIcon: 'Táknmynd merkimiða',
+          },
           'tag-input': {
             label: 'Merkimiði',
             placeholder: 'Staðgengill',
@@ -1547,6 +1565,7 @@ export const is: WebMessages = {
             max: 'Hámark',
           },
           'virtual-list': {
+            variableHeight: 'Breytileg línuhæð',
             rowCount: 'Fjöldi raða',
             rowTitle: 'Titill raðar',
             rowDetail: 'Nánar um röð',
@@ -2245,6 +2264,27 @@ export const is: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
+            disabled: 'Gerir reitinn óvirkan.',
+            errorMsg:
+              'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
+            hint: 'Hjálpartexti sýndur fyrir neðan reitinn, falinn á meðan villa er sýnd.',
+            id: 'id sett á innbyggða inntakið og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',
+            labelIcon:
+              'Valfrjáls táknmyndareining sem birtist á undan merkimiðatextanum.',
+            label: 'Textamerkimiði birtur fyrir ofan reitinn.',
+            required: 'Merkir reitinn sem nauðsynlegan.',
+            optional:
+              'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
+            size: 'Sjónræn stærð reitsins.',
+            items: 'Atriðin sem á að raða, hvert með id, label og valfrjálst disabled.',
+            value:
+              'Auðkenni atriðanna í röð, tvíátta bindanleg með [(value)]; þau sem vantar koma á eftir í röð items.',
+            changed: 'Sent með auðkennunum í nýrri röð þegar notandi hefur fært atriði.',
+            readonly: 'Sýnir röðina án þess að hægt sé að breyta henni.',
+          },
           'tag-input': {
             ariaLabelledby:
               'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
@@ -3936,7 +3976,9 @@ export const is: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Pixlahæð hverrar raðar; allar raðir verða að deila sömu föstu hæð.',
+              'Hæð hverrar línu í pixlum, eða dæmigerð hæð með variableHeight fyrir línur sem hafa ekki sést.',
+            variableHeight:
+              'Leyfir hverri línu að vera jafn há og innihald hennar; línur eru mældar þegar þær birtast.',
             items:
               'Fullt fylki gagnaatriða til að birta; aðeins sýnilega sneiðin er fest í hverju sinni.',
             overscan:
@@ -4008,6 +4050,10 @@ export const is: WebMessages = {
         },
         direction: 'Stefna',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Áætlun dagsins',
+            hint: 'Settu það mikilvægasta fremst.',
+          },
           'tag-input': {
             label: 'Hráefni',
             placeholder: 'Sláðu inn eitt og ýttu á Enter',

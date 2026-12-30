@@ -1,0 +1,82 @@
+<div
+  class="ea-sortable-list-field ea-sortable-list-field--{{ size() }}"
+  role="group"
+  [attr.aria-labelledby]="ariaLabelledby() || (label() ? id() + '-label' : null)"
+  [attr.aria-label]="!label() && !ariaLabelledby() ? (ariaLabel() ?? null) : null"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-disabled]="isDisabled() || null">
+  @if (label(); as labelText) {
+    <ea-field-label
+      [text]="labelText"
+      [icon]="labelIcon()"
+      [help]="labelHelp()"
+      [labelId]="id() + '-label'"
+      [required]="required()"
+      [optional]="optional()" />
+  }
+
+  <span
+    hidden
+    [id]="id() + '-instructions'">
+    {{ messages().instructions }}
+  </span>
+
+  <ol
+    #listEl
+    class="ea-sortable-list"
+    role="list"
+    [class.ea-sortable-list--disabled]="isDisabled()"
+    [class.ea-sortable-list--lifted]="liftedId() !== null"
+    [class.ea-sortable-list--dragging]="drag() !== null"
+    [id]="id()"
+    (focusout)="onFocusOut($event)">
+    @for (entry of ordered(); track entry.id; let index = $index) {
+      <li
+        #rowEl
+        class="ea-sortable-list__item"
+        [class.ea-sortable-list__item--held]="
+          entry.id === liftedId() || drag()?.from === index
+        "
+        [style.transform]="shiftOf(index)"
+        (mousedown)="onRowMousedown($event)"
+        (click)="onRowClick(index)">
+        @if (!readonly()) {
+          <button
+            type="button"
+            class="ea-sortable-list__handle"
+            [disabled]="isDisabled() || !!entry.disabled"
+            [attr.aria-label]="messages().handle(entry.label)"
+            [attr.aria-pressed]="entry.id === liftedId()"
+            [attr.aria-describedby]="id() + '-instructions'"
+            (pointerdown)="onHandlePointerDown($event, entry)"
+            (keydown)="onHandleKeydown($event, entry)"
+            (click)="onHandleClick($event, entry)">
+            <ea-icon-grip-vertical aria-hidden="true" />
+          </button>
+        }
+        <div
+          class="ea-sortable-list__content"
+          [attr.inert]="liftedId() !== null ? '' : null">
+          @if (itemTemplate(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{ $implicit: entry, index }" />
+          } @else {
+            {{ entry.label }}
+          }
+        </div>
+      </li>
+    }
+  </ol>
+
+  <span
+    class="ea-sortable-list__status"
+    role="status">
+    {{ announcement() }}
+  </span>
+
+  <ea-field-messages
+    [id]="id()"
+    [error]="errorText()"
+    [hint]="showHint() ? hint() : null" />
+</div>

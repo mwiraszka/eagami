@@ -273,6 +273,16 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'הסרה',
   },
+  sortableList: {
+    handle: label => `הזזת ${label}`,
+    instructions:
+      'הקישו על רווח להרמה, על החיצים להזזה, על רווח להנחה ועל Escape לביטול. או לחצו כאן ואז על הפריט שאת מקומו יתפוס.',
+    lifted: (label, position, count) => `${label} הורם, מיקום ${position} מתוך ${count}`,
+    moved: (label, position, count) => `${label}, מיקום ${position} מתוך ${count}`,
+    dropped: (label, position, count) => `${label} הונח, מיקום ${position} מתוך ${count}`,
+    cancelled: (label, position, count) =>
+      `${label} הוחזר, מיקום ${position} מתוך ${count}`,
+  },
   tagInput: {
     tags: 'תגיות',
     remove: tag => `הסרת ${tag}`,

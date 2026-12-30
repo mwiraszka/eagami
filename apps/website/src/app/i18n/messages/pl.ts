@@ -684,6 +684,7 @@ export const pl: WebMessages = {
         segmented: 'Kontrolka segmentowa',
         skeleton: 'Szkielet',
         slider: 'Suwak',
+        'sortable-list': 'Lista do porządkowania',
         sparkline: 'Wykres sparkline',
         spinner: 'Wskaźnik ładowania',
         stat: 'Statystyka',
@@ -867,6 +868,13 @@ export const pl: WebMessages = {
         imageSource: 'Źródło obrazu',
       },
       demos: {
+        sortableList: {
+          plants: 'Podlać rośliny',
+          dog: 'Wyprowadzić psa',
+          breakfast: 'Zrobić śniadanie',
+          letters: 'Odpisać na listy',
+          chapter: 'Przeczytać rozdział',
+        },
         tree: { onDemand: 'Wczytywane na żądanie' },
         tagInput: {
           tomatoes: 'Pomidory',
@@ -1489,6 +1497,16 @@ export const pl: WebMessages = {
         twoWayBadge: 'dwukierunkowe',
         rangeHint: { between: 'do', min: 'Min', max: 'Maks' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Etykieta',
+            hint: 'Podpowiedź',
+            size: 'Rozmiar',
+            disabled: 'Wyłączone',
+            readonly: 'Tylko do odczytu',
+            required: 'Wymagane',
+            optional: 'Opcjonalne',
+            labelIcon: 'Ikona etykiety',
+          },
           'tag-input': {
             label: 'Etykieta',
             placeholder: 'Tekst zastępczy',
@@ -1543,6 +1561,7 @@ export const pl: WebMessages = {
             max: 'Maksimum',
           },
           'virtual-list': {
+            variableHeight: 'Zmienna wysokość wierszy',
             rowCount: 'Liczba wierszy',
             rowTitle: 'Tytuł wiersza',
             rowDetail: 'Szczegóły wiersza',
@@ -2241,6 +2260,27 @@ export const pl: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
+            disabled: 'Wyłącza pole.',
+            errorMsg:
+              'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
+            hint: 'Tekst pomocniczy pod polem, ukryty gdy występuje błąd.',
+            id: 'id stosowane do natywnego pola i atrybutu for etykiety, generowane automatycznie gdy pominięte.',
+            labelIcon: 'Opcjonalny komponent ikony wyświetlany przed tekstem etykiety.',
+            label: 'Etykieta wyświetlana nad polem.',
+            required: 'Oznacza pole jako wymagane.',
+            optional:
+              'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
+            size: 'Wizualny rozmiar pola.',
+            items: 'Pozycje do uporządkowania, każda z id, label i opcjonalnie disabled.',
+            value:
+              'Identyfikatory pozycji w kolejności, z dwukierunkowym wiązaniem przez [(value)]; pominięte następują w kolejności items.',
+            changed:
+              'Emitowane z identyfikatorami w nowej kolejności, gdy użytkownik przeniesie pozycję.',
+            readonly: 'Pokazuje kolejność bez możliwości jej zmiany.',
+          },
           'tag-input': {
             ariaLabelledby:
               'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
@@ -3939,7 +3979,9 @@ export const pl: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Wysokość w pikselach każdego wiersza; wszystkie wiersze muszą mieć tę samą stałą wysokość.',
+              'Wysokość każdego wiersza w pikselach, a z variableHeight typowa, używana dla wierszy jeszcze niewidzianych.',
+            variableHeight:
+              'Pozwala każdemu wierszowi mieć wysokość jego treści; wiersze są mierzone, gdy się pojawiają.',
             items:
               'Pełna tablica elementów danych do renderowania; w danym momencie montowana jest tylko widoczna część.',
             overscan:
@@ -4010,6 +4052,10 @@ export const pl: WebMessages = {
         },
         direction: 'Kierunek',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Plan dnia',
+            hint: 'Najważniejsze na początku.',
+          },
           'tag-input': {
             label: 'Składniki',
             placeholder: 'Wpisz składnik i naciśnij Enter',

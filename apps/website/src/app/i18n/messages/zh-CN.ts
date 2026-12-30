@@ -629,6 +629,7 @@ export const zhCN: WebMessages = {
         segmented: '分段控制器',
         skeleton: '骨架屏',
         slider: '滑块',
+        'sortable-list': '可排序列表',
         sparkline: '迷你图',
         spinner: '加载指示器',
         stat: '统计数值',
@@ -812,6 +813,13 @@ export const zhCN: WebMessages = {
         imageSource: '图片来源',
       },
       demos: {
+        sortableList: {
+          plants: '给植物浇水',
+          dog: '遛狗',
+          breakfast: '做早餐',
+          letters: '回复信件',
+          chapter: '读一章书',
+        },
         tree: { onDemand: '按需加载' },
         tagInput: {
           tomatoes: '番茄',
@@ -1417,6 +1425,16 @@ export const zhCN: WebMessages = {
         twoWayBadge: '双向',
         rangeHint: { between: '至', min: '最小', max: '最大' },
         knobLabels: {
+          'sortable-list': {
+            label: '标签',
+            hint: '提示',
+            size: '尺寸',
+            disabled: '禁用',
+            readonly: '只读',
+            required: '必填',
+            optional: '可选',
+            labelIcon: '标签图标',
+          },
           'tag-input': {
             label: '标签',
             placeholder: '占位符',
@@ -1471,6 +1489,7 @@ export const zhCN: WebMessages = {
             max: '最大值',
           },
           'virtual-list': {
+            variableHeight: '可变行高',
             rowCount: '行数',
             rowTitle: '行标题',
             rowDetail: '行详情',
@@ -2166,6 +2185,24 @@ export const zhCN: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              '其文本为字段命名的元素的 id，例如组件外部的标签，转发到原生 aria-labelledby 属性。',
+            disabled: '禁用该字段。',
+            errorMsg: '显示在字段下方的错误消息，替换提示并将字段标记为无效。',
+            hint: '显示在字段下方的辅助文本，在显示错误时隐藏。',
+            id: '应用于原生输入和 label for 的 id，省略时自动生成。',
+            labelIcon: '可选的图标组件，显示在标签文本之前。',
+            label: '渲染在字段上方的文本标签。',
+            required: '将字段标记为必填。',
+            optional: '在标签后添加一个淡色的“（可选）”注释，除非同时设置了 required。',
+            size: '字段的视觉尺寸。',
+            items: '要排序的项目，每项包含 id、label 以及可选的 disabled。',
+            value:
+              '按顺序排列的项目 id，可通过 [(value)] 双向绑定；未列出的项目按 items 的顺序排在后面。',
+            changed: '用户移动项目后触发，附带新顺序的 id。',
+            readonly: '显示顺序但不允许更改。',
+          },
           'tag-input': {
             ariaLabelledby:
               '其文本为字段命名的元素的 id，例如组件外部的标签，转发到原生 aria-labelledby 属性。',
@@ -3508,7 +3545,9 @@ export const zhCN: WebMessages = {
             targetLabel: '渲染在目标（右）面板上方的标题，回退到当前语言的默认值。',
           },
           'virtual-list': {
-            itemHeight: '每行的像素高度；所有行必须共享相同的固定高度。',
+            itemHeight:
+              '每一行的像素高度；启用 variableHeight 时为典型高度，用于尚未显示的行。',
+            variableHeight: '让每一行的高度随内容而定；行在出现时测量。',
             items: '要渲染的完整数据项数组；任何时候只挂载可见的切片。',
             overscan: '在可见窗口上下额外渲染的行数，以减少快速滚动时的空白边缘。',
             viewportHeight: '滚动视口的像素高度。',
@@ -3563,6 +3602,10 @@ export const zhCN: WebMessages = {
         },
         direction: '方向',
         knobDefaults: {
+          'sortable-list': {
+            label: '今日计划',
+            hint: '把最重要的放在最前面。',
+          },
           'tag-input': {
             label: '食材',
             placeholder: '输入一项后按 Enter',

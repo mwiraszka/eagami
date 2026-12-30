@@ -643,6 +643,7 @@ export const he: WebMessages = {
         segmented: 'בקר מקטעים',
         skeleton: 'שלד טעינה',
         slider: 'מחוון',
+        'sortable-list': 'רשימה ניתנת לסידור',
         sparkline: 'תרשים זעיר',
         spinner: 'סמן טעינה',
         stat: 'נתון',
@@ -826,6 +827,13 @@ export const he: WebMessages = {
         imageSource: 'מקור תמונה',
       },
       demos: {
+        sortableList: {
+          plants: 'להשקות את הצמחים',
+          dog: 'לטייל עם הכלב',
+          breakfast: 'להכין ארוחת בוקר',
+          letters: 'לענות למכתבים',
+          chapter: 'לקרוא פרק',
+        },
         tree: { onDemand: 'נטען לפי דרישה' },
         tagInput: {
           tomatoes: 'עגבניות',
@@ -1435,6 +1443,16 @@ export const he: WebMessages = {
         twoWayBadge: 'דו-כיווני',
         rangeHint: { between: 'עד', min: 'מינ', max: 'מקס' },
         knobLabels: {
+          'sortable-list': {
+            label: 'תווית',
+            hint: 'רמז',
+            size: 'גודל',
+            disabled: 'מושבת',
+            readonly: 'קריאה בלבד',
+            required: 'חובה',
+            optional: 'אופציונלי',
+            labelIcon: 'אייקון התווית',
+          },
           'tag-input': {
             label: 'תווית',
             placeholder: 'מציין מיקום',
@@ -1489,6 +1507,7 @@ export const he: WebMessages = {
             max: 'מקסימום',
           },
           'virtual-list': {
+            variableHeight: 'גובה שורה משתנה',
             rowCount: 'מספר השורות',
             rowTitle: 'כותרת השורה',
             rowDetail: 'פירוט השורה',
@@ -2187,6 +2206,26 @@ export const he: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'מזהי הרכיבים שהטקסט שלהם נותן לשדה את שמו, כמו תווית מחוץ לרכיב, מועברים למאפיין aria-labelledby המקורי.',
+            disabled: 'משבית את השדה.',
+            errorMsg:
+              'הודעת שגיאה המוצגת מתחת לשדה, מחליפה את הרמז ומסמנת את השדה כלא תקין.',
+            hint: 'טקסט עזר המוצג מתחת לשדה, מוסתר בזמן שמוצגת שגיאה.',
+            id: 'id המוחל על ה-input המקורי ועל ה-for של התווית, נוצר אוטומטית כשמושמט.',
+            labelIcon: 'רכיב אייקון אופציונלי המוצג לפני טקסט התווית.',
+            label: 'תווית טקסט המוצגת מעל השדה.',
+            required: 'מסמן את השדה כחובה.',
+            optional:
+              'מוסיף אחרי התווית הערה מעומעמת „(אופציונלי)“, אלא אם גם required מוגדר.',
+            size: 'גודל ויזואלי של השדה.',
+            items: 'הפריטים לסידור, לכל אחד id, label ואופציונלית disabled.',
+            value:
+              'מזהי הפריטים לפי הסדר, עם קישור דו-כיווני דרך [(value)]; פריטים חסרים באים אחריהם בסדר של items.',
+            changed: 'נורה עם המזהים בסדרם החדש לאחר שהמשתמש הזיז פריט.',
+            readonly: 'מציג את הסדר ללא אפשרות לשנותו.',
+          },
           'tag-input': {
             ariaLabelledby:
               'מזהי הרכיבים שהטקסט שלהם נותן לשדה את שמו, כמו תווית מחוץ לרכיב, מועברים למאפיין aria-labelledby המקורי.',
@@ -3709,7 +3748,9 @@ export const he: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'גובה כל שורה בפיקסלים; כל השורות חייבות לחלוק את אותו גובה קבוע.',
+              'גובה כל שורה בפיקסלים, או גובה אופייני עם variableHeight לשורות שטרם הוצגו.',
+            variableHeight:
+              'מאפשר לכל שורה להיות בגובה התוכן שלה; השורות נמדדות כשהן מופיעות.',
             items: 'המערך המלא של פריטי הנתונים להצגה; רק החלק הנראה מורכב בכל זמן נתון.',
             overscan:
               'מספר השורות הנוספות המוצגות מעל ומתחת לחלון הנראה כדי להפחית קצוות ריקים בזמן גלילה מהירה.',
@@ -3769,6 +3810,10 @@ export const he: WebMessages = {
         },
         direction: 'כיוון',
         knobDefaults: {
+          'sortable-list': {
+            label: 'תוכנית להיום',
+            hint: 'שימו את החשוב ביותר ראשון.',
+          },
           'tag-input': {
             label: 'מצרכים',
             placeholder: 'הקלידו מצרך ולחצו Enter',

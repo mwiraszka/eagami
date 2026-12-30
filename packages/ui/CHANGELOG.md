@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.130.0] - 2026-12-30
+
+### Added
+
+- Add `ea-sortable-list`, a form control for putting items in order by drag, by two clicks or from the keyboard, with moves announced.
+- Add `variableHeight` to `ea-virtual-list`, for rows as tall as their content.
+
 ## [5.129.0] - 2026-12-30
 
 ### Added
@@ -2626,6 +2633,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.130.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.129.0...ui-v5.130.0
 [5.129.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.128.0...ui-v5.129.0
 [5.128.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.127.0...ui-v5.128.0
 [5.127.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.126.0...ui-v5.127.0

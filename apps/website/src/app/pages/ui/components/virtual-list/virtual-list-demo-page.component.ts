@@ -33,6 +33,7 @@ interface VirtualListKnobState {
   rowTitle: string;
   rowDetail: string;
   itemHeight: number;
+  variableHeight: boolean;
   overscan: number;
   viewportHeight: number;
 }
@@ -88,12 +89,15 @@ export class VirtualListDemoPageComponent {
   // 10k rows is well past where naive rendering stutters, but cheap to allocate up-front
   // Too many rows to edit one by one, so each is written from the same two texts
   protected readonly rows = computed<DemoRow[]>(() => {
-    const { rowCount, rowTitle, rowDetail } = this.state();
+    const { rowCount, rowTitle, rowDetail, variableHeight } = this.state();
     const write = (text: string, id: number) => text.replaceAll('{n}', String(id + 1));
     return Array.from({ length: Number(rowCount) }, (_, id) => ({
       id,
       label: write(rowTitle, id),
-      detail: write(rowDetail, id),
+      // Repeated a different number of times, so the rows have heights to differ by
+      detail: Array(variableHeight ? 1 + ((id * 7) % 5) : 1)
+        .fill(write(rowDetail, id))
+        .join(' '),
     }));
   });
 

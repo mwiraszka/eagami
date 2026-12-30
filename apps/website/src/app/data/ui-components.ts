@@ -59,6 +59,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'segmented', selector: 'ea-segmented' },
   { slug: 'skeleton', selector: 'ea-skeleton' },
   { slug: 'slider', selector: 'ea-slider' },
+  { slug: 'sortable-list', selector: 'ea-sortable-list' },
   { slug: 'sparkline', selector: 'ea-sparkline' },
   { slug: 'spinner', selector: 'ea-spinner' },
   { slug: 'stat', selector: 'ea-stat' },

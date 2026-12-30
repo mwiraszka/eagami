@@ -274,6 +274,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Verwijderen',
   },
+  sortableList: {
+    handle: label => `${label} verplaatsen`,
+    instructions:
+      'Druk op spatie om op te pakken, op de pijltoetsen om te verplaatsen, op spatie om neer te zetten en op Escape om te annuleren. Of klik hier en daarna op het item waarvan het de plaats moet innemen.',
+    lifted: (label, position, count) =>
+      `${label} opgepakt, positie ${position} van ${count}`,
+    moved: (label, position, count) => `${label}, positie ${position} van ${count}`,
+    dropped: (label, position, count) =>
+      `${label} neergezet, positie ${position} van ${count}`,
+    cancelled: (label, position, count) =>
+      `${label} teruggezet, positie ${position} van ${count}`,
+  },
   tagInput: {
     tags: 'Tags',
     remove: tag => `${tag} verwijderen`,

@@ -658,6 +658,7 @@ export const en: WebMessages = {
         segmented: 'Segmented',
         skeleton: 'Skeleton',
         slider: 'Slider',
+        'sortable-list': 'Sortable List',
         sparkline: 'Sparkline',
         spinner: 'Spinner',
         stat: 'Stat',
@@ -841,6 +842,13 @@ export const en: WebMessages = {
         imageSource: 'Image source',
       },
       demos: {
+        sortableList: {
+          plants: 'Water the plants',
+          dog: 'Walk the dog',
+          breakfast: 'Make breakfast',
+          letters: 'Answer letters',
+          chapter: 'Read a chapter',
+        },
         tree: { onDemand: 'Loads on demand' },
         tagInput: {
           tomatoes: 'Tomatoes',
@@ -1453,6 +1461,16 @@ export const en: WebMessages = {
         twoWayBadge: 'two-way',
         rangeHint: { between: 'to', min: 'Min', max: 'Max' },
         knobLabels: {
+          'sortable-list': {
+            label: 'Label',
+            hint: 'Hint',
+            size: 'Size',
+            disabled: 'Disabled',
+            readonly: 'Read-only',
+            required: 'Required',
+            optional: 'Optional',
+            labelIcon: 'Label icon',
+          },
           'tag-input': {
             label: 'Label',
             placeholder: 'Placeholder',
@@ -1507,6 +1525,7 @@ export const en: WebMessages = {
             max: 'Maximum',
           },
           'virtual-list': {
+            variableHeight: 'Varying row height',
             rowCount: 'Number of rows',
             rowTitle: 'Row title',
             rowDetail: 'Row detail',
@@ -2205,6 +2224,28 @@ export const en: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
+            disabled: 'Disables the field.',
+            errorMsg:
+              'Error message shown below the field, replacing the hint and flagging the field invalid.',
+            hint: 'Helper text shown below the field, hidden while an error is showing.',
+            id: 'id applied to the native input and label for, auto-generated when omitted.',
+            labelIcon: 'Optional icon component rendered before the label text.',
+            label: 'Text label rendered above the field.',
+            required: 'Marks the field as required.',
+            optional:
+              'Adds a muted "(optional)" note after the label, unless required is also set.',
+            size: 'Visual size of the field.',
+            items:
+              'The items to put in order, each with an id, a label and optionally disabled.',
+            value:
+              'Ids of the items in order, two-way bindable via [(value)]; items it leaves out follow in the order of items.',
+            changed:
+              'Fires with the ids in their new order once the user has moved an item.',
+            readonly: 'Shows the order without a way to change it.',
+          },
           'tag-input': {
             ariaLabelledby:
               'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
@@ -3843,7 +3884,9 @@ export const en: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'Pixel height of each row; all rows must share the same fixed height.',
+              'Pixel height of every row, or a typical one with variableHeight, used for rows not seen yet.',
+            variableHeight:
+              'Lets each row be as tall as its content; rows are measured as they come into view.',
             items:
               'Full array of data items to render; only the visible slice is mounted at any time.',
             overscan:
@@ -3912,6 +3955,10 @@ export const en: WebMessages = {
         },
         direction: 'Direction',
         knobDefaults: {
+          'sortable-list': {
+            label: 'Plan for the day',
+            hint: 'Put what matters most first.',
+          },
           'tag-input': {
             label: 'Ingredients',
             placeholder: 'Type one and press Enter',

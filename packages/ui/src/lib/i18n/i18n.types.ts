@@ -412,6 +412,17 @@ export interface EagamiMessages {
   tag: {
     remove: string;
   };
+  sortableList: {
+    /** Names the handle that moves an item. */
+    handle: (label: string) => string;
+    /** Read after a handle's name, for both ways of moving an item without dragging. */
+    instructions: string;
+    /** Announced as an item is picked up, with its position counted from 1. */
+    lifted: (label: string, position: number, count: number) => string;
+    moved: (label: string, position: number, count: number) => string;
+    dropped: (label: string, position: number, count: number) => string;
+    cancelled: (label: string, position: number, count: number) => string;
+  };
   tagInput: {
     /** Names the list of tags already added. */
     tags: string;

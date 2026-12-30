@@ -39,6 +39,7 @@ import {
 import { RatingComponent } from '../rating/rating.component';
 import { SegmentedComponent } from '../segmented/segmented.component';
 import { SliderComponent } from '../slider/slider.component';
+import { SortableListComponent } from '../sortable-list/sortable-list.component';
 import { SwitchComponent } from '../switch/switch.component';
 import { TagInputComponent } from '../tag-input/tag-input.component';
 import { TextareaComponent } from '../textarea/textarea.component';
@@ -66,6 +67,7 @@ interface EveryValue {
   segmented: string;
   slider: number;
   switch: boolean;
+  sortableList: readonly string[];
   tagInput: readonly string[];
   textarea: string;
   timePicker: string | null;
@@ -92,6 +94,7 @@ const FILLED: EveryValue = {
   segmented: 'a',
   slider: 30,
   switch: true,
+  sortableList: ['a'],
   tagInput: ['a'],
   textarea: 'text',
   timePicker: '09:30',
@@ -132,6 +135,7 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
     SliderComponent,
     SwitchComponent,
     TextareaComponent,
+    SortableListComponent,
     TagInputComponent,
     TimePickerComponent,
     TransferListComponent,
@@ -230,6 +234,11 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
       data-key="timePicker"
       label="Time"
       [formField]="fields.timePicker" />
+    <ea-sortable-list
+      data-key="sortableList"
+      label="Order"
+      [items]="items"
+      [formField]="fields.sortableList" />
     <ea-tag-input
       data-key="tagInput"
       label="Tags"

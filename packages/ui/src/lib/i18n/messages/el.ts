@@ -274,6 +274,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Αφαίρεση',
   },
+  sortableList: {
+    handle: label => `Μετακίνηση: ${label}`,
+    instructions:
+      'Πατήστε το πλήκτρο διαστήματος για να το σηκώσετε, τα βέλη για μετακίνηση, ξανά διάστημα για να το αφήσετε και Escape για ακύρωση. Ή κάντε κλικ εδώ και μετά στο στοιχείο του οποίου τη θέση θα πάρει.',
+    lifted: (label, position, count) =>
+      `Σηκώθηκε: ${label}, θέση ${position} από ${count}`,
+    moved: (label, position, count) => `${label}, θέση ${position} από ${count}`,
+    dropped: (label, position, count) =>
+      `Τοποθετήθηκε: ${label}, θέση ${position} από ${count}`,
+    cancelled: (label, position, count) =>
+      `Επέστρεψε: ${label}, θέση ${position} από ${count}`,
+  },
   tagInput: {
     tags: 'Ετικέτες',
     remove: tag => `Αφαίρεση ${tag}`,

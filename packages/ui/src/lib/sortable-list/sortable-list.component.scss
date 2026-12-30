@@ -1,0 +1,98 @@
+@use '../../styles/mixins' as ea;
+
+:host {
+  display: block;
+}
+
+// Size sets only the font-size; everything else is em-based and scales from it
+.ea-sortable-list-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+
+  --ea-field-label-size: 0.875em;
+  --ea-field-messages-size: 0.8125em;
+
+  @each $size in (2xs, xs, sm, md, lg, xl) {
+    &--#{$size} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
+}
+
+.ea-sortable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &--disabled {
+    opacity: 0.6;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em 0.75em;
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--ea-sortable-list-item-background-color, var(--color-bg-base));
+    color: var(--color-text-primary);
+
+    &--held {
+      z-index: 1;
+      border-color: var(--color-brand-default);
+      box-shadow: var(--shadow-lg);
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+      }
+    }
+  }
+
+  // Only while dragging, so the rows are not seen sliding back as they take their places
+  &--dragging &__item:not(&__item--held) {
+    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  // Every other item is somewhere to put the one picked up
+  &--lifted &__item:not(&__item--held) {
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-brand-default);
+      background-color: var(--color-bg-muted);
+    }
+  }
+
+  &__handle {
+    @include ea.icon-button;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &--dragging,
+  &--dragging &__handle {
+    cursor: grabbing;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__status {
+    @include ea.visually-hidden;
+  }
+}

@@ -15,6 +15,7 @@ export const VIRTUAL_LIST_KNOBS: ComponentKnobs = {
       step: 4,
       maxLength: 3,
     },
+    variableHeight: { control: 'boolean' },
     overscan: {
       control: 'number',
       min: 0,
@@ -33,6 +34,7 @@ export const VIRTUAL_LIST_KNOBS: ComponentKnobs = {
   },
   args: {
     itemHeight: 44,
+    variableHeight: false,
     overscan: 3,
     viewportHeight: 360,
   },

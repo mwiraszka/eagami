@@ -274,6 +274,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Usuń',
   },
+  sortableList: {
+    handle: label => `Przenieś: ${label}`,
+    instructions:
+      'Naciśnij spację, aby podnieść, strzałki, aby przesunąć, spację, aby upuścić, i Escape, aby anulować. Możesz też kliknąć tutaj, a potem pozycję, której miejsce ma zająć.',
+    lifted: (label, position, count) =>
+      `Podniesiono: ${label}, pozycja ${position} z ${count}`,
+    moved: (label, position, count) => `${label}, pozycja ${position} z ${count}`,
+    dropped: (label, position, count) =>
+      `Upuszczono: ${label}, pozycja ${position} z ${count}`,
+    cancelled: (label, position, count) =>
+      `Odłożono z powrotem: ${label}, pozycja ${position} z ${count}`,
+  },
   tagInput: {
     tags: 'Tagi',
     remove: tag => `Usuń ${tag}`,

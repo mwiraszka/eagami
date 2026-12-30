@@ -274,6 +274,17 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Fjarlægja',
   },
+  sortableList: {
+    handle: label => `Færa ${label}`,
+    instructions:
+      'Ýttu á bilslá til að taka upp, örvalykla til að færa, bilslá til að sleppa og Escape til að hætta við. Eða smelltu hér og síðan á atriðið sem það á að taka sætið af.',
+    lifted: (label, position, count) =>
+      `Tekið upp: ${label}, sæti ${position} af ${count}`,
+    moved: (label, position, count) => `${label}, sæti ${position} af ${count}`,
+    dropped: (label, position, count) => `Sleppt: ${label}, sæti ${position} af ${count}`,
+    cancelled: (label, position, count) =>
+      `Sett til baka: ${label}, sæti ${position} af ${count}`,
+  },
   tagInput: {
     tags: 'Merki',
     remove: tag => `Fjarlægja ${tag}`,

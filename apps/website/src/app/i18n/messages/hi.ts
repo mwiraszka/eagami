@@ -653,6 +653,7 @@ export const hi: WebMessages = {
         segmented: 'सेगमेंटेड नियंत्रण',
         skeleton: 'स्केलेटन',
         slider: 'स्लाइडर',
+        'sortable-list': 'क्रमबद्ध करने योग्य सूची',
         sparkline: 'स्पार्कलाइन',
         spinner: 'स्पिनर',
         stat: 'आँकड़ा',
@@ -836,6 +837,13 @@ export const hi: WebMessages = {
         imageSource: 'छवि स्रोत',
       },
       demos: {
+        sortableList: {
+          plants: 'पौधों को पानी देना',
+          dog: 'कुत्ते को घुमाना',
+          breakfast: 'नाश्ता बनाना',
+          letters: 'चिट्ठियों का जवाब देना',
+          chapter: 'एक अध्याय पढ़ना',
+        },
         tree: { onDemand: 'ज़रूरत पर लोड' },
         tagInput: {
           tomatoes: 'टमाटर',
@@ -1445,6 +1453,16 @@ export const hi: WebMessages = {
         twoWayBadge: 'दो-तरफ़ा',
         rangeHint: { between: 'से', min: 'न्यूनतम', max: 'अधिकतम' },
         knobLabels: {
+          'sortable-list': {
+            label: 'लेबल',
+            hint: 'संकेत',
+            size: 'आकार',
+            disabled: 'अक्षम',
+            readonly: 'केवल-पढ़ने योग्य',
+            required: 'आवश्यक',
+            optional: 'वैकल्पिक',
+            labelIcon: 'लेबल आइकन',
+          },
           'tag-input': {
             label: 'लेबल',
             placeholder: 'प्लेसहोल्डर',
@@ -1499,6 +1517,7 @@ export const hi: WebMessages = {
             max: 'अधिकतम',
           },
           'virtual-list': {
+            variableHeight: 'अलग-अलग पंक्ति ऊंचाई',
             rowCount: 'पंक्तियों की संख्या',
             rowTitle: 'पंक्ति शीर्षक',
             rowDetail: 'पंक्ति विवरण',
@@ -2194,6 +2213,26 @@ export const hi: WebMessages = {
         },
 
         descriptions: {
+          'sortable-list': {
+            ariaLabelledby:
+              'उन तत्वों की id जिनका टेक्स्ट फ़ील्ड को नाम देता है, जैसे कंपोनेंट के बाहर का लेबल, नेटिव aria-labelledby विशेषता को भेजी जाती हैं।',
+            disabled: 'फ़ील्ड को अक्षम करता है।',
+            errorMsg:
+              'फ़ील्ड के नीचे दिखाया गया त्रुटि संदेश, संकेत को बदलता है और फ़ील्ड को अमान्य चिह्नित करता है।',
+            hint: 'फ़ील्ड के नीचे दिखाया गया सहायक टेक्स्ट, त्रुटि दिखने पर छिपा रहता है।',
+            id: 'नेटिव इनपुट और लेबल for पर लागू id, छोड़े जाने पर स्वतः-उत्पन्न।',
+            labelIcon: 'वैकल्पिक आइकन कॉम्पोनेंट जो लेबल टेक्स्ट से पहले दिखाया जाता है।',
+            label: 'फ़ील्ड के ऊपर रेंडर किया गया टेक्स्ट लेबल।',
+            required: 'फ़ील्ड को आवश्यक के रूप में चिह्नित करता है।',
+            optional:
+              'लेबल के बाद एक हल्का "(वैकल्पिक)" नोट जोड़ता है, जब तक कि required भी सेट न हो।',
+            size: 'फ़ील्ड का दृश्य आकार।',
+            items: 'क्रम में लगाए जाने वाले आइटम, हर एक में id, label और चाहें तो disabled।',
+            value:
+              'क्रम में आइटम की id, [(value)] से दो-तरफ़ा बाइंड करने योग्य; छूटे हुए आइटम items के क्रम में बाद में आते हैं।',
+            changed: 'उपयोगकर्ता के आइटम खिसकाने के बाद नए क्रम की id के साथ ट्रिगर होता है।',
+            readonly: 'क्रम दिखाता है, पर उसे बदलने नहीं देता।',
+          },
           'tag-input': {
             ariaLabelledby:
               'उन तत्वों की id जिनका टेक्स्ट फ़ील्ड को नाम देता है, जैसे कंपोनेंट के बाहर का लेबल, नेटिव aria-labelledby विशेषता को भेजी जाती हैं।',
@@ -3793,7 +3832,9 @@ export const hi: WebMessages = {
           },
           'virtual-list': {
             itemHeight:
-              'प्रत्येक पंक्ति की पिक्सेल ऊंचाई; सभी पंक्तियों की समान स्थिर ऊंचाई होनी चाहिए।',
+              'हर पंक्ति की पिक्सेल ऊंचाई, या variableHeight के साथ अब तक न दिखी पंक्तियों के लिए एक सामान्य ऊंचाई।',
+            variableHeight:
+              'हर पंक्ति को उसकी सामग्री जितना ऊंचा होने देता है; पंक्तियां दिखने पर मापी जाती हैं।',
             items:
               'रेंडर करने के लिए डेटा आइटम का पूरा ऐरे; किसी भी समय केवल दृश्य स्लाइस माउंट होता है।',
             overscan:
@@ -3860,6 +3901,10 @@ export const hi: WebMessages = {
         },
         direction: 'दिशा',
         knobDefaults: {
+          'sortable-list': {
+            label: 'आज की योजना',
+            hint: 'सबसे ज़रूरी चीज़ पहले रखें।',
+          },
           'tag-input': {
             label: 'सामग्री',
             placeholder: 'एक लिखें और Enter दबाएं',

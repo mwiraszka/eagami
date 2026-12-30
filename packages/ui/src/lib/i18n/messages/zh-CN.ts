@@ -272,6 +272,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: '移除',
   },
+  sortableList: {
+    handle: label => `移动${label}`,
+    instructions:
+      '按空格键拾取，按方向键移动，再按空格键放下，按 Escape 取消。或点击此处，再点击它要取代其位置的项目。',
+    lifted: (label, position, count) =>
+      `已拾取${label}，第 ${position} 项，共 ${count} 项`,
+    moved: (label, position, count) => `${label}，第 ${position} 项，共 ${count} 项`,
+    dropped: (label, position, count) =>
+      `已放下${label}，第 ${position} 项，共 ${count} 项`,
+    cancelled: (label, position, count) =>
+      `已放回${label}，第 ${position} 项，共 ${count} 项`,
+  },
   tagInput: {
     tags: '标签',
     remove: tag => `移除 ${tag}`,

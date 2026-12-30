@@ -274,6 +274,18 @@ const messages: EagamiMessages = {
   tag: {
     remove: 'Supprimer',
   },
+  sortableList: {
+    handle: label => `Déplacer ${label}`,
+    instructions:
+      'Appuyez sur Espace pour saisir, sur les flèches pour déplacer, sur Espace pour déposer et sur Échap pour annuler. Ou cliquez ici, puis sur l’élément dont il doit prendre la place.',
+    lifted: (label, position, count) =>
+      `${label}, saisi, position ${position} sur ${count}`,
+    moved: (label, position, count) => `${label}, position ${position} sur ${count}`,
+    dropped: (label, position, count) =>
+      `${label}, déposé, position ${position} sur ${count}`,
+    cancelled: (label, position, count) =>
+      `${label}, remis en place, position ${position} sur ${count}`,
+  },
   tagInput: {
     tags: 'Étiquettes',
     remove: tag => `Supprimer ${tag}`,
