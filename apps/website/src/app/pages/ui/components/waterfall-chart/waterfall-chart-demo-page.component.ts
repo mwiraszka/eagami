@@ -23,6 +23,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoChartSaveComponent } from '../_playground/demo-chart-save.component';
 import { cellNumber } from '../_playground/demo-grid';
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
@@ -62,6 +63,7 @@ const SEED_GOAL = 2000;
   imports: [
     WaterfallChartComponent,
     UiComponentDemoLayoutComponent,
+    DemoChartSaveComponent,
     ComponentPlaygroundComponent,
     DemoRowsEditorComponent,
   ],

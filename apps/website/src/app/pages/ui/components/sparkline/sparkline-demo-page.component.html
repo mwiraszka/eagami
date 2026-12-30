@@ -10,6 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-sparkline
+      #chart
       class="playground-fill"
       [data]="data()"
       [variant]="state().variant"
@@ -21,6 +22,7 @@
       [animationDuration]="state().animationDuration"
       [height]="state().height"
       [color]="state().color || undefined" />
+    <web-demo-chart-save [chart]="chart" />
 
     <div
       customControls

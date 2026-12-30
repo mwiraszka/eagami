@@ -866,6 +866,7 @@ export const ptBR: WebMessages = {
         initials: 'Iniciais',
         altText: 'Texto alternativo',
         imageSource: 'Origem da imagem',
+        saveAs: format => `Salvar como ${format}`,
       },
       demos: {
         splitter: {
@@ -1504,6 +1505,9 @@ export const ptBR: WebMessages = {
         ariaLabelDescription:
           'Nome acessível anunciado pela tecnologia assistiva quando o componente não renderiza um rótulo visível.',
         focusDescription: 'Move o foco do teclado para o controle.',
+        saveDescription:
+          'Baixa o gráfico como ele aparece agora, em imagem png ou svg com legenda, cores e fontes, ou baixa seus dados em csv.',
+        toFileDescription: 'Dá o que save baixaria, para enviar ou compartilhar.',
         labelHelpDescription:
           'Ajuda exibida por um botão de informação ao lado do rótulo, como texto simples ou template.',
         triggerErrorLabel: 'Provocar erro',
@@ -1715,6 +1719,7 @@ export const ptBR: WebMessages = {
             sizeTitle: 'Título do tamanho',
           },
           'line-chart': {
+            stacked: 'Empilhado',
             curve: 'Curva',
             size: 'Tamanho',
             animation: 'Animação',
@@ -2640,6 +2645,8 @@ export const ptBR: WebMessages = {
               'Dispara quando o ponto destacado muda pelo ponteiro ou teclado, com null quando o destaque é removido.',
           },
           'line-chart': {
+            stacked:
+              'Coloca cada série sobre as anteriores como uma área preenchida, de modo que a altura da pilha é o total delas.',
             ariaLabelledby:
               'Ids dos elementos cujo texto nomeia o componente, como um título, usados no lugar de ariaLabel.',
             labels:

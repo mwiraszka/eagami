@@ -22,6 +22,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoChartSaveComponent } from '../_playground/demo-chart-save.component';
 import { cellNumber } from '../_playground/demo-grid';
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
@@ -59,6 +60,7 @@ interface BandRow {
   imports: [
     GaugeComponent,
     UiComponentDemoLayoutComponent,
+    DemoChartSaveComponent,
     ComponentPlaygroundComponent,
     DemoRowsEditorComponent,
   ],

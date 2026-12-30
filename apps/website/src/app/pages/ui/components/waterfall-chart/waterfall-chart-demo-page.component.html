@@ -10,6 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-waterfall-chart
+      #chart
       class="playground-fill"
       [data]="data()"
       [size]="state().size"
@@ -21,6 +22,7 @@
       [showGrid]="state().showGrid"
       [xLabelOrientation]="state().xLabelOrientation"
       [referenceLines]="references.lines()" />
+    <web-demo-chart-save [chart]="chart" />
 
     <web-demo-rows-editor
       customControls

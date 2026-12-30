@@ -827,6 +827,7 @@ export const he: WebMessages = {
         initials: 'ראשי תיבות',
         altText: 'טקסט חלופי',
         imageSource: 'מקור תמונה',
+        saveAs: format => `שמירה כ-${format}`,
       },
       demos: {
         splitter: {
@@ -1459,6 +1460,9 @@ export const he: WebMessages = {
         ariaLabelDescription:
           'שם נגיש המוכרז על ידי טכנולוגיה מסייעת כשהרכיב אינו מציג תווית נראית.',
         focusDescription: 'מעביר את מיקוד המקלדת לפקד.',
+        saveDescription:
+          'מוריד את התרשים כפי שהוא נראה כעת, כתמונת png או svg עם המקרא, הצבעים והגופנים, או את הנתונים כ-csv.',
+        toFileDescription: 'נותן את מה ש-save היה מוריד, להעלאה או לשיתוף.',
         labelHelpDescription:
           'עזרה שנחשפת באמצעות לחצן מידע לצד התווית, כטקסט פשוט או כתבנית.',
         triggerErrorLabel: 'הפעל שגיאה',
@@ -1670,6 +1674,7 @@ export const he: WebMessages = {
             sizeTitle: 'כותרת הגודל',
           },
           'line-chart': {
+            stacked: 'מוערם',
             curve: 'עקומה',
             size: 'גודל',
             animation: 'אנימציה',
@@ -2551,6 +2556,7 @@ export const he: WebMessages = {
               'נורה כשהנקודה המודגשת משתנה באמצעות מצביע או מקלדת, עם null לאחר ניקוי ההדגשה.',
           },
           'line-chart': {
+            stacked: 'מניח כל סדרה על קודמותיה כשטח מלא, כך שגובה הערימה הוא סכומן.',
             ariaLabelledby:
               'מזהי האלמנטים שהטקסט שלהם נותן לרכיב את שמו, כמו כותרת, ומשמשים במקום ariaLabel.',
             labels:

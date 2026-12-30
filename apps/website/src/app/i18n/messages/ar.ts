@@ -841,6 +841,7 @@ export const ar: WebMessages = {
         initials: 'الأحرف الأولى',
         altText: 'النص البديل',
         imageSource: 'مصدر الصورة',
+        saveAs: format => `حفظ بتنسيق ${format}`,
       },
       demos: {
         splitter: {
@@ -1475,6 +1476,9 @@ export const ar: WebMessages = {
         ariaLabelDescription:
           'اسم ميسّر تعلنه التقنيات المساعدة عندما لا يعرض المكوّن تسمية مرئية.',
         focusDescription: 'ينقل تركيز لوحة المفاتيح إلى عنصر التحكم.',
+        saveDescription:
+          'ينزّل المخطط كما يبدو الآن صورةً بتنسيق png أو svg مع وسيلة الإيضاح والألوان والخطوط، أو ينزّل بياناته بتنسيق csv.',
+        toFileDescription: 'يعطي ما كان save سينزّله، لرفعه أو مشاركته بدلًا من ذلك.',
         labelHelpDescription:
           'مساعدة يكشفها زر معلومات بجانب التسمية، كنص عادي أو كقالب.',
         triggerErrorLabel: 'إطلاق خطأ',
@@ -1686,6 +1690,7 @@ export const ar: WebMessages = {
             sizeTitle: 'عنوان الحجم',
           },
           'line-chart': {
+            stacked: 'مكدَّس',
             curve: 'المنحنى',
             size: 'الحجم',
             animation: 'الحركة',
@@ -2562,6 +2567,8 @@ export const ar: WebMessages = {
               'يُطلَق عندما تتغيّر النقطة المُبرَزة بالمؤشر أو لوحة المفاتيح، مع null عند إزالة الإبراز.',
           },
           'line-chart': {
+            stacked:
+              'يضع كل سلسلة فوق ما قبلها كمساحة ممتلئة، فيكون ارتفاع الركام هو مجموعها.',
             ariaLabelledby:
               'معرّفات العناصر التي يسمّي نصها المكوّن، مثل عنوان، وتُستخدم بدلًا من ariaLabel.',
             labels:

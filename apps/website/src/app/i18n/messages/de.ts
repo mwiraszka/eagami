@@ -872,6 +872,7 @@ export const de: WebMessages = {
         initials: 'Initialen',
         altText: 'Alternativtext',
         imageSource: 'Bildquelle',
+        saveAs: format => `Als ${format} speichern`,
       },
       demos: {
         splitter: {
@@ -1517,6 +1518,10 @@ export const de: WebMessages = {
         ariaLabelDescription:
           'Barrierefreier Name, der von assistiver Technologie angesagt wird, wenn die Komponente kein sichtbares Label rendert.',
         focusDescription: 'Verschiebt den Tastaturfokus auf das Steuerelement.',
+        saveDescription:
+          'Lädt das Diagramm, wie es gerade aussieht, als png- oder svg-Bild mit Legende, Farben und Schriften herunter, oder seine Daten als csv.',
+        toFileDescription:
+          'Liefert, was save herunterladen würde, zum Hochladen oder Teilen.',
         labelHelpDescription:
           'Hilfe, die über eine Info-Schaltfläche neben dem Label eingeblendet wird, als reiner Text oder als Template.',
         triggerErrorLabel: 'Fehler auslösen',
@@ -1728,6 +1733,7 @@ export const de: WebMessages = {
             sizeTitle: 'Titel der Größe',
           },
           'line-chart': {
+            stacked: 'Gestapelt',
             curve: 'Kurve',
             size: 'Größe',
             animation: 'Animation',
@@ -2660,6 +2666,8 @@ export const de: WebMessages = {
               'Wird ausgelöst, wenn sich der hervorgehobene Punkt per Zeiger oder Tastatur ändert, mit null, sobald die Hervorhebung aufgehoben ist.',
           },
           'line-chart': {
+            stacked:
+              'Legt jede Reihe als gefüllte Fläche auf die vorherigen, sodass die Höhe des Stapels ihre Summe ist.',
             ariaLabelledby:
               'IDs der Elemente, deren Text die Komponente benennt, etwa eine Überschrift, verwendet anstelle von ariaLabel.',
             labels:

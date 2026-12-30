@@ -894,6 +894,7 @@ export const frFR: WebMessages = {
         initials: 'Initiales',
         altText: 'Texte alternatif',
         imageSource: 'Source de l’image',
+        saveAs: format => `Enregistrer en ${format}`,
       },
       demos: {
         splitter: {
@@ -1542,6 +1543,10 @@ export const frFR: WebMessages = {
         ariaLabelDescription:
           'Nom accessible annoncé par les technologies d’assistance lorsque le composant n’affiche aucun libellé visible.',
         focusDescription: 'Déplace le focus clavier vers le contrôle.',
+        saveDescription:
+          'Télécharge le graphique tel qu’il apparaît, en image png ou svg avec sa légende, ses couleurs et ses polices, ou ses données en csv.',
+        toFileDescription:
+          'Donne ce que save téléchargerait, pour l’envoyer ou le partager.',
         labelHelpDescription:
           'Aide affichée par un bouton d’information à côté du libellé, sous forme de texte brut ou de modèle.',
         triggerErrorLabel: 'Déclencher l’erreur',
@@ -1753,6 +1758,7 @@ export const frFR: WebMessages = {
             sizeTitle: 'Titre de la taille',
           },
           'line-chart': {
+            stacked: 'Empilé',
             curve: 'Courbe',
             size: 'Taille',
             animation: 'Animation',
@@ -2687,6 +2693,8 @@ export const frFR: WebMessages = {
               'Émis lorsque le point mis en évidence change via le pointeur ou le clavier, avec null une fois effacé.',
           },
           'line-chart': {
+            stacked:
+              'Pose chaque série sur les précédentes sous forme d’aire remplie, la hauteur de la pile étant leur total.',
             ariaLabelledby:
               'Identifiants des éléments dont le texte nomme le composant, comme un titre, utilisés à la place d’ariaLabel.',
             labels:

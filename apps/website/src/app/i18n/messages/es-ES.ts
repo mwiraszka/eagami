@@ -877,6 +877,7 @@ export const esES: WebMessages = {
         initials: 'Iniciales',
         altText: 'Texto alternativo',
         imageSource: 'Origen de la imagen',
+        saveAs: format => `Guardar como ${format}`,
       },
       demos: {
         splitter: {
@@ -1521,6 +1522,9 @@ export const esES: WebMessages = {
         ariaLabelDescription:
           'Nombre accesible anunciado por las tecnologías de asistencia cuando el componente no muestra ninguna etiqueta visible.',
         focusDescription: 'Mueve el foco del teclado al control.',
+        saveDescription:
+          'Descarga el gráfico tal como se ve, como imagen png o svg con su leyenda, colores y fuentes, o descarga sus datos como csv.',
+        toFileDescription: 'Da lo que save descargaría, para subirlo o compartirlo.',
         labelHelpDescription:
           'Ayuda que se muestra con un botón de información junto a la etiqueta, como texto sin formato o como plantilla.',
         triggerErrorLabel: 'Provocar error',
@@ -1732,6 +1736,7 @@ export const esES: WebMessages = {
             sizeTitle: 'Título del tamaño',
           },
           'line-chart': {
+            stacked: 'Apilado',
             curve: 'Curva',
             size: 'Tamaño',
             animation: 'Animación',
@@ -2667,6 +2672,8 @@ export const esES: WebMessages = {
               'Se emite cuando el punto resaltado cambia mediante el puntero o el teclado, con null al borrarse.',
           },
           'line-chart': {
+            stacked:
+              'Coloca cada serie sobre las anteriores como un área rellena, de modo que la altura de la pila es su total.',
             ariaLabelledby:
               'Identificadores de los elementos cuyo texto nombra el componente, como un encabezado, usados en lugar de ariaLabel.',
             labels:

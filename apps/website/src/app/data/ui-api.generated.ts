@@ -827,7 +827,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   breadcrumbs: {
     selector: 'ea-breadcrumbs',
@@ -1420,7 +1431,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   card: {
     selector: 'ea-card',
@@ -3648,7 +3670,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
     outputs: [],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   heatmap: {
     selector: 'ea-heatmap',
@@ -3810,7 +3843,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   input: {
     selector: 'ea-input',
@@ -4288,6 +4332,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'stacked',
+        type: 'boolean',
+        default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'visibleXSpan',
         type: 'number | null',
         default: 'null',
@@ -4353,7 +4404,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   menu: {
     selector: 'ea-menu',
@@ -5239,7 +5301,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   popover: {
     selector: 'ea-popover',
@@ -6182,7 +6255,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   segmented: {
     selector: 'ea-segmented',
@@ -6801,7 +6885,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
       },
     ],
     outputs: [],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   spinner: {
     selector: 'ea-spinner',
@@ -8783,7 +8878,18 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
   'virtual-list': {
     selector: 'ea-virtual-list',
@@ -8979,6 +9085,17 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
     ],
-    methods: [],
+    methods: [
+      {
+        name: 'save',
+        signature:
+          'save(format: ChartFileFormat, options?: ChartFileOptions): Promise<void>',
+      },
+      {
+        name: 'toFile',
+        signature:
+          'toFile(format: ChartFileFormat, options?: ChartFileOptions): Promise<Blob>',
+      },
+    ],
   },
 };

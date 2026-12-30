@@ -625,6 +625,7 @@ export interface WebMessages {
         initials: string;
         altText: string;
         imageSource: string;
+        saveAs: (format: string) => string;
       };
       demos: {
         splitter: {
@@ -1247,6 +1248,8 @@ export interface WebMessages {
         showErrorsOnDescription: string;
         ariaLabelDescription: string;
         focusDescription: string;
+        saveDescription: string;
+        toFileDescription: string;
         labelHelpDescription: string;
         triggerErrorLabel: string;
         requiredBadge: string;

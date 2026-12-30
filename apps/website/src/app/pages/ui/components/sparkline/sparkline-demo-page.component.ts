@@ -24,6 +24,7 @@ import {
   ComponentPlaygroundComponent,
   type KnobChange,
 } from '../_playground/component-playground.component';
+import { DemoChartSaveComponent } from '../_playground/demo-chart-save.component';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
 
 interface SparklineKnobState {
@@ -53,6 +54,7 @@ const SEED_VALUES = '12, 18, 15, 22, 19, 27, 24, 31, 28, 35, 33, 41';
     InputComponent,
     SparklineComponent,
     UiComponentDemoLayoutComponent,
+    DemoChartSaveComponent,
     ComponentPlaygroundComponent,
   ],
 })

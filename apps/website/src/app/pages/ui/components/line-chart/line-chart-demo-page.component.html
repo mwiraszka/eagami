@@ -10,6 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-line-chart
+      #chart
       class="playground-fill"
       [labels]="labels()"
       [series]="series()"
@@ -22,12 +23,14 @@
       [animationDuration]="state().animationDuration"
       [height]="state().height"
       [showArea]="state().showArea"
+      [stacked]="state().stacked"
       [showPoints]="state().showPoints"
       [showGrid]="state().showGrid"
       [showLegend]="state().showLegend"
       [showAxisBreak]="state().showAxisBreak"
       [xLabelOrientation]="state().xLabelOrientation"
       [referenceLines]="references.lines()" />
+    <web-demo-chart-save [chart]="chart" />
 
     <web-demo-grid-editor
       customControls

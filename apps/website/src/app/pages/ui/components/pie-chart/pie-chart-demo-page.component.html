@@ -10,6 +10,7 @@
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-pie-chart
+      #chart
       class="playground-fill"
       [data]="data()"
       [variant]="state().variant"
@@ -21,6 +22,7 @@
       [showPercentages]="state().showPercentages"
       [showTotal]="state().showTotal"
       [totalLabel]="state().totalLabel || undefined" />
+    <web-demo-chart-save [chart]="chart" />
 
     <web-demo-rows-editor
       customControls
