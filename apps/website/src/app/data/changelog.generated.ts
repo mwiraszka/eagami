@@ -25,6 +25,13 @@ export const UI_CHANGELOG: readonly ChangelogRelease[] = [
           'Accept files pasted into `ea-file-uploader`.',
         ],
       },
+      {
+        heading: 'Fixed',
+        entries: [
+          "Lighten the selected day's number in the dark theme of `ea-calendar` and `ea-date-picker`, which was hard to read.",
+          'Keep the fill of the selected day of `ea-calendar` and `ea-date-picker` under the pointer.',
+        ],
+      },
     ],
   },
   {

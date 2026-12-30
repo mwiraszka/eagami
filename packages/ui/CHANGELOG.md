@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Show image thumbnails in the list of `ea-file-uploader`, unless `showThumbnails` is off.
 - Accept files pasted into `ea-file-uploader`.
 
+### Fixed
+
+- Lighten the selected day's number in the dark theme of `ea-calendar` and `ea-date-picker`, which was hard to read.
+- Keep the fill of the selected day of `ea-calendar` and `ea-date-picker` under the pointer.
+
 ## [5.132.0] - 2026-12-30
 
 ### Added
