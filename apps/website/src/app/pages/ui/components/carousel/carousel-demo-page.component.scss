@@ -3,6 +3,10 @@
   max-width: 560px;
 }
 
+.demo-carousel--row {
+  max-width: none;
+}
+
 .demo-slide {
   overflow: hidden;
   display: flex;

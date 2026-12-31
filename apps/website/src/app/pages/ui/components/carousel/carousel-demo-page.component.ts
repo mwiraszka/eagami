@@ -28,6 +28,10 @@ interface CarouselKnobState {
   [key: string]: KnobValue;
   ariaLabel: string;
   size: CarouselSize;
+  slidesPerView: number;
+  minSlideWidth: number;
+  peek: number;
+  gap: number;
   loop: boolean;
   autoplay: boolean;
   interval: number;
@@ -77,6 +81,8 @@ export class CarouselDemoPageComponent {
         { title: m.lakeTitle, text: m.lakeText, src: stockPhoto(10) },
         { title: m.riverTitle, text: m.riverText, src: stockPhoto(28) },
         { title: m.ridgeTitle, text: m.ridgeText, src: stockPhoto(29) },
+        { title: m.waterfallTitle, text: m.waterfallText, src: stockPhoto(15) },
+        { title: m.coastTitle, text: m.coastText, src: stockPhoto(16) },
       ];
     },
     () => ({ title: this.messages().ui.component.common.newItem, text: '', src: '' }),

@@ -945,6 +945,10 @@ export const de: WebMessages = {
           riverText: 'Dem Wasser unter den Bäumen folgen.',
           ridgeTitle: 'Bergkamm',
           ridgeText: 'Ein steiler Aufstieg mit dem ganzen Tal zu Füßen.',
+          waterfallTitle: 'Versteckter Wasserfall',
+          waterfallText: 'Eine kurze Kletterei zu einem kühlen, grünen Becken.',
+          coastTitle: 'Felsküste',
+          coastText: 'Seeluft und Möwen auf dem ganzen Weg.',
         },
         accordion: {
           whatLabel: 'Was ist @eagami/ui?',
@@ -1599,6 +1603,10 @@ export const de: WebMessages = {
             interval: 'Zeit pro Folie',
             loop: 'Endlosschleife',
             autoplay: 'Automatisch abspielen',
+            slidesPerView: 'Folien pro Ansicht',
+            minSlideWidth: 'Mindestbreite der Folie',
+            peek: 'Vorschau',
+            gap: 'Abstand',
           },
           'avatar-group': {
             ariaLabel: 'Barrierefreier Name',
@@ -2486,6 +2494,12 @@ export const de: WebMessages = {
             autoplay:
               'Blättert die Folien selbst weiter, mit einer Schaltfläche zum Anhalten; hält unter dem Mauszeiger oder Tastaturfokus an und wartet auf die Schaltfläche, wenn der Besucher reduzierte Bewegung bevorzugt.',
             interval: 'Millisekunden, die jede Folie bei autoplay stehen bleibt.',
+            slidesPerView:
+              'Höchstzahl gleichzeitig gezeigter Folien; es sind weniger, wenn sie sonst schmaler als minSlideWidth würden.',
+            minSlideWidth:
+              'Geringste Breite einer Folie in Pixeln, bevor weniger gleichzeitig gezeigt werden.',
+            peek: 'Pixel der nächsten Folie, die am Rand sichtbar bleiben, höchstens ein Viertel des Karussells.',
+            gap: 'Pixel zwischen den Folien, wenn mehr als eine zu sehen ist.',
           },
           'carousel-slide': {
             label:

@@ -944,6 +944,10 @@ export const is: WebMessages = {
           riverText: 'Fylgdu vatninu undir trjánum.',
           ridgeTitle: 'Fjallshryggur',
           ridgeText: 'Brött ganga með allan dalinn fyrir neðan.',
+          waterfallTitle: 'Falinn foss',
+          waterfallText: 'Stutt klifur að svölum, grænum hyl.',
+          coastTitle: 'Klettótt strönd',
+          coastText: 'Sjávarloft og mávar alla leiðina.',
         },
         accordion: {
           whatLabel: 'Hvað er @eagami/ui?',
@@ -1598,6 +1602,10 @@ export const is: WebMessages = {
             interval: 'Tími á skyggnu',
             loop: 'Endurtaka',
             autoplay: 'Sjálfvirk spilun',
+            slidesPerView: 'Skyggnur í einu',
+            minSlideWidth: 'Lágmarksbreidd skyggnu',
+            peek: 'Sýnishorn af næstu',
+            gap: 'Bil',
           },
           'avatar-group': {
             ariaLabel: 'Aðgengilegt nafn',
@@ -2479,6 +2487,11 @@ export const is: WebMessages = {
             autoplay:
               'Færir skyggnurnar sjálfkrafa áfram, með hnappi til að gera hlé; stöðvast undir bendli eða lyklaborðsfókus og bíður eftir hnappinum ef gesturinn kýs minni hreyfingu.',
             interval: 'Millisekúndur sem hver skyggna sést í autoplay.',
+            slidesPerView:
+              'Mesti fjöldi skyggna sem sést í einu; færri sjást þar sem þær yrðu mjórri en minSlideWidth.',
+            minSlideWidth: 'Minnsta breidd skyggnu, í dílum, áður en færri sjást í einu.',
+            peek: 'Dílar af næstu skyggnu sem sjást við jaðarinn, allt að fjórðungi hringekjunnar.',
+            gap: 'Dílar á milli skyggna, þegar fleiri en ein sést.',
           },
           'carousel-slide': {
             label: 'Nefnir skyggnuna fyrir skjálesara, á undan stöðu hennar meðal hinna.',

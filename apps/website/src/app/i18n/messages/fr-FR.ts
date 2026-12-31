@@ -968,6 +968,10 @@ export const frFR: WebMessages = {
           riverText: 'Suivez l’eau sous les arbres.',
           ridgeTitle: 'Crête de la montagne',
           ridgeText: 'Une montée raide avec toute la vallée en contrebas.',
+          waterfallTitle: 'Cascade cachée',
+          waterfallText: 'Une courte grimpette jusqu’à un bassin vert et frais.',
+          coastTitle: 'Côte rocheuse',
+          coastText: 'L’air marin, et des mouettes tout du long.',
         },
         accordion: {
           whatLabel: 'Qu’est-ce que @eagami/ui ?',
@@ -1624,6 +1628,10 @@ export const frFR: WebMessages = {
             interval: 'Durée par diapositive',
             loop: 'Boucle',
             autoplay: 'Lecture automatique',
+            slidesPerView: 'Diapositives par vue',
+            minSlideWidth: 'Largeur minimale',
+            peek: 'Aperçu',
+            gap: 'Espacement',
           },
           'avatar-group': {
             ariaLabel: 'Nom accessible',
@@ -2509,6 +2517,12 @@ export const frFR: WebMessages = {
               'Fait défiler les diapositives d’elles-mêmes, avec un bouton pour les mettre en pause ; s’arrête sous le pointeur ou le focus clavier, et attend le bouton si le visiteur préfère moins d’animations.',
             interval:
               'Durée d’affichage de chaque diapositive en millisecondes avec autoplay.',
+            slidesPerView:
+              'Nombre maximal de diapositives affichées à la fois ; il y en a moins lorsqu’elles deviendraient plus étroites que minSlideWidth.',
+            minSlideWidth:
+              'Largeur minimale d’une diapositive, en pixels, avant qu’il s’en affiche moins à la fois.',
+            peek: 'Pixels de la diapositive suivante laissés visibles au bord, jusqu’à un quart du carrousel.',
+            gap: 'Pixels entre les diapositives, lorsque plusieurs sont visibles.',
           },
           'carousel-slide': {
             label:

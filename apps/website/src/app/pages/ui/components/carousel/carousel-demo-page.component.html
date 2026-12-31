@@ -12,7 +12,12 @@
     <ea-carousel
       class="demo-carousel"
       [aria-label]="state().ariaLabel"
+      [class.demo-carousel--row]="state().slidesPerView > 1"
       [size]="state().size"
+      [slidesPerView]="state().slidesPerView || 1"
+      [minSlideWidth]="state().minSlideWidth || 0"
+      [peek]="state().peek || 0"
+      [gap]="state().gap || 0"
       [loop]="state().loop"
       [autoplay]="state().autoplay"
       [interval]="state().interval"

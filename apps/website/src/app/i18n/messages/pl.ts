@@ -941,6 +941,10 @@ export const pl: WebMessages = {
           riverText: 'Idź za wodą pod drzewami.',
           ridgeTitle: 'Górska grań',
           ridgeText: 'Strome podejście z całą doliną w dole.',
+          waterfallTitle: 'Ukryty wodospad',
+          waterfallText: 'Krótka wspinaczka do chłodnej, zielonej sadzawki.',
+          coastTitle: 'Skaliste wybrzeże',
+          coastText: 'Morskie powietrze i mewy przez całą drogę.',
         },
         accordion: {
           whatLabel: 'Czym jest @eagami/ui?',
@@ -1594,6 +1598,10 @@ export const pl: WebMessages = {
             interval: 'Czas na slajd',
             loop: 'Pętla',
             autoplay: 'Autoodtwarzanie',
+            slidesPerView: 'Slajdy w widoku',
+            minSlideWidth: 'Minimalna szerokość slajdu',
+            peek: 'Podgląd następnego',
+            gap: 'Odstęp',
           },
           'avatar-group': {
             ariaLabel: 'Dostępna nazwa',
@@ -2472,6 +2480,12 @@ export const pl: WebMessages = {
             autoplay:
               'Samo przewija slajdy, z przyciskiem do ich wstrzymania; zatrzymuje się pod wskaźnikiem lub fokusem klawiatury i czeka na przycisk, gdy odwiedzający woli mniej ruchu.',
             interval: 'Liczba milisekund wyświetlania każdego slajdu w trybie autoplay.',
+            slidesPerView:
+              'Największa liczba slajdów widocznych naraz; jest ich mniej, gdy byłyby węższe niż minSlideWidth.',
+            minSlideWidth:
+              'Najmniejsza szerokość slajdu w pikselach, zanim naraz widać ich mniej.',
+            peek: 'Liczba pikseli następnego slajdu widoczna przy krawędzi, do jednej czwartej karuzeli.',
+            gap: 'Liczba pikseli między slajdami, gdy widać więcej niż jeden.',
           },
           'carousel-slide': {
             label:
