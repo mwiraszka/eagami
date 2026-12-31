@@ -657,6 +657,7 @@ export const pl: WebMessages = {
         'copy-button': 'Przycisk kopiowania',
         'data-table': 'Tabela danych',
         'date-picker': 'Selektor daty',
+        'date-time-picker': 'Selektor daty i godziny',
         dialog: 'Okno dialogowe',
         divider: 'Separator',
         drawer: 'Szuflada',
@@ -2171,6 +2172,31 @@ export const pl: WebMessages = {
             disabledDates: 'Wyłączone daty',
             labelIcon: 'Ikona etykiety',
           },
+          'date-time-picker': {
+            label: 'Etykieta',
+            placeholder: 'Tekst zastępczy',
+            size: 'Rozmiar',
+            format: 'Format',
+            timeFormat: 'Format godziny',
+            includeSeconds: 'Z sekundami',
+            minuteStep: 'Krok minut',
+            secondStep: 'Krok sekund',
+            defaultTime: 'Domyślna godzina',
+            disabled: 'Wyłączone',
+            readonly: 'Tylko do odczytu',
+            required: 'Wymagane',
+            optional: 'Opcjonalne',
+            weekStartsOn: 'Początek tygodnia',
+            disableMondays: 'Wyłącz poniedziałki',
+            disableTuesdays: 'Wyłącz wtorki',
+            disableWednesdays: 'Wyłącz środy',
+            disableThursdays: 'Wyłącz czwartki',
+            disableFridays: 'Wyłącz piątki',
+            disableSaturdays: 'Wyłącz soboty',
+            disableSundays: 'Wyłącz niedziele',
+            disabledDates: 'Wyłączone daty',
+            labelIcon: 'Ikona etykiety',
+          },
           dropdown: {
             loading: 'Ładowanie',
             loadingTime: 'Czas wczytywania (ms)',
@@ -2294,6 +2320,7 @@ export const pl: WebMessages = {
           },
           accordion: { headingLevel: '(tylko semantycznie)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
+          'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Oba otwierają to samo okno.' },
           'transfer-list': { headingLevel: '(tylko semantycznie)' },
           'virtual-list': {
@@ -3435,29 +3462,9 @@ export const pl: WebMessages = {
               'Bieżący ciąg czasu w formacie HH:MM lub HH:MM:SS (24-godzinnym), dwukierunkowo wiązalny przez [(value)], lub null gdy nieustawiony.',
             changed:
               'Emitowane z nowym ciągiem czasu, gdy użytkownik zmieni wybraną godzinę.',
-            advanceFocus:
-              'Przenosi fokus do następnej kolumny jednostki po zakończeniu wpisu cyfry.',
-            cannotExtend:
-              'Zwraca true, gdy żadna dodatkowa cyfra nie może prawidłowo rozszerzyć bieżącego bufora dla danej jednostki.',
-            commitDigits:
-              'Analizuje buforowany ciąg cyfr, ogranicza go do prawidłowego zakresu jednostki i zapisuje do wartości.',
-            flushBuffer:
-              'Zatwierdza wszelkie oczekujące buforowane cyfry i czyści bufor.',
-            hoursFromTyped:
-              'Konwertuje wpisaną wartość godzin na odpowiednik 24-godzinny, uwzględniając bieżący okres AM/PM.',
             onPopoverCloseRequested:
               'Zamyka popover, gdy użytkownik kliknie poza selektorem.',
-            onSpinnerBlur:
-              'Zatwierdza wszelkie oczekujące buforowane cyfry, gdy kolumna spinnera traci fokus.',
-            onSpinnerFocus:
-              'Zaznacza cały tekst w kolumnie spinnera po otrzymaniu fokusu, aby pierwszy naciśnięty klawisz go zastąpił.',
-            onSpinnerInput:
-              'Obsługuje wprowadzanie cyfr w kolumnie spinnera, aktualizuje bufor i automatycznie przesuwa fokus, gdy kolumna jest pełna.',
-            startHold:
-              'Rozpoczyna powtarzanie przez długie naciśnięcie przycisku strzałki, krokując daną jednostkę i przyspieszając po opóźnieniu.',
             step: 'Przesuwa daną kolumnę jednostki w górę lub dół o jeden skonfigurowany przyrost.',
-            stopHold:
-              'Anuluje wszelkie aktywne timery powtarzania przez długie naciśnięcie.',
             togglePeriod:
               'Przełącza okres AM/PM w trybie 12-godzinnym przez zmianę przesunięcia o 12 godzin.',
           },
@@ -3580,6 +3587,55 @@ export const pl: WebMessages = {
             focus: 'Przenosi fokus klawiatury na pole daty.',
             onPopoverCloseRequested:
               'Zamyka popover, gdy użytkownik kliknie poza selektorem daty.',
+            open: 'Otwiera popover kalendarza i przenosi fokus na aktywną komórkę dnia.',
+            toggle: 'Przełącza popover kalendarza między otwarciem a zamknięciem.',
+          },
+          'date-time-picker': {
+            disabled: 'Wyłącza selektor.',
+            errorMsg:
+              'Komunikat o błędzie pod polem, zastępujący podpowiedź i oznaczający pole jako nieprawidłowe.',
+            format: 'Format wyświetlania wybranej daty (short, medium lub long).',
+            timeFormat:
+              'Zegar, w którym godzina jest wyświetlana i ustawiana: 12h z AM i PM lub 24h.',
+            includeSeconds: 'Wyświetla kolumnę sekund obok godzin i minut.',
+            minuteStep:
+              'Przyrost, do którego kolumna minut przyciąga się podczas kroku lub przeciągania.',
+            secondStep:
+              'Przyrost, do którego kolumna sekund przyciąga się podczas kroku lub przeciągania.',
+            defaultTime:
+              'Godzina przypisywana dniowi wybranemu przed ustawieniem godziny, w formacie HH:MM (24-godzinnym).',
+            hint: 'Tekst pomocniczy pod polem, ukryty gdy występuje błąd.',
+            id: 'id stosowane do pola i atrybutu for etykiety, generowane automatycznie gdy pominięte.',
+            labelIcon: 'Opcjonalny komponent ikony wyświetlany przed tekstem etykiety.',
+            label: 'Etykieta wyświetlana nad polem.',
+            locale:
+              'Znacznik locale BCP 47 używany do formatowania dat, domyślnie globalna locale gdy pominięty.',
+            maxDate:
+              'Najpóźniejsza data i godzina do wyboru, z dokładnością do minuty; późniejsze dni są wyłączone w kalendarzu.',
+            minDate:
+              'Najwcześniejsza data i godzina do wyboru, z dokładnością do minuty; wcześniejsze dni są wyłączone w kalendarzu.',
+            disabledWeekdays:
+              'Dni tygodnia, których nie można wybrać, jako liczby od 0 dla niedzieli do 6 dla soboty.',
+            disabledDates:
+              'Pojedyncze daty oraz zakresy z początkiem i końcem (włącznie), których nie można wybrać, niezależnie od ograniczeń minDate i maxDate.',
+            placeholder: 'Tekst zastępczy w polu, gdy nic nie jest wybrane.',
+            ariaLabelledby:
+              'Identyfikatory elementów, których tekst nazywa pole, na przykład etykiety poza komponentem, przekazywane do natywnego atrybutu aria-labelledby.',
+            readonly:
+              'Wyświetla pole tylko do odczytu, uniemożliwiając otwarcie popovera.',
+            required: 'Oznacza pole jako wymagane.',
+            optional:
+              'Dodaje po etykiecie wyszarzony dopisek „(opcjonalnie)”, chyba że ustawiono też required.',
+            size: 'Wizualny rozmiar pola selektora daty i godziny.',
+            value:
+              'Bieżąca wybrana data i godzina, dwukierunkowo wiązalna przez [(value)].',
+            weekStartsOn:
+              'Pierwszy dzień tygodnia w siatce kalendarza (0 dla niedzieli, 1 dla poniedziałku).',
+            changed:
+              'Emitowane, gdy zmienia się data lub godzina, w tym po wyczyszczeniu.',
+            clear: 'Czyści datę i godzinę i emituje changed z wartością null.',
+            close: 'Zamyka popover kalendarza.',
+            focus: 'Przenosi fokus klawiatury na pole daty i godziny.',
             open: 'Otwiera popover kalendarza i przenosi fokus na aktywną komórkę dnia.',
             toggle: 'Przełącza popover kalendarza między otwarciem a zamknięciem.',
           },
@@ -4189,6 +4245,7 @@ export const pl: WebMessages = {
           'date-picker': {
             label: 'Data wizyty',
           },
+          'date-time-picker': { label: 'Próba', placeholder: 'Wybierz datę i godzinę…' },
           divider: {
             label: 'LUB',
           },

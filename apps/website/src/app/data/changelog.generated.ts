@@ -14,6 +14,30 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.136.0',
+    date: '2026-12-31',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `ea-date-time-picker`, a form field for a date and a time in one value, set from a calendar beside the time columns or typed.',
+        ],
+      },
+      {
+        heading: 'Changed',
+        entries: [
+          '**Breaking:** Remove the methods behind the time columns of `ea-time-picker`, such as `startHold()` and `commitDigits()`, which were never meant to be called from outside.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Keep the hours of `ea-time-picker` to the left of the minutes on right-to-left pages, where 09:00 read as 00:09.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.135.0',
     date: '2026-12-31',
     sections: [

@@ -1,0 +1,185 @@
+@use '../../styles/mixins' as ea;
+
+.ea-date-time-picker-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+
+  // Size sets only the font-size here; the gap, the trigger, and the label and
+  // message sizes below are all em-based, so the whole field scales from this
+  // one knob. At md these land exactly on the fixed
+  // --text-label-md-size / --text-helper-size tokens.
+  --ea-field-label-size: 0.875em;
+  --ea-field-messages-size: 0.8125em;
+
+  &--2xs {
+    font-size: var(--font-size-2xs);
+  }
+
+  &--xs {
+    font-size: var(--font-size-xs);
+  }
+
+  &--sm {
+    font-size: var(--font-size-sm);
+  }
+
+  &--md {
+    font-size: var(--font-size-md);
+  }
+
+  &--lg {
+    font-size: var(--font-size-lg);
+  }
+
+  &--xl {
+    font-size: var(--font-size-xl);
+  }
+}
+
+.ea-date-time-picker {
+  position: relative;
+
+  &__field {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.5em;
+    padding: 0 0.75em;
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-base);
+    transition: var(--transition-colors), var(--transition-shadow);
+
+    &--focused {
+      @include ea.focus-ring;
+    }
+
+    &--error {
+      border-color: var(--color-error-default);
+
+      &.ea-date-time-picker__field--focused {
+        @include ea.focus-ring(var(--shadow-focus-ring-error));
+      }
+    }
+
+    &--disabled {
+      opacity: 0.6;
+      background-color: var(--color-bg-muted);
+      cursor: default;
+    }
+
+    &--readonly {
+      background-color: var(--color-bg-subtle);
+      @include ea.readonly-field;
+
+      // The calendar button is disabled here only because the field is
+      // readonly, so it drops the dimming that marks a genuinely disabled one
+      .ea-date-time-picker__calendar-button:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+    }
+  }
+
+  // Sized like the leading icon of the other fields, so the date starts where their
+  // text does; the grown target still fits within the padding and gap around it
+  &__calendar-button {
+    @include ea.icon-button;
+    --ea-icon-button-size: 1em;
+    --ea-icon-button-target: #{ea.$target-size-min};
+
+    > * {
+      font-size: 1em;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0.5em 0;
+    font-family: var(--font-family-sans);
+    line-height: var(--line-height-normal);
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-primary);
+
+    &::placeholder {
+      @include ea.placeholder-text;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &__clear {
+    @include ea.icon-button;
+  }
+
+  // Positioned by the host `<ea-popover>`; this class only owns visual chrome.
+  // The popover's `position: fixed` also stops the calendar being clipped by an
+  // ancestor with `overflow: hidden`.
+  // Size sets only the font-size; the popover is portaled so it carries its own
+  // scale, and its gaps, dimensions, and embedded icon buttons are em-based, so
+  // the whole calendar scales from this one knob.
+  &__popover {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.75em;
+    // Shrinking to fit would stack the two when opened near the edge of the screen
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    padding: 0.75em;
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    background-color: var(
+      --ea-date-time-picker-popover-background-color,
+      var(--color-bg-elevated)
+    );
+    @include ea.elevated-surface-border;
+
+    &--2xs {
+      font-size: var(--font-size-2xs);
+    }
+
+    &--xs {
+      font-size: var(--font-size-xs);
+    }
+    &--sm {
+      font-size: var(--font-size-sm);
+    }
+    &--md {
+      font-size: var(--font-size-md);
+    }
+    &--lg {
+      font-size: var(--font-size-lg);
+    }
+    &--xl {
+      font-size: var(--font-size-xl);
+    }
+  }
+
+  &__calendar {
+    flex: 1 0 16em;
+  }
+
+  // The time sits beside the calendar, and below it where there is no room
+  &__side {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 0.75em;
+  }
+
+  &__time {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+  }
+}

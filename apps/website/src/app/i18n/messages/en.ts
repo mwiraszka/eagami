@@ -631,6 +631,7 @@ export const en: WebMessages = {
         'copy-button': 'Copy Button',
         'data-table': 'Data Table',
         'date-picker': 'Date Picker',
+        'date-time-picker': 'Date and Time Picker',
         dialog: 'Dialog',
         divider: 'Divider',
         drawer: 'Drawer',
@@ -2136,6 +2137,31 @@ export const en: WebMessages = {
             disabledDates: 'Disabled dates',
             labelIcon: 'Label icon',
           },
+          'date-time-picker': {
+            label: 'Label',
+            placeholder: 'Placeholder',
+            size: 'Size',
+            format: 'Format',
+            timeFormat: 'Time format',
+            includeSeconds: 'Include seconds',
+            minuteStep: 'Minute step',
+            secondStep: 'Second step',
+            defaultTime: 'Default time',
+            disabled: 'Disabled',
+            readonly: 'Read-only',
+            required: 'Required',
+            optional: 'Optional',
+            weekStartsOn: 'Week starts on',
+            disableMondays: 'Disable Mondays',
+            disableTuesdays: 'Disable Tuesdays',
+            disableWednesdays: 'Disable Wednesdays',
+            disableThursdays: 'Disable Thursdays',
+            disableFridays: 'Disable Fridays',
+            disableSaturdays: 'Disable Saturdays',
+            disableSundays: 'Disable Sundays',
+            disabledDates: 'Disabled dates',
+            labelIcon: 'Label icon',
+          },
           dropdown: {
             loading: 'Loading',
             loadingTime: 'Loading time (ms)',
@@ -2259,6 +2285,7 @@ export const en: WebMessages = {
           },
           accordion: { headingLevel: '(semantic-only)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
+          'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Both open the same dialog.' },
           'transfer-list': { headingLevel: '(semantic-only)' },
           'virtual-list': {
@@ -3366,27 +3393,9 @@ export const en: WebMessages = {
               'Current time string in HH:MM or HH:MM:SS (24-hour), two-way bindable via [(value)], or null when unset.',
             changed:
               'Fires with the new time string whenever the user changes the selected time.',
-            advanceFocus:
-              'Moves focus to the next unit column after a digit entry is complete.',
-            cannotExtend:
-              'Returns true when no additional digit can validly extend the current buffer for the given unit.',
-            commitDigits:
-              "Parses the buffered digit string, clamps it to the unit's valid range, and writes it to the value.",
-            flushBuffer: 'Commits any pending typed-digit buffer and clears it.',
-            hoursFromTyped:
-              'Converts a typed hours value to its 24-hour equivalent, accounting for the current AM/PM period.',
             onPopoverCloseRequested:
               'Closes the popover when the user clicks outside the picker.',
-            onSpinnerBlur:
-              'Commits any pending digit buffer when a spinner column loses focus.',
-            onSpinnerFocus:
-              'Selects all text in a spinner column when it receives focus so the first keystroke replaces it.',
-            onSpinnerInput:
-              'Handles digit input in a spinner column, updates the buffer, and auto-advances focus when the column is full.',
-            startHold:
-              'Begins a long-press repeat on a chevron button, stepping the given unit and accelerating after a delay.',
             step: 'Steps the given unit column up or down by one configured increment.',
-            stopHold: 'Cancels any in-flight long-press repeat timers.',
             togglePeriod:
               'Switches the AM/PM period in 12-hour mode by toggling the 12-hour offset.',
           },
@@ -3504,6 +3513,49 @@ export const en: WebMessages = {
             focus: 'Moves keyboard focus to the date field.',
             onPopoverCloseRequested:
               'Closes the popover when the user clicks outside the date picker.',
+            open: 'Opens the calendar popover and moves focus to the focused day cell.',
+            toggle: 'Toggles the calendar popover between open and closed.',
+          },
+          'date-time-picker': {
+            disabled: 'Disables the picker.',
+            errorMsg:
+              'Error message shown below the field, replacing the hint and flagging the field invalid.',
+            format: 'Display format of the selected date (short, medium, or long).',
+            timeFormat: 'Clock the time is shown and set on: 12h with AM and PM, or 24h.',
+            includeSeconds: 'Shows a seconds column alongside hours and minutes.',
+            minuteStep: 'Increment the minutes column snaps to when stepped or dragged.',
+            secondStep: 'Increment the seconds column snaps to when stepped or dragged.',
+            defaultTime:
+              'Time a day starts out with when it is picked before any time is set, as HH:MM on the 24-hour clock.',
+            hint: 'Helper text shown below the field, hidden while an error is showing.',
+            id: 'id applied to the field and label for, auto-generated when omitted.',
+            labelIcon: 'Optional icon component rendered before the label text.',
+            label: 'Text label rendered above the field.',
+            locale:
+              'BCP 47 locale tag used for date formatting, falling back to the global locale when omitted.',
+            maxDate:
+              'Latest date and time the user can select, to the minute; later days are disabled in the calendar.',
+            minDate:
+              'Earliest date and time the user can select, to the minute; earlier days are disabled in the calendar.',
+            disabledWeekdays:
+              'Weekdays that cannot be picked, as numbers from 0 for Sunday to 6 for Saturday.',
+            disabledDates:
+              'Individual dates and inclusive start and end ranges that cannot be picked, on top of the minDate and maxDate bounds.',
+            placeholder: 'Placeholder shown in the field while nothing is selected.',
+            ariaLabelledby:
+              'Ids of the elements whose text names the field, such as a label outside the component, forwarded to the native aria-labelledby attribute.',
+            readonly: 'Renders the field read-only, keeping the popover from opening.',
+            required: 'Marks the field as required.',
+            optional:
+              'Adds a muted "(optional)" note after the label, unless required is also set.',
+            size: 'Visual size of the date and time picker field.',
+            value: 'Current selected date and time, two-way bindable via [(value)].',
+            weekStartsOn:
+              'First day of the week in the calendar grid (0 for Sunday, 1 for Monday).',
+            changed: 'Fires when the date or the time changes, including when cleared.',
+            clear: 'Clears the date and time and emits changed with null.',
+            close: 'Closes the calendar popover.',
+            focus: 'Moves keyboard focus to the date and time field.',
             open: 'Opens the calendar popover and moves focus to the focused day cell.',
             toggle: 'Toggles the calendar popover between open and closed.',
           },
@@ -4094,6 +4146,10 @@ export const en: WebMessages = {
           },
           'date-picker': {
             label: 'Appointment date',
+          },
+          'date-time-picker': {
+            label: 'Rehearsal',
+            placeholder: 'Select date and time…',
           },
           divider: {
             label: 'OR',

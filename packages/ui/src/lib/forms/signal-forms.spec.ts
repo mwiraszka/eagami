@@ -24,6 +24,7 @@ import {
   DatePickerComponent,
   type DatePickerDateRange,
 } from '../date-picker/date-picker.component';
+import { DateTimePickerComponent } from '../date-time-picker/date-time-picker.component';
 import { DropdownComponent } from '../dropdown/dropdown.component';
 import { FormFieldComponent } from '../field/form-field.component';
 import { FileUploaderComponent } from '../file-uploader/file-uploader.component';
@@ -56,6 +57,7 @@ interface EveryValue {
   colorPicker: string | null;
   datePicker: Date | null;
   dateRange: DatePickerDateRange | null;
+  dateTimePicker: Date | null;
   dropdown: string;
   fileUploader: readonly File[];
   input: string;
@@ -83,6 +85,7 @@ const FILLED: EveryValue = {
   colorPicker: '#336699',
   datePicker: new Date(2026, 5, 1),
   dateRange: { start: new Date(2026, 5, 1), end: new Date(2026, 5, 4) },
+  dateTimePicker: new Date(2026, 5, 1, 14, 30),
   dropdown: 'a',
   fileUploader: [new File(['x'], 'x.txt')],
   input: 'text',
@@ -122,6 +125,7 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
     CodeInputComponent,
     ColorPickerComponent,
     DatePickerComponent,
+    DateTimePickerComponent,
     DropdownComponent,
     FileUploaderComponent,
     InputComponent,
@@ -174,6 +178,10 @@ const VALUE_PROPERTY: Partial<Record<keyof EveryValue, string>> = {
       label="Dates"
       mode="range"
       [formField]="$any(fields.dateRange)" />
+    <ea-date-time-picker
+      data-key="dateTimePicker"
+      label="Date and time"
+      [formField]="fields.dateTimePicker" />
     <ea-dropdown
       data-key="dropdown"
       label="Dropdown"

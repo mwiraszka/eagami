@@ -68,7 +68,7 @@ function normalize(text: string): string {
 
 // Arabic-Indic, extended Arabic-Indic, and Devanagari digits, which the shipped
 // ar and hi formats render and so a user editing a formatted value types back
-function toAsciiDigits(text: string): string {
+export function toAsciiDigits(text: string): string {
   return text.replace(/[٠-٩۰-۹०-९]/g, digit => {
     const code = digit.charCodeAt(0);
     const zero = code >= 0x0966 ? 0x0966 : code >= 0x06f0 ? 0x06f0 : 0x0660;

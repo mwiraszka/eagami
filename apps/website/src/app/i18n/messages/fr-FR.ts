@@ -683,6 +683,7 @@ export const frFR: WebMessages = {
         'copy-button': 'Bouton de copie',
         'data-table': 'Tableau de données',
         'date-picker': 'Sélecteur de date',
+        'date-time-picker': 'Sélecteur de date et d’heure',
         dialog: 'Boîte de dialogue',
         divider: 'Séparateur',
         drawer: 'Tiroir',
@@ -2201,6 +2202,31 @@ export const frFR: WebMessages = {
             disabledDates: 'Dates désactivées',
             labelIcon: 'Icône du libellé',
           },
+          'date-time-picker': {
+            label: 'Libellé',
+            placeholder: 'Texte indicatif',
+            size: 'Taille',
+            format: 'Format',
+            timeFormat: 'Format de l’heure',
+            includeSeconds: 'Inclure les secondes',
+            minuteStep: 'Pas des minutes',
+            secondStep: 'Pas des secondes',
+            defaultTime: 'Heure par défaut',
+            disabled: 'Désactivé',
+            readonly: 'Lecture seule',
+            required: 'Requis',
+            optional: 'Facultatif',
+            weekStartsOn: 'La semaine commence le',
+            disableMondays: 'Désactiver les lundis',
+            disableTuesdays: 'Désactiver les mardis',
+            disableWednesdays: 'Désactiver les mercredis',
+            disableThursdays: 'Désactiver les jeudis',
+            disableFridays: 'Désactiver les vendredis',
+            disableSaturdays: 'Désactiver les samedis',
+            disableSundays: 'Désactiver les dimanches',
+            disabledDates: 'Dates désactivées',
+            labelIcon: 'Icône du libellé',
+          },
           dropdown: {
             loading: 'Chargement',
             loadingTime: 'Temps de chargement (ms)',
@@ -2324,6 +2350,7 @@ export const frFR: WebMessages = {
           },
           accordion: { headingLevel: '(sémantique uniquement)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
+          'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Les deux ouvrent la même boîte de dialogue.' },
           'transfer-list': { headingLevel: '(sémantique uniquement)' },
           'virtual-list': {
@@ -3503,27 +3530,9 @@ export const frFR: WebMessages = {
               'Heure actuelle au format HH:MM ou HH:MM:SS (24 h), liable en deux sens via [(value)], ou null si non définie.',
             changed:
               'Émis avec la nouvelle heure chaque fois que l’utilisateur modifie l’heure sélectionnée.',
-            advanceFocus:
-              'Déplace le focus vers la colonne d’unité suivante une fois la saisie d’un chiffre terminée.',
-            cannotExtend:
-              'Renvoie true lorsqu’aucun chiffre supplémentaire ne peut étendre valablement le tampon courant pour l’unité donnée.',
-            commitDigits:
-              'Analyse la chaîne de chiffres en tampon, la borne à la plage valide de l’unité et l’écrit dans la valeur.',
-            flushBuffer: 'Valide tout tampon de chiffres en attente et l’efface.',
-            hoursFromTyped:
-              'Convertit une valeur d’heures saisie en son équivalent 24 h en tenant compte de la période AM/PM actuelle.',
             onPopoverCloseRequested:
               'Ferme la popover lorsque l’utilisateur clique en dehors du sélecteur.',
-            onSpinnerBlur:
-              'Valide tout tampon de chiffres en attente lorsqu’une colonne de défilement perd le focus.',
-            onSpinnerFocus:
-              'Sélectionne tout le texte d’une colonne de défilement lors de la prise de focus afin que la première frappe le remplace.',
-            onSpinnerInput:
-              'Gère la saisie de chiffres dans une colonne de défilement, met à jour le tampon et avance automatiquement le focus lorsque la colonne est pleine.',
-            startHold:
-              'Démarre une répétition par maintien sur un bouton chevron, incrémentant l’unité donnée et accélérant après un délai.',
             step: 'Incrémente ou décrémente la colonne d’unité donnée d’un incrément configuré.',
-            stopHold: 'Annule les minuteries de répétition par maintien en cours.',
             togglePeriod:
               'Bascule la période AM/PM en mode 12 h en inversant le décalage de 12 heures.',
           },
@@ -3650,6 +3659,57 @@ export const frFR: WebMessages = {
             focus: 'Place le focus clavier sur le champ de date.',
             onPopoverCloseRequested:
               'Ferme la popover lorsque l’utilisateur clique en dehors du sélecteur de date.',
+            open: 'Ouvre la popover du calendrier et place le focus sur la cellule du jour ciblé.',
+            toggle: 'Bascule la popover du calendrier entre ouvert et fermé.',
+          },
+          'date-time-picker': {
+            disabled: 'Désactive le sélecteur.',
+            errorMsg:
+              'Message d’erreur affiché sous le champ, remplaçant l’indication et marquant le champ comme invalide.',
+            format: 'Format d’affichage de la date sélectionnée (short, medium ou long).',
+            timeFormat:
+              'Système dans lequel l’heure est affichée et réglée : 12h avec AM et PM, ou 24h.',
+            includeSeconds:
+              'Affiche une colonne des secondes en plus des heures et des minutes.',
+            minuteStep:
+              'Incrément auquel la colonne des minutes s’aligne lors d’un déplacement.',
+            secondStep:
+              'Incrément auquel la colonne des secondes s’aligne lors d’un déplacement.',
+            defaultTime:
+              'Heure attribuée à un jour choisi avant tout réglage de l’heure, au format HH:MM sur 24 h.',
+            hint: 'Texte d’aide affiché sous le champ, masqué en cas d’erreur.',
+            id: 'id appliqué au champ et au for du libellé, généré automatiquement si omis.',
+            labelIcon: "Composant d'icône facultatif affiché avant le texte du libellé.",
+            label: 'Libellé affiché au-dessus du champ.',
+            locale:
+              'Balise de locale BCP 47 pour le formatage des dates, revenant à la locale globale si omise.',
+            maxDate:
+              'Date et heure les plus tardives sélectionnables, à la minute près ; les jours suivants sont désactivés dans le calendrier.',
+            minDate:
+              'Date et heure les plus anciennes sélectionnables, à la minute près ; les jours antérieurs sont désactivés dans le calendrier.',
+            disabledWeekdays:
+              'Jours de la semaine non sélectionnables, sous forme de nombres de 0 pour dimanche à 6 pour samedi.',
+            disabledDates:
+              'Dates isolées et plages inclusives avec début et fin non sélectionnables, en plus des bornes minDate et maxDate.',
+            placeholder:
+              'Texte indicatif affiché dans le champ lorsque rien n’est sélectionné.',
+            ariaLabelledby:
+              'Identifiants des éléments dont le texte nomme le champ, comme un libellé placé hors du composant, transmis à l’attribut natif aria-labelledby.',
+            readonly:
+              'Affiche le champ en lecture seule, empêchant l’ouverture de la popover.',
+            required: 'Marque le champ comme requis.',
+            optional:
+              'Ajoute une mention atténuée « (facultatif) » après le libellé, sauf si required est aussi défini.',
+            size: 'Taille visuelle du champ du sélecteur de date et d’heure.',
+            value:
+              'Date et heure sélectionnées actuelles, liables en deux sens via [(value)].',
+            weekStartsOn:
+              'Premier jour de la semaine dans la grille du calendrier (0 pour dimanche, 1 pour lundi).',
+            changed:
+              'Émis lorsque la date ou l’heure change, y compris lors d’un effacement.',
+            clear: 'Efface la date et l’heure et émet changed avec null.',
+            close: 'Ferme la popover du calendrier.',
+            focus: 'Place le focus clavier sur le champ de date et d’heure.',
             open: 'Ouvre la popover du calendrier et place le focus sur la cellule du jour ciblé.',
             toggle: 'Bascule la popover du calendrier entre ouvert et fermé.',
           },
@@ -4279,6 +4339,10 @@ export const frFR: WebMessages = {
           },
           'date-picker': {
             label: 'Date du rendez-vous',
+          },
+          'date-time-picker': {
+            label: 'Répétition',
+            placeholder: 'Sélectionner une date et une heure…',
           },
           divider: {
             label: 'OU',

@@ -19,6 +19,7 @@ import { ColorPickerComponent } from './color-picker/color-picker.component';
 import { CopyButtonComponent } from './copy-button/copy-button.component';
 import { DataTableComponent } from './data-table/data-table.component';
 import { DatePickerComponent } from './date-picker/date-picker.component';
+import { DateTimePickerComponent } from './date-time-picker/date-time-picker.component';
 import { DialogComponent } from './dialog/dialog.component';
 import { DrawerComponent } from './drawer/drawer.component';
 import { DropdownComponent } from './dropdown/dropdown.component';
@@ -79,6 +80,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
     CopyButtonComponent,
     DataTableComponent,
     DatePickerComponent,
+    DateTimePickerComponent,
     DialogComponent,
     DrawerComponent,
     DropdownComponent,
@@ -136,6 +138,7 @@ import { WaterfallChartComponent } from './waterfall-chart/waterfall-chart.compo
       [columns]="[]"
       [data]="[]" />
     <ea-date-picker aria-label="Name" />
+    <ea-date-time-picker aria-label="Name" />
     <ea-dialog aria-label="Name" />
     <ea-drawer aria-label="Name" />
     <ea-dropdown aria-label="Name" />

@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   type ElementRef,
   computed,
   forwardRef,
@@ -19,29 +18,21 @@ import { FieldLabelComponent } from '../field/field-label.component';
 import { FieldMessagesComponent } from '../field/field-messages.component';
 import { injectControlErrorState } from '../forms/control-error-state';
 import { EagamiI18nService } from '../i18n/i18n.service';
-import { ChevronDownIconComponent } from '../icons/chevron-down.component';
-import { ChevronUpIconComponent } from '../icons/chevron-up.component';
 import { ClockIconComponent } from '../icons/clock.component';
 import { XIconComponent } from '../icons/x.component';
 import { focusOnReveal } from '../popover/focus-on-reveal';
 import { PopoverComponent } from '../popover/popover.component';
 import { type EaSize } from '../sizes';
 import { uniqueId } from '../unique-id';
+import { type TimeFormat, type TimeUnit, displayTime, parseTypedTime } from './time';
+import { TimeColumnsComponent } from './time-columns.component';
+import { TimeState } from './time-state';
 
 /** Visual size of the time picker trigger. */
 export type TimePickerSize = EaSize;
 
 /** Display format for the trigger label. The wire value is always 24h. */
-export type TimePickerFormat = '12h' | '24h';
-
-/** Internal identifier for the three unit columns. */
-type Unit = 'hours' | 'minutes' | 'seconds';
-
-interface ParsedTime {
-  readonly hours: number;
-  readonly minutes: number;
-  readonly seconds: number;
-}
+export type TimePickerFormat = TimeFormat;
 
 /**
  * Pops a stepper UI for selecting an `HH:MM[:SS]` time. The wire value is
@@ -76,12 +67,11 @@ interface ParsedTime {
     '[attr.aria-labelledby]': 'null',
   },
   imports: [
-    ChevronDownIconComponent,
-    ChevronUpIconComponent,
     ClockIconComponent,
     FieldLabelComponent,
     FieldMessagesComponent,
     PopoverComponent,
+    TimeColumnsComponent,
     XIconComponent,
   ],
   providers: [
@@ -98,20 +88,13 @@ export class TimePickerComponent
 {
   protected readonly triggerEl = viewChild<ElementRef<HTMLElement>>('triggerEl');
   protected readonly inputEl = viewChild<ElementRef<HTMLInputElement>>('inputEl');
-  protected readonly hoursEl = viewChild<ElementRef<HTMLInputElement>>('hoursEl');
-  protected readonly minutesEl = viewChild<ElementRef<HTMLInputElement>>('minutesEl');
-  protected readonly secondsEl = viewChild<ElementRef<HTMLInputElement>>('secondsEl');
   protected readonly i18n = inject(EagamiI18nService);
-  private readonly destroyRef = inject(DestroyRef);
   private readonly popover = viewChild(PopoverComponent);
+  private readonly columns = viewChild(TimeColumnsComponent);
   private readonly focusHoursOnReveal = focusOnReveal(
     () => this.isOpen(),
     () => this.popover(),
-    () => {
-      const el = this.hoursEl()?.nativeElement;
-      el?.focus();
-      el?.select();
-    },
+    () => this.columns()?.focusHours(),
   );
 
   readonly placeholder = input<string | undefined>(undefined);
@@ -141,16 +124,9 @@ export class TimePickerComponent
   readonly isOpen = signal(false);
   /** Raw text under edit in the field, or `null` while it mirrors the value. */
   readonly typedText = signal<string | null>(null);
-  /** Typed-digit buffer for the currently focused column, or `null` when idle. */
-  readonly editBuffer = signal<{ unit: Unit; digits: string } | null>(null);
   private readonly _formDisabled = signal(false);
   private onChange: (value: string | null) => void = () => {};
   private onTouched: () => void = () => {};
-
-  /** Long-press timers for the chevron buttons. Cleared on release/destroy. */
-  private holdDelayTimer: ReturnType<typeof setTimeout> | null = null;
-  private holdIntervalTimer: ReturnType<typeof setInterval> | null = null;
-  private holdStartedAt = 0;
 
   readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
   private readonly errorState = injectControlErrorState({
@@ -163,81 +139,35 @@ export class TimePickerComponent
   readonly showError = this.hasError;
   readonly showHint = computed(() => !!this.hint() && !this.hasError());
 
-  /** Parsed `[hh, mm, ss]` from the current value, defaulting to midnight. */
-  readonly parsed = computed<ParsedTime>(() => {
-    const parsed = parseTime(this.value());
-    return parsed ?? { hours: 0, minutes: 0, seconds: 0 };
+  protected readonly time = new TimeState({
+    value: this.value,
+    format: this.format,
+    includeSeconds: this.includeSeconds,
+    minuteStep: this.minuteStep,
+    secondStep: this.secondStep,
+    locked: computed(() => this.isDisabled() || this.readonly()),
+    onTimePicked: time => this.commit(time),
   });
+  /** Typed-digit buffer for the currently focused column, or `null` when idle. */
+  readonly editBuffer = this.time.editBuffer;
+  /** Hours, minutes and seconds of the current value, defaulting to midnight. */
+  readonly parsed = this.time.parsed;
+  /** `'AM' | 'PM'` for 12h mode; `null` in 24h. */
+  readonly period = this.time.period;
 
   /** True when the picker has a non-null value. Drives the clear button + placeholder fallback. */
   readonly hasValue = computed(() => this.value() !== null);
-
-  /** Hours digit displayed in the popover stepper. Honors the `format` input. */
-  readonly displayHours = computed(() => {
-    const h = this.parsed().hours;
-    if (this.format() === '24h') {
-      return h;
-    }
-    // 12h: 0 maps to 12 (midnight as 12 AM), 13–23 map to 1–11
-    return h % 12 === 0 ? 12 : h % 12;
-  });
-
-  /**
-   * Text shown in a column's value cell. Reflects the typed-digit buffer when
-   * the user is mid-edit on that column; otherwise renders the committed
-   * value. Hours pad to two digits in 24h mode only (so 9 AM still reads as
-   * "9", but 09:00 in 24h reads as "09").
-   */
-  hoursText = computed(() => {
-    const buf = this.editBuffer();
-    if (buf && buf.unit === 'hours') {
-      return buf.digits;
-    }
-    const h = this.displayHours();
-    return this.format() === '24h' ? pad2(h) : String(h);
-  });
-
-  minutesText = computed(() => {
-    const buf = this.editBuffer();
-    if (buf && buf.unit === 'minutes') {
-      return buf.digits;
-    }
-    return pad2(this.parsed().minutes);
-  });
-
-  secondsText = computed(() => {
-    const buf = this.editBuffer();
-    if (buf && buf.unit === 'seconds') {
-      return buf.digits;
-    }
-    return pad2(this.parsed().seconds);
-  });
-
-  /** `'AM' | 'PM'` for 12h mode; `null` in 24h. */
-  readonly period = computed<'AM' | 'PM' | null>(() => {
-    if (this.format() === '24h') {
-      return null;
-    }
-    return this.parsed().hours < 12 ? 'AM' : 'PM';
-  });
 
   /** Localized text shown on the trigger. Falls back to placeholder when no value. */
   readonly displayValue = computed(() => {
     if (!this.hasValue()) {
       return null;
     }
-    const { hours, minutes, seconds } = this.parsed();
-    const m = pad2(minutes);
-    const s = this.includeSeconds() ? `:${pad2(seconds)}` : '';
-    if (this.format() === '24h') {
-      return `${pad2(hours)}:${m}${s}`;
-    }
-    const display = hours % 12 === 0 ? 12 : hours % 12;
-    const period =
-      hours < 12
-        ? this.i18n.messages().timePicker.amLabel
-        : this.i18n.messages().timePicker.pmLabel;
-    return `${display}:${m}${s} ${period}`;
+    const { amLabel, pmLabel } = this.i18n.messages().timePicker;
+    return displayTime(this.parsed(), this.format(), this.includeSeconds(), {
+      am: amLabel,
+      pm: pmLabel,
+    });
   });
 
   readonly resolvedPlaceholder = computed(
@@ -279,11 +209,6 @@ export class TimePickerComponent
 
   setDisabledState(isDisabled: boolean): void {
     this._formDisabled.set(isDisabled);
-  }
-
-  constructor() {
-    super();
-    this.destroyRef.onDestroy(() => this.stopHold());
   }
 
   /**
@@ -385,414 +310,37 @@ export class TimePickerComponent
       pm: labels.pmLabel,
     });
     if (parsed) {
-      this.commit(parsed);
+      this.time.commit(parsed);
     }
   }
 
-  /** Stepper button or keyboard arrow nudges one column up or down. */
-  step(unit: Unit, direction: 1 | -1): void {
-    if (this.isDisabled() || this.readonly()) {
-      return;
-    }
-    const { hours, minutes, seconds } = this.parsed();
-    const next = nextTime(
-      { hours, minutes, seconds },
-      unit,
-      direction,
-      this.minuteStep(),
-      this.secondStep(),
-    );
-    this.commit(next);
-  }
-
-  /**
-   * Keyboard activation of a stepper button dispatches only a click, never the
-   * pointer events that drive the hold repeat. `detail` is 0 for those
-   * synthetic clicks, so pointer presses (already handled by startHold) are
-   * ignored here.
-   */
-  onStepClick(unit: Unit, direction: 1 | -1, event: MouseEvent): void {
-    if (event.detail === 0) {
-      this.step(unit, direction);
-    }
-  }
-
-  /**
-   * Begin a long-press repeat on a chevron button. Fires once immediately,
-   * then after a `HOLD_INITIAL_DELAY` pause repeats at `HOLD_INTERVAL_MS`,
-   * accelerating to `HOLD_FAST_INTERVAL_MS` after `HOLD_ACCELERATE_AFTER_MS`
-   * of continuous holding. Pointer up / leave / cancel stops the repeat.
-   */
-  startHold(unit: Unit, direction: 1 | -1, event: Event): void {
-    if (this.isDisabled() || this.readonly()) {
-      return;
-    }
-    event.preventDefault();
-    this.stopHold();
-    this.step(unit, direction);
-    this.holdStartedAt = performance.now();
-    this.holdDelayTimer = setTimeout(() => {
-      this.holdIntervalTimer = setInterval(() => {
-        this.step(unit, direction);
-        const elapsed = performance.now() - this.holdStartedAt;
-        if (elapsed > HOLD_ACCELERATE_AFTER_MS && this.holdIntervalTimer !== null) {
-          clearInterval(this.holdIntervalTimer);
-          this.holdIntervalTimer = setInterval(
-            () => this.step(unit, direction),
-            HOLD_FAST_INTERVAL_MS,
-          );
-        }
-      }, HOLD_INTERVAL_MS);
-    }, HOLD_INITIAL_DELAY);
-  }
-
-  /** End any in-flight long-press repeat. Idempotent. */
-  stopHold(): void {
-    if (this.holdDelayTimer !== null) {
-      clearTimeout(this.holdDelayTimer);
-      this.holdDelayTimer = null;
-    }
-    if (this.holdIntervalTimer !== null) {
-      clearInterval(this.holdIntervalTimer);
-      this.holdIntervalTimer = null;
-    }
+  /** Nudges the hours, minutes or seconds up or down by one step. */
+  step(unit: TimeUnit, direction: 1 | -1): void {
+    this.time.step(unit, direction);
   }
 
   /** Switches the AM/PM period in 12h mode by toggling the 12-hour offset. */
   togglePeriod(): void {
-    if (this.isDisabled() || this.readonly() || this.format() === '24h') {
-      return;
-    }
-    const { hours, minutes, seconds } = this.parsed();
-    const flipped = (hours + 12) % 24;
-    this.commit({ hours: flipped, minutes, seconds });
+    this.time.togglePeriod();
   }
 
-  handlePopoverKeydown(event: KeyboardEvent, unit: Unit): void {
-    if (this.isDisabled() || this.readonly()) {
-      return;
-    }
-
-    // Digits, Backspace, and Delete pass through to the native `<input>`.
-    // The `(input)` handler picks them up via `onSpinnerInput`.
-    if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      this.flushBuffer();
-      this.step(unit, 1);
-    } else if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      this.flushBuffer();
-      this.step(unit, -1);
-    } else if (event.key === 'PageUp') {
-      event.preventDefault();
-      this.flushBuffer();
-      // Coarse step: 5× the configured step (or 10 for hours)
-      const coarse = unit === 'hours' ? 10 : 5;
-      for (let i = 0; i < coarse; i++) {
-        this.step(unit, 1);
-      }
-    } else if (event.key === 'PageDown') {
-      event.preventDefault();
-      this.flushBuffer();
-      const coarse = unit === 'hours' ? 10 : 5;
-      for (let i = 0; i < coarse; i++) {
-        this.step(unit, -1);
-      }
-    } else if (event.key === 'Enter') {
-      event.preventDefault();
-      this.flushBuffer();
-      // Commit the currently displayed time even if it wasn't edited, so a
-      // user who opens the picker on a null value and hits Enter gets the
-      // default `00:00` (the fallback returned by `parsed()`).
-      this.commit(this.parsed());
-      this.close();
-      this.inputEl()?.nativeElement.focus();
-    }
-    // Escape bubbles up to the popover wrapper's handler, which closes
-    // Tab is handled by the browser; (blur) on the leaving input flushes
-  }
-
-  /** Escape from anywhere inside the popover closes it and refocuses the field. */
-  onPopoverEscape(event: Event): void {
-    event.preventDefault();
-    this.editBuffer.set(null);
+  // Enter in a column closes the popover, with the time already in place
+  protected onTimeAccepted(): void {
     this.close();
     this.inputEl()?.nativeElement.focus();
   }
 
-  /** Select-all on focus so the first keystroke replaces the current value. */
-  onSpinnerFocus(event: FocusEvent): void {
-    const el = event.currentTarget as HTMLInputElement;
-    // afterNextRender-ish: wait one tick so iOS / Safari accept the select()
-    queueMicrotask(() => el.select());
+  // Escape from anywhere inside the popover closes it and refocuses the field
+  protected onPopoverEscape(event: Event): void {
+    event.preventDefault();
+    this.time.discardDigits();
+    this.close();
+    this.inputEl()?.nativeElement.focus();
   }
 
-  /**
-   * Native `(input)` event: the typed value is already in `el.value`. Strip
-   * non-digits, update the buffer (which drives the displayed text), and
-   * commit + auto-advance once the column is full or a third digit would
-   * overflow.
-   */
-  onSpinnerInput(unit: Unit, event: Event): void {
-    if (this.isDisabled() || this.readonly()) {
-      return;
-    }
-    const el = event.currentTarget as HTMLInputElement;
-    const raw = el.value;
-    const digits = raw.replace(/\D/g, '').slice(0, 2);
-    if (digits !== raw) {
-      el.value = digits;
-    }
-
-    this.editBuffer.set({ unit, digits });
-
-    if (digits.length === 2) {
-      this.commitDigits(unit, digits);
-      this.advanceFocus(unit);
-      return;
-    }
-    if (digits.length === 1 && this.cannotExtend(unit, digits)) {
-      // A single digit already saturates the unit (e.g. `9` in minutes: a
-      // second `0`–`5` would be needed to stay ≤ 59, but 9 + 0 = 90 > 59).
-      this.commitDigits(unit, digits);
-      this.advanceFocus(unit);
-    }
+  private commit(time: string): void {
+    this.value.set(time);
+    this.onChange(time);
+    this.changed.emit(time);
   }
-
-  /** Commits the current buffer if any. Wired to each input's `(blur)`. */
-  onSpinnerBlur(): void {
-    this.flushBuffer();
-  }
-
-  /** True when no digit `0`–`9` can validly extend the current buffer. */
-  private cannotExtend(unit: Unit, digits: string): boolean {
-    const candidate = parseInt(`${digits}0`, 10);
-    return candidate > this.maxFor(unit);
-  }
-
-  /** Commits any pending buffer. Called on blur, on arrow keys, on Tab. */
-  private flushBuffer(): void {
-    const buf = this.editBuffer();
-    if (!buf || buf.digits.length === 0) {
-      this.editBuffer.set(null);
-      return;
-    }
-    this.commitDigits(buf.unit, buf.digits);
-  }
-
-  /** Writes the buffered digits into the value and clears the buffer. */
-  private commitDigits(unit: Unit, digits: string): void {
-    const raw = parseInt(digits, 10);
-    if (isNaN(raw)) {
-      this.editBuffer.set(null);
-      return;
-    }
-    const max = this.maxFor(unit);
-    const clamped = Math.min(max, Math.max(this.minFor(unit), raw));
-    const { hours, minutes, seconds } = this.parsed();
-    let next: ParsedTime;
-    if (unit === 'hours') {
-      next = { hours: this.hoursFromTyped(clamped), minutes, seconds };
-    } else if (unit === 'minutes') {
-      next = { hours, minutes: clamped, seconds };
-    } else {
-      next = { hours, minutes, seconds: clamped };
-    }
-    this.editBuffer.set(null);
-    this.commit(next);
-  }
-
-  /**
-   * Map a typed hours value back to 24h. In 24h mode the typed value is the
-   * hour. In 12h mode the typed value is interpreted in the current period
-   * (AM: 12 maps to 0, others stay; PM: 12 stays, others add 12).
-   */
-  private hoursFromTyped(typed: number): number {
-    if (this.format() === '24h') {
-      return typed;
-    }
-    const isPm = this.period() === 'PM';
-    if (typed === 12) {
-      return isPm ? 12 : 0;
-    }
-    return isPm ? typed + 12 : typed;
-  }
-
-  private minFor(unit: Unit): number {
-    if (unit !== 'hours') {
-      return 0;
-    }
-    return this.format() === '24h' ? 0 : 1;
-  }
-
-  private maxFor(unit: Unit): number {
-    if (unit === 'hours') {
-      return this.format() === '24h' ? 23 : 12;
-    }
-    return 59;
-  }
-
-  /** Move focus to the next unit column, looping back to hours at the end. */
-  private advanceFocus(unit: Unit): void {
-    const next = this.nextUnit(unit);
-    const el =
-      next === 'hours'
-        ? this.hoursEl()?.nativeElement
-        : next === 'minutes'
-          ? this.minutesEl()?.nativeElement
-          : this.secondsEl()?.nativeElement;
-    el?.focus();
-  }
-
-  private nextUnit(unit: Unit): Unit {
-    if (unit === 'hours') {
-      return 'minutes';
-    }
-    if (unit === 'minutes') {
-      return this.includeSeconds() ? 'seconds' : 'hours';
-    }
-    return 'hours';
-  }
-
-  private commit(time: ParsedTime): void {
-    const str = formatTime(time, this.includeSeconds());
-    if (str === this.value()) {
-      return;
-    }
-    this.value.set(str);
-    this.onChange(str);
-    this.changed.emit(str);
-  }
-}
-
-/** Delay before a held chevron button starts repeating, in ms. */
-const HOLD_INITIAL_DELAY = 400;
-/** Repeat interval while a chevron button is held, in ms. */
-const HOLD_INTERVAL_MS = 90;
-/** After this many ms of continuous hold, the repeat accelerates. */
-const HOLD_ACCELERATE_AFTER_MS = 1500;
-/** Repeat interval once the long-press has accelerated, in ms. */
-const HOLD_FAST_INTERVAL_MS = 35;
-
-/** Pad a 0–59 unit to two digits. */
-function pad2(n: number): string {
-  return n < 10 ? `0${n}` : `${n}`;
-}
-
-/**
- * Reads a hand-typed time, leniently. Bare digits are a 24-hour clock ("5" is
- * 05:00, "130" is 01:30, "1234" is 12:34, "123456" adds seconds); `:`, `.`,
- * `h`, and spaces all separate units ("17h30", "12.34", "12 34"); a trailing
- * AM/PM token, in English or the current locale's labels, reads the hour on
- * the 12-hour clock ("5pm" is 17:00, "12am" is 00:00). Returns `null` for
- * anything that names no valid time.
- */
-function parseTypedTime(
-  text: string,
-  labels: { am: string; pm: string },
-): ParsedTime | null {
-  let rest = text.trim().toLowerCase();
-
-  let period: 'am' | 'pm' | null = null;
-  const tokens: [string, 'am' | 'pm'][] = [
-    [labels.am.toLowerCase(), 'am'],
-    [labels.pm.toLowerCase(), 'pm'],
-    ['a.m.', 'am'],
-    ['p.m.', 'pm'],
-    ['am', 'am'],
-    ['pm', 'pm'],
-    ['a', 'am'],
-    ['p', 'pm'],
-  ];
-  for (const [token, kind] of tokens) {
-    if (token && rest.endsWith(token)) {
-      rest = rest.slice(0, -token.length).trim();
-      period = kind;
-      break;
-    }
-  }
-
-  const separated = rest.replace(/[.h]/g, ':').replace(/\s+/g, ':').replace(/:$/, '');
-
-  let hours: number;
-  let minutes: number;
-  let seconds: number;
-
-  const parts = /^(\d{1,2})(?::(\d{1,2})(?::(\d{1,2}))?)?$/.exec(separated);
-  if (parts) {
-    hours = parseInt(parts[1], 10);
-    minutes = parts[2] !== undefined ? parseInt(parts[2], 10) : 0;
-    seconds = parts[3] !== undefined ? parseInt(parts[3], 10) : 0;
-  } else if (/^\d{3,6}$/.test(separated)) {
-    // An unbroken run splits from the right: minutes take two digits, seconds
-    // two more when present, and the hour keeps whatever is left
-    const withSeconds = separated.length >= 5;
-    const tail = withSeconds ? separated.slice(-4) : separated.slice(-2);
-    hours = parseInt(separated.slice(0, separated.length - tail.length), 10);
-    minutes = parseInt(tail.slice(0, 2), 10);
-    seconds = withSeconds ? parseInt(tail.slice(2), 10) : 0;
-  } else {
-    return null;
-  }
-
-  if (minutes > 59 || seconds > 59) {
-    return null;
-  }
-
-  if (period === null) {
-    return hours <= 23 ? { hours, minutes, seconds } : null;
-  }
-
-  if (hours > 12) {
-    return null;
-  }
-  return { hours: (hours % 12) + (period === 'pm' ? 12 : 0), minutes, seconds };
-}
-
-/** Parse `"HH:MM"` / `"HH:MM:SS"`; returns `null` for any malformed input. */
-function parseTime(input: string | null | undefined): ParsedTime | null {
-  if (!input) {
-    return null;
-  }
-  const match = /^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/.exec(input.trim());
-  if (!match) {
-    return null;
-  }
-  const hours = clamp(parseInt(match[1], 10), 0, 23);
-  const minutes = clamp(parseInt(match[2], 10), 0, 59);
-  const seconds = match[3] !== undefined ? clamp(parseInt(match[3], 10), 0, 59) : 0;
-  if (isNaN(hours) || isNaN(minutes) || isNaN(seconds)) {
-    return null;
-  }
-  return { hours, minutes, seconds };
-}
-
-function clamp(n: number, lo: number, hi: number): number {
-  return Math.min(hi, Math.max(lo, n));
-}
-
-function formatTime(time: ParsedTime, includeSeconds: boolean): string {
-  const base = `${pad2(time.hours)}:${pad2(time.minutes)}`;
-  return includeSeconds ? `${base}:${pad2(time.seconds)}` : base;
-}
-
-/** Wrap-around step for a unit. Hours wrap at 24, minutes/seconds at 60. */
-function nextTime(
-  current: ParsedTime,
-  unit: Unit,
-  direction: 1 | -1,
-  minuteStep: number,
-  secondStep: number,
-): ParsedTime {
-  const { hours, minutes, seconds } = current;
-  if (unit === 'hours') {
-    const nextHours = (hours + direction + 24) % 24;
-    return { hours: nextHours, minutes, seconds };
-  }
-  if (unit === 'minutes') {
-    const nextMinutes = (minutes + direction * minuteStep + 60) % 60;
-    return { hours, minutes: nextMinutes, seconds };
-  }
-  const nextSeconds = (seconds + direction * secondStep + 60) % 60;
-  return { hours, minutes, seconds: nextSeconds };
 }

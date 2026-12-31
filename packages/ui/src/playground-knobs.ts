@@ -19,6 +19,7 @@ import { COMMAND_PALETTE_KNOBS } from './lib/command-palette/command-palette.com
 import { COPY_BUTTON_KNOBS } from './lib/copy-button/copy-button.component.knobs';
 import { DATA_TABLE_KNOBS } from './lib/data-table/data-table.component.knobs';
 import { DATE_PICKER_KNOBS } from './lib/date-picker/date-picker.component.knobs';
+import { DATE_TIME_PICKER_KNOBS } from './lib/date-time-picker/date-time-picker.component.knobs';
 import { DIALOG_KNOBS } from './lib/dialog/dialog.component.knobs';
 import { DIVIDER_KNOBS } from './lib/divider/divider.component.knobs';
 import { DRAWER_KNOBS } from './lib/drawer/drawer.component.knobs';
@@ -104,6 +105,7 @@ export const PLAYGROUND_KNOBS = {
   'copy-button': COPY_BUTTON_KNOBS,
   'data-table': DATA_TABLE_KNOBS,
   'date-picker': DATE_PICKER_KNOBS,
+  'date-time-picker': DATE_TIME_PICKER_KNOBS,
   dialog: DIALOG_KNOBS,
   divider: DIVIDER_KNOBS,
   drawer: DRAWER_KNOBS,

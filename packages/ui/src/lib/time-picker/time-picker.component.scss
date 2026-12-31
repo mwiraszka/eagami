@@ -132,13 +132,10 @@
     transform: translateY(-50%);
   }
 
-  // Positioned by the host `<ea-popover>`; this class owns visual chrome and the
-  // column layout. The popover is portaled so it carries its own scale, and its
-  // gaps, dimensions, and fonts are em-based, so it scales from this one knob.
+  // Positioned by the host `<ea-popover>`; this class only owns visual chrome. The
+  // popover is portaled so it carries its own scale, which the columns take theirs
+  // from.
   &__popover {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
     padding: 0.75em;
     border: var(--border-width-thin) solid var(--color-border-default);
     border-radius: var(--radius-md);
@@ -167,120 +164,6 @@
     }
     &--xl {
       font-size: var(--font-size-xl);
-    }
-  }
-
-  &__column {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25em;
-  }
-
-  // Wider than tall so the stacked pair spans the column; height stays on the
-  // shared icon-button box
-  &__step {
-    @include ea.icon-button;
-    width: 2.25em;
-
-    ea-icon-chevron-up,
-    ea-icon-chevron-down {
-      width: 1em;
-      height: 1em;
-    }
-  }
-
-  &__value {
-    width: 2.25em;
-    height: 2.25em;
-    padding: 0;
-    border: var(--border-width-thin) solid transparent;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-bg-muted);
-    font-family: var(--font-family-mono);
-    font-size: 1em;
-    font-weight: var(--font-weight-medium);
-    text-align: center;
-    color: var(--color-text-primary);
-    font-variant-numeric: tabular-nums;
-    appearance: none;
-    cursor: text;
-
-    &::selection {
-      background-color: var(--color-brand-default);
-      color: var(--color-text-inverse);
-    }
-
-    &:hover {
-      border-color: var(--color-border-default);
-    }
-
-    &:focus {
-      outline: none;
-      @include ea.focus-ring-inset;
-      background-color: var(--color-bg-base);
-    }
-  }
-
-  &__separator {
-    font-family: var(--font-family-mono);
-    font-size: 1em;
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-secondary);
-    user-select: none;
-  }
-
-  &__period {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25em;
-    margin-inline-start: 0.25em;
-  }
-
-  &__period-option {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    // 3.33em of this element's 0.75em font is the original 40px at the md scale
-    min-width: 3.33em;
-    padding: 0.33em 0.66em;
-    border: var(--border-width-thin) solid var(--color-border-default);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-bg-base);
-    font-family: var(--font-family-sans);
-    font-size: 0.75em;
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    transition: var(--transition-colors);
-
-    &:hover {
-      background-color: var(--color-state-hover);
-      color: var(--color-text-primary);
-    }
-
-    &:focus-visible {
-      outline: none;
-      @include ea.focus-ring-inset-banded;
-    }
-
-    &--active {
-      background-color: var(--color-brand-default);
-      border-color: var(--color-brand-default);
-      color: var(--color-text-inverse);
-
-      &:hover {
-        background-color: var(--color-brand-hover);
-        border-color: var(--color-brand-hover);
-        color: var(--color-text-inverse);
-      }
-
-      @media (forced-colors: active) {
-        background-color: Highlight;
-        border-color: Highlight;
-        color: HighlightText;
-      }
     }
   }
 }

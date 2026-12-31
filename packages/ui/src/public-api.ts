@@ -43,6 +43,7 @@ export * from './lib/data-table/data-table.component';
 export * from './lib/code-input/code-input.component';
 export * from './lib/date-picker/date-picker-shortcut-types';
 export * from './lib/date-picker/date-picker.component';
+export * from './lib/date-time-picker/date-time-picker.component';
 export * from './lib/dialog/dialog.component';
 export * from './lib/dialog/dialog-ref';
 export * from './lib/dialog/dialog.service';

@@ -661,6 +661,7 @@ export const de: WebMessages = {
         'copy-button': 'Kopierschaltfläche',
         'data-table': 'Datentabelle',
         'date-picker': 'Datumsauswahl',
+        'date-time-picker': 'Datums- und Zeitauswahl',
         dialog: 'Dialog',
         divider: 'Trennlinie',
         drawer: 'Seitenpanel',
@@ -2176,6 +2177,31 @@ export const de: WebMessages = {
             disabledDates: 'Gesperrte Daten',
             labelIcon: 'Beschriftungssymbol',
           },
+          'date-time-picker': {
+            label: 'Beschriftung',
+            placeholder: 'Platzhalter',
+            size: 'Größe',
+            format: 'Format',
+            timeFormat: 'Zeitformat',
+            includeSeconds: 'Mit Sekunden',
+            minuteStep: 'Minutenschritt',
+            secondStep: 'Sekundenschritt',
+            defaultTime: 'Standarduhrzeit',
+            disabled: 'Deaktiviert',
+            readonly: 'Schreibgeschützt',
+            required: 'Erforderlich',
+            optional: 'Optional',
+            weekStartsOn: 'Woche beginnt am',
+            disableMondays: 'Montage sperren',
+            disableTuesdays: 'Dienstage sperren',
+            disableWednesdays: 'Mittwoche sperren',
+            disableThursdays: 'Donnerstage sperren',
+            disableFridays: 'Freitage sperren',
+            disableSaturdays: 'Samstage sperren',
+            disableSundays: 'Sonntage sperren',
+            disabledDates: 'Gesperrte Daten',
+            labelIcon: 'Beschriftungssymbol',
+          },
           dropdown: {
             loading: 'Ladezustand',
             loadingTime: 'Ladezeit (ms)',
@@ -2299,6 +2325,7 @@ export const de: WebMessages = {
           },
           accordion: { headingLevel: '(nur semantisch)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
+          'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Beide öffnen denselben Dialog.' },
           'transfer-list': { headingLevel: '(nur semantisch)' },
           'virtual-list': {
@@ -3498,28 +3525,9 @@ export const de: WebMessages = {
               'Aktuelle Uhrzeit-Zeichenkette in HH:MM oder HH:MM:SS (24-Stunden), bidirektional bindbar über [(value)], oder null, wenn nicht gesetzt.',
             changed:
               'Wird mit der neuen Uhrzeit-Zeichenkette ausgelöst, wann immer der Nutzer die ausgewählte Uhrzeit ändert.',
-            advanceFocus:
-              'Verschiebt den Fokus auf die nächste Einheitenspalte, nachdem eine Zifferneingabe abgeschlossen ist.',
-            cannotExtend:
-              'Gibt true zurück, wenn keine weitere Ziffer den aktuellen Puffer für die gegebene Einheit gültig erweitern kann.',
-            commitDigits:
-              'Parst die gepufferte Ziffern-Zeichenkette, begrenzt sie auf den gültigen Bereich der Einheit und schreibt sie in den Wert.',
-            flushBuffer:
-              'Übernimmt einen ausstehenden Eingabeziffern-Puffer und leert ihn.',
-            hoursFromTyped:
-              'Wandelt einen eingegebenen Stundenwert in sein 24-Stunden-Äquivalent um, unter Berücksichtigung der aktuellen AM/PM-Periode.',
             onPopoverCloseRequested:
               'Schließt das Popover, wenn der Nutzer außerhalb des Pickers klickt.',
-            onSpinnerBlur:
-              'Übernimmt einen ausstehenden Ziffernpuffer, wenn eine Spinner-Spalte den Fokus verliert.',
-            onSpinnerFocus:
-              'Wählt den gesamten Text in einer Spinner-Spalte aus, wenn sie den Fokus erhält, sodass der erste Tastendruck ihn ersetzt.',
-            onSpinnerInput:
-              'Verarbeitet Zifferneingaben in einer Spinner-Spalte, aktualisiert den Puffer und verschiebt den Fokus automatisch, wenn die Spalte voll ist.',
-            startHold:
-              'Startet eine Lang-Druck-Wiederholung auf einem Chevron-Button, stuft die gegebene Einheit und beschleunigt nach einer Verzögerung.',
             step: 'Stuft die gegebene Einheitenspalte um eine konfigurierte Schrittweite nach oben oder unten.',
-            stopHold: 'Bricht alle laufenden Lang-Druck-Wiederholungs-Timer ab.',
             togglePeriod:
               'Wechselt die AM/PM-Periode im 12-Stunden-Modus durch Umschalten des 12-Stunden-Offsets.',
           },
@@ -3648,6 +3656,57 @@ export const de: WebMessages = {
             focus: 'Verschiebt den Tastaturfokus auf das Datumsfeld.',
             onPopoverCloseRequested:
               'Schließt das Popover, wenn der Nutzer außerhalb der Datumsauswahl klickt.',
+            open: 'Öffnet das Kalender-Popover und verschiebt den Fokus auf die fokussierte Tageszelle.',
+            toggle: 'Schaltet das Kalender-Popover zwischen geöffnet und geschlossen um.',
+          },
+          'date-time-picker': {
+            disabled: 'Deaktiviert die Auswahl.',
+            errorMsg:
+              'Fehlermeldung unter dem Feld, die den Hinweis ersetzt und das Feld als ungültig kennzeichnet.',
+            format: 'Anzeigeformat des ausgewählten Datums (short, medium oder long).',
+            timeFormat:
+              'Uhr, in der die Uhrzeit angezeigt und eingestellt wird: 12h mit AM und PM oder 24h.',
+            includeSeconds: 'Zeigt eine Sekundenspalte neben Stunden und Minuten.',
+            minuteStep:
+              'Schrittweite, an die die Minutenspalte beim Stufen oder Ziehen einrastet.',
+            secondStep:
+              'Schrittweite, an die die Sekundenspalte beim Stufen oder Ziehen einrastet.',
+            defaultTime:
+              'Uhrzeit, mit der ein Tag beginnt, wenn er vor dem Einstellen einer Uhrzeit ausgewählt wird, als HH:MM im 24-Stunden-Format.',
+            hint: 'Hilfetext unter dem Feld, ausgeblendet, solange ein Fehler angezeigt wird.',
+            id: 'id, die auf das Feld und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
+            labelIcon:
+              'Optionale Icon-Komponente, die vor dem Beschriftungstext gerendert wird.',
+            label: 'Textlabel, das über dem Feld gerendert wird.',
+            locale:
+              'BCP-47-Sprach-Tag, das für die Datumsformatierung verwendet wird, mit dem globalen Sprachraum als Standard, wenn weggelassen.',
+            maxDate:
+              'Spätestes Datum mit Uhrzeit, das der Nutzer auswählen kann, auf die Minute genau; spätere Tage sind im Kalender deaktiviert.',
+            minDate:
+              'Frühestes Datum mit Uhrzeit, das der Nutzer auswählen kann, auf die Minute genau; frühere Tage sind im Kalender deaktiviert.',
+            disabledWeekdays:
+              'Wochentage, die nicht auswählbar sind, als Zahlen von 0 für Sonntag bis 6 für Samstag.',
+            disabledDates:
+              'Einzelne Daten und inklusive Zeiträume mit Start und Ende, die nicht auswählbar sind, zusätzlich zu den Grenzen minDate und maxDate.',
+            placeholder:
+              'Platzhalter, der im Feld angezeigt wird, solange nichts ausgewählt ist.',
+            ariaLabelledby:
+              'IDs der Elemente, deren Text das Feld benennt, etwa ein Label außerhalb der Komponente, weitergereicht an das native aria-labelledby-Attribut.',
+            readonly:
+              'Rendert das Feld schreibgeschützt und verhindert, dass sich das Popover öffnet.',
+            required: 'Kennzeichnet das Feld als erforderlich.',
+            optional:
+              'Fügt nach dem Label einen gedämpften Hinweis „(optional)“ hinzu, sofern nicht auch required gesetzt ist.',
+            size: 'Visuelle Größe des Feldes der Datums- und Zeitauswahl.',
+            value:
+              'Aktuell ausgewähltes Datum mit Uhrzeit, bidirektional bindbar über [(value)].',
+            weekStartsOn:
+              'Erster Tag der Woche im Kalenderraster (0 für Sonntag, 1 für Montag).',
+            changed:
+              'Wird ausgelöst, wenn sich das Datum oder die Uhrzeit ändert, auch beim Löschen.',
+            clear: 'Löscht Datum und Uhrzeit und gibt changed mit null aus.',
+            close: 'Schließt das Kalender-Popover.',
+            focus: 'Verschiebt den Tastaturfokus auf das Feld für Datum und Uhrzeit.',
             open: 'Öffnet das Kalender-Popover und verschiebt den Fokus auf die fokussierte Tageszelle.',
             toggle: 'Schaltet das Kalender-Popover zwischen geöffnet und geschlossen um.',
           },
@@ -4282,6 +4341,10 @@ export const de: WebMessages = {
           },
           'date-picker': {
             label: 'Termindatum',
+          },
+          'date-time-picker': {
+            label: 'Probe',
+            placeholder: 'Datum und Uhrzeit auswählen…',
           },
           divider: {
             label: 'ODER',

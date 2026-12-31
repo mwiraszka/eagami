@@ -660,6 +660,7 @@ export const is: WebMessages = {
         'copy-button': 'Afritunarhnappur',
         'data-table': 'Gagnatafla',
         'date-picker': 'Dagsetningarval',
+        'date-time-picker': 'Dagsetningar- og tímaval',
         dialog: 'Gluggi',
         divider: 'Skilrúm',
         drawer: 'Hliðarskúffa',
@@ -2175,6 +2176,31 @@ export const is: WebMessages = {
             disabledDates: 'Óvirkar dagsetningar',
             labelIcon: 'Táknmynd merkimiða',
           },
+          'date-time-picker': {
+            label: 'Merkimiði',
+            placeholder: 'Staðgengill',
+            size: 'Stærð',
+            format: 'Snið',
+            timeFormat: 'Tímasnið',
+            includeSeconds: 'Með sekúndum',
+            minuteStep: 'Mínútuskref',
+            secondStep: 'Sekúnduskref',
+            defaultTime: 'Sjálfgefinn tími',
+            disabled: 'Óvirkt',
+            readonly: 'Skrifvarið',
+            required: 'Krafist',
+            optional: 'Valfrjálst',
+            weekStartsOn: 'Vikan hefst á',
+            disableMondays: 'Loka á mánudaga',
+            disableTuesdays: 'Loka á þriðjudaga',
+            disableWednesdays: 'Loka á miðvikudaga',
+            disableThursdays: 'Loka á fimmtudaga',
+            disableFridays: 'Loka á föstudaga',
+            disableSaturdays: 'Loka á laugardaga',
+            disableSundays: 'Loka á sunnudaga',
+            disabledDates: 'Óvirkar dagsetningar',
+            labelIcon: 'Táknmynd merkimiða',
+          },
           dropdown: {
             loading: 'Hleður',
             loadingTime: 'Hleðslutími (ms)',
@@ -2298,6 +2324,7 @@ export const is: WebMessages = {
           },
           accordion: { headingLevel: '(aðeins merkingarlegt)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
+          'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Báðir opna sama gluggann.' },
           'transfer-list': { headingLevel: '(aðeins merkingarlegt)' },
           'virtual-list': {
@@ -3433,28 +3460,9 @@ export const is: WebMessages = {
               'Núverandi tímastrengur í HH:MM eða HH:MM:SS (24 tíma), tvíátta bindanlegur með [(value)], eða null þegar óstilltur.',
             changed:
               'Kviknar með nýja tímastrengnum hvenær sem notandinn breytir völdum tíma.',
-            advanceFocus:
-              'Færir fókus á næsta einingadálk eftir að tölustafsinnslátt er lokið.',
-            cannotExtend:
-              'Skilar satt þegar enginn viðbótartölustafur getur með gildum hætti framlengt núverandi biðminni fyrir gefnu eininguna.',
-            commitDigits:
-              'Þáttar biðminnaða tölustafsstrenginn, festir hann að gilda bili einingarinnar og skrifar hann í gildið.',
-            flushBuffer:
-              'Skuldbindur biðjandi innslegið tölustafsbiðminni og hreinsar það.',
-            hoursFromTyped:
-              'Breytir innslegnu klukkustundagildi í 24 tíma jafngildi þess, með tilliti til núverandi f.h./e.h. tímabils.',
             onPopoverCloseRequested:
               'Lokar sprettiglugganum þegar notandinn smellir utan veljunnar.',
-            onSpinnerBlur:
-              'Skuldbindur biðjandi tölustafsbiðminni þegar snúningsdálkur missir fókus.',
-            onSpinnerFocus:
-              'Velur allan texta í snúningsdálki þegar hann fær fókus svo fyrsta áslátt skipti honum út.',
-            onSpinnerInput:
-              'Meðhöndlar tölustafsinntak í snúningsdálki, uppfærir biðminnið og færir fókus sjálfvirkt áfram þegar dálkurinn er fullur.',
-            startHold:
-              'Hefur langþrýstingsendurtekningu á oddahnappi, þrepar gefnu eininguna og hraðar eftir töf.',
             step: 'Þrepar gefna einingadálkinn upp eða niður um eina stillta hækkun.',
-            stopHold: 'Hættir við allar í-flugi langþrýstingsendurtekningarklukkur.',
             togglePeriod:
               'Skiptir um f.h./e.h. tímabil í 12 tíma ham með því að víxla 12 tíma hliðruninni.',
           },
@@ -3578,6 +3586,53 @@ export const is: WebMessages = {
             focus: 'Færir lyklaborðsfókus á dagsetningarreitinn.',
             onPopoverCloseRequested:
               'Lokar sprettiglugganum þegar notandinn smellir utan dagsetningarveljunnar.',
+            open: 'Opnar dagatalssprettigluggann og færir fókus á fókusaða dagsreitinn.',
+            toggle: 'Víxlar dagatalssprettiglugganum milli opins og lokaðs.',
+          },
+          'date-time-picker': {
+            disabled: 'Gerir veljuna óvirka.',
+            errorMsg:
+              'Villuboð sýnd fyrir neðan reitinn, koma í stað vísbendingar og merkja reitinn ógildan.',
+            format: 'Birtingarsnið valdu dagsetningarinnar (short, medium eða long).',
+            timeFormat:
+              'Klukkan sem tíminn er sýndur og stilltur á: 12h með f.h. og e.h., eða 24h.',
+            includeSeconds: 'Sýnir sekúndudálk við hlið klukkustunda og mínútna.',
+            minuteStep: 'Hækkun sem mínútudálkurinn smellur að þegar þrepað eða dregið.',
+            secondStep: 'Hækkun sem sekúndudálkurinn smellur að þegar þrepað eða dregið.',
+            defaultTime:
+              'Tíminn sem dagur byrjar með þegar hann er valinn áður en tími er stilltur, sem HH:MM á 24 tíma sniði.',
+            hint: 'Hjálpartexti sýndur fyrir neðan reitinn, falinn á meðan villa er sýnd.',
+            id: 'id sett á reitinn og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',
+            labelIcon:
+              'Valfrjáls táknmyndareining sem birtist á undan merkimiðatextanum.',
+            label: 'Textamerkimiði birtur fyrir ofan reitinn.',
+            locale:
+              'BCP 47 svæðismerki notað fyrir dagsetningarsnið, fellur aftur á altæka svæðið þegar því er sleppt.',
+            maxDate:
+              'Síðasta dagsetning og tími sem notandinn getur valið, upp á mínútu; síðari dagar eru óvirkir í dagatalinu.',
+            minDate:
+              'Fyrsta dagsetning og tími sem notandinn getur valið, upp á mínútu; fyrri dagar eru óvirkir í dagatalinu.',
+            disabledWeekdays:
+              'Vikudagar sem ekki er hægt að velja, sem tölur frá 0 fyrir sunnudag til 6 fyrir laugardag.',
+            disabledDates:
+              'Stakar dagsetningar og tímabil með upphafi og enda, að báðum meðtöldum, sem ekki er hægt að velja, til viðbótar við mörkin minDate og maxDate.',
+            placeholder: 'Staðgengill sýndur í reitnum á meðan ekkert er valið.',
+            ariaLabelledby:
+              'Auðkenni þeirra eininga sem gefa reitnum heiti með texta sínum, til dæmis merki utan íhlutarins, send áfram í innbyggða aria-labelledby eigindið.',
+            readonly:
+              'Birtir reitinn skrifvarinn, kemur í veg fyrir að sprettiglugginn opnist.',
+            required: 'Merkir reitinn sem nauðsynlegan.',
+            optional:
+              'Bætir daufri athugasemd „(valfrjálst)“ aftan við merkimiðann, nema required sé einnig stillt.',
+            size: 'Sjónræn stærð dagsetningar- og tímavalsreitsins.',
+            value: 'Núverandi valin dagsetning og tími, tvíátta bindanleg með [(value)].',
+            weekStartsOn:
+              'Fyrsti dagur vikunnar í dagatalsrúðunetinu (0 fyrir sunnudag, 1 fyrir mánudag).',
+            changed:
+              'Kviknar þegar dagsetningin eða tíminn breytist, þar á meðal við hreinsun.',
+            clear: 'Hreinsar dagsetninguna og tímann og sendir changed með null.',
+            close: 'Lokar dagatalssprettiglugganum.',
+            focus: 'Færir lyklaborðsfókus á dagsetningar- og tímareitinn.',
             open: 'Opnar dagatalssprettigluggann og færir fókus á fókusaða dagsreitinn.',
             toggle: 'Víxlar dagatalssprettiglugganum milli opins og lokaðs.',
           },
@@ -4187,6 +4242,10 @@ export const is: WebMessages = {
           },
           'date-picker': {
             label: 'Dagsetning tíma',
+          },
+          'date-time-picker': {
+            label: 'Æfing',
+            placeholder: 'Veldu dagsetningu og tíma…',
           },
           divider: {
             label: 'EÐA',

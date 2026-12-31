@@ -190,6 +190,12 @@ const messages: EagamiMessages = {
       'desember',
     ],
   },
+  dateTimePicker: {
+    placeholder: 'Veldu dagsetningu og tíma…',
+    dialogLabel: 'Velja dagsetningu og tíma',
+    clear: 'Hreinsa dagsetningu og tíma',
+    done: 'Lokið',
+  },
   dialog: {
     close: 'Loka glugga',
   },

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.136.0] - 2026-12-31
+
+### Added
+
+- Add `ea-date-time-picker`, a form field for a date and a time in one value, set from a calendar beside the time columns or typed.
+
+### Changed
+
+- **Breaking:** Remove the methods behind the time columns of `ea-time-picker`, such as `startHold()` and `commitDigits()`, which were never meant to be called from outside.
+
+### Fixed
+
+- Keep the hours of `ea-time-picker` to the left of the minutes on right-to-left pages, where 09:00 read as 00:09.
+
 ## [5.135.0] - 2026-12-31
 
 ### Added
@@ -2685,6 +2699,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.136.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.135.0...ui-v5.136.0
 [5.135.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.133.0...ui-v5.135.0
 [5.133.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.132.0...ui-v5.133.0
 [5.132.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.131.0...ui-v5.132.0

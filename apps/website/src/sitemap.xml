@@ -151,6 +151,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://eagami.com/ui/components/date-time-picker</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://eagami.com/ui/components/dialog</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

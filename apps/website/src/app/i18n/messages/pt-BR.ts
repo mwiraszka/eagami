@@ -655,6 +655,7 @@ export const ptBR: WebMessages = {
         'copy-button': 'Botão de copiar',
         'data-table': 'Tabela de dados',
         'date-picker': 'Seletor de data',
+        'date-time-picker': 'Seletor de data e hora',
         dialog: 'Diálogo',
         divider: 'Divisor',
         drawer: 'Gaveta',
@@ -2162,6 +2163,31 @@ export const ptBR: WebMessages = {
             disabledDates: 'Datas desativadas',
             labelIcon: 'Ícone do rótulo',
           },
+          'date-time-picker': {
+            label: 'Rótulo',
+            placeholder: 'Espaço reservado',
+            size: 'Tamanho',
+            format: 'Formato',
+            timeFormat: 'Formato da hora',
+            includeSeconds: 'Incluir segundos',
+            minuteStep: 'Passo dos minutos',
+            secondStep: 'Passo dos segundos',
+            defaultTime: 'Horário padrão',
+            disabled: 'Desativado',
+            readonly: 'Somente leitura',
+            required: 'Obrigatório',
+            optional: 'Opcional',
+            weekStartsOn: 'A semana começa em',
+            disableMondays: 'Desativar segundas-feiras',
+            disableTuesdays: 'Desativar terças-feiras',
+            disableWednesdays: 'Desativar quartas-feiras',
+            disableThursdays: 'Desativar quintas-feiras',
+            disableFridays: 'Desativar sextas-feiras',
+            disableSaturdays: 'Desativar sábados',
+            disableSundays: 'Desativar domingos',
+            disabledDates: 'Datas desativadas',
+            labelIcon: 'Ícone do rótulo',
+          },
           dropdown: {
             loading: 'Carregando',
             loadingTime: 'Tempo de carregamento (ms)',
@@ -2285,6 +2311,7 @@ export const ptBR: WebMessages = {
           },
           accordion: { headingLevel: '(apenas semântico)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
+          'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Ambos abrem o mesmo diálogo.' },
           'transfer-list': { headingLevel: '(apenas semântico)' },
           'virtual-list': {
@@ -3453,29 +3480,9 @@ export const ptBR: WebMessages = {
               'String de horário atual em HH:MM ou HH:MM:SS (24 horas), vinculável de forma bidirecional via [(value)], ou null quando não definida.',
             changed:
               'Dispara com a nova string de horário sempre que o usuário altera o horário selecionado.',
-            advanceFocus:
-              'Move o foco para a próxima coluna de unidade após a entrada de um dígito ser concluída.',
-            cannotExtend:
-              'Retorna verdadeiro quando nenhum dígito adicional pode estender validamente o buffer atual para a unidade dada.',
-            commitDigits:
-              'Analisa a string de dígitos no buffer, limita-a ao intervalo válido da unidade e a grava no valor.',
-            flushBuffer:
-              'Confirma qualquer buffer pendente de dígitos digitados e o limpa.',
-            hoursFromTyped:
-              'Converte um valor de horas digitado em seu equivalente de 24 horas, considerando o período AM/PM atual.',
             onPopoverCloseRequested:
               'Fecha o popover quando o usuário clica fora do seletor.',
-            onSpinnerBlur:
-              'Confirma qualquer buffer de dígito pendente quando uma coluna do spinner perde o foco.',
-            onSpinnerFocus:
-              'Seleciona todo o texto de uma coluna do spinner quando ela recebe o foco, para que a primeira tecla o substitua.',
-            onSpinnerInput:
-              'Trata a entrada de dígito em uma coluna do spinner, atualiza o buffer e avança o foco automaticamente quando a coluna está cheia.',
-            startHold:
-              'Inicia uma repetição de pressionamento longo em um botão de chevron, variando a unidade dada e acelerando após um atraso.',
             step: 'Varia a coluna de unidade dada para cima ou para baixo em um incremento configurado.',
-            stopHold:
-              'Cancela quaisquer temporizadores de repetição de pressionamento longo em andamento.',
             togglePeriod:
               'Alterna o período AM/PM no modo de 12 horas alternando o deslocamento de 12 horas.',
           },
@@ -3600,6 +3607,54 @@ export const ptBR: WebMessages = {
             focus: 'Move o foco do teclado para o campo de data.',
             onPopoverCloseRequested:
               'Fecha o popover quando o usuário clica fora do seletor de data.',
+            open: 'Abre o popover do calendário e move o foco para a célula do dia focado.',
+            toggle: 'Alterna o popover do calendário entre aberto e fechado.',
+          },
+          'date-time-picker': {
+            disabled: 'Desativa o seletor.',
+            errorMsg:
+              'Mensagem de erro exibida abaixo do campo, substituindo a dica e marcando o campo como inválido.',
+            format: 'Formato de exibição da data selecionada (short, medium ou long).',
+            timeFormat:
+              'Relógio em que o horário é exibido e definido: 12h com AM e PM, ou 24h.',
+            includeSeconds: 'Mostra uma coluna de segundos ao lado de horas e minutos.',
+            minuteStep:
+              'Incremento ao qual a coluna de minutos se ajusta ao ser variada ou arrastada.',
+            secondStep:
+              'Incremento ao qual a coluna de segundos se ajusta ao ser variada ou arrastada.',
+            defaultTime:
+              'Horário com que um dia começa quando é escolhido antes de definir qualquer horário, em HH:MM no formato de 24 horas.',
+            hint: 'Texto auxiliar exibido abaixo do campo, oculto enquanto um erro é exibido.',
+            id: 'id aplicado ao campo e ao for do rótulo, gerado automaticamente quando omitido.',
+            labelIcon: 'Componente de ícone opcional exibido antes do texto do rótulo.',
+            label: 'Rótulo de texto renderizado acima do campo.',
+            locale:
+              'Tag de idioma BCP 47 usada para a formatação de data, recorrendo ao idioma global quando omitida.',
+            maxDate:
+              'Data e horário mais tardios que o usuário pode selecionar, com precisão de minuto; os dias posteriores são desativados no calendário.',
+            minDate:
+              'Data e horário mais antigos que o usuário pode selecionar, com precisão de minuto; os dias anteriores são desativados no calendário.',
+            disabledWeekdays:
+              'Dias da semana que não podem ser selecionados, como números de 0 para domingo a 6 para sábado.',
+            disabledDates:
+              'Datas avulsas e intervalos inclusivos com início e fim que não podem ser selecionados, além dos limites minDate e maxDate.',
+            placeholder: 'Placeholder exibido no campo enquanto nada é selecionado.',
+            ariaLabelledby:
+              'Ids dos elementos cujo texto nomeia o campo, como um rótulo fora do componente, repassados ao atributo nativo aria-labelledby.',
+            readonly:
+              'Renderiza o campo como somente leitura, impedindo a abertura do popover.',
+            required: 'Marca o campo como obrigatório.',
+            optional:
+              'Adiciona uma nota esmaecida “(opcional)” após o rótulo, a menos que required também esteja definido.',
+            size: 'Tamanho visual do campo do seletor de data e hora.',
+            value:
+              'Data e horário selecionados atuais, vinculáveis de forma bidirecional via [(value)].',
+            weekStartsOn:
+              'Primeiro dia da semana na grade do calendário (0 para domingo, 1 para segunda-feira).',
+            changed: 'Dispara quando a data ou o horário muda, inclusive quando limpos.',
+            clear: 'Limpa a data e o horário e emite changed com null.',
+            close: 'Fecha o popover do calendário.',
+            focus: 'Move o foco do teclado para o campo de data e hora.',
             open: 'Abre o popover do calendário e move o foco para a célula do dia focado.',
             toggle: 'Alterna o popover do calendário entre aberto e fechado.',
           },
@@ -4216,6 +4271,10 @@ export const ptBR: WebMessages = {
           },
           'date-picker': {
             label: 'Data do compromisso',
+          },
+          'date-time-picker': {
+            label: 'Ensaio',
+            placeholder: 'Selecione a data e o horário…',
           },
           divider: {
             label: 'OU',
