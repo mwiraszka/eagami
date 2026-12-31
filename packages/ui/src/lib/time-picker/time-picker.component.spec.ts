@@ -36,7 +36,7 @@ describe('TimePickerComponent', () => {
     if (!surface) {
       return [];
     }
-    return Array.from(surface.querySelectorAll('.ea-time-picker__value'));
+    return Array.from(surface.querySelectorAll('.ea-time-columns__value'));
   }
 
   // The popover reveals its surface on the frame after opening, and focus follows it in
@@ -50,7 +50,7 @@ describe('TimePickerComponent', () => {
     if (!surface) {
       return [];
     }
-    return Array.from(surface.querySelectorAll('.ea-time-picker__step'));
+    return Array.from(surface.querySelectorAll('.ea-time-columns__step'));
   }
 
   /** Chevron buttons fire on `(mousedown)`, not `(click)`, to start the long-press repeat */
@@ -64,7 +64,7 @@ describe('TimePickerComponent', () => {
     if (!surface) {
       return [];
     }
-    return Array.from(surface.querySelectorAll('.ea-time-picker__period-option'));
+    return Array.from(surface.querySelectorAll('.ea-time-columns__period-option'));
   }
 
   beforeEach(async () => {
@@ -352,8 +352,8 @@ describe('TimePickerComponent', () => {
       fixture.detectChanges();
 
       const [amBtn, pmBtn] = getPeriodOptions();
-      expect(amBtn.classList).toContain('ea-time-picker__period-option--active');
-      expect(pmBtn.classList).not.toContain('ea-time-picker__period-option--active');
+      expect(amBtn.classList).toContain('ea-time-columns__period-option--active');
+      expect(pmBtn.classList).not.toContain('ea-time-columns__period-option--active');
     });
 
     it('marks PM as active when hour >= 12', () => {
@@ -362,8 +362,8 @@ describe('TimePickerComponent', () => {
       fixture.detectChanges();
 
       const [amBtn, pmBtn] = getPeriodOptions();
-      expect(pmBtn.classList).toContain('ea-time-picker__period-option--active');
-      expect(amBtn.classList).not.toContain('ea-time-picker__period-option--active');
+      expect(pmBtn.classList).toContain('ea-time-columns__period-option--active');
+      expect(amBtn.classList).not.toContain('ea-time-columns__period-option--active');
     });
 
     it('sets aria-pressed to reflect the active period', () => {

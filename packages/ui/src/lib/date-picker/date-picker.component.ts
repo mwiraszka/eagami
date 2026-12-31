@@ -30,6 +30,7 @@ import { type EaSize } from '../sizes';
 import { uniqueId } from '../unique-id';
 import type { DatePickerShortcut } from './date-picker-shortcut-types';
 import { clipRange, shortcutDates } from './date-picker-shortcuts';
+import { formatDate } from './format-date';
 import { parseDateInput } from './parse-date';
 
 /** Visual size of the date picker field. */
@@ -204,6 +205,10 @@ export class DatePickerComponent
 
   /** Placeholder text, empty unless a `placeholder` is given. */
   readonly resolvedPlaceholder = computed(() => this.placeholder() ?? '');
+
+  private readonly bundledMonths = computed(() =>
+    this.calendar.usesBundledNames() ? this.i18n.messages().datePicker.months : null,
+  );
 
   protected readonly isRange = this.calendar.isRange;
 
@@ -577,25 +582,7 @@ export class DatePickerComponent
   }
 
   private formatDate(date: Date): string {
-    if (this.calendar.usesBundledNames()) {
-      const months = this.i18n.messages().datePicker.months;
-      return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-    }
-    return new Intl.DateTimeFormat(this.effectiveLocale(), this.formatOptions()).format(
-      date,
-    );
-  }
-
-  private formatOptions(): Intl.DateTimeFormatOptions {
-    switch (this.format()) {
-      case 'short':
-        return { dateStyle: 'short' };
-      case 'long':
-        return { dateStyle: 'long' };
-      case 'medium':
-      default:
-        return { dateStyle: 'medium' };
-    }
+    return formatDate(date, this.format(), this.effectiveLocale(), this.bundledMonths());
   }
 
   private toDate(val: DatePickerValue): Date | null {

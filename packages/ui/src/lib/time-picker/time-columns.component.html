@@ -1,0 +1,175 @@
+<div
+  class="ea-time-columns__units"
+  dir="ltr">
+  <div class="ea-time-columns__column">
+    <button
+      type="button"
+      class="ea-time-columns__step"
+      [attr.aria-label]="labels().incrementHours"
+      (click)="onStepClick('hours', 1, $event)"
+      (mousedown)="startHold('hours', 1, $event)"
+      (touchstart)="startHold('hours', 1, $event)"
+      (mouseup)="stopHold()"
+      (mouseleave)="stopHold()"
+      (touchend)="stopHold()"
+      (touchcancel)="stopHold()">
+      <ea-icon-chevron-up aria-hidden="true" />
+    </button>
+    <input
+      #hoursEl
+      type="text"
+      class="ea-time-columns__value"
+      inputmode="numeric"
+      autocomplete="off"
+      maxlength="2"
+      role="spinbutton"
+      [attr.aria-label]="labels().hoursLabel"
+      [attr.aria-valuemin]="state().format() === '24h' ? 0 : 1"
+      [attr.aria-valuemax]="state().format() === '24h' ? 23 : 12"
+      [attr.aria-valuenow]="state().displayHours()"
+      [value]="state().hoursText()"
+      (focus)="onSpinnerFocus($event)"
+      (input)="onSpinnerInput('hours', $event)"
+      (keydown)="onSpinnerKeydown($event, 'hours')"
+      (blur)="state().commitDigits()" />
+    <button
+      type="button"
+      class="ea-time-columns__step"
+      [attr.aria-label]="labels().decrementHours"
+      (click)="onStepClick('hours', -1, $event)"
+      (mousedown)="startHold('hours', -1, $event)"
+      (touchstart)="startHold('hours', -1, $event)"
+      (mouseup)="stopHold()"
+      (mouseleave)="stopHold()"
+      (touchend)="stopHold()"
+      (touchcancel)="stopHold()">
+      <ea-icon-chevron-down aria-hidden="true" />
+    </button>
+  </div>
+
+  <span
+    class="ea-time-columns__separator"
+    aria-hidden="true">
+    :
+  </span>
+
+  <div class="ea-time-columns__column">
+    <button
+      type="button"
+      class="ea-time-columns__step"
+      [attr.aria-label]="labels().incrementMinutes"
+      (click)="onStepClick('minutes', 1, $event)"
+      (mousedown)="startHold('minutes', 1, $event)"
+      (touchstart)="startHold('minutes', 1, $event)"
+      (mouseup)="stopHold()"
+      (mouseleave)="stopHold()"
+      (touchend)="stopHold()"
+      (touchcancel)="stopHold()">
+      <ea-icon-chevron-up aria-hidden="true" />
+    </button>
+    <input
+      #minutesEl
+      type="text"
+      class="ea-time-columns__value"
+      inputmode="numeric"
+      autocomplete="off"
+      maxlength="2"
+      role="spinbutton"
+      [attr.aria-label]="labels().minutesLabel"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="59"
+      [attr.aria-valuenow]="state().parsed().minutes"
+      [value]="state().minutesText()"
+      (focus)="onSpinnerFocus($event)"
+      (input)="onSpinnerInput('minutes', $event)"
+      (keydown)="onSpinnerKeydown($event, 'minutes')"
+      (blur)="state().commitDigits()" />
+    <button
+      type="button"
+      class="ea-time-columns__step"
+      [attr.aria-label]="labels().decrementMinutes"
+      (click)="onStepClick('minutes', -1, $event)"
+      (mousedown)="startHold('minutes', -1, $event)"
+      (touchstart)="startHold('minutes', -1, $event)"
+      (mouseup)="stopHold()"
+      (mouseleave)="stopHold()"
+      (touchend)="stopHold()"
+      (touchcancel)="stopHold()">
+      <ea-icon-chevron-down aria-hidden="true" />
+    </button>
+  </div>
+
+  @if (state().includeSeconds()) {
+    <span
+      class="ea-time-columns__separator"
+      aria-hidden="true">
+      :
+    </span>
+    <div class="ea-time-columns__column">
+      <button
+        type="button"
+        class="ea-time-columns__step"
+        [attr.aria-label]="labels().incrementSeconds"
+        (click)="onStepClick('seconds', 1, $event)"
+        (mousedown)="startHold('seconds', 1, $event)"
+        (touchstart)="startHold('seconds', 1, $event)"
+        (mouseup)="stopHold()"
+        (mouseleave)="stopHold()"
+        (touchend)="stopHold()"
+        (touchcancel)="stopHold()">
+        <ea-icon-chevron-up aria-hidden="true" />
+      </button>
+      <input
+        #secondsEl
+        type="text"
+        class="ea-time-columns__value"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="2"
+        role="spinbutton"
+        [attr.aria-label]="labels().secondsLabel"
+        [attr.aria-valuemin]="0"
+        [attr.aria-valuemax]="59"
+        [attr.aria-valuenow]="state().parsed().seconds"
+        [value]="state().secondsText()"
+        (focus)="onSpinnerFocus($event)"
+        (input)="onSpinnerInput('seconds', $event)"
+        (keydown)="onSpinnerKeydown($event, 'seconds')"
+        (blur)="state().commitDigits()" />
+      <button
+        type="button"
+        class="ea-time-columns__step"
+        [attr.aria-label]="labels().decrementSeconds"
+        (click)="onStepClick('seconds', -1, $event)"
+        (mousedown)="startHold('seconds', -1, $event)"
+        (touchstart)="startHold('seconds', -1, $event)"
+        (mouseup)="stopHold()"
+        (mouseleave)="stopHold()"
+        (touchend)="stopHold()"
+        (touchcancel)="stopHold()">
+        <ea-icon-chevron-down aria-hidden="true" />
+      </button>
+    </div>
+  }
+</div>
+
+@if (state().format() === '12h') {
+  <div class="ea-time-columns__period">
+    <button
+      type="button"
+      class="ea-time-columns__period-option"
+      [class.ea-time-columns__period-option--active]="state().period() === 'AM'"
+      [attr.aria-pressed]="state().period() === 'AM'"
+      (click)="state().period() === 'PM' && state().togglePeriod()">
+      {{ labels().amLabel }}
+    </button>
+    <button
+      type="button"
+      class="ea-time-columns__period-option"
+      [class.ea-time-columns__period-option--active]="state().period() === 'PM'"
+      [attr.aria-pressed]="state().period() === 'PM'"
+      (click)="state().period() === 'AM' && state().togglePeriod()">
+      {{ labels().pmLabel }}
+    </button>
+  </div>
+}
