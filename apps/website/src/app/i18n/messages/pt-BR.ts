@@ -1826,11 +1826,14 @@ export const ptBR: WebMessages = {
             min: 'Mínimo',
             max: 'Máximo',
             step: 'Passo',
+            decimals: 'Casas decimais',
             maxDigits: 'Dígitos máx.',
             disabled: 'Desativado',
             readonly: 'Somente leitura',
             required: 'Obrigatório',
             optional: 'Opcional',
+            prefixText: 'Prefixo',
+            suffixText: 'Sufixo',
           },
           'form-field': {
             size: 'Tamanho',
@@ -2909,6 +2912,8 @@ export const ptBR: WebMessages = {
             min: 'Valor mínimo; valores digitados são limitados a ele ao sair do campo.',
             max: 'Valor máximo; valores digitados são limitados a ele ao sair do campo.',
             step: 'Quantidade que cada passo com as teclas de seta soma ou subtrai.',
+            decimals:
+              'Número fixo de casas decimais, como 2 para 4.50; valores digitados são arredondados para ele ao sair do campo.',
             maxDigits:
               'Limita quantos caracteres o campo aceita e a largura com que ele é exibido; seis caracteres quando não definido.',
             id: 'id aplicado ao input nativo e ao for do rótulo, gerado automaticamente quando omitido.',

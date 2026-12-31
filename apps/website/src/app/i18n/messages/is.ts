@@ -1839,11 +1839,14 @@ export const is: WebMessages = {
             min: 'Lágmark',
             max: 'Hámark',
             step: 'Skref',
+            decimals: 'Aukastafir',
             maxDigits: 'Hámarksfjöldi stafa',
             disabled: 'Óvirkt',
             readonly: 'Skrifvarið',
             required: 'Krafist',
             optional: 'Valfrjálst',
+            prefixText: 'Forskeyti',
+            suffixText: 'Viðskeyti',
           },
           'form-field': {
             size: 'Stærð',
@@ -2909,6 +2912,8 @@ export const is: WebMessages = {
             min: 'Lágmarksgildi; innslegin gildi eru bundin við það þegar reiturinn missir fókus.',
             max: 'Hámarksgildi; innslegin gildi eru bundin við það þegar reiturinn missir fókus.',
             step: 'Upphæðin sem hvert skref með örvatökkunum bætir við eða dregur frá.',
+            decimals:
+              'Fastur fjöldi aukastafa, til dæmis 2 fyrir 4.50; innslegin gildi eru námunduð að honum þegar reiturinn missir fókus.',
             maxDigits:
               'Takmarkar hversu marga stafi reiturinn tekur við og hversu breiður hann er; sex stafir sé ekkert gefið.',
             id: 'id sett á innbyggða inntakið og merkimiðann for, sjálfvirkt búið til þegar því er sleppt.',

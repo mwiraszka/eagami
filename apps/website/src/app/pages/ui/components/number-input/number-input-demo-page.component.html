@@ -6,6 +6,7 @@
     [slug]="slug"
     [knobs]="knobs"
     [state]="state()"
+    [childMarkup]="childMarkup()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">
     <ea-number-input
@@ -19,10 +20,18 @@
       [min]="asBound(state().min)"
       [max]="asBound(state().max)"
       [step]="state().step"
+      [decimals]="asBound(state().decimals)"
       [maxDigits]="asBound(state().maxDigits)"
       [allowNegative]="state().allowNegative"
       [readonly]="state().readonly"
       [required]="state().required"
-      [optional]="state().optional" />
+      [optional]="state().optional">
+      @if (state().prefixText) {
+        <span slot="prefix">{{ state().prefixText }}</span>
+      }
+      @if (state().suffixText) {
+        <span slot="suffix">{{ state().suffixText }}</span>
+      }
+    </ea-number-input>
   </web-component-playground>
 </web-ui-component-demo-layout>

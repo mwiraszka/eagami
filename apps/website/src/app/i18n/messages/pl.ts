@@ -1835,11 +1835,14 @@ export const pl: WebMessages = {
             min: 'Minimum',
             max: 'Maksimum',
             step: 'Krok',
+            decimals: 'Miejsca dziesiętne',
             maxDigits: 'Maks. cyfr',
             disabled: 'Wyłączone',
             readonly: 'Tylko do odczytu',
             required: 'Wymagane',
             optional: 'Opcjonalne',
+            prefixText: 'Prefiks',
+            suffixText: 'Sufiks',
           },
           'form-field': {
             size: 'Rozmiar',
@@ -2902,6 +2905,8 @@ export const pl: WebMessages = {
             min: 'Wartość minimalna; wpisane wartości są do niej ograniczane po opuszczeniu pola.',
             max: 'Wartość maksymalna; wpisane wartości są do niej ograniczane po opuszczeniu pola.',
             step: 'Wartość dodawana lub odejmowana przy każdym kroku klawiszami strzałek.',
+            decimals:
+              'Stała liczba miejsc dziesiętnych, np. 2 dla 4.50; wpisane wartości są do niej zaokrąglane po opuszczeniu pola.',
             maxDigits:
               'Ogranicza liczbę znaków przyjmowanych przez pole oraz jego szerokość; sześć znaków, gdy nie podano.',
             id: 'id stosowane do natywnego pola i atrybutu for etykiety, generowane automatycznie gdy pominięte.',

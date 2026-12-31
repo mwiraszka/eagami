@@ -15,13 +15,14 @@
 
 // The playground centres its preview, so a control that resizes would drift as
 // its knob changes. Reserve the field's widest footprint once (12 characters,
-// the `maxDigits` ceiling, plus the wrapper's inline padding and borders) and
+// the `maxDigits` ceiling, plus a short suffix and the wrapper's inline padding
+// and borders) and
 // let the control sit at the start of it, so the left edge never moves as
 // `maxDigits` changes. The host mirrors the tier's font-size and family, so the
 // `ch` and `em` here measure the same text the field does.
 .demo-number-input {
   display: block;
-  width: calc(12ch + 1.5em + 2 * var(--border-width-thin));
+  width: calc(12ch + 4em + 2 * var(--border-width-thin));
   font-family: var(--font-family-sans);
 
   // The reserved width is the control's, not the message's, so a message would

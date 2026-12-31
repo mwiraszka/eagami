@@ -1843,11 +1843,14 @@ export const esES: WebMessages = {
             min: 'Mínimo',
             max: 'Máximo',
             step: 'Paso',
+            decimals: 'Decimales',
             maxDigits: 'Dígitos máx.',
             disabled: 'Deshabilitado',
             readonly: 'Solo lectura',
             required: 'Obligatorio',
             optional: 'Opcional',
+            prefixText: 'Prefijo',
+            suffixText: 'Sufijo',
           },
           'form-field': {
             size: 'Tamaño',
@@ -2940,6 +2943,8 @@ export const esES: WebMessages = {
             min: 'Valor mínimo; los valores escritos se ajustan a él al salir del campo.',
             max: 'Valor máximo; los valores escritos se ajustan a él al salir del campo.',
             step: 'Cantidad que suma o resta cada paso con las teclas de flecha.',
+            decimals:
+              'Número fijo de decimales, como 2 para 4.50; los valores escritos se redondean a él al salir del campo.',
             maxDigits:
               'Limita cuántos caracteres acepta el campo y su anchura; seis caracteres si no se indica.',
             id: 'id aplicado al campo nativo y al for de la etiqueta, generado automáticamente si se omite.',

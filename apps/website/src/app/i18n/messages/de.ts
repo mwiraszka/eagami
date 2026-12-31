@@ -1840,11 +1840,14 @@ export const de: WebMessages = {
             min: 'Minimum',
             max: 'Maximum',
             step: 'Schritt',
+            decimals: 'Nachkommastellen',
             maxDigits: 'Max. Ziffern',
             disabled: 'Deaktiviert',
             readonly: 'Schreibgeschützt',
             required: 'Erforderlich',
             optional: 'Optional',
+            prefixText: 'Präfix',
+            suffixText: 'Suffix',
           },
           'form-field': {
             size: 'Größe',
@@ -2937,6 +2940,8 @@ export const de: WebMessages = {
             min: 'Minimalwert; eingegebene Werte werden beim Verlassen des Felds darauf begrenzt.',
             max: 'Maximalwert; eingegebene Werte werden beim Verlassen des Felds darauf begrenzt.',
             step: 'Betrag, den jeder Schritt mit den Pfeiltasten addiert oder subtrahiert.',
+            decimals:
+              'Feste Anzahl von Nachkommastellen, etwa 2 für 4.50; eingegebene Werte werden beim Verlassen des Felds darauf gerundet.',
             maxDigits:
               'Begrenzt, wie viele Zeichen das Feld annimmt und wie breit es dargestellt wird; ohne Angabe sechs Zeichen.',
             id: 'id, die auf das native Input und das Label for angewendet wird, automatisch generiert, wenn weggelassen.',
