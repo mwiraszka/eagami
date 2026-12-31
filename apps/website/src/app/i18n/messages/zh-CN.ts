@@ -2206,6 +2206,7 @@ export const zhCN: WebMessages = {
           tree: {
             loadingTime: '加载时间（毫秒）',
             multiple: '多选',
+            selectionStyle: '选择样式',
             label: '标签',
             size: '尺寸',
             disabled: '禁用',
@@ -3554,8 +3555,9 @@ export const zhCN: WebMessages = {
           tree: {
             loadChildren:
               '展开带有 hasChildren 但尚无 children 的节点时触发，以便应用获取它们。',
-            multiple:
-              '为每个节点提供复选框，可同时勾选多个；勾选分支会勾选其中所有内容。',
+            multiple: '允许同时选择多个节点，方式由 selectionStyle 决定。',
+            selectionStyle:
+              'multiple 树的选择方式：checkbox 为每个节点提供复选框，分支代表其中所有内容；highlight 像文件管理器一样用 Ctrl、Cmd 和 Shift 选择行。',
             selectedIds:
               'multiple 树中已勾选节点的 id，可通过 [(selectedIds)] 双向绑定。',
             ariaLabel: '树形控件的无障碍标签。',

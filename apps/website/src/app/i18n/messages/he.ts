@@ -2224,6 +2224,7 @@ export const he: WebMessages = {
           tree: {
             loadingTime: 'זמן טעינה (מ״ש)',
             multiple: 'בחירה מרובה',
+            selectionStyle: 'סגנון בחירה',
             label: 'תווית',
             size: 'גודל',
             disabled: 'מושבת',
@@ -3747,8 +3748,9 @@ export const he: WebMessages = {
           tree: {
             loadChildren:
               'נורה כשמרחיבים צומת עם hasChildren שעדיין אין לו children, כדי שהאפליקציה תביא אותם.',
-            multiple:
-              'נותן לכל צומת תיבת סימון כדי לסמן כמה בבת אחת; סימון ענף מסמן את כל מה שבתוכו.',
+            multiple: 'מאפשר לבחור כמה צמתים בבת אחת, באופן ש-selectionStyle קובע.',
+            selectionStyle:
+              'אופן הבחירה בעץ multiple: ‏checkbox נותן לכל צומת תיבת סימון, וענף מייצג את כל מה שבתוכו; highlight בוחר שורות כמו מנהל קבצים, עם Ctrl‏, Cmd ו-Shift.',
             selectedIds:
               'מזהי הצמתים המסומנים בעץ multiple, עם קישור דו-כיווני דרך [(selectedIds)].',
             ariaLabel: 'תווית נגישה עבור וידג׳ט העץ.',

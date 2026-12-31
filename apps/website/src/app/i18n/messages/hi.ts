@@ -2235,6 +2235,7 @@ export const hi: WebMessages = {
           tree: {
             loadingTime: 'लोड होने का समय (ms)',
             multiple: 'एकाधिक',
+            selectionStyle: 'चयन शैली',
             label: 'लेबल',
             size: 'आकार',
             disabled: 'अक्षम',
@@ -3828,8 +3829,9 @@ export const hi: WebMessages = {
           tree: {
             loadChildren:
               'जब hasChildren वाला लेकिन अभी बिना children का नोड खोला जाता है तब ट्रिगर होता है, ताकि ऐप उन्हें ला सके।',
-            multiple:
-              'हर नोड को चेकबॉक्स देता है ताकि एक साथ कई चुने जा सकें; शाखा चुनने पर उसके अंदर सब कुछ चुन जाता है।',
+            multiple: 'एक साथ कई नोड चुनने देता है, selectionStyle में तय तरीके से।',
+            selectionStyle:
+              'multiple ट्री में चयन का तरीका: checkbox हर नोड को चेकबॉक्स देता है और शाखा अपने अंदर की हर चीज़ को दर्शाती है; highlight फ़ाइल मैनेजर की तरह Ctrl, Cmd और Shift से पंक्तियाँ चुनता है।',
             selectedIds:
               'multiple ट्री के चुने गए नोड की id, [(selectedIds)] से दो-तरफ़ा बाइंड करने योग्य।',
             ariaLabel: 'ट्री विजेट के लिए सुलभ लेबल।',

@@ -8730,6 +8730,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: true,
       },
       {
+        name: 'selectionStyle',
+        type: 'TreeSelectionStyle',
+        default: "'checkbox'",
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'showErrorsOn',
         type: 'EaShowErrorsOn | undefined',
         default: 'undefined',

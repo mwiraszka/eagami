@@ -2308,6 +2308,7 @@ export const frFR: WebMessages = {
           tree: {
             loadingTime: 'Temps de chargement (ms)',
             multiple: 'Multiple',
+            selectionStyle: 'Style de sélection',
             label: 'Libellé',
             size: 'Taille',
             disabled: 'Désactivé',
@@ -4056,7 +4057,9 @@ export const frFR: WebMessages = {
             loadChildren:
               'Émis lorsqu’un nœud avec hasChildren mais encore sans children est déplié, pour que l’application les récupère.',
             multiple:
-              'Donne à chaque nœud une case à cocher pour en cocher plusieurs à la fois ; cocher une branche coche tout son contenu.',
+              'Permet de sélectionner plusieurs nœuds à la fois, de la manière définie par selectionStyle.',
+            selectionStyle:
+              'Mode de sélection d’un arbre multiple : checkbox donne à chaque nœud une case à cocher, une branche représentant tout son contenu ; highlight sélectionne les lignes comme un gestionnaire de fichiers, avec Ctrl, Cmd et Maj.',
             selectedIds:
               'Identifiants des nœuds cochés d’un arbre multiple, liables dans les deux sens via [(selectedIds)].',
             ariaLabel: 'Libellé accessible du composant arbre.',

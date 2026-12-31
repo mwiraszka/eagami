@@ -7,6 +7,7 @@ import {
   TrashIconComponent,
   TreeComponent,
   type TreeNode,
+  type TreeSelectionStyle,
   type TreeSize,
 } from '@eagami/ui';
 import { PLAYGROUND_KNOBS } from '@eagami/ui-knobs';
@@ -40,6 +41,7 @@ interface TreeKnobState {
   label: string;
   size: TreeSize;
   multiple: boolean;
+  selectionStyle: TreeSelectionStyle;
   disabled: boolean;
   readonly: boolean;
   optional: boolean;

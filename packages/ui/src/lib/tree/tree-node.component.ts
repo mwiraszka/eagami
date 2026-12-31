@@ -13,10 +13,16 @@ import { MinusIconComponent } from '../icons/minus.component';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { type TreeCheck, type TreeNode, isBranch, isUnloaded } from './tree.types';
 
+/** A click on a node's row, with the keys held during it. */
+export interface TreeNodePress {
+  node: TreeNode;
+  event: MouseEvent;
+}
+
 /**
  * Internal recursive renderer for a single tree node and its descendants.
  * Selection and expansion state are owned by the parent `<ea-tree>`; this
- * component emits intents (`toggle`, `select`) and the parent reconciles
+ * component emits intents (`toggle`, `press`) and the parent reconciles
  * them against the shared signals.
  */
 @Component({
@@ -47,10 +53,10 @@ export class TreeNodeComponent {
   /** Total number of siblings (for `aria-setsize`). */
   readonly setSize = input.required<number>();
 
-  /** Currently-selected node id (single-select). */
-  readonly selectedId = input<string | null>(null);
+  /** Ids of the highlighted nodes. */
+  readonly selectedIds = input.required<ReadonlySet<string>>();
 
-  /** Checkbox states by node id, or null in a tree that selects one node at a time. */
+  /** Checkbox states by node id, or null in a tree that highlights what is selected. */
   readonly checks = input<ReadonlyMap<string, TreeCheck> | null>(null);
 
   /** Currently-focused node id (drives roving tabindex). */
@@ -64,7 +70,7 @@ export class TreeNodeComponent {
 
   readonly toggle = output<string>();
 
-  readonly select = output<TreeNode>();
+  readonly press = output<TreeNodePress>();
 
   protected readonly hasChildren = computed(() => isBranch(this.node()));
 
@@ -78,7 +84,7 @@ export class TreeNodeComponent {
   protected readonly check = computed(() => this.checks()?.get(this.node().id) ?? null);
 
   protected readonly isSelected = computed(
-    () => !this.checks() && this.selectedId() === this.node().id,
+    () => !this.checks() && this.selectedIds().has(this.node().id),
   );
 
   protected readonly isFocused = computed(() => this.focusedId() === this.node().id);
@@ -91,13 +97,9 @@ export class TreeNodeComponent {
     '--ea-tree-node-level': String(this.level()),
   }));
 
-  protected onRowClick(): void {
-    if (this.isDisabled()) {
-      return;
-    }
-    this.select.emit(this.node());
-    if (this.hasChildren() && !this.checks()) {
-      this.toggle.emit(this.node().id);
+  protected onRowClick(event: MouseEvent): void {
+    if (!this.isDisabled()) {
+      this.press.emit({ node: this.node(), event });
     }
   }
 

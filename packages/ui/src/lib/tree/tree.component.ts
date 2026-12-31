@@ -25,7 +25,7 @@ import { EagamiI18nService } from '../i18n/i18n.service';
 import { type EaSize } from '../sizes';
 import { Typeahead } from '../typeahead';
 import { uniqueId } from '../unique-id';
-import { TreeNodeComponent } from './tree-node.component';
+import { TreeNodeComponent, type TreeNodePress } from './tree-node.component';
 import {
   type TreeCheck,
   type TreeNode,
@@ -38,6 +38,11 @@ import {
 } from './tree.types';
 
 export type TreeSize = EaSize;
+
+/** How a `multiple` tree is selected in: a checkbox on every node, or highlighted rows. */
+export type TreeSelectionStyle = 'checkbox' | 'highlight';
+
+type HeldKeys = Pick<MouseEvent, 'ctrlKey' | 'metaKey' | 'shiftKey'>;
 
 function hasShortcutKey(event: KeyboardEvent): boolean {
   return (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey;
@@ -57,6 +62,12 @@ function hasShortcutKey(event: KeyboardEvent): boolean {
  * ticked shows a mixed state, and the ticked ids are `selectedIds` and the form
  * value.
  *
+ * With `selectionStyle="highlight"` a `multiple` tree selects as a file manager
+ * does instead, each node standing for itself alone: a click selects one node,
+ * Ctrl or Cmd with a click adds or removes one, and Shift with a click or an arrow
+ * key selects a range of the nodes in view. Space adds or removes the focused node,
+ * Ctrl or Cmd with A selects every node in view, and Escape clears the selection.
+ *
  * A node can hold back its children until it is opened: mark it `hasChildren`, and
  * fetch them on `loadChildren`.
  *
@@ -64,7 +75,7 @@ function hasShortcutKey(event: KeyboardEvent): boolean {
  * - The outer `<ul>` carries `role="tree"`
  * - Each node is a `<li role="treeitem">` with `aria-level`, `aria-posinset`,
  *   `aria-setsize`, `aria-expanded` (branches only), and `aria-selected`,
- *   or `aria-checked` with `multiple`
+ *   or `aria-checked` where nodes take a checkbox
  * - Roving tabindex: only the currently-focused node has `tabindex="0"`
  */
 @Component({
@@ -104,13 +115,20 @@ export class TreeComponent
   /** Keeps the nodes focusable and expandable while blocking selection changes, unlike `disabled`. */
   readonly readonly = input<boolean>(false);
 
-  /** Gives every node a checkbox, so several can be ticked at once. */
+  /** Lets several nodes be selected at once, in the way `selectionStyle` sets. */
   readonly multiple = input<boolean>(false);
 
   /**
-   * Ids of the ticked nodes of a `multiple` tree, in tree order: a branch is listed
-   * along with everything in it once all of that is ticked. Listing a branch alone
-   * ticks everything in it.
+   * How a `multiple` tree is selected in. `checkbox` gives every node a checkbox, a
+   * branch standing for everything in it. `highlight` selects rows as a file manager
+   * does, with Ctrl, Cmd and Shift, a branch standing for itself alone.
+   */
+  readonly selectionStyle = input<TreeSelectionStyle>('checkbox');
+
+  /**
+   * Ids of the selected nodes of a `multiple` tree, in tree order. With checkboxes a
+   * branch is listed along with everything in it once all of that is ticked, and
+   * listing a branch alone ticks everything in it.
    */
   readonly selectedIds = model<readonly string[]>([]);
 
@@ -188,11 +206,28 @@ export class TreeComponent
   private requestedIds: readonly string[] = [];
   protected readonly loadStatus = signal('');
 
-  /** Checkbox state of every node, or null in a tree that selects one node at a time. */
+  private readonly highlightsMany = computed(
+    () => this.multiple() && this.selectionStyle() === 'highlight',
+  );
+
+  /** Checkbox state of every node, or null in a tree that highlights what is selected. */
   protected readonly checks: Signal<ReadonlyMap<string, TreeCheck> | null> = computed(
     () =>
-      this.multiple() ? treeChecks(this.nodes(), new Set(this.selectedIds())) : null,
+      this.multiple() && !this.highlightsMany()
+        ? treeChecks(this.nodes(), new Set(this.selectedIds()))
+        : null,
   );
+
+  protected readonly highlightedIds: Signal<ReadonlySet<string>> = computed(() => {
+    if (this.highlightsMany()) {
+      return new Set(this.selectedIds());
+    }
+    const id = this.selectedId();
+    return new Set(id === null ? [] : [id]);
+  });
+
+  // The node a range is measured from: the last one selected on its own
+  private rangeStart: string | null = null;
 
   /**
    * The node id currently driving the roving tabindex. Defaults to the first
@@ -264,12 +299,30 @@ export class TreeComponent
     this._formDisabled.set(isDisabled);
   }
 
+  protected onNodePress({ node, event }: TreeNodePress): void {
+    if (this.highlightsMany() && (event.ctrlKey || event.metaKey || event.shiftKey)) {
+      this.selectWithKeys(node, event);
+      return;
+    }
+    this.onNodeSelect(node);
+    if (isBranch(node) && !this.checks()) {
+      this.onNodeToggle(node.id);
+    }
+  }
+
   protected onNodeSelect(node: TreeNode): void {
     if (this.isDisabled() || node.disabled) {
       return;
     }
     this._focusedId.set(node.id);
     if (this.readonly()) {
+      return;
+    }
+    if (this.highlightsMany()) {
+      this.rangeStart = node.id;
+      this.highlight(new Set([node.id]));
+      this.onTouched();
+      this.nodeClick.emit(node);
       return;
     }
     if (this.multiple()) {
@@ -286,6 +339,82 @@ export class TreeComponent
     }
     this.onTouched();
     this.nodeClick.emit(node);
+  }
+
+  // Shift takes everything from the range's start to the node, and Ctrl or Cmd adds to
+  // what is selected rather than replacing it
+  private selectWithKeys(
+    node: TreeNode,
+    { ctrlKey, metaKey, shiftKey }: HeldKeys,
+    from: string | null = null,
+  ): void {
+    if (this.isDisabled() || node.disabled) {
+      return;
+    }
+    this._focusedId.set(node.id);
+    if (this.readonly()) {
+      return;
+    }
+
+    const adding = ctrlKey || metaKey;
+    const ids = new Set(shiftKey && !adding ? [] : this.selectedIds());
+    if (shiftKey) {
+      const range = this.enabledVisibleIds();
+      this.rangeStart = this.startOfRange(range, from) ?? node.id;
+      const ends = [range.indexOf(this.rangeStart), range.indexOf(node.id)];
+      range
+        .slice(Math.min(...ends), Math.max(...ends) + 1)
+        .forEach(inRange => ids.add(inRange));
+    } else {
+      this.rangeStart = node.id;
+      if (!ids.delete(node.id)) {
+        ids.add(node.id);
+      }
+    }
+    this.highlight(ids);
+    this.onTouched();
+  }
+
+  // A selection set from outside, or a branch since collapsed, can leave the last start
+  // behind, and the first selected node in view then stands in for it, or with none the
+  // node the focus came from
+  private startOfRange(visible: readonly string[], from: string | null): string | null {
+    const selected = this.highlightedIds();
+    const inView = visible.filter(id => selected.has(id));
+    if (this.rangeStart !== null && inView.includes(this.rangeStart)) {
+      return this.rangeStart;
+    }
+    return inView[0] ?? visible.find(id => id === from) ?? null;
+  }
+
+  // An id with no node, such as one yet to be loaded, goes after those in the tree
+  private highlight(next: ReadonlySet<string>): void {
+    const left = new Set(next);
+    const ids: string[] = [];
+    for (const { node } of walkTree(this.nodes())) {
+      if (left.delete(node.id)) {
+        ids.push(node.id);
+      }
+    }
+    ids.push(...left);
+
+    const current = this.selectedIds();
+    if (ids.length !== current.length || ids.some((id, i) => id !== current[i])) {
+      this.selectedIds.set(ids);
+      this.onChange(ids);
+    }
+  }
+
+  private enabledVisibleIds(): string[] {
+    const disabled = new Set<string>();
+    for (const { node } of walkTree(this.nodes())) {
+      if (node.disabled) {
+        disabled.add(node.id);
+      }
+    }
+    return visibleNodeIds(this.nodes(), this.expandedSet()).filter(
+      id => !disabled.has(id),
+    );
   }
 
   // Asks for the children of nodes newly waiting for them, and announces those that came
@@ -372,9 +501,21 @@ export class TreeComponent
 
     if (this.multiple() && event.key.toLowerCase() === 'a' && hasShortcutKey(event)) {
       event.preventDefault();
-      if (!this.readonly()) {
+      if (this.highlightsMany()) {
+        if (!this.readonly()) {
+          this.highlight(new Set(visible));
+        }
+      } else if (!this.readonly()) {
         const leaves = this.nodes().flatMap(enabledLeafIds);
         this.tick(leaves, !this.allTicked(leaves));
+      }
+      return;
+    }
+
+    if (event.key === 'Escape' && this.highlightsMany()) {
+      if (!this.readonly() && this.selectedIds().length > 0) {
+        event.preventDefault();
+        this.highlight(new Set());
       }
       return;
     }
@@ -417,11 +558,13 @@ export class TreeComponent
       case 'Home': {
         event.preventDefault();
         this.focusNode(visible[0]);
+        this.extendRangeTo(visible[0], currentId, event);
         break;
       }
       case 'End': {
         event.preventDefault();
         this.focusNode(visible[visible.length - 1]);
+        this.extendRangeTo(visible[visible.length - 1], currentId, event);
         break;
       }
       case 'ArrowRight': {
@@ -474,7 +617,13 @@ export class TreeComponent
           return;
         }
         const node = this.findNode(currentId);
-        if (node) {
+        if (node && key === ' ' && this.highlightsMany()) {
+          this.selectWithKeys(node, {
+            ctrlKey: !event.shiftKey,
+            metaKey: false,
+            shiftKey: event.shiftKey,
+          });
+        } else if (node) {
           this.onNodeSelect(node);
         }
         break;
@@ -482,8 +631,20 @@ export class TreeComponent
     }
   }
 
-  // Shift with an arrow key ticks or unticks the node it moves to
+  private extendRangeTo(id: string, from: string | null, event: KeyboardEvent): void {
+    const node = this.findNode(id);
+    if (this.highlightsMany() && event.shiftKey && id !== from && node) {
+      this.selectWithKeys(node, { ctrlKey: false, metaKey: false, shiftKey: true }, from);
+    }
+  }
+
+  // Shift with an arrow key takes the range on to the node it moves to, or with
+  // checkboxes ticks or unticks that node
   private extendTo(id: string, from: string | null, event: KeyboardEvent): void {
+    if (this.highlightsMany()) {
+      this.extendRangeTo(id, from, event);
+      return;
+    }
     const node = this.findNode(id);
     if (this.multiple() && event.shiftKey && id !== from && node) {
       this.onNodeSelect(node);

@@ -2272,6 +2272,7 @@ export const nl: WebMessages = {
           tree: {
             loadingTime: 'Laadtijd (ms)',
             multiple: 'Meervoudig',
+            selectionStyle: 'Selectiestijl',
             label: 'Label',
             size: 'Grootte',
             disabled: 'Uitgeschakeld',
@@ -4029,7 +4030,9 @@ export const nl: WebMessages = {
             loadChildren:
               'Wordt geactiveerd als een knooppunt met hasChildren maar nog zonder children wordt uitgeklapt, zodat de app ze kan ophalen.',
             multiple:
-              'Geeft elk knooppunt een selectievakje, zodat er meerdere tegelijk kunnen worden aangevinkt; een tak vinkt alles erin aan.',
+              'Laat meerdere knooppunten tegelijk selecteren, op de manier die selectionStyle bepaalt.',
+            selectionStyle:
+              'Hoe er in een multiple-boom wordt geselecteerd: checkbox geeft elk knooppunt een selectievakje, waarbij een tak voor alles erin staat; highlight selecteert rijen zoals een bestandsbeheerder, met Ctrl, Cmd en Shift.',
             selectedIds:
               'Id’s van de aangevinkte knooppunten van een multiple-boom, tweerichtingsbinding via [(selectedIds)].',
             ariaLabel: 'Toegankelijk label voor de boomwidget.',

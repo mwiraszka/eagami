@@ -9,6 +9,11 @@
   max-height: none;
   overflow: visible;
 
+  // Focus can rest on the dialog as a whole, where a ring marks no control
+  &:focus-visible {
+    outline: none;
+  }
+
   &::backdrop {
     background-color: var(--color-bg-overlay);
   }
@@ -152,11 +157,25 @@
 
   &__body {
     flex: 1;
+    // The scrollbar's gutter comes out of the padding beside it, so the content
+    // lines up with the header and footer whether or not it scrolls
+    --_ea-dialog-body-padding-gutter: max(
+      0px,
+      var(--space-6) - var(--_ea-dialog-gutter, 0px)
+    );
     padding: var(
       --ea-dialog-body-padding,
-      var(--_ea-dialog-body-padding-top, var(--space-3)) var(--space-6)
+      var(--_ea-dialog-body-padding-top, var(--space-3))
+        var(--_ea-dialog-body-padding-right, var(--_ea-dialog-body-padding-gutter))
         var(--_ea-dialog-body-padding-bottom, var(--space-3))
+        var(--_ea-dialog-body-padding-left, var(--space-6))
     );
+
+    // The gutter follows the reading direction, to the left in a right-to-left one
+    &:dir(rtl) {
+      --_ea-dialog-body-padding-right: var(--space-6);
+      --_ea-dialog-body-padding-left: var(--_ea-dialog-body-padding-gutter);
+    }
 
     // An empty body would otherwise hold a seam and an edge apart for nothing
     &:empty {

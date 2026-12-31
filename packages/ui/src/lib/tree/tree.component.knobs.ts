@@ -12,6 +12,10 @@ export const TREE_KNOBS: ComponentKnobs = {
       options: ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'],
     },
     multiple: { control: 'boolean' },
+    selectionStyle: {
+      control: 'select',
+      options: ['checkbox', 'highlight'],
+    },
     disabled: { control: 'boolean' },
     readonly: { control: 'boolean' },
     optional: { control: 'boolean' },
@@ -23,6 +27,7 @@ export const TREE_KNOBS: ComponentKnobs = {
     label: 'File tree',
     size: 'md',
     multiple: false,
+    selectionStyle: 'checkbox',
     disabled: false,
     readonly: false,
     optional: false,

@@ -18,7 +18,7 @@
   [style]="indentStyle()">
   <div
     class="ea-tree-node__row"
-    (click)="onRowClick()">
+    (click)="onRowClick($event)">
     @if (isLoading()) {
       <span
         class="ea-tree-node__spinner"
@@ -77,13 +77,13 @@
           [level]="level() + 1"
           [posInSet]="i + 1"
           [setSize]="node().children!.length"
-          [selectedId]="selectedId()"
+          [selectedIds]="selectedIds()"
           [checks]="checks()"
           [focusedId]="focusedId()"
           [expandedIds]="expandedIds()"
           [disabled]="disabled()"
           (toggle)="toggle.emit($event)"
-          (select)="select.emit($event)" />
+          (press)="press.emit($event)" />
       }
     </ul>
   }

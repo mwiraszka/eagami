@@ -2282,6 +2282,7 @@ export const is: WebMessages = {
           tree: {
             loadingTime: 'Hleðslutími (ms)',
             multiple: 'Fjölval',
+            selectionStyle: 'Valstíll',
             label: 'Merkimiði',
             size: 'Stærð',
             disabled: 'Óvirkt',
@@ -3971,7 +3972,9 @@ export const is: WebMessages = {
             loadChildren:
               'Sent þegar hnútur með hasChildren en enn án children er opnaður, svo forritið geti sótt þau.',
             multiple:
-              'Gefur hverjum hnút gátreit svo haka megi við marga í einu; að haka við grein hakar við allt í henni.',
+              'Leyfir að velja marga hnúta í einu, á þann hátt sem selectionStyle segir til um.',
+            selectionStyle:
+              'Hvernig valið er í multiple tré: checkbox gefur hverjum hnút gátreit og grein stendur fyrir allt sem í henni er; highlight velur línur eins og skráastjóri, með Ctrl, Cmd og Shift.',
             selectedIds:
               'Auðkenni hnúta sem hakað er við í multiple tré, tvíátta bindanleg með [(selectedIds)].',
             ariaLabel: 'Aðgengilegur merkimiði fyrir trjáfítlið.',

@@ -46,7 +46,7 @@
 }
 
 .ea-tree-node--selected > .ea-tree-node__row {
-  background-color: var(--color-bg-selected, var(--color-brand-subtle));
+  background-color: var(--color-bg-selected, var(--color-brand-muted));
   color: var(--color-text-on-selected, var(--color-text-primary));
 
   @media (forced-colors: active) {

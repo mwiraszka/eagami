@@ -2240,6 +2240,7 @@ export const ar: WebMessages = {
           tree: {
             loadingTime: 'مدة التحميل (مللي ثانية)',
             multiple: 'متعدد',
+            selectionStyle: 'نمط التحديد',
             label: 'التسمية',
             size: 'الحجم',
             disabled: 'معطّل',
@@ -3754,8 +3755,9 @@ export const ar: WebMessages = {
           tree: {
             loadChildren:
               'يُطلَق عند توسيع عقدة لها hasChildren دون children بعد، ليتمكن التطبيق من جلبها.',
-            multiple:
-              'يمنح كل عقدة مربع اختيار ليمكن تحديد عدة عقد معًا، وتحديد فرع يحدد كل ما بداخله.',
+            multiple: 'يتيح تحديد عدة عقد معًا، بالطريقة التي يحددها selectionStyle.',
+            selectionStyle:
+              'طريقة التحديد في شجرة multiple: checkbox يمنح كل عقدة مربع اختيار، ويمثل الفرع كل ما بداخله؛ وhighlight يحدد الصفوف كما في مدير الملفات باستخدام Ctrl وCmd وShift.',
             selectedIds:
               'معرّفات العقد المحددة في شجرة multiple، مع ربط ثنائي الاتجاه عبر [(selectedIds)].',
             ariaLabel: 'تسمية يسهل الوصول إليها لعنصر الشجرة الواجهي.',

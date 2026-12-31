@@ -2283,6 +2283,7 @@ export const de: WebMessages = {
           tree: {
             loadingTime: 'Ladezeit (ms)',
             multiple: 'Mehrfachauswahl',
+            selectionStyle: 'Auswahlstil',
             label: 'Beschriftung',
             size: 'Größe',
             disabled: 'Deaktiviert',
@@ -4060,7 +4061,9 @@ export const de: WebMessages = {
             loadChildren:
               'Wird ausgelöst, wenn ein Knoten mit hasChildren, aber noch ohne children, aufgeklappt wird, damit die App sie laden kann.',
             multiple:
-              'Gibt jedem Knoten ein Kontrollkästchen, sodass mehrere gleichzeitig gewählt werden können; ein Zweig wählt alles darin mit aus.',
+              'Lässt mehrere Knoten gleichzeitig auswählen, auf die mit selectionStyle festgelegte Weise.',
+            selectionStyle:
+              'Wie in einem Baum mit multiple ausgewählt wird: checkbox gibt jedem Knoten ein Kontrollkästchen, wobei ein Zweig für seinen ganzen Inhalt steht; highlight wählt Zeilen wie ein Dateimanager mit Strg, Cmd und Umschalt aus.',
             selectedIds:
               'IDs der angekreuzten Knoten eines Baums mit multiple, bidirektional bindbar über [(selectedIds)].',
             ariaLabel: 'Barrierefreies Label für das Baum-Widget.',
