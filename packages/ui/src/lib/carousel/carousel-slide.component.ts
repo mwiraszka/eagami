@@ -27,7 +27,7 @@ import { EA_CAROUSEL } from './carousel.token';
   `,
   styleUrl: './carousel-slide.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[attr.inert]': 'isActive() ? null : ""' },
+  host: { '[attr.inert]': 'isInView() ? null : ""' },
 })
 export class CarouselSlideComponent {
   private readonly carousel = inject(EA_CAROUSEL);
@@ -38,7 +38,10 @@ export class CarouselSlideComponent {
 
   private readonly index = computed(() => this.carousel.slides().indexOf(this));
 
-  protected readonly isActive = computed(() => this.index() === this.carousel.active());
+  protected readonly isInView = computed(() => {
+    const place = this.index() - this.carousel.active();
+    return place >= 0 && place < this.carousel.layout().count;
+  });
 
   // The label, then "2 of 5"
   readonly name = computed(() => {

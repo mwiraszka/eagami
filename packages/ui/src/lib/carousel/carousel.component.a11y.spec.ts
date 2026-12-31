@@ -12,15 +12,18 @@ import { CarouselComponent } from './carousel.component';
     <ea-carousel
       aria-label="Walks"
       [autoplay]="autoplay"
-      [index]="index">
+      [index]="index"
+      [slidesPerView]="slidesPerView">
       <ea-carousel-slide label="Coast"><a href="#coast">Coast path</a></ea-carousel-slide>
       <ea-carousel-slide><p>Forest loop</p></ea-carousel-slide>
+      <ea-carousel-slide><p>Lake circuit</p></ea-carousel-slide>
     </ea-carousel>
   `,
 })
 class HostComponent {
   autoplay = false;
   index = 0;
+  slidesPerView = 1;
 }
 
 describe('CarouselComponent a11y', () => {
@@ -28,6 +31,7 @@ describe('CarouselComponent a11y', () => {
     { autoplay: false, index: 0 },
     { autoplay: true, index: 0 },
     { autoplay: false, index: 1 },
+    { autoplay: false, index: 0, slidesPerView: 2 },
   ])('has no detectable violations with %o', async inputs => {
     const fixture = TestBed.createComponent(HostComponent);
     Object.assign(fixture.componentInstance, inputs);

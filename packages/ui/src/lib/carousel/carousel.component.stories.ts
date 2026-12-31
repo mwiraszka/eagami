@@ -9,6 +9,9 @@ const walks = [
   { title: 'Coast path', text: 'Five miles of cliffs, and a café halfway.' },
   { title: 'Forest loop', text: 'Shade all the way round, best in autumn.' },
   { title: 'Lake circuit', text: 'Flat, quiet and good for a picnic.' },
+  { title: 'Ridge walk', text: 'A steep climb with a long view back.' },
+  { title: 'Canal towpath', text: 'Level going, with locks to watch.' },
+  { title: 'Orchard round', text: 'Short and easy, and in blossom by May.' },
 ];
 
 const meta: Meta<CarouselComponent> = {
@@ -41,6 +44,8 @@ type Story = StoryObj<CarouselComponent>;
 export const Playground: Story = {};
 
 export const Looping: Story = { args: { loop: true, index: 2 } };
+
+export const SeveralWithPeek: Story = { args: { slidesPerView: 3, peek: 48 } };
 
 export const Autoplay: Story = {
   args: { autoplay: true, interval: 4000 },

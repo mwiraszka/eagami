@@ -15,6 +15,10 @@ const WIDTH = 300;
       [autoplay]="autoplay()"
       [interval]="1000"
       [loop]="loop()"
+      [slidesPerView]="slidesPerView()"
+      [minSlideWidth]="100"
+      [peek]="peek()"
+      [gap]="10"
       [(index)]="index">
       @for (name of names(); track name) {
         <ea-carousel-slide [label]="name">
@@ -28,6 +32,8 @@ class HostComponent {
   readonly names = signal(['Coast', 'Forest', 'Lake']);
   readonly index = signal(0);
   readonly loop = signal(false);
+  readonly slidesPerView = signal(1);
+  readonly peek = signal(0);
   readonly autoplay = signal(false);
 }
 
@@ -35,6 +41,7 @@ describe('CarouselComponent', () => {
   let fixture: ComponentFixture<HostComponent>;
   let host: HostComponent;
   let scrolledTo: ScrollToOptions[];
+  let width: number;
 
   function query<T extends HTMLElement>(selector: string): T {
     return fixture.nativeElement.querySelector(selector);
@@ -99,7 +106,8 @@ describe('CarouselComponent', () => {
 
   beforeEach(() => {
     scrolledTo = [];
-    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(WIDTH);
+    width = WIDTH;
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
     vi.spyOn(HTMLElement.prototype, 'scrollTo').mockImplementation(options => {
       if (typeof options === 'object') {
         scrolledTo.push(options);
@@ -251,6 +259,155 @@ describe('CarouselComponent', () => {
       fixture.detectChanges();
 
       expect(shown()).toEqual(['Forest']);
+    });
+  });
+
+  describe('Several slides at once', () => {
+    const observers = new Set<ResizeObserverStub>();
+
+    class ResizeObserverStub implements ResizeObserver {
+      constructor(private readonly callback: ResizeObserverCallback) {
+        observers.add(this);
+      }
+
+      observe(): void {}
+
+      unobserve(): void {}
+
+      disconnect(): void {
+        observers.delete(this);
+      }
+
+      report(): void {
+        this.callback([], this);
+      }
+    }
+
+    function resizeTo(next: number): void {
+      width = next;
+      observers.forEach(observer => observer.report());
+      TestBed.tick();
+    }
+
+    beforeEach(() => {
+      vi.stubGlobal('ResizeObserver', ResizeObserverStub);
+      render();
+      host.names.set(['Coast', 'Forest', 'Lake', 'Ridge', 'Canal']);
+      host.slidesPerView.set(2);
+      TestBed.tick();
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      observers.clear();
+    });
+
+    it('leaves every slide in view open to the keyboard', () => {
+      expect(shown()).toEqual(['Coast', 'Forest']);
+    });
+
+    it('moves by a viewful, and stops with the last slides in view', () => {
+      click(button('Next slide'));
+      const second = shown();
+      click(button('Next slide'));
+
+      expect(second).toEqual(['Lake', 'Ridge']);
+      expect(shown()).toEqual(['Ridge', 'Canal']);
+      expect(button('Next slide').getAttribute('aria-disabled')).toBe('true');
+    });
+
+    it('announces every slide it brings into view', () => {
+      click(button('Next slide'));
+
+      expect(query('[role="status"]').textContent?.trim()).toBe(
+        'Lake, 3 of 5; Ridge, 4 of 5',
+      );
+    });
+
+    it('goes round by viewfuls with loop', () => {
+      host.loop.set(true);
+      TestBed.tick();
+
+      click(button('Previous slide'));
+      const wrappedBack = host.index();
+      click(button('Next slide'));
+
+      expect(wrappedBack).toBe(3);
+      expect(host.index()).toBe(0);
+    });
+
+    it('has a dot for each viewful', () => {
+      click(dots()[1]);
+
+      expect(dots().map(dot => dot.getAttribute('aria-label'))).toEqual([
+        'Go to slide 1',
+        'Go to slide 3',
+        'Go to slide 4',
+      ]);
+      expect(dots()[1].getAttribute('aria-current')).toBe('true');
+      expect(host.index()).toBe(2);
+    });
+
+    it('scrolls by the width of a slide and its gap', () => {
+      click(button('Next slide'));
+
+      expect(scrolledTo.at(-1)?.left).toBe(2 * 155);
+    });
+
+    it('follows a swipe to any slide', () => {
+      swipeTo(155);
+
+      expect(shown()).toEqual(['Forest', 'Lake']);
+    });
+
+    it('shows as many as fit at the minimum width', () => {
+      host.slidesPerView.set(4);
+      TestBed.tick();
+      const narrow = shown().length;
+
+      resizeTo(430);
+
+      expect(narrow).toBe(2);
+      expect(shown()).toHaveLength(4);
+    });
+
+    it('keeps the leading slide in place when the width changes', () => {
+      click(button('Next slide'));
+
+      resizeTo(150);
+
+      expect(shown()).toEqual(['Lake']);
+      expect(scrolledTo.at(-1)).toEqual({ left: 2 * 150, behavior: 'instant' });
+    });
+
+    it('drops the controls once every slide fits', () => {
+      host.slidesPerView.set(5);
+      host.peek.set(40);
+
+      resizeTo(1000);
+
+      expect(shown()).toHaveLength(5);
+      expect(query('.ea-carousel__controls')).toBeNull();
+    });
+
+    it('makes room for the peek and stops at the end of the row', () => {
+      host.peek.set(40);
+      TestBed.tick();
+
+      click(dots()[2]);
+
+      // Two slides of 120 and their gaps of 10 leave 40 of the next
+      expect(scrolledTo.at(-1)?.left).toBe(5 * 130 - 10 - WIDTH);
+      expect(shown()).toEqual(['Ridge', 'Canal']);
+    });
+
+    it('takes the end of the row for its last slides', () => {
+      host.peek.set(40);
+      TestBed.tick();
+
+      swipeTo(5 * 130 - 10 - WIDTH);
+
+      expect(shown()).toEqual(['Ridge', 'Canal']);
     });
   });
 

@@ -1,8 +1,8 @@
 :host {
-  flex: 0 0 100%;
+  flex: 0 0 calc((100% - var(--ea-carousel-reserved, 0px)) / var(--ea-carousel-count, 1));
   min-width: 0;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
+  scroll-snap-stop: var(--ea-carousel-snap-stop, always);
 }
 
 .ea-carousel-slide {

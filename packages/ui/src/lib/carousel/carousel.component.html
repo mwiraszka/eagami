@@ -13,6 +13,10 @@
     class="ea-carousel__viewport"
     role="group"
     tabindex="0"
+    [style.--ea-carousel-count]="layout().count"
+    [style.--ea-carousel-gap]="layout().gap + 'px'"
+    [style.--ea-carousel-reserved]="layout().reserved + 'px'"
+    [style.--ea-carousel-snap-stop]="layout().count > 1 ? 'normal' : 'always'"
     [attr.aria-label]="ariaLabelledby() ? null : (ariaLabel() ?? null)"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     (scroll)="onScroll()"
@@ -24,7 +28,7 @@
     <ng-content select="ea-carousel-slide" />
   </div>
 
-  @if (slides().length > 1) {
+  @if (last() > 0) {
     <div class="ea-carousel__controls">
       @if (autoplay()) {
         <button
@@ -53,14 +57,14 @@
         class="ea-carousel__picker"
         role="group"
         [attr.aria-label]="messages().choose">
-        @for (slide of slides(); track slide; let i = $index) {
+        @for (stop of stops(); track $index) {
           <button
             type="button"
             class="ea-carousel__dot"
-            [class.ea-carousel__dot--active]="i === active()"
-            [attr.aria-label]="messages().goTo(i + 1)"
-            [attr.aria-current]="i === active() ? 'true' : null"
-            (click)="goTo(i)">
+            [class.ea-carousel__dot--active]="$index === activeStop()"
+            [attr.aria-label]="messages().goTo(stop + 1)"
+            [attr.aria-current]="$index === activeStop() ? 'true' : null"
+            (click)="goTo(stop)">
           </button>
         }
       </div>
