@@ -900,6 +900,10 @@ export const he: WebMessages = {
           riverText: 'עקבו אחרי המים מתחת לעצים.',
           ridgeTitle: 'רכס ההר',
           ridgeText: 'טיפוס תלול וכל העמק למטה.',
+          waterfallTitle: 'מפל נסתר',
+          waterfallText: 'טיפוס קצר אל בריכה ירוקה וקרירה.',
+          coastTitle: 'חוף סלעי',
+          coastText: 'אוויר ים ושחפים לאורך כל הדרך.',
         },
         accordion: {
           whatLabel: 'מהו @eagami/ui?',
@@ -1540,6 +1544,10 @@ export const he: WebMessages = {
             interval: 'זמן לשקופית',
             loop: 'לולאה',
             autoplay: 'הפעלה אוטומטית',
+            slidesPerView: 'שקופיות בתצוגה',
+            minSlideWidth: 'רוחב שקופית מזערי',
+            peek: 'הצצה',
+            gap: 'מרווח',
           },
           'avatar-group': {
             ariaLabel: 'שם נגיש',
@@ -2410,6 +2418,12 @@ export const he: WebMessages = {
             autoplay:
               'מקדם את השקופיות מעצמו, עם כפתור להשהיה; נעצר מתחת לסמן או למיקוד המקלדת, וממתין לכפתור כשהמבקר מעדיף תנועה מופחתת.',
             interval: 'מספר אלפיות השנייה שכל שקופית נשארת ב-autoplay.',
+            slidesPerView:
+              'המספר המרבי של שקופיות המוצגות יחד; מוצגות פחות כאשר הן היו נעשות צרות מ-minSlideWidth.',
+            minSlideWidth:
+              'הרוחב הצר ביותר של שקופית, בפיקסלים, לפני שמוצגות פחות מהן יחד.',
+            peek: 'מספר הפיקסלים מהשקופית הבאה שנשארים גלויים בקצה, עד רבע מהקרוסלה.',
+            gap: 'מספר הפיקסלים בין השקופיות, כאשר רואים יותר מאחת.',
           },
           'carousel-slide': {
             label: 'נותן שם לשקופית עבור קוראי מסך, לפני מיקומה בין האחרות.',

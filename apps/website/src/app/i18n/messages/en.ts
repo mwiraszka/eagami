@@ -916,6 +916,10 @@ export const en: WebMessages = {
           riverText: 'Follow the water under the trees.',
           ridgeTitle: 'Mountain ridge',
           ridgeText: 'A steep climb with the whole valley below.',
+          waterfallTitle: 'Hidden waterfall',
+          waterfallText: 'A short scramble to a cool green pool.',
+          coastTitle: 'Rocky coast',
+          coastText: 'Sea air, and gulls the whole way.',
         },
         accordion: {
           whatLabel: 'What is @eagami/ui?',
@@ -1559,6 +1563,10 @@ export const en: WebMessages = {
             interval: 'Time per slide',
             loop: 'Loop',
             autoplay: 'Autoplay',
+            slidesPerView: 'Slides per view',
+            minSlideWidth: 'Minimum slide width',
+            peek: 'Peek',
+            gap: 'Gap',
           },
           'avatar-group': {
             ariaLabel: 'Accessible name',
@@ -2439,6 +2447,12 @@ export const en: WebMessages = {
             autoplay:
               'Advances the slides by themselves, with a button to pause them; holds under the pointer or keyboard focus, and waits for the button when the visitor prefers reduced motion.',
             interval: 'Milliseconds each slide stays up under autoplay.',
+            slidesPerView:
+              'Most slides shown at once; fewer show where they would get narrower than minSlideWidth.',
+            minSlideWidth:
+              'Narrowest a slide gets, in pixels, before fewer of them show at once.',
+            peek: 'Pixels of the next slide left in sight at the edge, up to a quarter of the carousel.',
+            gap: 'Pixels between slides, where more than one is in sight.',
           },
           'carousel-slide': {
             label:

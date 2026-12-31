@@ -950,6 +950,10 @@ export const esES: WebMessages = {
           riverText: 'Sigue el agua bajo los árboles.',
           ridgeTitle: 'Cresta de la montaña',
           ridgeText: 'Una subida empinada con todo el valle a los pies.',
+          waterfallTitle: 'Cascada escondida',
+          waterfallText: 'Una breve trepada hasta una poza verde y fresca.',
+          coastTitle: 'Costa rocosa',
+          coastText: 'Aire de mar y gaviotas todo el camino.',
         },
         accordion: {
           whatLabel: '¿Qué es @eagami/ui?',
@@ -1602,6 +1606,10 @@ export const esES: WebMessages = {
             interval: 'Tiempo por diapositiva',
             loop: 'Bucle',
             autoplay: 'Reproducción automática',
+            slidesPerView: 'Diapositivas por vista',
+            minSlideWidth: 'Ancho mínimo de diapositiva',
+            peek: 'Asomo',
+            gap: 'Separación',
           },
           'avatar-group': {
             ariaLabel: 'Nombre accesible',
@@ -2490,6 +2498,12 @@ export const esES: WebMessages = {
             autoplay:
               'Avanza las diapositivas por sí solo, con un botón para pausarlas; se detiene bajo el puntero o el foco del teclado y espera al botón si el visitante prefiere menos movimiento.',
             interval: 'Milisegundos que permanece cada diapositiva con autoplay.',
+            slidesPerView:
+              'Máximo de diapositivas visibles a la vez; se muestran menos cuando quedarían más estrechas que minSlideWidth.',
+            minSlideWidth:
+              'Ancho mínimo de una diapositiva, en píxeles, antes de que se muestren menos a la vez.',
+            peek: 'Píxeles de la diapositiva siguiente que asoman en el borde, hasta un cuarto del carrusel.',
+            gap: 'Píxeles entre diapositivas, cuando se ve más de una.',
           },
           'carousel-slide': {
             label:

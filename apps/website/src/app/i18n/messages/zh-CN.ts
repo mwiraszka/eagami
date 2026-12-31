@@ -886,6 +886,10 @@ export const zhCN: WebMessages = {
           riverText: '沿着树下的流水前行。',
           ridgeTitle: '山脊',
           ridgeText: '陡峭的攀登，整个山谷尽在脚下。',
+          waterfallTitle: '隐秘瀑布',
+          waterfallText: '短短一段攀爬，便到清凉碧绿的水潭。',
+          coastTitle: '岩石海岸',
+          coastText: '一路海风，一路海鸥。',
         },
         accordion: {
           whatLabel: '什么是 @eagami/ui？',
@@ -1522,6 +1526,10 @@ export const zhCN: WebMessages = {
             interval: '每张停留时间',
             loop: '循环',
             autoplay: '自动播放',
+            slidesPerView: '每屏幻灯片数',
+            minSlideWidth: '幻灯片最小宽度',
+            peek: '露出下一张',
+            gap: '间距',
           },
           'avatar-group': {
             ariaLabel: '无障碍名称',
@@ -2371,6 +2379,11 @@ export const zhCN: WebMessages = {
             autoplay:
               '自动切换幻灯片，并提供暂停按钮；指针悬停或键盘聚焦时停住，访客偏好减少动态效果时等待按钮启动。',
             interval: 'autoplay 时每张幻灯片停留的毫秒数。',
+            slidesPerView:
+              '同时显示的最多幻灯片数；若宽度会小于 minSlideWidth，则显示更少。',
+            minSlideWidth: '幻灯片的最小宽度（像素），再窄就会减少同时显示的数量。',
+            peek: '边缘露出的下一张幻灯片的像素数，最多为轮播宽度的四分之一。',
+            gap: '可见多张幻灯片时，幻灯片之间的像素数。',
           },
           'carousel-slide': {
             label: '为屏幕阅读器命名幻灯片，位于其在所有幻灯片中的位置之前。',

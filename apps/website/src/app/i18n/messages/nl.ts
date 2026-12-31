@@ -942,6 +942,10 @@ export const nl: WebMessages = {
           riverText: 'Volg het water onder de bomen.',
           ridgeTitle: 'Bergkam',
           ridgeText: 'Een steile klim met het hele dal beneden je.',
+          waterfallTitle: 'Verborgen waterval',
+          waterfallText: 'Een korte klauterpartij naar een koele, groene poel.',
+          coastTitle: 'Rotsachtige kust',
+          coastText: 'Zeelucht, en de hele weg meeuwen.',
         },
         accordion: {
           whatLabel: 'Wat is @eagami/ui?',
@@ -1588,6 +1592,10 @@ export const nl: WebMessages = {
             interval: 'Tijd per dia',
             loop: 'Herhalen',
             autoplay: 'Automatisch afspelen',
+            slidesPerView: 'Dia’s per weergave',
+            minSlideWidth: 'Minimale diabreedte',
+            peek: 'Voorproefje',
+            gap: 'Tussenruimte',
           },
           'avatar-group': {
             ariaLabel: 'Toegankelijke naam',
@@ -2473,6 +2481,12 @@ export const nl: WebMessages = {
             autoplay:
               'Laat de dia’s vanzelf doorlopen, met een knop om te pauzeren; stopt onder de aanwijzer of toetsenbordfocus en wacht op de knop als de bezoeker minder beweging wil.',
             interval: 'Milliseconden dat elke dia blijft staan bij autoplay.',
+            slidesPerView:
+              'Hoogste aantal dia’s dat tegelijk te zien is; het zijn er minder als ze smaller dan minSlideWidth zouden worden.',
+            minSlideWidth:
+              'Smalste breedte van een dia, in pixels, voordat er minder tegelijk te zien zijn.',
+            peek: 'Pixels van de volgende dia die aan de rand zichtbaar blijven, tot een kwart van de carrousel.',
+            gap: 'Pixels tussen de dia’s, wanneer er meer dan één te zien is.',
           },
           'carousel-slide': {
             label: 'Benoemt de dia voor schermlezers, vóór de positie tussen de andere.',

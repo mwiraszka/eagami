@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.138.0] - 2026-12-31
+
+### Added
+
+- Show several slides at once in `ea-carousel` with `slidesPerView`, fewer of them where the carousel is too narrow for `minSlideWidth`, and set the space between them with `gap`.
+- Add `peek` to `ea-carousel`, which leaves the edge of the next slide in sight.
+
 ## [5.137.0] - 2026-12-31
 
 ### Added
@@ -2710,6 +2717,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.138.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.137.0...ui-v5.138.0
 [5.137.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.136.0...ui-v5.137.0
 [5.136.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.135.0...ui-v5.136.0
 [5.135.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.133.0...ui-v5.135.0

@@ -696,6 +696,10 @@ export interface WebMessages {
           riverText: string;
           ridgeTitle: string;
           ridgeText: string;
+          waterfallTitle: string;
+          waterfallText: string;
+          coastTitle: string;
+          coastText: string;
         };
         accordion: {
           whatLabel: string;

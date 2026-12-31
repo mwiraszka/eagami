@@ -14,6 +14,19 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.138.0',
+    date: '2026-12-31',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Show several slides at once in `ea-carousel` with `slidesPerView`, fewer of them where the carousel is too narrow for `minSlideWidth`, and set the space between them with `gap`.',
+          'Add `peek` to `ea-carousel`, which leaves the edge of the next slide in sight.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.137.0',
     date: '2026-12-31',
     sections: [

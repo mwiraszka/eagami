@@ -4,6 +4,7 @@ import { InjectionToken, type Signal } from '@angular/core';
 export interface CarouselContext {
   readonly slides: Signal<readonly object[]>;
   readonly active: Signal<number>;
+  readonly layout: Signal<{ readonly count: number }>;
 }
 
 export const EA_CAROUSEL = new InjectionToken<CarouselContext>('EA_CAROUSEL');
