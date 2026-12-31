@@ -497,7 +497,7 @@ describe('DialogComponent', () => {
 
     it('takes the room the scrollbar holds out of the body padding', () => {
       vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(400);
-      vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(385);
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(385);
 
       host.isOpen.set(true);
       fixture.detectChanges();
