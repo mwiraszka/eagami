@@ -32,6 +32,7 @@ export const UI_COMPONENTS: readonly UiComponent[] = [
   { slug: 'copy-button', selector: 'ea-copy-button' },
   { slug: 'data-table', selector: 'ea-data-table' },
   { slug: 'date-picker', selector: 'ea-date-picker' },
+  { slug: 'date-time-picker', selector: 'ea-date-time-picker' },
   { slug: 'dialog', selector: 'ea-dialog' },
   { slug: 'divider', selector: 'ea-divider' },
   { slug: 'drawer', selector: 'ea-drawer' },

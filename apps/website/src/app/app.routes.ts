@@ -236,6 +236,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'components/date-time-picker',
+        loadComponent: () =>
+          import('./pages/ui/components/date-time-picker/date-time-picker-demo-page.component').then(
+            c => c.DateTimePickerDemoPageComponent,
+          ),
+      },
+      {
         path: 'components/dialog',
         loadComponent: () =>
           import('./pages/ui/components/dialog/dialog-demo-page.component').then(

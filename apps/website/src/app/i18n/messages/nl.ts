@@ -657,6 +657,7 @@ export const nl: WebMessages = {
         'copy-button': 'Kopieerknop',
         'data-table': 'Gegevenstabel',
         'date-picker': 'Datumkiezer',
+        'date-time-picker': 'Datum- en tijdkiezer',
         dialog: 'Dialoogvenster',
         divider: 'Scheidingslijn',
         drawer: 'Lade',
@@ -2165,6 +2166,31 @@ export const nl: WebMessages = {
             disabledDates: 'Uitgeschakelde datums',
             labelIcon: 'Labelicoon',
           },
+          'date-time-picker': {
+            label: 'Label',
+            placeholder: 'Plaatsaanduiding',
+            size: 'Grootte',
+            format: 'Formaat',
+            timeFormat: 'Tijdformaat',
+            includeSeconds: 'Met seconden',
+            minuteStep: 'Minutenstap',
+            secondStep: 'Secondenstap',
+            defaultTime: 'Standaardtijd',
+            disabled: 'Uitgeschakeld',
+            readonly: 'Alleen-lezen',
+            required: 'Verplicht',
+            optional: 'Optioneel',
+            weekStartsOn: 'Week begint op',
+            disableMondays: 'Maandagen uitschakelen',
+            disableTuesdays: 'Dinsdagen uitschakelen',
+            disableWednesdays: 'Woensdagen uitschakelen',
+            disableThursdays: 'Donderdagen uitschakelen',
+            disableFridays: 'Vrijdagen uitschakelen',
+            disableSaturdays: 'Zaterdagen uitschakelen',
+            disableSundays: 'Zondagen uitschakelen',
+            disabledDates: 'Uitgeschakelde datums',
+            labelIcon: 'Labelicoon',
+          },
           dropdown: {
             loading: 'Laden',
             loadingTime: 'Laadtijd (ms)',
@@ -2288,6 +2314,7 @@ export const nl: WebMessages = {
           },
           accordion: { headingLevel: '(alleen semantisch)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
+          'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           dialog: { openWith: 'Beide openen hetzelfde dialoogvenster.' },
           'transfer-list': { headingLevel: '(alleen semantisch)' },
           'virtual-list': {
@@ -3466,27 +3493,9 @@ export const nl: WebMessages = {
               'Huidige tijdtekst in HH:MM of HH:MM:SS (24-uurs), in twee richtingen te binden via [(value)], of null indien niet ingesteld.',
             changed:
               'Wordt geactiveerd met de nieuwe tijdtekst telkens wanneer de gebruiker de geselecteerde tijd wijzigt.',
-            advanceFocus:
-              'Verplaatst de focus naar de volgende eenheidskolom nadat een cijferinvoer is voltooid.',
-            cannotExtend:
-              'Geeft true terug wanneer geen extra cijfer de huidige buffer voor de gegeven eenheid geldig kan uitbreiden.',
-            commitDigits:
-              'Parseert de gebufferde cijfertekst, kapt deze af binnen het geldige bereik van de eenheid en schrijft deze naar de waarde.',
-            flushBuffer: 'Legt elke openstaande getypte-cijferbuffer vast en wist deze.',
-            hoursFromTyped:
-              'Zet een getypte urenwaarde om naar het 24-uurs equivalent, rekening houdend met de huidige AM/PM-periode.',
             onPopoverCloseRequested:
               'Sluit de popover wanneer de gebruiker buiten de kiezer klikt.',
-            onSpinnerBlur:
-              'Legt elke openstaande cijferbuffer vast wanneer een spinnerkolom de focus verliest.',
-            onSpinnerFocus:
-              'Selecteert alle tekst in een spinnerkolom wanneer deze de focus krijgt zodat de eerste toetsaanslag deze vervangt.',
-            onSpinnerInput:
-              'Verwerkt cijferinvoer in een spinnerkolom, werkt de buffer bij en verplaatst de focus automatisch wanneer de kolom vol is.',
-            startHold:
-              'Begint een herhaling bij lang indrukken op een chevronknop, die de gegeven eenheid stapt en na een vertraging versnelt.',
             step: 'Stapt de gegeven eenheidskolom met één ingesteld increment omhoog of omlaag.',
-            stopHold: 'Annuleert alle lopende herhalingstimers van lang indrukken.',
             togglePeriod:
               'Wisselt de AM/PM-periode in de 12-uursmodus door de 12-uursverschuiving om te schakelen.',
           },
@@ -3615,6 +3624,56 @@ export const nl: WebMessages = {
             focus: 'Verplaatst de toetsenbordfocus naar het datumveld.',
             onPopoverCloseRequested:
               'Sluit de popover wanneer de gebruiker buiten de datumkiezer klikt.',
+            open: 'Opent de kalenderpopover en verplaatst de focus naar de gefocuste dagcel.',
+            toggle: 'Wisselt de kalenderpopover tussen open en gesloten.',
+          },
+          'date-time-picker': {
+            disabled: 'Schakelt de kiezer uit.',
+            errorMsg:
+              'Foutmelding onder het veld, die de hint vervangt en het veld als ongeldig markeert.',
+            format: 'Weergaveformaat van de geselecteerde datum (short, medium of long).',
+            timeFormat:
+              'Klok waarin de tijd wordt getoond en ingesteld: 12h met AM en PM, of 24h.',
+            includeSeconds: 'Toont een secondenkolom naast uren en minuten.',
+            minuteStep:
+              'Increment waarop de minutenkolom vastklikt bij stappen of slepen.',
+            secondStep:
+              'Increment waarop de secondenkolom vastklikt bij stappen of slepen.',
+            defaultTime:
+              'Tijd waarmee een dag begint wanneer die wordt gekozen voordat er een tijd is ingesteld, als HH:MM in 24-uursnotatie.',
+            hint: 'Hulptekst onder het veld, verborgen terwijl een fout wordt getoond.',
+            id: 'id toegepast op het veld en het label for, automatisch gegenereerd indien weggelaten.',
+            labelIcon:
+              'Optionele icooncomponent die vóór de labeltekst wordt weergegeven.',
+            label: 'Tekstlabel weergegeven boven het veld.',
+            locale:
+              'BCP 47-taaltag gebruikt voor datumopmaak, die terugvalt op de globale taal indien weggelaten.',
+            maxDate:
+              'Laatste datum en tijd die de gebruiker kan selecteren, op de minuut; latere dagen zijn uitgeschakeld in de kalender.',
+            minDate:
+              'Vroegste datum en tijd die de gebruiker kan selecteren, op de minuut; eerdere dagen zijn uitgeschakeld in de kalender.',
+            disabledWeekdays:
+              'Weekdagen die niet kunnen worden gekozen, als getallen van 0 voor zondag tot 6 voor zaterdag.',
+            disabledDates:
+              'Losse datums en perioden met begin en einde (inclusief) die niet kunnen worden gekozen, bovenop de grenzen minDate en maxDate.',
+            placeholder:
+              'Plaatsaanduiding getoond in het veld zolang er niets is geselecteerd.',
+            ariaLabelledby:
+              'Identificatoren van de elementen waarvan de tekst het veld benoemt, zoals een label buiten de component, doorgegeven aan het native aria-labelledby-attribuut.',
+            readonly: 'Maakt het veld alleen-lezen, waardoor de popover niet opent.',
+            required: 'Markeert het veld als verplicht.',
+            optional:
+              'Voegt na het label een gedempte notitie “(optioneel)” toe, tenzij ook required is ingesteld.',
+            size: 'Visuele grootte van het veld van de datum- en tijdkiezer.',
+            value:
+              'Huidige geselecteerde datum en tijd, in twee richtingen te binden via [(value)].',
+            weekStartsOn:
+              'Eerste dag van de week in het kalenderraster (0 voor zondag, 1 voor maandag).',
+            changed:
+              'Wordt geactiveerd wanneer de datum of de tijd verandert, ook bij wissen.',
+            clear: 'Wist de datum en tijd en zendt changed uit met null.',
+            close: 'Sluit de kalenderpopover.',
+            focus: 'Verplaatst de toetsenbordfocus naar het datum- en tijdveld.',
             open: 'Opent de kalenderpopover en verplaatst de focus naar de gefocuste dagcel.',
             toggle: 'Wisselt de kalenderpopover tussen open en gesloten.',
           },
@@ -4250,6 +4309,10 @@ export const nl: WebMessages = {
           },
           'date-picker': {
             label: 'Afspraakdatum',
+          },
+          'date-time-picker': {
+            label: 'Repetitie',
+            placeholder: 'Selecteer datum en tijd…',
           },
           divider: {
             label: 'OF',
