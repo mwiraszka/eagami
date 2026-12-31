@@ -189,6 +189,12 @@ const messages: EagamiMessages = {
       'December',
     ],
   },
+  dateTimePicker: {
+    placeholder: 'Select date and time…',
+    dialogLabel: 'Choose date and time',
+    clear: 'Clear date and time',
+    done: 'Done',
+  },
   dialog: {
     close: 'Close dialog',
   },

@@ -318,6 +318,13 @@ export interface EagamiMessages {
      *  formatted values when `Intl` cannot localize this locale. */
     months: readonly string[];
   };
+  dateTimePicker: {
+    placeholder: string;
+    dialogLabel: string;
+    clear: string;
+    /** Closes the popover once a date and time are set. */
+    done: string;
+  };
   dialog: {
     close: string;
   };

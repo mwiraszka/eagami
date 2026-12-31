@@ -1,0 +1,106 @@
+<div class="ea-date-time-picker-field ea-date-time-picker-field--{{ size() }}">
+  @if (label(); as labelText) {
+    <ea-field-label
+      [text]="labelText"
+      [icon]="labelIcon()"
+      [help]="labelHelp()"
+      [forId]="id()"
+      [labelId]="id() + '-label'"
+      [required]="required()"
+      [optional]="optional()" />
+  }
+
+  <div class="ea-date-time-picker">
+    <div
+      #fieldEl
+      class="ea-date-time-picker__field"
+      [class]="fieldClasses()">
+      <button
+        type="button"
+        class="ea-date-time-picker__calendar-button"
+        [disabled]="isDisabled() || readonly()"
+        [attr.aria-label]="i18n.messages().dateTimePicker.dialogLabel"
+        [attr.aria-haspopup]="'dialog'"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="isOpen() ? dialogId() : null"
+        (click)="toggle()">
+        <ea-icon-calendar-clock aria-hidden="true" />
+      </button>
+      <input
+        #inputEl
+        type="text"
+        dir="auto"
+        autocomplete="off"
+        class="ea-date-time-picker__input"
+        [id]="id()"
+        [value]="inputText()"
+        [placeholder]="placeholder() ?? ''"
+        [disabled]="isDisabled()"
+        [readOnly]="readonly()"
+        [attr.aria-label]="label() || ariaLabelledby() ? null : fallbackLabel()"
+        [attr.aria-labelledby]="ariaLabelledby() || null"
+        [attr.aria-required]="required() || null"
+        [attr.aria-invalid]="hasError() || null"
+        [attr.aria-describedby]="
+          hasError() ? id() + '-error' : showHint() ? id() + '-hint' : null
+        "
+        (input)="onInput($event)"
+        (keydown)="onInputKeydown($event)"
+        (focus)="onInputFocus()"
+        (blur)="onInputBlur()" />
+      @if (value() && !isDisabled() && !readonly()) {
+        <button
+          type="button"
+          class="ea-date-time-picker__clear"
+          [attr.aria-label]="i18n.messages().dateTimePicker.clear"
+          (click)="clear($event)">
+          <ea-icon-x
+            class="ea-date-time-picker__clear-icon"
+            aria-hidden="true" />
+        </button>
+      }
+    </div>
+
+    <ea-popover
+      [anchor]="fieldEl"
+      [open]="isOpen()"
+      placement="bottom-start"
+      role="dialog"
+      [surfaceId]="dialogId()"
+      [aria-label]="i18n.messages().dateTimePicker.dialogLabel"
+      [trapFocus]="true"
+      [closeOnEscape]="false"
+      scrollBehavior="close"
+      (closeRequested)="onPopoverCloseRequested()">
+      <div
+        class="ea-date-time-picker__popover ea-date-time-picker__popover--{{ size() }}"
+        (keydown.escape)="onPopoverEscape($event)">
+        <ea-calendar-panel
+          class="ea-date-time-picker__calendar"
+          [state]="calendar" />
+        <div class="ea-date-time-picker__side">
+          <div
+            class="ea-date-time-picker__time"
+            role="group"
+            [attr.aria-label]="i18n.messages().timePicker.dialogLabel">
+            <ea-time-columns
+              [state]="time"
+              (accepted)="onTimeAccepted()" />
+          </div>
+          <ea-button
+            [size]="size()"
+            [fullWidth]="true"
+            [disabled]="!value()"
+            (clicked)="closeAndFocusField()">
+            {{ i18n.messages().dateTimePicker.done }}
+          </ea-button>
+        </div>
+      </div>
+    </ea-popover>
+  </div>
+
+  <ea-field-messages
+    [id]="id()"
+    [error]="errorText()"
+    [hint]="showHint() ? hint() : null" />
+</div>
