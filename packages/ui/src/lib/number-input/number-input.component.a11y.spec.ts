@@ -17,7 +17,11 @@ import { NumberInputComponent } from './number-input.component';
       [min]="min"
       [max]="max"
       [disabled]="disabled"
-      [required]="required" />
+      [decimals]="decimals"
+      [required]="required">
+      <span slot="prefix">about</span>
+      <span slot="suffix">kg</span>
+    </ea-number-input>
   `,
 })
 class HostComponent {
@@ -28,6 +32,7 @@ class HostComponent {
   errorMsg: string | undefined = undefined;
   min: number | undefined = 0;
   max: number | undefined = 100;
+  decimals: number | undefined = undefined;
   disabled = false;
   required = false;
 }
@@ -45,6 +50,14 @@ describe('NumberInputComponent a11y', () => {
 
   it('has no detectable violations in the default state', async () => {
     const el = await render();
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with fixed decimals', async () => {
+    const el = await render(host => (host.decimals = 2));
 
     const results = await axe(el);
 

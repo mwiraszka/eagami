@@ -27,12 +27,15 @@ interface NumberInputKnobState {
   min: number | '';
   max: number | '';
   step: number;
+  decimals: number | '';
   maxDigits: number | '';
   allowNegative: boolean;
   disabled: boolean;
   readonly: boolean;
   required: boolean;
   optional: boolean;
+  prefixText: string;
+  suffixText: string;
   triggerError: boolean;
 }
 
@@ -60,6 +63,16 @@ export class NumberInputDemoPageComponent {
     this.knobs,
     PLAYGROUND_KNOBS['number-input'],
   );
+
+  protected readonly childMarkup = computed(() => {
+    const { prefixText, suffixText } = this.state();
+    return [
+      prefixText && `<span slot="prefix">${prefixText}</span>`,
+      suffixText && `<span slot="suffix">${suffixText}</span>`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+  });
 
   protected readonly control = new FormControl<number | null>(null, {
     validators: () => (this.state().triggerError ? { required: true } : null),

@@ -10,6 +10,7 @@ import {
   model,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -25,11 +26,15 @@ import { uniqueId } from '../unique-id';
 /** Visual size of the number input. */
 export type NumberInputSize = EaSize;
 
+const DEFAULT_CHARS = 6;
+
 /**
  * Numeric field with min/max/step bounds, native arrow-key stepping, and
  * the standard label, hint, and error chrome. The native input carries the
  * `spinbutton` role, so arrow keys step it; the steppers are pointer
- * affordances. Integrates with Angular forms via `ControlValueAccessor`.
+ * affordances. A unit or currency can be projected beside the number via the
+ * `prefix` and `suffix` slots. Integrates with Angular forms via
+ * `ControlValueAccessor`.
  */
 @Component({
   selector: 'ea-number-input',
@@ -71,9 +76,14 @@ export class NumberInputComponent
   /** Amount each arrow-key step adds or subtracts. */
   readonly step = input<number>(1);
   /**
+   * Fixed number of decimals, such as 2 for `4.50`. The value is rounded to them
+   * when the user leaves the field, and always shown with all of them.
+   */
+  readonly decimals = input<number | undefined>(undefined);
+  /**
    * Caps how many characters the field accepts, counting the digits, the minus
    * sign, and the decimal point. Also sets how wide the field renders; without
-   * it the field is six characters wide.
+   * it the field is six characters wide, plus any fixed `decimals`.
    */
   readonly maxDigits = input<number | undefined>(undefined);
   /** Whether negative values are allowed; when `false` the value floors at 0. */
@@ -100,6 +110,9 @@ export class NumberInputComponent
   readonly isFocused = signal(false);
   private readonly _formDisabled = signal(false);
 
+  // An arrow key reports its step as the same `input` event that typing does
+  private isStepping = false;
+
   private onChange: (value: number | null) => void = () => {};
   private onTouched: () => void = () => {};
 
@@ -115,6 +128,18 @@ export class NumberInputComponent
     }
     return min == null ? 0 : Math.max(min, 0);
   });
+
+  // Leaves the default width as wide for the whole part as without decimals
+  protected readonly chars = computed(() => {
+    const decimals = this.decimals();
+    return this.maxDigits() ?? (decimals ? DEFAULT_CHARS + 1 + decimals : DEFAULT_CHARS);
+  });
+
+  // The browser holds every value off the default whole step to be invalid, which
+  // `any` lifts while still stepping by 1
+  protected readonly nativeStep = computed(() =>
+    this.decimals() && this.step() === 1 ? 'any' : this.step(),
+  );
 
   private readonly errorState = injectControlErrorState({
     errorMsg: this.errorMsg,
@@ -148,8 +173,9 @@ export class NumberInputComponent
       const model = this.value();
       const elValue =
         el.value === '' || Number.isNaN(el.valueAsNumber) ? null : el.valueAsNumber;
-      if (elValue !== model) {
-        el.value = model == null ? '' : String(model);
+      const keepsText = this.decimals() == null || untracked(this.isFocused);
+      if (elValue !== model || !keepsText) {
+        el.value = this.format(model);
       }
     });
   }
@@ -176,6 +202,11 @@ export class NumberInputComponent
   protected handleInput(): void {
     this.enforceMaxDigits();
     this.commitFromElement(false);
+    const el = this.inputEl()?.nativeElement;
+    if (el && this.isStepping && this.decimals() != null) {
+      el.value = this.format(this.value());
+    }
+    this.isStepping = false;
   }
 
   // `type="number"` ignores `maxlength`, so the cap is applied to the element's
@@ -189,7 +220,8 @@ export class NumberInputComponent
     if (max == null || !el || el.value.length <= max) {
       return;
     }
-    el.value = el.value.slice(0, max);
+    // A number input empties itself when set to a number ending in a point
+    el.value = el.value.slice(0, max).replace(/\.$/, '');
   }
 
   protected handleFocus(event: FocusEvent): void {
@@ -213,6 +245,7 @@ export class NumberInputComponent
   }
 
   protected handleKeydown(event: KeyboardEvent): void {
+    this.isStepping = event.key === 'ArrowUp' || event.key === 'ArrowDown';
     // Exponent notation breaks the numeric bounds; block it. Also block the
     // minus sign when negatives are disallowed.
     if (
@@ -229,29 +262,45 @@ export class NumberInputComponent
     this.inputEl()?.nativeElement.focus();
   }
 
-  // Reads the element, optionally clamps into the effective bounds, and emits
-  // only when the value actually changed (so a no-op blur does not dirty a form
-  // control or fire a spurious `changed`).
-  private commitFromElement(clamp: boolean): void {
+  // Reads the element, optionally settles it into the fixed decimals and the
+  // effective bounds, and emits only when the value actually changed (so a no-op
+  // blur does not dirty a form control or fire a spurious `changed`).
+  private commitFromElement(settle: boolean): void {
     const el = this.inputEl()?.nativeElement;
     if (!el) {
       return;
     }
-    let next =
+    const current = this.value();
+    const typed =
       el.value === '' || Number.isNaN(el.valueAsNumber) ? null : el.valueAsNumber;
-    if (clamp && next != null) {
-      const clamped = this.clampToBounds(next);
-      if (clamped !== next) {
-        next = clamped;
-        el.value = String(next);
+    // A value set with more decimals than the field shows keeps them until edited
+    const isUntouched = el.value === this.format(current);
+    let next = isUntouched ? current : typed;
+    if (settle && next != null) {
+      next = this.clampToBounds(isUntouched ? next : this.round(next));
+      if (next !== typed || this.decimals() != null) {
+        el.value = this.format(next);
       }
     }
-    if (next === this.value()) {
+    if (next === current) {
       return;
     }
     this.value.set(next);
     this.onChange(next);
     this.changed.emit(next);
+  }
+
+  private format(value: number | null): string {
+    const decimals = this.decimals();
+    if (value == null) {
+      return '';
+    }
+    return decimals == null ? String(value) : this.round(value).toFixed(decimals);
+  }
+
+  private round(value: number): number {
+    const decimals = this.decimals();
+    return decimals == null ? value : roundTo(value, decimals);
   }
 
   private clampToBounds(num: number): number {
@@ -265,4 +314,14 @@ export class NumberInputComponent
     }
     return num;
   }
+}
+
+// Moves the point by exponent, as multiplying 1.005 by 100 falls short of 100.5
+function roundTo(value: number, decimals: number): number {
+  const shifted = Math.round(Number(`${Math.abs(value)}e${decimals}`));
+  const rounded = Number(`${shifted}e-${decimals}`);
+  // A number already written with an exponent cannot take a second one
+  return Number.isNaN(rounded)
+    ? Number(value.toFixed(decimals))
+    : Math.sign(value) * rounded + 0;
 }

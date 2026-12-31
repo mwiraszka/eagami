@@ -1829,11 +1829,14 @@ export const nl: WebMessages = {
             min: 'Minimum',
             max: 'Maximum',
             step: 'Stap',
+            decimals: 'Decimalen',
             maxDigits: 'Max. cijfers',
             disabled: 'Uitgeschakeld',
             readonly: 'Alleen-lezen',
             required: 'Verplicht',
             optional: 'Optioneel',
+            prefixText: 'Voorvoegsel',
+            suffixText: 'Achtervoegsel',
           },
           'form-field': {
             size: 'Grootte',
@@ -2908,6 +2911,8 @@ export const nl: WebMessages = {
             min: 'Minimumwaarde; getypte waarden worden er bij verlies van focus naartoe begrensd.',
             max: 'Maximumwaarde; getypte waarden worden er bij verlies van focus naartoe begrensd.',
             step: 'Bedrag dat elke stap met de pijltoetsen optelt of aftrekt.',
+            decimals:
+              'Vast aantal decimalen, zoals 2 voor 4.50; getypte waarden worden er bij verlies van focus op afgerond.',
             maxDigits:
               'Beperkt hoeveel tekens het veld accepteert en hoe breed het wordt weergegeven; zes tekens als niets is ingesteld.',
             id: 'id toegepast op de native input en het label for, automatisch gegenereerd indien weggelaten.',

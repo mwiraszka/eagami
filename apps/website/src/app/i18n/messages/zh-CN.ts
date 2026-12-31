@@ -1763,11 +1763,14 @@ export const zhCN: WebMessages = {
             min: '最小值',
             max: '最大值',
             step: '步长',
+            decimals: '小数位数',
             maxDigits: '最大位数',
             disabled: '禁用',
             readonly: '只读',
             required: '必填',
             optional: '可选',
+            prefixText: '前缀',
+            suffixText: '后缀',
           },
           'form-field': {
             size: '尺寸',
@@ -2714,6 +2717,8 @@ export const zhCN: WebMessages = {
             min: '最小值；失去焦点时输入的值会被限制到该值。',
             max: '最大值；失去焦点时输入的值会被限制到该值。',
             step: '使用方向键时每一步增加或减少的量。',
+            decimals:
+              '固定的小数位数，例如 2 显示为 4.50；失去焦点时输入的值会按此位数舍入。',
             maxDigits: '限制字段接受的字符数及其显示宽度；未设置时为六个字符。',
             id: '应用于原生输入和 label for 的 id，省略时自动生成。',
             value: '当前字段值，为空时为 null，可通过 [(value)] 双向绑定。',

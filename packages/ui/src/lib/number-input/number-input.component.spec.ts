@@ -256,6 +256,180 @@ describe('NumberInputComponent', () => {
     });
   });
 
+  describe('Fixed decimals', () => {
+    function type(text: string): void {
+      input().value = text;
+      input().dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    }
+
+    function focusField(): void {
+      input().dispatchEvent(new Event('focus'));
+      fixture.detectChanges();
+    }
+
+    function leaveField(): void {
+      input().dispatchEvent(new Event('blur'));
+      fixture.detectChanges();
+    }
+
+    function setInput(name: string, value: unknown): void {
+      fixture.componentRef.setInput(name, value);
+      fixture.detectChanges();
+    }
+
+    beforeEach(() => setInput('decimals', 2));
+
+    it.each([
+      [4.5, '4.50'],
+      [4, '4.00'],
+      [-4.5, '-4.50'],
+      [1.005, '1.01'],
+      [-0.001, '0.00'],
+      [0.0000001, '0.00'],
+    ])('shows %s as %s', (value, text) => {
+      component.writeValue(value);
+      fixture.detectChanges();
+
+      expect(input().value).toBe(text);
+    });
+
+    it('shows whole numbers at 0 decimals', () => {
+      setInput('decimals', 0);
+
+      component.writeValue(4.5);
+      fixture.detectChanges();
+
+      expect(input().value).toBe('5');
+    });
+
+    it('follows a change of decimals', () => {
+      component.writeValue(4.5);
+      fixture.detectChanges();
+
+      setInput('decimals', 3);
+
+      expect(input().value).toBe('4.500');
+    });
+
+    it('leaves the text alone while typing', () => {
+      focusField();
+
+      type('4.5');
+
+      expect(input().value).toBe('4.5');
+      expect(component.value()).toBe(4.5);
+    });
+
+    it('rounds and fills in the decimals on blur', () => {
+      focusField();
+      type('4.567');
+
+      leaveField();
+
+      expect(component.value()).toBe(4.57);
+      expect(input().value).toBe('4.57');
+    });
+
+    it('fills in the decimals on blur without reporting a change', () => {
+      focusField();
+      type('4.5');
+      const changed = vi.fn<(value: number | null) => void>();
+      component.changed.subscribe(changed);
+
+      leaveField();
+
+      expect(input().value).toBe('4.50');
+      expect(changed).not.toHaveBeenCalled();
+    });
+
+    it('keeps a more precise value when the field is left untouched', () => {
+      component.writeValue(4.567);
+      fixture.detectChanges();
+      const changed = vi.fn<(value: number | null) => void>();
+      component.changed.subscribe(changed);
+
+      focusField();
+      leaveField();
+
+      expect(component.value()).toBe(4.567);
+      expect(changed).not.toHaveBeenCalled();
+    });
+
+    it('shows a clamped value with its decimals', () => {
+      setInput('max', 10);
+      focusField();
+      type('12.5');
+
+      leaveField();
+
+      expect(component.value()).toBe(10);
+      expect(input().value).toBe('10.00');
+    });
+
+    it('fills in the decimals after an arrow-key step', () => {
+      focusField();
+      input().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
+
+      type('5.5');
+
+      expect(input().value).toBe('5.50');
+    });
+
+    it('lifts the whole step the browser would validate against', () => {
+      expect(input().getAttribute('step')).toBe('any');
+
+      setInput('step', 0.25);
+
+      expect(input().getAttribute('step')).toBe('0.25');
+    });
+
+    it('keeps the number when maxDigits cuts it off at the point', () => {
+      setInput('maxDigits', 4);
+      focusField();
+
+      type('100.5');
+
+      expect(component.value()).toBe(100);
+    });
+
+    it('widens the field for the decimals unless maxDigits sets its width', () => {
+      const field: HTMLElement = fixture.nativeElement.querySelector(
+        '.ea-number-input-field',
+      );
+
+      expect(field.style.getPropertyValue('--ea-number-input-chars')).toBe('9');
+
+      setInput('maxDigits', 5);
+
+      expect(field.style.getPropertyValue('--ea-number-input-chars')).toBe('5');
+    });
+  });
+
+  describe('Slots', () => {
+    @Component({
+      imports: [NumberInputComponent],
+      template: `
+        <ea-number-input label="Weight">
+          <span slot="prefix">about</span>
+          <span slot="suffix">kg</span>
+        </ea-number-input>
+      `,
+    })
+    class SlotsHostComponent {}
+
+    it('places the prefix before the field and the suffix after it', () => {
+      const host = TestBed.createComponent(SlotsHostComponent);
+
+      host.detectChanges();
+
+      const field: HTMLInputElement = host.nativeElement.querySelector('input');
+      expect(field.previousElementSibling?.textContent).toBe('about');
+      expect(field.nextElementSibling?.textContent).toBe('kg');
+      host.destroy();
+    });
+  });
+
   describe('aria-labelledby', () => {
     @Component({
       imports: [NumberInputComponent],

@@ -1865,11 +1865,14 @@ export const frFR: WebMessages = {
             min: 'Minimum',
             max: 'Maximum',
             step: 'Pas',
+            decimals: 'Décimales',
             maxDigits: 'Chiffres max.',
             disabled: 'Désactivé',
             readonly: 'Lecture seule',
             required: 'Requis',
             optional: 'Facultatif',
+            prefixText: 'Préfixe',
+            suffixText: 'Suffixe',
           },
           'form-field': {
             size: 'Taille',
@@ -2960,6 +2963,8 @@ export const frFR: WebMessages = {
             min: 'Valeur minimale ; les valeurs saisies y sont ramenées à la perte du focus.',
             max: 'Valeur maximale ; les valeurs saisies y sont ramenées à la perte du focus.',
             step: 'Valeur ajoutée ou retranchée à chaque pas avec les touches fléchées.',
+            decimals:
+              'Nombre fixe de décimales, par exemple 2 pour 4.50 ; les valeurs saisies y sont arrondies à la perte du focus.',
             maxDigits:
               'Limite le nombre de caractères acceptés par le champ ainsi que sa largeur ; six caractères par défaut.',
             id: 'id appliqué au champ natif et au for du libellé, généré automatiquement si omis.',

@@ -1800,11 +1800,14 @@ export const en: WebMessages = {
             min: 'Minimum',
             max: 'Maximum',
             step: 'Step',
+            decimals: 'Decimals',
             maxDigits: 'Max digits',
             disabled: 'Disabled',
             readonly: 'Read-only',
             required: 'Required',
             optional: 'Optional',
+            prefixText: 'Prefix',
+            suffixText: 'Suffix',
           },
           'form-field': {
             size: 'Size',
@@ -2856,6 +2859,8 @@ export const en: WebMessages = {
             min: 'Minimum value; typed values are clamped to it on blur.',
             max: 'Maximum value; typed values are clamped to it on blur.',
             step: 'Amount each arrow-key step adds or subtracts.',
+            decimals:
+              'Fixed number of decimals, such as 2 for 4.50; typed values are rounded to it on blur.',
             maxDigits:
               'Caps how many characters the field accepts and how wide it renders; six characters when unset.',
             id: 'id applied to the native input and label for, auto-generated when omitted.',
