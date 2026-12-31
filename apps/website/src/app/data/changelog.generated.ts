@@ -14,6 +14,25 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.137.0',
+    date: '2026-12-31',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `prefix` and `suffix` slots to `ea-number-input`, for a unit or currency beside the number.',
+          'Add `decimals` to `ea-number-input`, which rounds the value to a fixed number of decimals and always shows all of them.',
+        ],
+      },
+      {
+        heading: 'Fixed',
+        entries: [
+          'Keep the number in `ea-number-input` when `maxDigits` cuts it off right after the decimal point, which emptied the field.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.136.0',
     date: '2026-12-31',
     sections: [
