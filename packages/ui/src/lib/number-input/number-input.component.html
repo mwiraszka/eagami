@@ -1,6 +1,6 @@
 <div
   class="ea-number-input-field ea-number-input-field--{{ size() }}"
-  [style.--ea-number-input-chars]="maxDigits()">
+  [style.--ea-number-input-chars]="chars()">
   @if (label(); as labelText) {
     <ea-field-label
       [text]="labelText"
@@ -14,6 +14,10 @@
   <div
     class="ea-number-input-wrapper"
     [class]="wrapperClasses()">
+    <span class="ea-number-input-wrapper__prefix">
+      <ng-content select="[slot=prefix]" />
+    </span>
+
     <input
       #inputEl
       type="number"
@@ -26,7 +30,7 @@
       [required]="required()"
       [attr.min]="effectiveMin() ?? null"
       [attr.max]="max() ?? null"
-      [attr.step]="step()"
+      [attr.step]="nativeStep()"
       [attr.aria-label]="ariaLabelledby() ? null : (ariaLabel() ?? null)"
       [attr.aria-labelledby]="ariaLabelledby() ?? null"
       [attr.aria-invalid]="hasError() || null"
@@ -38,6 +42,10 @@
       (wheel)="handleWheel($event)"
       (focus)="handleFocus($event)"
       (blur)="handleBlur($event)" />
+
+    <span class="ea-number-input-wrapper__suffix">
+      <ng-content select="[slot=suffix]" />
+    </span>
   </div>
 
   <ea-field-messages

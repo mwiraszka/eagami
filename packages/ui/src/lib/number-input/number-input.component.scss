@@ -43,6 +43,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
+  gap: 0.5em;
   // Hugs the field rather than filling the row, so the control is only as wide
   // as the characters it holds. The label and messages still lay out full width.
   width: fit-content;
@@ -82,14 +83,25 @@
     background-color: var(--color-bg-subtle);
     @include ea.readonly-field;
   }
+
+  &__prefix,
+  &__suffix {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    white-space: nowrap;
+
+    &:empty {
+      display: none;
+    }
+  }
 }
 
 .ea-number-input {
   // Sized in `ch`, the advance of "0". Paired with the tabular figures below
   // every digit is exactly 1ch, so this holds the widest possible value of that
-  // many characters rather than an average one. `maxDigits` feeds the custom
-  // property; without it a field wide enough for six characters suits most values.
-  width: calc(var(--ea-number-input-chars, 6) * 1ch);
+  // many characters rather than an average one.
+  width: calc(var(--ea-number-input-chars) * 1ch);
   min-width: 0;
   padding: 0.5em 0;
   font-family: var(--font-family-sans);
