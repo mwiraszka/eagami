@@ -287,6 +287,7 @@ const messages: EagamiMessages = {
     stepsLabel: 'चरण',
     optional: 'वैकल्पिक',
     stepCompleted: 'पूर्ण',
+    stepError: 'त्रुटि',
   },
   tag: {
     remove: 'हटाएं',

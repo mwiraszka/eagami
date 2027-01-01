@@ -855,6 +855,7 @@ export const nl: WebMessages = {
         rowLabel: 'Rijlabel',
         link: 'Link',
         completed: 'Voltooid',
+        errorMsg: 'Foutmelding',
         sortable: 'Sorteerbaar',
         newItem: 'Nieuw item',
         addInside: 'Item erin toevoegen',
@@ -4141,6 +4142,8 @@ export const nl: WebMessages = {
           step: {
             completed: 'Markeert de stap als voltooid en werkt de visuele indicator bij.',
             disabled: 'Voorkomt dat de stap kan worden geactiveerd.',
+            errorMsg:
+              'Melding over wat er in de stap moet worden hersteld, getoond onder het label en aangekondigd; zolang deze is ingesteld, toont de stap een foutpictogram.',
             id: 'id toegepast op het stappaneel en het tabblad ervan, automatisch gegenereerd indien weggelaten.',
             label: 'Tekstlabel getoond in de stapindicator.',
             optional:

@@ -295,6 +295,7 @@ const messages: EagamiMessages = {
     stepsLabel: 'الخطوات',
     optional: 'اختياري',
     stepCompleted: 'مكتملة',
+    stepError: 'خطأ',
   },
   tag: {
     remove: 'إزالة',

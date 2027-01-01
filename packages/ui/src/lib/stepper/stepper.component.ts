@@ -6,13 +6,16 @@ import {
   forwardRef,
   inject,
   input,
+  linkedSignal,
   model,
   output,
+  untracked,
 } from '@angular/core';
 
 import { isRtl } from '../direction';
 import { EagamiI18nService } from '../i18n/i18n.service';
 import { CheckIconComponent } from '../icons/check.component';
+import { ExclamationMarkIconComponent } from '../icons/exclamation-mark.component';
 import { type EaSize } from '../sizes';
 import { uniqueId } from '../unique-id';
 import { StepComponent } from './step.component';
@@ -24,6 +27,11 @@ export type StepperSize = EaSize;
 /** Axis the steps are laid out along. */
 export type StepperOrientation = 'horizontal' | 'vertical';
 
+interface StepError {
+  step: StepComponent;
+  message: string;
+}
+
 /**
  * Multi-step navigation paired with content panels. Child `<ea-step>`
  * components are numbered in document order and the active panel is shown
@@ -33,13 +41,16 @@ export type StepperOrientation = 'horizontal' | 'vertical';
  * non-optional steps are marked `completed`. Otherwise any step can be
  * clicked. ArrowLeft / ArrowRight walk through reachable steps; Home/End
  * jump to the extremes.
+ *
+ * A step given an `errorMsg` shows it under its label, with an error icon in
+ * place of its number, and the message is announced to screen readers.
  */
 @Component({
   selector: 'ea-stepper',
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CheckIconComponent],
+  imports: [CheckIconComponent, ExclamationMarkIconComponent],
   providers: [{ provide: EA_STEPPER, useExisting: forwardRef(() => StepperComponent) }],
 })
 export class StepperComponent {
@@ -66,6 +77,29 @@ export class StepperComponent {
     [`ea-stepper--${this.orientation()}`]: true,
     'ea-stepper--disabled': this.disabled(),
   }));
+
+  private readonly errors = computed(() =>
+    this.steps().flatMap((step): StepError[] => {
+      const message = step.errorMsg();
+      return message ? [{ step, message }] : [];
+    }),
+  );
+
+  // Holds only the errors that just appeared, so fixing one step doesn't repeat the rest
+  protected readonly announcement = linkedSignal<StepError[], string>({
+    source: this.errors,
+    computation: (errors, previous) =>
+      errors
+        .filter(
+          ({ step, message }) =>
+            !previous?.source.some(old => old.step === step && old.message === message),
+        )
+        .map(
+          ({ step, message }) =>
+            `${untracked(step.label)}, ${untracked(this.i18n.messages).stepper.stepError}: ${message}`,
+        )
+        .join('; '),
+  });
 
   /** Returns the index of a given step, or `-1` if it isn't registered. */
   indexOf(step: StepComponent): number {

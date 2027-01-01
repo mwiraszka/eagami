@@ -829,6 +829,7 @@ export const en: WebMessages = {
         rowLabel: 'Row label',
         link: 'Link',
         completed: 'Completed',
+        errorMsg: 'Error message',
         sortable: 'Sortable',
         newItem: 'New item',
         addInside: 'Add item inside',
@@ -3986,6 +3987,8 @@ export const en: WebMessages = {
           step: {
             completed: 'Marks the step as completed, updating its visual indicator.',
             disabled: 'Prevents the step from being activated.',
+            errorMsg:
+              'Message saying what needs fixing in the step, shown below its label and announced; while set, the step shows an error icon.',
             id: 'id applied to the step panel and its tab, auto-generated when omitted.',
             label: 'Text label shown in the step indicator.',
             optional: 'Marks the step as optional, shown as a hint below the step label.',

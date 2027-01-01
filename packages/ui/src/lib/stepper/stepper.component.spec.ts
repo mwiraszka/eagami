@@ -20,12 +20,14 @@ import { StepperComponent } from './stepper.component';
       <ea-step
         label="Two"
         [completed]="step2Completed()"
-        [optional]="step2Optional()">
+        [optional]="step2Optional()"
+        [errorMsg]="step2Error()">
         Step two body
       </ea-step>
       <ea-step
         label="Three"
         [disabled]="step3Disabled()"
+        [errorMsg]="step3Error()"
         >Step three body</ea-step
       >
     </ea-stepper>
@@ -41,6 +43,8 @@ class HostComponent {
   step2Completed = signal(false);
   step2Optional = signal(false);
   step3Disabled = signal(false);
+  step2Error = signal<string | null>(null);
+  step3Error = signal<string | null>(null);
   changedEvents: number[] = [];
 
   onChanged(index: number): void {
@@ -112,6 +116,96 @@ describe('StepperComponent', () => {
       const check = buttons[0].querySelector('ea-icon-check');
       expect(check).toBeTruthy();
       expect(buttons[0].classList).toContain('ea-stepper__button--completed');
+    });
+  });
+
+  describe('Step errors', () => {
+    function status(): string | undefined {
+      return fixture.nativeElement.querySelector('[role="status"]').textContent.trim();
+    }
+
+    it('shows an error icon and the message in place of the number', () => {
+      host.step2Error.set('Enter a name');
+      fixture.detectChanges();
+
+      const button = getButtons()[1];
+      expect(button.classList).toContain('ea-stepper__button--error');
+      expect(button.querySelector('ea-icon-exclamation-mark')).toBeTruthy();
+      expect(button.querySelector('.ea-stepper__circle')!.textContent!.trim()).toBe('');
+      expect(button.textContent!.replace(/\s+/g, ' ')).toContain('error: Enter a name');
+    });
+
+    it('takes precedence over completed', () => {
+      host.step2Completed.set(true);
+      host.step2Error.set('Enter a name');
+      fixture.detectChanges();
+
+      const button = getButtons()[1];
+      expect(button.classList).not.toContain('ea-stepper__button--completed');
+      expect(button.querySelector('ea-icon-check')).toBeNull();
+      expect(button.textContent).not.toContain('completed');
+    });
+
+    it('goes back to the completed state once the error clears', () => {
+      host.step2Completed.set(true);
+      host.step2Error.set('Enter a name');
+      fixture.detectChanges();
+
+      host.step2Error.set(null);
+      fixture.detectChanges();
+
+      const button = getButtons()[1];
+      expect(button.classList).not.toContain('ea-stepper__button--error');
+      expect(button.classList).toContain('ea-stepper__button--completed');
+      expect(status()).toBe('');
+    });
+
+    it('treats an empty message as no error', () => {
+      host.step2Error.set('');
+      fixture.detectChanges();
+
+      expect(getButtons()[1].classList).not.toContain('ea-stepper__button--error');
+    });
+
+    it('announces every error that appears at once', () => {
+      host.step2Error.set('Enter a name');
+      host.step3Error.set('Accept the terms');
+      fixture.detectChanges();
+
+      expect(status()).toBe('Two, error: Enter a name; Three, error: Accept the terms');
+    });
+
+    it('announces only the errors that are new or reworded', () => {
+      host.step2Error.set('Enter a name');
+      fixture.detectChanges();
+
+      host.step3Error.set('Accept the terms');
+      fixture.detectChanges();
+      expect(status()).toBe('Three, error: Accept the terms');
+
+      host.step2Error.set('Name is too long');
+      fixture.detectChanges();
+      expect(status()).toBe('Two, error: Name is too long');
+    });
+
+    it('stays quiet about the remaining errors when one is fixed', () => {
+      host.step2Error.set('Enter a name');
+      host.step3Error.set('Accept the terms');
+      fixture.detectChanges();
+
+      host.step3Error.set(null);
+      fixture.detectChanges();
+
+      expect(status()).toBe('');
+    });
+
+    it('leaves the step reachable', () => {
+      host.step2Error.set('Enter a name');
+      fixture.detectChanges();
+
+      getButtons()[1].click();
+
+      expect(host.changedEvents).toEqual([1]);
     });
   });
 

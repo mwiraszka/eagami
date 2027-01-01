@@ -853,6 +853,7 @@ export const ptBR: WebMessages = {
         rowLabel: 'Rótulo da linha',
         link: 'Link',
         completed: 'Concluído',
+        errorMsg: 'Mensagem de erro',
         sortable: 'Ordenável',
         newItem: 'Novo item',
         addInside: 'Adicionar item dentro',
@@ -4106,6 +4107,8 @@ export const ptBR: WebMessages = {
           step: {
             completed: 'Marca a etapa como concluída, atualizando seu indicador visual.',
             disabled: 'Impede que a etapa seja ativada.',
+            errorMsg:
+              'Mensagem que diz o que precisa ser corrigido na etapa, exibida abaixo do rótulo e anunciada; enquanto definida, a etapa mostra um ícone de erro.',
             id: 'id aplicado ao painel da etapa e à sua aba, gerado automaticamente quando omitido.',
             label: 'Rótulo de texto exibido no indicador da etapa.',
             optional:

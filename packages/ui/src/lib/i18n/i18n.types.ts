@@ -428,6 +428,7 @@ export interface EagamiMessages {
     stepsLabel: string;
     optional: string;
     stepCompleted: string;
+    stepError: string;
   };
   tag: {
     remove: string;

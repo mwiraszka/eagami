@@ -800,6 +800,7 @@ export const zhCN: WebMessages = {
         rowLabel: '行标签',
         link: '链接',
         completed: '已完成',
+        errorMsg: '错误消息',
         sortable: '可排序',
         newItem: '新项目',
         addInside: '在内部添加项目',
@@ -3649,6 +3650,8 @@ export const zhCN: WebMessages = {
           step: {
             completed: '将步骤标记为已完成，更新其视觉指示器。',
             disabled: '阻止该步骤被激活。',
+            errorMsg:
+              '说明该步骤需要修正什么的消息，显示在其标签下方并会被播报；设置后，步骤会显示错误图标。',
             id: '应用于步骤面板及其标签页的 id，省略时自动生成。',
             label: '显示在步骤指示器中的文本标签。',
             optional: '将步骤标记为可选，作为提示显示在步骤标签下方。',

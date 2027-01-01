@@ -7380,6 +7380,13 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
         twoWay: false,
       },
       {
+        name: 'errorMsg',
+        type: 'string | null | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'id',
         type: 'string',
         default: '(auto-generated)',

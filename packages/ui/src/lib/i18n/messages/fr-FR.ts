@@ -288,6 +288,7 @@ const messages: EagamiMessages = {
     stepsLabel: 'Étapes',
     optional: 'facultatif',
     stepCompleted: 'terminée',
+    stepError: 'erreur',
   },
   tag: {
     remove: 'Supprimer',

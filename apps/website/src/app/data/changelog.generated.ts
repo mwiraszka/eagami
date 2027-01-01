@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.139.0',
+    date: '2027-01-01',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Mark a step of `ea-stepper` as having an error with `errorMsg` on `ea-step`, which shows an icon and the message and announces it to screen readers.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.138.0',
     date: '2026-12-31',
     sections: [
