@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.140.0',
+    date: '2027-01-01',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          "Show an icon before a tab's label with `icon` on `ea-tab`, and a count in a badge after it with `count`, which screen readers hear as part of the tab's name.",
+        ],
+      },
+    ],
+  },
+  {
     version: '5.139.0',
     date: '2027-01-01',
     sections: [
