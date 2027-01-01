@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.142.0] - 2027-01-01
+
+### Added
+
+- Add 19 everyday icons for food, leisure, home, travel and nature, such as `ea-icon-apple`, `ea-icon-guitar`, `ea-icon-sofa` and `ea-icon-bird`, with search tags in every locale.
+
 ## [5.141.0] - 2027-01-01
 
 ### Added
@@ -2735,6 +2741,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global SCSS design tokens for colors, typography, spacing, elevation, motion, and shape
 - CSS custom property theming support
 
+[5.142.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.141.0...ui-v5.142.0
 [5.141.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.140.0...ui-v5.141.0
 [5.140.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.139.0...ui-v5.140.0
 [5.139.0]: https://github.com/mwiraszka/eagami/compare/ui-v5.138.0...ui-v5.139.0
