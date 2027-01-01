@@ -196,6 +196,8 @@ const messages: EagamiMessages = {
   },
   dialog: {
     close: '关闭对话框',
+    confirm: '确认',
+    cancel: '取消',
   },
   drawer: {
     close: '关闭面板',

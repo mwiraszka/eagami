@@ -71,4 +71,21 @@ describe('DialogComponent a11y', () => {
 
     expect(results).toHaveNoViolations();
   });
+
+  it('has no detectable violations in a confirm dialog', async () => {
+    void TestBed.inject(DialogService).confirm({
+      title: 'Delete file?',
+      message: 'This is permanent.',
+      variant: 'danger',
+    });
+    TestBed.inject(ApplicationRef).tick();
+    // jsdom matches `:empty` on elements holding only text, so the button's styles
+    // would hide its label from axe
+    document.querySelectorAll('style').forEach(el => el.remove());
+    const host = document.querySelector<HTMLElement>('ea-confirm-dialog')!;
+
+    const results = await axe(host);
+
+    expect(results).toHaveNoViolations();
+  });
 });

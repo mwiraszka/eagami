@@ -1052,6 +1052,7 @@ export const hi: WebMessages = {
           title: 'डायलॉग शीर्षक',
           body: 'यह डायलॉग बॉडी है। यह फ़ॉर्म, टेक्स्ट और अन्य कंपोनेंट सहित किसी भी सामग्री का समर्थन करती है।',
           pressedToast: label => `आपने ${label} दबाया।`,
+          answeredToast: answer => `confirm() ने ${answer} लौटाया।`,
           dismissedToast: 'आपने बिना चुने डायलॉग बंद कर दिया।',
         },
         divider: {
@@ -1596,6 +1597,7 @@ export const hi: WebMessages = {
             bodyText: 'बॉडी',
             cancelText: 'रद्द करें बटन का टेक्स्ट',
             confirmText: 'पुष्टि करें बटन का टेक्स्ट',
+            confirmVariant: 'पुष्टि बटन की शैली',
             width: 'चौड़ाई',
             modal: 'मोडल',
             closeOnBackdrop: 'बैकड्रॉप पर क्लिक से बंद करें',
@@ -2291,7 +2293,10 @@ export const hi: WebMessages = {
           accordion: { headingLevel: '(केवल सिमैंटिक)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'दोनों एक ही डायलॉग खोलते हैं।' },
+          dialog: {
+            openWith:
+              'template और service एक ही डायलॉग खोलते हैं; confirm हाँ या ना वाला सवाल पूछता है।',
+          },
           'transfer-list': { headingLevel: '(केवल सिमैंटिक)' },
           'virtual-list': { rowTitle: '{n} पंक्ति संख्या है', rowDetail: '{n} पंक्ति संख्या है' },
         },
@@ -4042,6 +4047,8 @@ export const hi: WebMessages = {
             opened: 'showModal() के माध्यम से डायलॉग दिखने के बाद ट्रिगर होता है।',
             'DialogService.open':
               'किसी कंपोनेंट को डायलॉग के रूप में दिखाता है और उसका DialogRef लौटाता है, जिसका result उस मान से पूरा होता है जिसके साथ डायलॉग बंद होता है, या खारिज होने पर undefined से। इनपुट मान और एक injector लेता है।',
+            'DialogService.confirm':
+              'तैयार डायलॉग में हाँ या ना वाला सवाल पूछता है और पुष्टि होने पर true, या रद्द अथवा खारिज होने पर false लौटाता है। शीर्षक, संदेश, बटन लेबल, danger वेरिएंट और चौड़ाई लेता है।',
             'DialogService.closeAll':
               'dialogs सिग्नल के हर डायलॉग को, सबसे नए से शुरू करके, बंद करता है और हर result को undefined से पूरा करता है।',
           },

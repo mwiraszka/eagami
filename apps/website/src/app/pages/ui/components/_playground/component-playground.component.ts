@@ -84,6 +84,8 @@ export class ComponentPlaygroundComponent {
   readonly childMarkup = input<string>('');
   /** Extra tag attributes the snippet should reflect, e.g. a built `[options]` binding. */
   readonly extraAttributes = input<readonly string[]>([]);
+  /** Whether the snippet includes the component's markup. Off for a demo made from code alone. */
+  readonly showMarkup = input<boolean>(true);
   /** Second code block shown under the markup, for configuration made in TypeScript rather than the template, e.g. a service call. */
   readonly extraSnippet = input<string>('');
 

@@ -3023,6 +3023,10 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
           signature: 'closeAll(): void',
         },
         {
+          name: 'confirm',
+          signature: 'confirm(options: ConfirmOptions): Promise<boolean>',
+        },
+        {
           name: 'open',
           signature:
             'open(component: Type<unknown>, options?: DialogOptions): DialogRef<R>',

@@ -198,6 +198,8 @@ const messages: EagamiMessages = {
   },
   dialog: {
     close: 'Loka glugga',
+    confirm: 'Staðfesta',
+    cancel: 'Hætta við',
   },
   drawer: {
     close: 'Loka spjaldi',

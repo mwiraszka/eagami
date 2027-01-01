@@ -1114,6 +1114,7 @@ export const frFR: WebMessages = {
           title: 'Titre de la boîte de dialogue',
           body: 'Ceci est le corps de la boîte de dialogue. Il prend en charge tout contenu, y compris formulaires, texte et autres composants.',
           pressedToast: label => `Vous avez appuyé sur « ${label} ».`,
+          answeredToast: answer => `confirm() a renvoyé ${answer}.`,
           dismissedToast: 'Vous avez fermé la boîte de dialogue sans faire de choix.',
         },
         divider: {
@@ -1669,6 +1670,7 @@ export const frFR: WebMessages = {
             bodyText: 'Corps',
             cancelText: 'Texte du bouton Annuler',
             confirmText: 'Texte du bouton Confirmer',
+            confirmVariant: 'Style du bouton de confirmation',
             width: 'Largeur',
             modal: 'Modal',
             closeOnBackdrop: 'Fermer au clic sur l’arrière-plan',
@@ -2364,7 +2366,10 @@ export const frFR: WebMessages = {
           accordion: { headingLevel: '(sémantique uniquement)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Les deux ouvrent la même boîte de dialogue.' },
+          dialog: {
+            openWith:
+              'template et service ouvrent la même boîte de dialogue ; confirm pose une question fermée.',
+          },
           'transfer-list': { headingLevel: '(sémantique uniquement)' },
           'virtual-list': {
             rowTitle: '{n} est le numéro de ligne',
@@ -4287,6 +4292,8 @@ export const frFR: WebMessages = {
               'Émis une fois que la boîte de dialogue est affichée via showModal().',
             'DialogService.open':
               'Affiche un composant comme boîte de dialogue et renvoie son DialogRef, dont le result se résout avec la valeur de fermeture de la boîte, ou avec undefined si elle est fermée sans réponse. Accepte des valeurs d’entrée et un injecteur.',
+            'DialogService.confirm':
+              'Pose une question fermée dans une boîte de dialogue prête à l’emploi et se résout avec true si elle est confirmée, ou avec false si elle est annulée ou fermée sans réponse. Accepte un titre, un message, les libellés des boutons, une variante danger et une largeur.',
             'DialogService.closeAll':
               'Ferme chaque boîte de dialogue du signal dialogs, de la plus récente à la plus ancienne, en résolvant chaque result avec undefined.',
           },

@@ -25,6 +25,7 @@ import { PointerPressTracker } from '../pointer-press';
 import { ScrollLock } from '../scroll-lock';
 import { type EaWidth } from '../sizes';
 import { uniqueId } from '../unique-id';
+import { ALERT_DIALOG } from './alert-dialog.token';
 import { DialogRef } from './dialog-ref';
 
 /** Width preset of the dialog panel. */
@@ -88,6 +89,7 @@ export class DialogComponent implements AfterContentChecked {
   private readonly scrollLock = inject(ScrollLock);
   private holdsScroll = false;
   private boundRef: DialogRef<unknown> | null = null;
+  protected readonly alertDialog = inject(ALERT_DIALOG, { optional: true });
 
   readonly width = input<DialogWidth>('md');
   /**

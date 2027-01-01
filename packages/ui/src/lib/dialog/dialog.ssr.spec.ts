@@ -52,4 +52,15 @@ describe('DialogService SSR safety', () => {
     expect(service.dialogs()).toEqual([]);
     expect(document.querySelector('ea-test-server-dialog')).toBeNull();
   });
+
+  it('answers a confirm with false on the server', async () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: PLATFORM_ID, useValue: 'server' }],
+    });
+
+    const answer = await TestBed.inject(DialogService).confirm({ title: 'Delete file?' });
+
+    expect(answer).toBe(false);
+    expect(document.querySelector('ea-confirm-dialog')).toBeNull();
+  });
 });

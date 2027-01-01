@@ -1,0 +1,27 @@
+<ea-dialog
+  [width]="options().width ?? 'sm'"
+  [showClose]="false"
+  (opened)="focusDefaultButton()">
+  <h2 slot="header">{{ options().title }}</h2>
+  @if (options().message; as message) {
+    <p
+      class="ea-confirm-dialog__message"
+      [id]="messageId">
+      {{ message }}
+    </p>
+  }
+  <ng-container ngProjectAs="[slot=footer]">
+    <ea-button
+      #cancelButton
+      variant="secondary"
+      (clicked)="ref.close(false)">
+      {{ options().cancelLabel ?? i18n.messages().dialog.cancel }}
+    </ea-button>
+    <ea-button
+      #confirmButton
+      [variant]="options().variant ?? 'primary'"
+      (clicked)="ref.close(true)">
+      {{ options().confirmLabel ?? i18n.messages().dialog.confirm }}
+    </ea-button>
+  </ng-container>
+</ea-dialog>

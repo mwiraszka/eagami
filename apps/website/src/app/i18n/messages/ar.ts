@@ -1058,6 +1058,7 @@ export const ar: WebMessages = {
           title: 'عنوان مربّع الحوار',
           body: 'هذا جسم مربّع الحوار. يدعم أي محتوى بما في ذلك النماذج والنصوص ومكوّنات أخرى.',
           pressedToast: label => `ضغطت على «${label}».`,
+          answeredToast: answer => `أعادت confirm() القيمة ${answer}.`,
           dismissedToast: 'أغلقت مربّع الحوار دون اختيار.',
         },
         divider: {
@@ -1601,6 +1602,7 @@ export const ar: WebMessages = {
             bodyText: 'المتن',
             cancelText: 'نص زر الإلغاء',
             confirmText: 'نص زر التأكيد',
+            confirmVariant: 'نمط زر التأكيد',
             width: 'العرض',
             modal: 'نافذة مشروطة',
             closeOnBackdrop: 'الإغلاق عند النقر على الخلفية',
@@ -2296,7 +2298,10 @@ export const ar: WebMessages = {
           accordion: { headingLevel: '(دلالي فقط)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'كلاهما يفتح مربّع الحوار نفسه.' },
+          dialog: {
+            openWith:
+              'يفتح template وservice مربّع الحوار نفسه، أما confirm فيطرح سؤالًا يُجاب عنه بنعم أو لا.',
+          },
           'transfer-list': { headingLevel: '(دلالي فقط)' },
           'virtual-list': { rowTitle: '{n} هو رقم الصف', rowDetail: '{n} هو رقم الصف' },
         },
@@ -3962,6 +3967,8 @@ export const ar: WebMessages = {
             opened: 'يُطلَق بمجرد عرض مربّع الحوار عبر showModal().',
             'DialogService.open':
               'يعرض مكوّنًا كمربّع حوار ويعيد DialogRef الخاص به، الذي تُحسم نتيجته result بالقيمة التي يُغلق بها مربّع الحوار، أو بـ undefined عند صرفه. يقبل قيم المدخلات وinjector.',
+            'DialogService.confirm':
+              'يطرح سؤالًا يُجاب عنه بنعم أو لا في مربّع حوار جاهز، ويعيد true عند التأكيد أو false عند الإلغاء أو الصرف. يقبل عنوانًا ورسالة وتسميات للأزرار والمتغيّر danger وعرضًا.',
             'DialogService.closeAll':
               'يغلق كل مربّعات الحوار الموجودة في الإشارة dialogs، بدءًا بالأحدث، ويحسم نتيجة كل منها result بـ undefined.',
           },

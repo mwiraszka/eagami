@@ -1088,6 +1088,7 @@ export const is: WebMessages = {
           title: 'Titill glugga',
           body: 'Þetta er meginmál gluggans. Það styður hvaða efni sem er, þar á meðal form, texta og aðrar einingar.',
           pressedToast: label => `Þú ýttir á ${label}.`,
+          answeredToast: answer => `confirm() skilaði ${answer}.`,
           dismissedToast: 'Þú lokaðir glugganum án þess að velja.',
         },
         divider: {
@@ -1643,6 +1644,7 @@ export const is: WebMessages = {
             bodyText: 'Meginmál',
             cancelText: 'Texti á hætta við-hnappi',
             confirmText: 'Texti á staðfestingarhnappi',
+            confirmVariant: 'Stíll staðfestingarhnapps',
             width: 'Breidd',
             modal: 'Mótalgluggi',
             closeOnBackdrop: 'Loka við smell á bakgrunn',
@@ -2338,7 +2340,10 @@ export const is: WebMessages = {
           accordion: { headingLevel: '(aðeins merkingarlegt)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Báðir opna sama gluggann.' },
+          dialog: {
+            openWith:
+              'template og service opna sama gluggann; confirm spyr já- eða nei-spurningar.',
+          },
           'transfer-list': { headingLevel: '(aðeins merkingarlegt)' },
           'virtual-list': {
             rowTitle: '{n} er númer raðar',
@@ -4189,6 +4194,8 @@ export const is: WebMessages = {
             opened: 'Kviknar þegar glugginn hefur verið sýndur með showModal().',
             'DialogService.open':
               'Birtir einingu sem glugga og skilar DialogRef hennar, en result þess leysist með gildinu sem glugginn lokast með, eða með undefined þegar honum er vísað frá. Tekur við inntaksgildum og injector.',
+            'DialogService.confirm':
+              'Spyr já- eða nei-spurningar í tilbúnum glugga og skilar true þegar hún er staðfest, eða false þegar hætt er við eða glugganum vísað frá. Tekur við titli, skilaboðum, hnappatextum, danger-afbrigði og breidd.',
             'DialogService.closeAll':
               'Lokar hverjum glugga í merkinu dialogs, þeim nýjasta fyrst, og leysir hvert result með undefined.',
           },

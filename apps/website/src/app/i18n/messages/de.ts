@@ -1091,6 +1091,7 @@ export const de: WebMessages = {
           title: 'Dialogtitel',
           body: 'Dies ist der Dialog-Hauptteil. Er unterstützt beliebige Inhalte, einschließlich Formulare, Text und andere Komponenten.',
           pressedToast: label => `„${label}“ wurde gedrückt.`,
+          answeredToast: answer => `confirm() hat ${answer} zurückgegeben.`,
           dismissedToast: 'Der Dialog wurde ohne Auswahl geschlossen.',
         },
         divider: {
@@ -1644,6 +1645,7 @@ export const de: WebMessages = {
             bodyText: 'Inhalt',
             cancelText: 'Text der Schaltfläche „Abbrechen“',
             confirmText: 'Text der Schaltfläche „Bestätigen“',
+            confirmVariant: 'Stil der Bestätigungsschaltfläche',
             width: 'Breite',
             modal: 'Modal',
             closeOnBackdrop: 'Bei Klick auf Hintergrund schließen',
@@ -2339,7 +2341,10 @@ export const de: WebMessages = {
           accordion: { headingLevel: '(nur semantisch)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Beide öffnen denselben Dialog.' },
+          dialog: {
+            openWith:
+              'template und service öffnen denselben Dialog; confirm stellt eine Ja-Nein-Frage.',
+          },
           'transfer-list': { headingLevel: '(nur semantisch)' },
           'virtual-list': {
             rowTitle: '{n} ist die Zeilennummer',
@@ -4289,6 +4294,8 @@ export const de: WebMessages = {
             opened: 'Wird ausgelöst, sobald der Dialog über showModal() angezeigt wurde.',
             'DialogService.open':
               'Rendert eine Komponente als Dialog und gibt ihre DialogRef zurück, deren result mit dem Wert aufgelöst wird, mit dem der Dialog schließt, oder mit undefined, wenn er verworfen wird. Nimmt Eingabewerte und einen Injector entgegen.',
+            'DialogService.confirm':
+              'Stellt eine Ja-Nein-Frage in einem fertigen Dialog und wird mit true aufgelöst, wenn sie bestätigt wird, oder mit false, wenn sie abgebrochen oder verworfen wird. Nimmt Titel, Nachricht, Schaltflächentexte, eine danger-Variante und eine Breite entgegen.',
             'DialogService.closeAll':
               'Schließt jeden Dialog im Signal dialogs, den neuesten zuerst, und löst jedes result mit undefined auf.',
           },

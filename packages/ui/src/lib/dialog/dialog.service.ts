@@ -16,6 +16,7 @@ import {
   untracked,
 } from '@angular/core';
 
+import { ConfirmDialogComponent, type ConfirmOptions } from './confirm-dialog.component';
 import { DialogRef } from './dialog-ref';
 
 /** Options for {@link DialogService.open}. */
@@ -52,6 +53,8 @@ class ServiceDialogRef<R> extends DialogRef<R> {
  * answer. Closing the ref takes the component down and hands focus back to
  * wherever it was when the dialog opened. A dialog opened while another is up
  * stacks on top of it.
+ *
+ * `confirm` asks a yes or no question without a component of your own.
  *
  * On the server nothing is rendered and the ref closes at once.
  */
@@ -111,6 +114,15 @@ export class DialogService {
     this.document.body.appendChild(created.location.nativeElement);
     this.openDialogs.update(open => [...open, ref]);
     return ref;
+  }
+
+  /**
+   * Asks a yes or no question in a ready-made dialog and resolves with `true`
+   * when it is confirmed, or `false` when it is cancelled or dismissed.
+   */
+  confirm(options: ConfirmOptions): Promise<boolean> {
+    const ref = this.open<boolean>(ConfirmDialogComponent, { inputs: { options } });
+    return ref.result.then(answer => answer ?? false);
   }
 
   /** Closes every open dialog, newest first, settling each `result` with `undefined`. */

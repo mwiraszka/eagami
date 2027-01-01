@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
+import { provideEagamiUi } from '../eagami-ui.provider';
+import { EAGAMI_ALL_LOCALES } from '../i18n/all-locales';
 import { DialogRef } from './dialog-ref';
 import { DialogComponent } from './dialog.component';
 import { DialogService } from './dialog.service';
@@ -279,6 +281,127 @@ describe('DialogService', () => {
 
       expect(service.dialogs()).toEqual([first]);
       expect(dialogIn('ea-test-confirm-dialog').hasAttribute('open')).toBe(true);
+    });
+  });
+
+  describe('confirm', () => {
+    const CONFIRM = 'ea-confirm-dialog';
+
+    function buttons(): HTMLButtonElement[] {
+      return [...document.querySelectorAll<HTMLButtonElement>(`${CONFIRM} button`)];
+    }
+
+    function labels(): (string | undefined)[] {
+      return buttons().map(button => button.textContent?.trim());
+    }
+
+    it('resolves with true when confirmed', async () => {
+      const answer = service.confirm({ title: 'Delete file?' });
+      appRef.tick();
+
+      buttons()[1].click();
+
+      expect(await answer).toBe(true);
+      expect(hostOf(CONFIRM)).toBeNull();
+    });
+
+    it('resolves with false when cancelled', async () => {
+      const answer = service.confirm({ title: 'Delete file?' });
+      appRef.tick();
+
+      buttons()[0].click();
+
+      expect(await answer).toBe(false);
+    });
+
+    it('resolves with false on Escape', async () => {
+      const answer = service.confirm({ title: 'Delete file?' });
+      appRef.tick();
+
+      dialogIn(CONFIRM).dispatchEvent(new Event('cancel', { cancelable: true }));
+
+      expect(await answer).toBe(false);
+    });
+
+    it('resolves with false when closeAll takes it down', async () => {
+      const answer = service.confirm({ title: 'Delete file?' });
+      appRef.tick();
+
+      service.closeAll();
+
+      expect(await answer).toBe(false);
+    });
+
+    it('is an alert dialog named by its title and described by its message', () => {
+      void service.confirm({ title: 'Delete file?', message: 'This is permanent.' });
+      appRef.tick();
+
+      const dialog = dialogIn(CONFIRM);
+      const name = document.getElementById(dialog.getAttribute('aria-labelledby')!);
+      const description = document.getElementById(
+        dialog.getAttribute('aria-describedby')!,
+      );
+
+      expect(dialog.getAttribute('role')).toBe('alertdialog');
+      expect(name?.textContent?.trim()).toBe('Delete file?');
+      expect(description?.textContent?.trim()).toBe('This is permanent.');
+    });
+
+    it('has no description without a message', () => {
+      void service.confirm({ title: 'Delete file?' });
+      appRef.tick();
+
+      expect(dialogIn(CONFIRM).hasAttribute('aria-describedby')).toBe(false);
+      expect(hostOf(`${CONFIRM} .ea-confirm-dialog__message`)).toBeNull();
+    });
+
+    it('labels its buttons with the given text', () => {
+      void service.confirm({
+        title: 'Delete file?',
+        confirmLabel: 'Delete',
+        cancelLabel: 'Keep',
+      });
+      appRef.tick();
+
+      expect(labels()).toEqual(['Keep', 'Delete']);
+    });
+
+    it('starts focus on the confirm button', () => {
+      void service.confirm({ title: 'Publish post?' });
+      appRef.tick();
+
+      expect(document.activeElement).toBe(buttons()[1]);
+    });
+
+    it('marks the confirm button as dangerous and starts focus on the cancel button', () => {
+      void service.confirm({ title: 'Delete file?', variant: 'danger' });
+      appRef.tick();
+
+      expect(buttons()[1].classList).toContain('ea-button--danger');
+      expect(document.activeElement).toBe(buttons()[0]);
+    });
+
+    it('takes the given width, or sm by default', () => {
+      void service.confirm({ title: 'First?' });
+      void service.confirm({ title: 'Second?', width: 'lg' });
+      appRef.tick();
+
+      const panels = [...document.querySelectorAll(`${CONFIRM} .ea-dialog__panel`)];
+
+      expect(panels[0].classList).toContain('ea-dialog__panel--sm');
+      expect(panels[1].classList).toContain('ea-dialog__panel--lg');
+    });
+
+    it('labels its buttons in the active locale by default', () => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [provideEagamiUi({ locale: 'de', locales: EAGAMI_ALL_LOCALES })],
+      });
+
+      void TestBed.inject(DialogService).confirm({ title: 'Datei löschen?' });
+      TestBed.inject(ApplicationRef).tick();
+
+      expect(labels()).toEqual(['Abbrechen', 'Bestätigen']);
     });
   });
 

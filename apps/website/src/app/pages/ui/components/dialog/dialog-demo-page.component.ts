@@ -1,5 +1,7 @@
 import {
   ButtonComponent,
+  type ConfirmOptions,
+  type ConfirmVariant,
   DialogComponent,
   DialogService,
   type DialogWidth,
@@ -25,10 +27,11 @@ import {
 } from '../_playground/component-playground.component';
 import { injectKnobState } from '../_playground/demo-state';
 import { type KnobValue, type PlaygroundKnob, buildKnobs } from '../_playground/knob';
+import { literal } from '../_playground/snippet';
 import { demoTextKnob } from '../_playground/text-knob';
 import { DialogDemoContentComponent } from './dialog-demo-content.component';
 
-type DialogOpenWith = 'template' | 'service';
+type DialogOpenWith = 'template' | 'service' | 'confirm';
 
 interface DialogKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -39,6 +42,7 @@ interface DialogKnobState {
   cancelText: string;
   confirmText: string;
   openWith: DialogOpenWith;
+  confirmVariant: ConfirmVariant;
   width: DialogWidth;
   modal: boolean;
   closeOnBackdrop: boolean;
@@ -53,8 +57,16 @@ const SLUG = 'dialog';
 const OPEN_WITH_KNOB: PlaygroundKnob = {
   name: 'openWith',
   control: 'select',
-  options: ['template', 'service'],
+  options: ['template', 'service', 'confirm'],
   default: 'template',
+  demoOnly: true,
+};
+
+const CONFIRM_VARIANT_KNOB: PlaygroundKnob = {
+  name: 'confirmVariant',
+  control: 'select',
+  options: ['primary', 'danger'],
+  default: 'primary',
   demoOnly: true,
 };
 
@@ -72,6 +84,8 @@ const SERVICE_SNIPPET = [
 ].join('\n');
 
 const TEXT_KNOBS = ['headerText', 'bodyText', 'cancelText', 'confirmText'];
+
+const CONFIRM_KNOBS = ['openWith', ...TEXT_KNOBS, 'confirmVariant', 'width'];
 
 @Component({
   selector: 'web-dialog-demo-page',
@@ -95,6 +109,7 @@ export class DialogDemoPageComponent {
   protected readonly knobs = [
     OPEN_WITH_KNOB,
     ...TEXT_KNOBS.map(demoTextKnob),
+    CONFIRM_VARIANT_KNOB,
     ...buildKnobs(PLAYGROUND_KNOBS.dialog, UI_API[SLUG]),
   ];
   protected readonly state = injectKnobState<DialogKnobState>(
@@ -109,6 +124,26 @@ export class DialogDemoPageComponent {
     }),
   );
 
+  protected readonly throughConfirm = computed(() => this.state().openWith === 'confirm');
+  // confirm() lays its dialog out itself, so the rest of the inputs never apply to it
+  protected readonly visibleKnobs = computed(() => {
+    const confirm = this.throughConfirm();
+    return this.knobs.filter(({ name }) =>
+      confirm ? CONFIRM_KNOBS.includes(name) : name !== 'confirmVariant',
+    );
+  });
+  private readonly confirmOptions = computed<ConfirmOptions>(() => {
+    const { headerText, bodyText, cancelText, confirmText, confirmVariant, width } =
+      this.state();
+    return {
+      title: headerText,
+      message: bodyText || undefined,
+      confirmLabel: confirmText || undefined,
+      cancelLabel: cancelText || undefined,
+      variant: confirmVariant === 'danger' ? confirmVariant : undefined,
+      width: width === 'sm' ? undefined : width,
+    };
+  });
   private readonly throughService = computed(() => this.state().openWith === 'service');
 
   // A dialog opened through the service answers through its ref instead
@@ -132,9 +167,17 @@ export class DialogDemoPageComponent {
     }
     return this.state().manualClose ? ['(closeRequested)="ref.close()"'] : [];
   });
-  protected readonly extraSnippet = computed(() =>
-    this.throughService() ? SERVICE_SNIPPET : '',
-  );
+  protected readonly extraSnippet = computed(() => {
+    if (this.throughConfirm()) {
+      const members = Object.entries(this.confirmOptions())
+        .filter(([, value]) => value !== undefined)
+        .map(([name, value]) => `  ${name}: ${literal(value)},`);
+      return ['const confirmed = await dialogService.confirm({', ...members, '});'].join(
+        '\n',
+      );
+    }
+    return this.throughService() ? SERVICE_SNIPPET : '';
+  });
 
   protected onKnob({ name, value }: KnobChange): void {
     this.state.update(current => ({ ...current, [name]: value }) as DialogKnobState);
@@ -145,7 +188,9 @@ export class DialogDemoPageComponent {
   }
 
   protected openDialog(): void {
-    if (this.throughService()) {
+    if (this.throughConfirm()) {
+      void this.openThroughConfirm();
+    } else if (this.throughService()) {
       void this.openThroughService();
     } else {
       this.open.set(true);
@@ -162,6 +207,18 @@ export class DialogDemoPageComponent {
   protected dismiss(): void {
     this.open.set(false);
     this.announce(undefined);
+  }
+
+  private async openThroughConfirm(): Promise<void> {
+    const confirmed = await this.dialogService.confirm(this.confirmOptions());
+    const toast = this.messages().ui.component.demos.dialog.answeredToast(
+      String(confirmed),
+    );
+    if (confirmed) {
+      this.toastService.success(toast);
+    } else {
+      this.toastService.info(toast);
+    }
   }
 
   private async openThroughService(): Promise<void> {

@@ -1059,6 +1059,7 @@ export const en: WebMessages = {
           title: 'Dialog Title',
           body: 'This is the dialog body. It supports any content including forms, text, and other components.',
           pressedToast: label => `You pressed ${label}.`,
+          answeredToast: answer => `confirm() resolved with ${answer}.`,
           dismissedToast: 'You closed the dialog without choosing.',
         },
         divider: {
@@ -1604,6 +1605,7 @@ export const en: WebMessages = {
             bodyText: 'Body',
             cancelText: 'Cancel button text',
             confirmText: 'Confirm button text',
+            confirmVariant: 'Confirm button style',
             width: 'Width',
             modal: 'Modal',
             closeOnBackdrop: 'Close on backdrop click',
@@ -2299,7 +2301,10 @@ export const en: WebMessages = {
           accordion: { headingLevel: '(semantic-only)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Both open the same dialog.' },
+          dialog: {
+            openWith:
+              'template and service open the same dialog; confirm asks a yes or no question.',
+          },
           'transfer-list': { headingLevel: '(semantic-only)' },
           'virtual-list': {
             rowTitle: '{n} is the row number',
@@ -4097,6 +4102,8 @@ export const en: WebMessages = {
             opened: 'Fires once the dialog has been shown via showModal().',
             'DialogService.open':
               'Renders a component as a dialog and returns its DialogRef, whose result settles with the value the dialog closes with, or undefined when it is dismissed. Takes input values and an injector.',
+            'DialogService.confirm':
+              'Asks a yes or no question in a ready-made dialog and resolves with true when it is confirmed, or false when it is cancelled or dismissed. Takes a title, a message, button labels, a danger variant and a width.',
             'DialogService.closeAll':
               'Closes every dialog in the dialogs signal, newest first, settling each result with undefined.',
           },

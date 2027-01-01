@@ -1043,6 +1043,7 @@ export const he: WebMessages = {
           title: 'כותרת הדו-שיח',
           body: 'זהו גוף הדו-שיח. הוא תומך בכל תוכן כולל טפסים, טקסט ורכיבים אחרים.',
           pressedToast: label => `נלחץ „${label}“.`,
+          answeredToast: answer => `confirm() החזירה ${answer}.`,
           dismissedToast: 'הדו-שיח נסגר ללא בחירה.',
         },
         divider: {
@@ -1585,6 +1586,7 @@ export const he: WebMessages = {
             bodyText: 'גוף',
             cancelText: 'טקסט כפתור הביטול',
             confirmText: 'טקסט כפתור האישור',
+            confirmVariant: 'סגנון כפתור האישור',
             width: 'רוחב',
             modal: 'מודאלי',
             closeOnBackdrop: 'סגירה בלחיצה על הרקע',
@@ -2280,7 +2282,10 @@ export const he: WebMessages = {
           accordion: { headingLevel: '(סמנטי בלבד)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'שניהם פותחים את אותו דו-שיח.' },
+          dialog: {
+            openWith:
+              'template ו-service פותחים את אותו דו-שיח; confirm שואל שאלת כן או לא.',
+          },
           'transfer-list': { headingLevel: '(סמנטי בלבד)' },
           'virtual-list': {
             rowTitle: '{n} הוא מספר השורה',
@@ -3949,6 +3954,8 @@ export const he: WebMessages = {
             opened: 'נורה ברגע שהדו-שיח הוצג באמצעות showModal().',
             'DialogService.open':
               'מציג רכיב כדו-שיח ומחזיר את ה-DialogRef שלו, שה-result שלו מתיישב עם הערך שבו הדו-שיח נסגר, או עם undefined כשהוא נדחה. מקבל ערכי קלט ו-injector.',
+            'DialogService.confirm':
+              'שואל שאלת כן או לא בדו-שיח מוכן ומחזיר true כשהיא מאושרת, או false כשהיא מבוטלת או נדחית. מקבל כותרת, הודעה, תוויות לכפתורים, וריאנט danger ורוחב.',
             'DialogService.closeAll':
               'סוגר כל דו-שיח שבאות dialogs, מהחדש ביותר, ומיישב כל result עם undefined.',
           },

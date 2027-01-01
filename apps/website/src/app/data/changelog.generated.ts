@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.141.0',
+    date: '2027-01-01',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add `confirm()` to `DialogService`, which asks a yes or no question with a title, message, button labels and a danger variant, and resolves with the answer.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.140.0',
     date: '2027-01-01',
     sections: [

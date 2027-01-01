@@ -197,6 +197,8 @@ const messages: EagamiMessages = {
   },
   dialog: {
     close: 'संवाद बंद करें',
+    confirm: 'पुष्टि करें',
+    cancel: 'रद्द करें',
   },
   drawer: {
     close: 'पैनल बंद करें',
