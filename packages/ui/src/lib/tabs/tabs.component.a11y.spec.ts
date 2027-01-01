@@ -3,6 +3,7 @@ import { axe } from 'vitest-axe';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
+import { BellIconComponent } from '../icons/bell.component';
 import { TabComponent } from './tab.component';
 import { TabsComponent, type TabsOrientation } from './tabs.component';
 
@@ -19,7 +20,9 @@ import { TabsComponent, type TabsOrientation } from './tabs.component';
       </ea-tab>
       <ea-tab
         value="two"
-        label="Details">
+        label="Details"
+        [icon]="secondIcon"
+        [count]="secondCount">
         Details content
       </ea-tab>
       <ea-tab
@@ -35,6 +38,8 @@ class HostComponent {
   activeTab = 'one';
   orientation: TabsOrientation = 'horizontal';
   disableThird = false;
+  secondIcon?: typeof BellIconComponent;
+  secondCount?: number;
 }
 
 describe('TabsComponent a11y', () => {
@@ -50,6 +55,17 @@ describe('TabsComponent a11y', () => {
 
   it('has no detectable violations with the default tab active', async () => {
     const el = await render();
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations with an icon and a count', async () => {
+    const el = await render(host => {
+      host.secondIcon = BellIconComponent;
+      host.secondCount = 3;
+    });
 
     const results = await axe(el);
 

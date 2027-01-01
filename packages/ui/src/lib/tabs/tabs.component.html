@@ -30,7 +30,21 @@
           [disabled]="tab.disabled()"
           [tabindex]="tab.isActive() ? 0 : -1"
           (click)="selectTab(tab.value())">
+          @if (tab.icon(); as icon) {
+            <span
+              class="ea-tabs__icon"
+              aria-hidden="true">
+              <ng-container *ngComponentOutlet="icon" />
+            </span>
+          }
           {{ tab.label() }}
+          @if (countText(tab); as count) {
+            <ea-badge
+              class="ea-tabs__count"
+              shape="pin">
+              {{ count }}
+            </ea-badge>
+          }
         </button>
       }
     </div>

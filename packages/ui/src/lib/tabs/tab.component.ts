@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   type OnInit,
+  type Type,
   computed,
   inject,
   input,
@@ -12,8 +13,8 @@ import { uniqueId } from '../unique-id';
 import { EA_TABS } from './tabs.token';
 
 /**
- * Single tab within an `ea-tabs` group. Exposes its `value` and `label` to the
- * parent's tab bar and shows its projected content when active.
+ * Single tab within an `ea-tabs` group. Exposes its `value`, `label`, `icon` and
+ * `count` to the parent's tab bar and shows its projected content when active.
  */
 @Component({
   selector: 'ea-tab',
@@ -46,6 +47,14 @@ export class TabComponent implements OnInit {
 
   readonly value = input.required<string>();
   readonly label = input.required<string>();
+  /** Optional icon component rendered before the label in the tab button. */
+  readonly icon = input<Type<unknown> | undefined>(undefined);
+  /**
+   * Count shown in a badge after the label and read out as part of the tab's
+   * name. A number is grouped for the active locale, and text such as `99+` is
+   * shown as given.
+   */
+  readonly count = input<string | number | null | undefined>(undefined);
   readonly disabled = input<boolean>(false);
   readonly id = input<string>(uniqueId('ea-tab'));
 

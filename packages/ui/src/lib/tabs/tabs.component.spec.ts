@@ -1,6 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideEagamiUi } from '../eagami-ui.provider';
+import { EAGAMI_ALL_LOCALES } from '../i18n/all-locales';
+import { EagamiI18nService } from '../i18n/i18n.service';
+import { BellIconComponent } from '../icons/bell.component';
 import { TabComponent } from './tab.component';
 import { TabsComponent, type TabsOrientation } from './tabs.component';
 
@@ -21,7 +25,9 @@ import { TabsComponent, type TabsOrientation } from './tabs.component';
       </ea-tab>
       <ea-tab
         value="two"
-        label="Tab Two">
+        label="Tab Two"
+        [icon]="twoIcon()"
+        [count]="twoCount()">
         Content two
       </ea-tab>
       <ea-tab
@@ -36,6 +42,8 @@ import { TabsComponent, type TabsOrientation } from './tabs.component';
 class TestHostComponent {
   activeTab = signal('one');
   oneDisabled = signal(false);
+  twoIcon = signal<typeof BellIconComponent | undefined>(undefined);
+  twoCount = signal<string | number | null | undefined>(undefined);
   orientation = signal<TabsOrientation>('horizontal');
   ariaLabel = signal<string | undefined>(undefined);
   legacyAriaLabel = signal<string | undefined>(undefined);
@@ -95,6 +103,7 @@ describe('TabsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TestHostComponent],
+      providers: [provideEagamiUi({ locales: EAGAMI_ALL_LOCALES })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestHostComponent);
@@ -109,6 +118,62 @@ describe('TabsComponent', () => {
     it('renders trigger labels', () => {
       const labels = getTriggers().map(t => t.textContent?.trim());
       expect(labels).toEqual(['Tab One', 'Tab Two', 'Tab Three']);
+    });
+
+    it('shows neither icon nor count by default', () => {
+      const bar = getTabList();
+
+      expect(bar.querySelector('.ea-tabs__icon')).toBeNull();
+      expect(bar.querySelector('ea-badge')).toBeNull();
+    });
+
+    it('renders an icon before the label, hidden from the accessible name', () => {
+      fixture.componentInstance.twoIcon.set(BellIconComponent);
+
+      fixture.detectChanges();
+
+      const first = getTriggers()[1].firstElementChild;
+      expect(first?.querySelector('ea-icon-bell')).toBeTruthy();
+      expect(first?.getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('includes the count in the accessible name, apart from the label', () => {
+      fixture.componentInstance.twoCount.set(3);
+
+      fixture.detectChanges();
+
+      const trigger = getTriggers()[1];
+      expect(trigger.textContent?.replace(/\s+/g, ' ').trim()).toBe('Tab Two 3');
+      expect(trigger.querySelector('ea-badge')?.closest('[aria-hidden]')).toBeNull();
+    });
+
+    it('shows a count of zero', () => {
+      fixture.componentInstance.twoCount.set(0);
+
+      fixture.detectChanges();
+
+      expect(getTriggers()[1].querySelector('ea-badge')?.textContent?.trim()).toBe('0');
+    });
+
+    it.each([null, undefined, ''])('leaves the badge out for a count of %j', count => {
+      fixture.componentInstance.twoCount.set(count);
+
+      fixture.detectChanges();
+
+      expect(getTriggers()[1].querySelector('ea-badge')).toBeNull();
+    });
+
+    it('groups a number for the locale and shows text as given', () => {
+      TestBed.inject(EagamiI18nService).setLocale('de');
+      fixture.componentInstance.twoCount.set(1250);
+      fixture.detectChanges();
+      const badge = getTriggers()[1].querySelector('ea-badge');
+      expect(badge?.textContent?.trim()).toBe('1.250');
+
+      fixture.componentInstance.twoCount.set('99+');
+      fixture.detectChanges();
+
+      expect(badge?.textContent?.trim()).toBe('99+');
     });
 
     it('renders a tablist role', () => {
