@@ -1094,6 +1094,7 @@ export const esES: WebMessages = {
           title: 'Título del diálogo',
           body: 'Este es el cuerpo del diálogo. Admite cualquier contenido, incluidos formularios, texto y otros componentes.',
           pressedToast: label => `Has pulsado «${label}».`,
+          answeredToast: answer => `confirm() ha devuelto ${answer}.`,
           dismissedToast: 'Has cerrado el diálogo sin elegir.',
         },
         divider: {
@@ -1647,6 +1648,7 @@ export const esES: WebMessages = {
             bodyText: 'Cuerpo',
             cancelText: 'Texto del botón Cancelar',
             confirmText: 'Texto del botón Confirmar',
+            confirmVariant: 'Estilo del botón de confirmación',
             width: 'Ancho',
             modal: 'Modal',
             closeOnBackdrop: 'Cerrar al hacer clic en el fondo',
@@ -2342,7 +2344,10 @@ export const esES: WebMessages = {
           accordion: { headingLevel: '(solo semántico)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Ambos abren el mismo diálogo.' },
+          dialog: {
+            openWith:
+              'template y service abren el mismo diálogo; confirm hace una pregunta de sí o no.',
+          },
           'transfer-list': { headingLevel: '(solo semántico)' },
           'virtual-list': {
             rowTitle: '{n} es el número de fila',
@@ -4293,6 +4298,8 @@ export const esES: WebMessages = {
               'Se emite una vez que el diálogo se ha mostrado mediante showModal().',
             'DialogService.open':
               'Renderiza un componente como diálogo y devuelve su DialogRef, cuyo result se resuelve con el valor con el que se cierra el diálogo, o con undefined si se descarta. Acepta valores de entrada y un injector.',
+            'DialogService.confirm':
+              'Hace una pregunta de sí o no en un diálogo ya preparado y se resuelve con true si se confirma, o con false si se cancela o se descarta. Acepta un título, un mensaje, textos para los botones, una variante danger y un ancho.',
             'DialogService.closeAll':
               'Cierra todos los diálogos de la señal dialogs, del más reciente al más antiguo, y resuelve cada result con undefined.',
           },

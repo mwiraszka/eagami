@@ -1028,6 +1028,7 @@ export const zhCN: WebMessages = {
           title: '对话框标题',
           body: '这是对话框正文。它支持任何内容，包括表单、文本和其他组件。',
           pressedToast: label => `你点击了“${label}”。`,
+          answeredToast: answer => `confirm() 返回了 ${answer}。`,
           dismissedToast: '你未做选择就关闭了对话框。',
         },
         divider: {
@@ -1567,6 +1568,7 @@ export const zhCN: WebMessages = {
             bodyText: '正文',
             cancelText: '取消按钮文本',
             confirmText: '确认按钮文本',
+            confirmVariant: '确认按钮样式',
             width: '宽度',
             modal: '模态',
             closeOnBackdrop: '点击背景遮罩时关闭',
@@ -2262,7 +2264,10 @@ export const zhCN: WebMessages = {
           accordion: { headingLevel: '(仅语义)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: '两者打开的是同一个对话框。' },
+          dialog: {
+            openWith:
+              'template 和 service 打开的是同一个对话框；confirm 提出一个是或否的问题。',
+          },
           'transfer-list': { headingLevel: '(仅语义)' },
           'virtual-list': { rowTitle: '{n} 是行号', rowDetail: '{n} 是行号' },
         },
@@ -3734,6 +3739,8 @@ export const zhCN: WebMessages = {
             opened: '当对话框通过 showModal() 显示后触发一次。',
             'DialogService.open':
               '将组件作为对话框渲染并返回其 DialogRef；对话框关闭时，其 result 以关闭时传入的值兑现，被取消时则以 undefined 兑现。可传入输入值和 injector。',
+            'DialogService.confirm':
+              '在现成的对话框中提出一个是或否的问题：确认时以 true 兑现，取消或关闭时以 false 兑现。可传入标题、消息、按钮文字、danger 变体和宽度。',
             'DialogService.closeAll':
               '从最新的开始关闭 dialogs 信号中的每个对话框，并以 undefined 兑现每个 result。',
           },

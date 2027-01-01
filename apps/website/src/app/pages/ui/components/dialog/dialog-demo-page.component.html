@@ -4,10 +4,11 @@
   <web-component-playground
     playgroundHost
     [slug]="slug"
-    [knobs]="knobs"
+    [knobs]="visibleKnobs()"
     [state]="state()"
     [extraAttributes]="extraAttributes()"
     [childMarkup]="childMarkup()"
+    [showMarkup]="!throughConfirm()"
     [extraSnippet]="extraSnippet()"
     (knobChange)="onKnob($event)"
     (resetClicked)="reset()">

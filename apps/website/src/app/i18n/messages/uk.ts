@@ -1081,6 +1081,7 @@ export const uk: WebMessages = {
           title: 'Заголовок діалогу',
           body: 'Це тіло діалогу. Воно підтримує будь-який вміст, включно з формами, текстом та іншими компонентами.',
           pressedToast: label => `Ви натиснули «${label}».`,
+          answeredToast: answer => `confirm() повернув ${answer}.`,
           dismissedToast: 'Ви закрили діалог, нічого не вибравши.',
         },
         divider: {
@@ -1628,6 +1629,7 @@ export const uk: WebMessages = {
             bodyText: 'Вміст',
             cancelText: 'Текст кнопки скасування',
             confirmText: 'Текст кнопки підтвердження',
+            confirmVariant: 'Стиль кнопки підтвердження',
             width: 'Ширина',
             modal: 'Модальний',
             closeOnBackdrop: 'Закривати клацанням на підкладці',
@@ -2323,7 +2325,10 @@ export const uk: WebMessages = {
           accordion: { headingLevel: '(лише семантично)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Обидва відкривають той самий діалог.' },
+          dialog: {
+            openWith:
+              'template і service відкривають той самий діалог; confirm ставить запитання з відповіддю «так» або «ні».',
+          },
           'transfer-list': { headingLevel: '(лише семантично)' },
           'virtual-list': {
             rowTitle: '{n} — номер рядка',
@@ -4204,6 +4209,8 @@ export const uk: WebMessages = {
             opened: 'Спрацьовує, щойно діалог показано через showModal().',
             'DialogService.open':
               'Відображає компонент як діалог і повертає його DialogRef, чий result розв’язується значенням, з яким діалог закрився, або значенням undefined, якщо його відхилили. Приймає значення входів та injector.',
+            'DialogService.confirm':
+              'Ставить запитання з відповіддю «так» або «ні» в готовому діалозі та повертає true після підтвердження або false, якщо його скасували чи відхилили. Приймає заголовок, повідомлення, підписи кнопок, варіант danger і ширину.',
             'DialogService.closeAll':
               'Закриває всі діалоги із сигналу dialogs, починаючи з найновішого, і розв’язує кожен result значенням undefined.',
           },

@@ -1085,6 +1085,7 @@ export const pl: WebMessages = {
           title: 'Tytuł okna',
           body: 'To jest treść okna dialogowego. Obsługuje dowolną zawartość, w tym formularze, tekst i inne komponenty.',
           pressedToast: label => `Naciśnięto „${label}”.`,
+          answeredToast: answer => `confirm() zwróciło ${answer}.`,
           dismissedToast: 'Okno zamknięto bez wyboru.',
         },
         divider: {
@@ -1639,6 +1640,7 @@ export const pl: WebMessages = {
             bodyText: 'Treść',
             cancelText: 'Tekst przycisku anulowania',
             confirmText: 'Tekst przycisku potwierdzenia',
+            confirmVariant: 'Styl przycisku potwierdzenia',
             width: 'Szerokość',
             modal: 'Modalne',
             closeOnBackdrop: 'Zamknij po kliknięciu tła',
@@ -2334,7 +2336,10 @@ export const pl: WebMessages = {
           accordion: { headingLevel: '(tylko semantycznie)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Oba otwierają to samo okno.' },
+          dialog: {
+            openWith:
+              'template i service otwierają to samo okno; confirm zadaje pytanie typu tak lub nie.',
+          },
           'transfer-list': { headingLevel: '(tylko semantycznie)' },
           'virtual-list': {
             rowTitle: '{n} to numer wiersza',
@@ -4195,6 +4200,8 @@ export const pl: WebMessages = {
             opened: 'Emitowane po wyświetleniu okna dialogowego przez showModal().',
             'DialogService.open':
               'Renderuje komponent jako okno dialogowe i zwraca jego DialogRef, którego result rozstrzyga się wartością, z jaką okno zostało zamknięte, lub wartością undefined, gdy zostało odrzucone. Przyjmuje wartości wejść i injector.',
+            'DialogService.confirm':
+              'Zadaje pytanie typu tak lub nie w gotowym oknie dialogowym i zwraca true po potwierdzeniu lub false po anulowaniu albo odrzuceniu. Przyjmuje tytuł, komunikat, etykiety przycisków, wariant danger i szerokość.',
             'DialogService.closeAll':
               'Zamyka każde okno dialogowe z sygnału dialogs, zaczynając od najnowszego, i rozstrzyga każdy result wartością undefined.',
           },

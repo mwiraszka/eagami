@@ -835,6 +835,7 @@ export interface WebMessages {
           title: string;
           body: string;
           pressedToast: (label: string) => string;
+          answeredToast: (answer: string) => string;
           dismissedToast: string;
         };
         divider: {

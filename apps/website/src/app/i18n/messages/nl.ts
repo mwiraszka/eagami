@@ -1087,6 +1087,7 @@ export const nl: WebMessages = {
           title: 'Titel dialoogvenster',
           body: 'Dit is de inhoud van het dialoogvenster. Het ondersteunt alle content, waaronder formulieren, tekst en andere componenten.',
           pressedToast: label => `Je hebt op ${label} gedrukt.`,
+          answeredToast: answer => `confirm() gaf ${answer} terug.`,
           dismissedToast: 'Je hebt het dialoogvenster gesloten zonder te kiezen.',
         },
         divider: {
@@ -1633,6 +1634,7 @@ export const nl: WebMessages = {
             bodyText: 'Inhoud',
             cancelText: 'Tekst van de annuleerknop',
             confirmText: 'Tekst van de bevestigknop',
+            confirmVariant: 'Stijl van bevestigingsknop',
             width: 'Breedte',
             modal: 'Modaal',
             closeOnBackdrop: 'Sluiten bij klik op achtergrond',
@@ -2328,7 +2330,10 @@ export const nl: WebMessages = {
           accordion: { headingLevel: '(alleen semantisch)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Beide openen hetzelfde dialoogvenster.' },
+          dialog: {
+            openWith:
+              'template en service openen hetzelfde dialoogvenster; confirm stelt een ja-neevraag.',
+          },
           'transfer-list': { headingLevel: '(alleen semantisch)' },
           'virtual-list': {
             rowTitle: '{n} is het rijnummer',
@@ -4257,6 +4262,8 @@ export const nl: WebMessages = {
               'Wordt geactiveerd zodra het dialoogvenster is getoond via showModal().',
             'DialogService.open':
               'Rendert een component als dialoogvenster en geeft de DialogRef ervan terug, waarvan result wordt vervuld met de waarde waarmee het venster sluit, of met undefined als het wordt weggeklikt. Accepteert invoerwaarden en een injector.',
+            'DialogService.confirm':
+              'Stelt een ja-neevraag in een kant-en-klaar dialoogvenster en wordt vervuld met true als de vraag wordt bevestigd, of met false als die wordt geannuleerd of weggeklikt. Accepteert een titel, een bericht, knopteksten, een danger-variant en een breedte.',
             'DialogService.closeAll':
               'Sluit elk dialoogvenster in het signaal dialogs, het nieuwste eerst, en vervult elk result met undefined.',
           },

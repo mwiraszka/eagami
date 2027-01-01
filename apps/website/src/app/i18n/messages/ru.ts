@@ -1086,6 +1086,7 @@ export const ru: WebMessages = {
           title: 'Заголовок диалога',
           body: 'Это тело диалога. Оно поддерживает любое содержимое, включая формы, текст и другие компоненты.',
           pressedToast: label => `Вы нажали «${label}».`,
+          answeredToast: answer => `confirm() вернул ${answer}.`,
           dismissedToast: 'Вы закрыли диалог, ничего не выбрав.',
         },
         divider: {
@@ -1631,6 +1632,7 @@ export const ru: WebMessages = {
             bodyText: 'Содержимое',
             cancelText: 'Текст кнопки отмены',
             confirmText: 'Текст кнопки подтверждения',
+            confirmVariant: 'Стиль кнопки подтверждения',
             width: 'Ширина',
             modal: 'Модальный',
             closeOnBackdrop: 'Закрывать по клику на подложку',
@@ -2326,7 +2328,10 @@ export const ru: WebMessages = {
           accordion: { headingLevel: '(только семантически)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Оба открывают один и тот же диалог.' },
+          dialog: {
+            openWith:
+              'template и service открывают один и тот же диалог; confirm задаёт вопрос с ответом «да» или «нет».',
+          },
           'transfer-list': { headingLevel: '(только семантически)' },
           'virtual-list': {
             rowTitle: '{n} — номер строки',
@@ -4222,6 +4227,8 @@ export const ru: WebMessages = {
             opened: 'Срабатывает, как только диалог показан через showModal().',
             'DialogService.open':
               'Отображает компонент как диалог и возвращает его DialogRef, чей result разрешается значением, с которым диалог закрылся, или значением undefined, если его отклонили. Принимает значения входов и injector.',
+            'DialogService.confirm':
+              'Задаёт вопрос с ответом «да» или «нет» в готовом диалоге и возвращает true при подтверждении или false, если его отменили или отклонили. Принимает заголовок, сообщение, подписи кнопок, вариант danger и ширину.',
             'DialogService.closeAll':
               'Закрывает все диалоги из сигнала dialogs, начиная с самого нового, и разрешает каждый result значением undefined.',
           },

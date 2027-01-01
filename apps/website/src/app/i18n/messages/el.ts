@@ -1108,6 +1108,7 @@ export const el: WebMessages = {
           title: 'Τίτλος διαλόγου',
           body: 'Αυτό είναι το σώμα του διαλόγου. Υποστηρίζει οποιοδήποτε περιεχόμενο, συμπεριλαμβανομένων φορμών, κειμένου και άλλων συστατικών.',
           pressedToast: label => `Πατήσατε «${label}».`,
+          answeredToast: answer => `Η confirm() επέστρεψε ${answer}.`,
           dismissedToast: 'Κλείσατε τον διάλογο χωρίς να επιλέξετε.',
         },
         divider: {
@@ -1665,6 +1666,7 @@ export const el: WebMessages = {
             bodyText: 'Σώμα',
             cancelText: 'Κείμενο κουμπιού ακύρωσης',
             confirmText: 'Κείμενο κουμπιού επιβεβαίωσης',
+            confirmVariant: 'Στιλ κουμπιού επιβεβαίωσης',
             width: 'Πλάτος',
             modal: 'Modal',
             closeOnBackdrop: 'Κλείσιμο με κλικ στο φόντο',
@@ -2364,7 +2366,10 @@ export const el: WebMessages = {
           accordion: { headingLevel: '(μόνο σημασιολογικά)' },
           'date-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
           'date-time-picker': { disabledDates: 'YYYY-MM-DD, YYYY-MM-DD..YYYY-MM-DD' },
-          dialog: { openWith: 'Και τα δύο ανοίγουν τον ίδιο διάλογο.' },
+          dialog: {
+            openWith:
+              'Τα template και service ανοίγουν τον ίδιο διάλογο· το confirm κάνει μια ερώτηση ναι ή όχι.',
+          },
           'transfer-list': { headingLevel: '(μόνο σημασιολογικά)' },
           'virtual-list': {
             rowTitle: 'Το {n} είναι ο αριθμός γραμμής',
@@ -4333,6 +4338,8 @@ export const el: WebMessages = {
             opened: 'Εκπέμπεται μόλις ο διάλογος εμφανιστεί μέσω showModal().',
             'DialogService.open':
               'Αποδίδει ένα συστατικό ως διάλογο και επιστρέφει το DialogRef του, του οποίου το result διευθετείται με την τιμή με την οποία κλείνει ο διάλογος ή με undefined όταν απορρίπτεται. Δέχεται τιμές εισόδων και έναν injector.',
+            'DialogService.confirm':
+              'Κάνει μια ερώτηση ναι ή όχι σε έναν έτοιμο διάλογο και επιστρέφει true όταν επιβεβαιωθεί ή false όταν ακυρωθεί ή απορριφθεί. Δέχεται τίτλο, μήνυμα, ετικέτες κουμπιών, παραλλαγή danger και πλάτος.',
             'DialogService.closeAll':
               'Κλείνει κάθε διάλογο του σήματος dialogs, ξεκινώντας από τον νεότερο, και διευθετεί κάθε result με undefined.',
           },
