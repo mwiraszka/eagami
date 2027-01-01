@@ -864,6 +864,7 @@ export const esES: WebMessages = {
         rowLabel: 'Etiqueta de fila',
         link: 'Enlace',
         completed: 'Completado',
+        count: 'Recuento',
         errorMsg: 'Mensaje de error',
         sortable: 'Ordenable',
         newItem: 'Nuevo elemento',
@@ -3627,6 +3628,9 @@ export const esES: WebMessages = {
             selectTab: 'Activa mediante programación la pestaña con el valor dado.',
           },
           tab: {
+            count:
+              'Recuento mostrado en una insignia tras la etiqueta y leído como parte del nombre de la pestaña; los números se agrupan según el idioma y un texto como 99+ se muestra tal cual.',
+            icon: 'Componente de icono opcional mostrado antes de la etiqueta.',
             disabled: 'Deshabilita esta pestaña, impidiendo al usuario seleccionarla.',
             id: 'id aplicado al botón de pestaña y su panel, generado automáticamente si se omite.',
             label: 'Etiqueta de texto mostrada en el botón de pestaña.',

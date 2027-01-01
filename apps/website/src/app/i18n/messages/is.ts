@@ -858,6 +858,7 @@ export const is: WebMessages = {
         rowLabel: 'Merki raðar',
         link: 'Tengill',
         completed: 'Lokið',
+        count: 'Fjöldi',
         errorMsg: 'Villuboð',
         sortable: 'Raðanlegt',
         newItem: 'Nýtt atriði',
@@ -3550,6 +3551,9 @@ export const is: WebMessages = {
             selectTab: 'Virkjar flipann með gefnu gildi forritunarlega.',
           },
           tab: {
+            count:
+              'Fjöldi sýndur í merki á eftir merkimiðanum og lesinn upp sem hluti af heiti flipans; tölur eru flokkaðar eftir tungumáli og texti eins og 99+ er sýndur óbreyttur.',
+            icon: 'Valfrjáls táknaíhlutur sýndur á undan merkimiðanum.',
             disabled:
               'Gerir þennan flipa óvirkan, kemur í veg fyrir að notandinn velji hann.',
             id: 'id sett á flipahnappinn og spjald hans, sjálfvirkt búið til þegar því er sleppt.',

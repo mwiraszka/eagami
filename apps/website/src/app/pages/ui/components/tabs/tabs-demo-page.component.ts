@@ -25,8 +25,10 @@ import {
 } from '../_playground/component-playground.component';
 import { type DemoRowField, DemoRows } from '../_playground/demo-rows';
 import { DemoRowsEditorComponent } from '../_playground/demo-rows-editor.component';
+import { ICON_NONE, iconComponentForSlug } from '../_playground/icon-knob';
 import { type KnobValue, buildKnobs, initialKnobState } from '../_playground/knob';
-import { childElement } from '../_playground/snippet';
+import { ICON_CHOICES } from '../_playground/option-rows';
+import { childElement, iconComponentName } from '../_playground/snippet';
 
 interface TabsKnobState {
   // Index signature lets this typed state satisfy the playground's generic
@@ -41,9 +43,13 @@ const SLUG = 'tabs';
 
 interface TabRow {
   label: string;
+  icon: string;
+  count: string;
   content: string;
   disabled: boolean;
 }
+
+const UNSET = { icon: ICON_NONE, count: '', disabled: false };
 
 @Component({
   selector: 'web-tabs-demo-page',
@@ -69,14 +75,20 @@ export class TabsDemoPageComponent {
     () => {
       const m = this.messages().ui.component.demos.tabs;
       return [
-        { label: m.account, content: m.accountContent, disabled: false },
-        { label: m.security, content: m.securityContent, disabled: false },
-        { label: m.notifications, content: m.notificationsContent, disabled: false },
+        { ...UNSET, label: m.account, icon: 'user', content: m.accountContent },
+        { ...UNSET, label: m.security, icon: 'shield', content: m.securityContent },
+        {
+          ...UNSET,
+          label: m.notifications,
+          icon: 'bell',
+          count: '3',
+          content: m.notificationsContent,
+        },
       ];
     },
     () => {
       const common = this.messages().ui.component.common;
-      return { label: common.newItem, content: common.content, disabled: false };
+      return { ...UNSET, label: common.newItem, content: common.content };
     },
   );
 
@@ -84,6 +96,8 @@ export class TabsDemoPageComponent {
     const common = this.messages().ui.component.common;
     return [
       { key: 'label', label: common.label },
+      { key: 'icon', label: common.icon, control: 'select', options: ICON_CHOICES },
+      { key: 'count', label: common.count },
       { key: 'content', label: common.content, wide: true },
       { key: 'disabled', label: common.disabled, control: 'checkbox' },
     ];
@@ -92,12 +106,14 @@ export class TabsDemoPageComponent {
   protected readonly childMarkup = computed(() =>
     this.tabs
       .items()
-      .map(({ id, label, content, disabled }) =>
+      .map(({ id, label, icon, count, content, disabled }) =>
         childElement(
           'ea-tab',
           [
             `value="${this.valueFor(id)}"`,
             `label="${label}"`,
+            icon !== ICON_NONE && `[icon]="${iconComponentName(icon)}"`,
+            count && `count="${count}"`,
             disabled && '[disabled]="true"',
           ],
           content,
@@ -105,6 +121,8 @@ export class TabsDemoPageComponent {
       )
       .join('\n'),
   );
+
+  protected readonly iconFor = iconComponentForSlug;
 
   protected valueFor(id: number): string {
     return `tab-${id}`;

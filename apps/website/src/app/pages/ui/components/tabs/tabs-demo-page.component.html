@@ -17,6 +17,8 @@
         <ea-tab
           [value]="valueFor(tab.id)"
           [label]="tab.label"
+          [icon]="iconFor(tab.icon)"
+          [count]="tab.count"
           [disabled]="tab.disabled">
           {{ tab.content }}
         </ea-tab>

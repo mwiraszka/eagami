@@ -859,6 +859,7 @@ export const de: WebMessages = {
         rowLabel: 'Zeilenbeschriftung',
         link: 'Link',
         completed: 'Abgeschlossen',
+        count: 'Anzahl',
         errorMsg: 'Fehlermeldung',
         sortable: 'Sortierbar',
         newItem: 'Neues Element',
@@ -3621,6 +3622,9 @@ export const de: WebMessages = {
             selectTab: 'Aktiviert programmatisch den Tab mit dem gegebenen Wert.',
           },
           tab: {
+            count:
+              'Anzahl, die in einem Badge nach dem Label angezeigt und als Teil des Tab-Namens vorgelesen wird; Zahlen werden passend zur Sprache gruppiert, Text wie 99+ erscheint unverändert.',
+            icon: 'Optionale Symbolkomponente, die vor dem Label angezeigt wird.',
             disabled:
               'Deaktiviert diesen Tab und verhindert, dass der Nutzer ihn auswählt.',
             id: 'id, die auf den Tab-Button und sein Panel angewendet wird, automatisch generiert, wenn weggelassen.',
