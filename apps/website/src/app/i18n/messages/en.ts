@@ -829,6 +829,7 @@ export const en: WebMessages = {
         rowLabel: 'Row label',
         link: 'Link',
         completed: 'Completed',
+        count: 'Count',
         errorMsg: 'Error message',
         sortable: 'Sortable',
         newItem: 'New item',
@@ -3483,6 +3484,9 @@ export const en: WebMessages = {
             selectTab: 'Programmatically activates the tab with the given value.',
           },
           tab: {
+            count:
+              'Count shown in a badge after the label and read out as part of the tab’s name; numbers are grouped for the locale, and text such as 99+ is shown as given.',
+            icon: 'Optional icon component rendered before the label.',
             disabled: 'Disables this tab, preventing the user from selecting it.',
             id: 'id applied to the tab button and its panel, auto-generated when omitted.',
             label: 'Text label shown on the tab button.',

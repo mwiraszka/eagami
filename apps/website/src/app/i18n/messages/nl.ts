@@ -855,6 +855,7 @@ export const nl: WebMessages = {
         rowLabel: 'Rijlabel',
         link: 'Link',
         completed: 'Voltooid',
+        count: 'Aantal',
         errorMsg: 'Foutmelding',
         sortable: 'Sorteerbaar',
         newItem: 'Nieuw item',
@@ -3589,6 +3590,9 @@ export const nl: WebMessages = {
             selectTab: 'Activeert programmatisch het tabblad met de gegeven waarde.',
           },
           tab: {
+            count:
+              'Aantal dat in een badge na het label wordt getoond en als deel van de tabnaam wordt voorgelezen; getallen worden volgens de taal gegroepeerd en tekst zoals 99+ verschijnt ongewijzigd.',
+            icon: 'Optioneel pictogramcomponent dat vóór het label wordt getoond.',
             disabled:
               'Schakelt dit tabblad uit, waardoor de gebruiker het niet kan selecteren.',
             id: 'id toegepast op de tabknop en het paneel ervan, automatisch gegenereerd indien weggelaten.',

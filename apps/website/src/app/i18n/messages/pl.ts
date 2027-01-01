@@ -855,6 +855,7 @@ export const pl: WebMessages = {
         rowLabel: 'Etykieta wiersza',
         link: 'Link',
         completed: 'Ukończony',
+        count: 'Liczba',
         errorMsg: 'Komunikat o błędzie',
         sortable: 'Sortowalna',
         newItem: 'Nowy element',
@@ -3556,6 +3557,9 @@ export const pl: WebMessages = {
             selectTab: 'Programowo aktywuje kartę o podanej wartości.',
           },
           tab: {
+            count:
+              'Liczba wyświetlana w plakietce po etykiecie i odczytywana jako część nazwy zakładki; liczby są grupowane zgodnie z językiem, a tekst taki jak 99+ jest pokazywany bez zmian.',
+            icon: 'Opcjonalny komponent ikony wyświetlany przed etykietą.',
             disabled: 'Wyłącza tę kartę, uniemożliwiając użytkownikowi jej wybranie.',
             id: 'id stosowane do przycisku karty i jej panelu, generowane automatycznie gdy pominięte.',
             label: 'Etykieta tekstowa wyświetlana na przycisku karty.',

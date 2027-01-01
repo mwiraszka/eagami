@@ -1,3 +1,4 @@
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,6 +7,7 @@ import {
   computed,
   contentChildren,
   forwardRef,
+  inject,
   input,
   model,
   output,
@@ -15,7 +17,10 @@ import {
   viewChildren,
 } from '@angular/core';
 
+import { BadgeComponent } from '../badge/badge.component';
 import { isRtl } from '../direction';
+import { formatGroupedNumber } from '../i18n/format-number';
+import { EagamiI18nService } from '../i18n/i18n.service';
 import { type EaSize } from '../sizes';
 import { TabComponent } from './tab.component';
 import { EA_TABS } from './tabs.token';
@@ -31,7 +36,8 @@ export type TabsOrientation = 'horizontal' | 'vertical';
  * Tab bar paired with content panels. Child `ea-tab` components appear in the
  * tab bar in document order and the active panel is shown based on the
  * `activeTab` two-way binding. Supports keyboard navigation
- * (arrow keys, Home/End). Tabs that do not fit scroll within the bar, which
+ * (arrow keys, Home/End). A tab can carry an icon before its label and a count in
+ * a badge after it. Tabs that do not fit scroll within the bar, which
  * keeps the active one in view and fades the edge that has more behind it. A
  * vertical bar scrolls once `ea-tabs` is given a height shorter than its tabs.
  */
@@ -40,6 +46,7 @@ export type TabsOrientation = 'horizontal' | 'vertical';
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [BadgeComponent, NgComponentOutlet],
   host: {
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
@@ -47,6 +54,8 @@ export type TabsOrientation = 'horizontal' | 'vertical';
   providers: [{ provide: EA_TABS, useExisting: forwardRef(() => TabsComponent) }],
 })
 export class TabsComponent {
+  private readonly i18n = inject(EagamiI18nService);
+
   // Also matches a nested ea-tabs' tabs, which belong to that group
   private readonly contentTabs = contentChildren(TabComponent, { descendants: true });
   protected readonly tabs = computed(() =>
@@ -153,6 +162,13 @@ export class TabsComponent {
       ).querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])');
       buttons[nextIndex]?.focus();
     }
+  }
+
+  protected countText(tab: TabComponent): string {
+    const count = tab.count();
+    return typeof count === 'number'
+      ? formatGroupedNumber(count, this.i18n.locale(), this.i18n.messages().numberFormat)
+      : (count ?? '');
   }
 
   protected updateClippedEnds(): void {

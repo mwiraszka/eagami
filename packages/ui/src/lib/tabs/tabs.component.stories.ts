@@ -1,6 +1,9 @@
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { BellIconComponent } from '../icons/bell.component';
+import { ShieldIconComponent } from '../icons/shield.component';
+import { UserIconComponent } from '../icons/user.component';
 import { TabComponent } from './tab.component';
 import { TabsComponent } from './tabs.component';
 import { TABS_KNOBS } from './tabs.component.knobs';
@@ -36,6 +39,23 @@ export const Playground: Story = {
 export const Vertical: Story = {
   ...Playground,
   args: { orientation: 'vertical' },
+};
+
+export const IconsAndCounts: Story = {
+  render: args => ({
+    props: {
+      accountIcon: UserIconComponent,
+      securityIcon: ShieldIconComponent,
+      notificationsIcon: BellIconComponent,
+    },
+    template: `
+      <ea-tabs variant="${args['variant']}" size="${args['size']}" orientation="${args['orientation']}" activeTab="${args['activeTab']}">
+        <ea-tab value="account" label="Account" [icon]="accountIcon">Account settings content</ea-tab>
+        <ea-tab value="security" label="Security" [icon]="securityIcon" [count]="1250">Security settings content</ea-tab>
+        <ea-tab value="notifications" label="Notifications" [icon]="notificationsIcon" count="99+">Notification preferences content</ea-tab>
+      </ea-tabs>
+    `,
+  }),
 };
 
 const MANY_TABS = `

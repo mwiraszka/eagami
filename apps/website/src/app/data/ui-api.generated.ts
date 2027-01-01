@@ -7617,9 +7617,23 @@ export const UI_API: Readonly<Record<string, ComponentApi>> = {
     selector: 'ea-tab',
     inputs: [
       {
+        name: 'count',
+        type: 'string | number | null | undefined',
+        default: 'undefined',
+        required: false,
+        twoWay: false,
+      },
+      {
         name: 'disabled',
         type: 'boolean',
         default: 'false',
+        required: false,
+        twoWay: false,
+      },
+      {
+        name: 'icon',
+        type: 'Type<unknown> | undefined',
+        default: 'undefined',
         required: false,
         twoWay: false,
       },

@@ -853,6 +853,7 @@ export const ptBR: WebMessages = {
         rowLabel: 'Rótulo da linha',
         link: 'Link',
         completed: 'Concluído',
+        count: 'Contagem',
         errorMsg: 'Mensagem de erro',
         sortable: 'Ordenável',
         newItem: 'Novo item',
@@ -3575,6 +3576,9 @@ export const ptBR: WebMessages = {
             selectTab: 'Ativa programaticamente a aba com o valor dado.',
           },
           tab: {
+            count:
+              'Contagem exibida em um selo após o rótulo e lida como parte do nome da aba; os números são agrupados conforme o idioma, e um texto como 99+ é exibido como está.',
+            icon: 'Componente de ícone opcional exibido antes do rótulo.',
             disabled: 'Desativa esta aba, impedindo o usuário de selecioná-la.',
             id: 'id aplicado ao botão da aba e ao seu painel, gerado automaticamente quando omitido.',
             label: 'Rótulo de texto exibido no botão da aba.',

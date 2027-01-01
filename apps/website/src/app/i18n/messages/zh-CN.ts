@@ -800,6 +800,7 @@ export const zhCN: WebMessages = {
         rowLabel: '行标签',
         link: '链接',
         completed: '已完成',
+        count: '计数',
         errorMsg: '错误消息',
         sortable: '可排序',
         newItem: '新项目',
@@ -3240,6 +3241,9 @@ export const zhCN: WebMessages = {
             selectTab: '以编程方式激活具有给定值的标签页。',
           },
           tab: {
+            count:
+              '显示在标签后徽章中的计数，并作为标签页名称的一部分被朗读；数字按语言分组，99+ 之类的文本按原样显示。',
+            icon: '显示在标签前的可选图标组件。',
             disabled: '禁用此标签页，阻止用户选择它。',
             id: '应用于标签按钮及其面板的 id，省略时自动生成。',
             label: '显示在标签按钮上的文本标签。',

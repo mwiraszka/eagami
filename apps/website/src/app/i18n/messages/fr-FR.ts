@@ -881,6 +881,7 @@ export const frFR: WebMessages = {
         rowLabel: 'Libellé de ligne',
         link: 'Lien',
         completed: 'Terminé',
+        count: 'Compteur',
         errorMsg: 'Message d’erreur',
         sortable: 'Triable',
         newItem: 'Nouvel élément',
@@ -3626,6 +3627,9 @@ export const frFR: WebMessages = {
             selectTab: 'Active par programme l’onglet correspondant à la valeur donnée.',
           },
           tab: {
+            count:
+              'Nombre affiché dans un badge après le libellé et lu avec le nom de l’onglet ; les nombres sont groupés selon la langue et un texte comme 99+ est affiché tel quel.',
+            icon: 'Composant d’icône facultatif affiché avant le libellé.',
             disabled: 'Désactive cet onglet, empêchant l’utilisateur de le sélectionner.',
             id: 'id appliqué au bouton de l’onglet et à son panneau, généré automatiquement si omis.',
             label: 'Libellé affiché sur le bouton de l’onglet.',
