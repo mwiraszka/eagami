@@ -15,6 +15,7 @@ import { AndroidIconComponent } from './android.component';
 import { AngularIconComponent } from './angular.component';
 import { AnthropicIconComponent } from './anthropic.component';
 import { ApertureIconComponent } from './aperture.component';
+import { AppleIconComponent } from './apple.component';
 import { ArchiveIconComponent } from './archive.component';
 import { AreaChartIconComponent } from './area-chart.component';
 import { ArrayIconComponent } from './array.component';
@@ -36,6 +37,7 @@ import { AspectRatioIconComponent } from './aspect-ratio.component';
 import { AtSignIconComponent } from './at-sign.component';
 import { AwardIconComponent } from './award.component';
 import { BabyIconComponent } from './baby.component';
+import { BackpackIconComponent } from './backpack.component';
 import { BadgeCheckIconComponent } from './badge-check.component';
 import { BanIconComponent } from './ban.component';
 import { BanknoteIconComponent } from './banknote.component';
@@ -43,13 +45,16 @@ import { BarChart2IconComponent } from './bar-chart-2.component';
 import { BarChartIconComponent } from './bar-chart.component';
 import { BarcodeIconComponent } from './barcode.component';
 import { BasketIconComponent } from './basket.component';
+import { BasketballIconComponent } from './basketball.component';
 import { BatteryChargingIconComponent } from './battery-charging.component';
 import { BatteryIconComponent } from './battery.component';
 import { BedIconComponent } from './bed.component';
+import { BeerIconComponent } from './beer.component';
 import { BellOffIconComponent } from './bell-off.component';
 import { BellRingIconComponent } from './bell-ring.component';
 import { BellIconComponent } from './bell.component';
 import { BikeIconComponent } from './bike.component';
+import { BirdIconComponent } from './bird.component';
 import { BitcoinIconComponent } from './bitcoin.component';
 import { BlueskyIconComponent } from './bluesky.component';
 import { BluetoothIconComponent } from './bluetooth.component';
@@ -82,6 +87,7 @@ import { CameraIconComponent } from './camera.component';
 import { CandleIconComponent } from './candle.component';
 import { CandlestickChartIconComponent } from './candlestick-chart.component';
 import { CarIconComponent } from './car.component';
+import { CarrotIconComponent } from './carrot.component';
 import { CassetteTapeIconComponent } from './cassette-tape.component';
 import { CastIconComponent } from './cast.component';
 import { CatIconComponent } from './cat.component';
@@ -89,6 +95,7 @@ import { CheckCheckIconComponent } from './check-check.component';
 import { CheckCircleIconComponent } from './check-circle.component';
 import { CheckSquareIconComponent } from './check-square.component';
 import { CheckIconComponent } from './check.component';
+import { ChefHatIconComponent } from './chef-hat.component';
 import { ChevronDownIconComponent } from './chevron-down.component';
 import { ChevronLeftIconComponent } from './chevron-left.component';
 import { ChevronRightIconComponent } from './chevron-right.component';
@@ -168,6 +175,7 @@ import { EagamiIconComponent } from './eagami.component';
 import { Edit2IconComponent } from './edit-2.component';
 import { Edit3IconComponent } from './edit-3.component';
 import { EditIconComponent } from './edit.component';
+import { EggIconComponent } from './egg.component';
 import { EjectIconComponent } from './eject.component';
 import { EuroIconComponent } from './euro.component';
 import { ExclamationMarkIconComponent } from './exclamation-mark.component';
@@ -198,6 +206,7 @@ import { FilterXIconComponent } from './filter-x.component';
 import { FilterIconComponent } from './filter.component';
 import { FingerprintIconComponent } from './fingerprint.component';
 import { FirstPlaceMedalIconComponent } from './first-place-medal.component';
+import { FishIconComponent } from './fish.component';
 import { FlagIconComponent } from './flag.component';
 import { FlameIconComponent } from './flame.component';
 import { FlaskConicalIconComponent } from './flask-conical.component';
@@ -211,6 +220,7 @@ import { FolderIconComponent } from './folder.component';
 import { ForwardIconComponent } from './forward.component';
 import { FramerIconComponent } from './framer.component';
 import { FrownIconComponent } from './frown.component';
+import { FuelIconComponent } from './fuel.component';
 import { GamepadIconComponent } from './gamepad.component';
 import { GaugeIconComponent } from './gauge.component';
 import { GeminiIconComponent } from './gemini.component';
@@ -231,6 +241,7 @@ import { GraduationCapIconComponent } from './graduation-cap.component';
 import { GridIconComponent } from './grid.component';
 import { GripHorizontalIconComponent } from './grip-horizontal.component';
 import { GripVerticalIconComponent } from './grip-vertical.component';
+import { GuitarIconComponent } from './guitar.component';
 import { HalfCircleIconComponent } from './half-circle.component';
 import { HalfHeartIconComponent } from './half-heart.component';
 import { HandIconComponent } from './hand.component';
@@ -249,6 +260,7 @@ import { HexagonIconComponent } from './hexagon.component';
 import { HistoryIconComponent } from './history.component';
 import { HomeIconComponent } from './home.component';
 import { HourglassIconComponent } from './hourglass.component';
+import { IceCreamIconComponent } from './ice-cream.component';
 import type { IconComponentType } from './icon-category';
 import { IdCardIconComponent } from './id-card.component';
 import { ImagePlayIconComponent } from './image-play.component';
@@ -343,8 +355,10 @@ import { OutdentIconComponent } from './outdent.component';
 import { PackageIconComponent } from './package.component';
 import { PaintbrushIconComponent } from './paintbrush.component';
 import { PaletteIconComponent } from './palette.component';
+import { PalmTreeIconComponent } from './palm-tree.component';
 import { PanelRightIconComponent } from './panel-right.component';
 import { PaperclipIconComponent } from './paperclip.component';
+import { ParkingIconComponent } from './parking.component';
 import { PartyPopperIconComponent } from './party-popper.component';
 import { PasskeyIconComponent } from './passkey.component';
 import { PassportIconComponent } from './passport.component';
@@ -362,6 +376,7 @@ import { PhoneMissedIconComponent } from './phone-missed.component';
 import { PhoneOffIconComponent } from './phone-off.component';
 import { PhoneOutgoingIconComponent } from './phone-outgoing.component';
 import { PhoneIconComponent } from './phone.component';
+import { PianoIconComponent } from './piano.component';
 import { PictureInPictureIconComponent } from './picture-in-picture.component';
 import { PieChartIconComponent } from './pie-chart.component';
 import { PiggyBankIconComponent } from './piggy-bank.component';
@@ -440,6 +455,7 @@ import { ShirtIconComponent } from './shirt.component';
 import { ShopifyIconComponent } from './shopify.component';
 import { ShoppingBagIconComponent } from './shopping-bag.component';
 import { ShoppingCartIconComponent } from './shopping-cart.component';
+import { ShowerIconComponent } from './shower.component';
 import { ShuffleIconComponent } from './shuffle.component';
 import { SidebarIconComponent } from './sidebar.component';
 import { SignalFullIconComponent } from './signal-full.component';
@@ -458,11 +474,13 @@ import { SmartphoneIconComponent } from './smartphone.component';
 import { SmileIconComponent } from './smile.component';
 import { SnowflakeIconComponent } from './snowflake.component';
 import { SoccerBallIconComponent } from './soccer-ball.component';
+import { SofaIconComponent } from './sofa.component';
 import { SortAscendingIconComponent } from './sort-ascending.component';
 import { SortDescendingIconComponent } from './sort-descending.component';
 import { SparklesIconComponent } from './sparkles.component';
 import { SpeakerIconComponent } from './speaker.component';
 import { SpotifyIconComponent } from './spotify.component';
+import { SproutIconComponent } from './sprout.component';
 import { SquarePlayIconComponent } from './square-play.component';
 import { SquareIconComponent } from './square.component';
 import { StarIconComponent } from './star.component';
@@ -555,6 +573,7 @@ import { WhatsappIconComponent } from './whatsapp.component';
 import { WifiOffIconComponent } from './wifi-off.component';
 import { WifiIconComponent } from './wifi.component';
 import { WindIconComponent } from './wind.component';
+import { WineIconComponent } from './wine.component';
 import { WordpressIconComponent } from './wordpress.component';
 import { XCircleIconComponent } from './x-circle.component';
 import { XOctagonIconComponent } from './x-octagon.component';
@@ -604,6 +623,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     AngularIconComponent,
     AnthropicIconComponent,
     ApertureIconComponent,
+    AppleIconComponent,
     ArchiveIconComponent,
     AreaChartIconComponent,
     ArrayIconComponent,
@@ -625,6 +645,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     AtSignIconComponent,
     AwardIconComponent,
     BabyIconComponent,
+    BackpackIconComponent,
     BadgeCheckIconComponent,
     BanIconComponent,
     BanknoteIconComponent,
@@ -632,13 +653,16 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     BarChartIconComponent,
     BarcodeIconComponent,
     BasketIconComponent,
+    BasketballIconComponent,
     BatteryChargingIconComponent,
     BatteryIconComponent,
     BedIconComponent,
+    BeerIconComponent,
     BellIconComponent,
     BellOffIconComponent,
     BellRingIconComponent,
     BikeIconComponent,
+    BirdIconComponent,
     BitcoinIconComponent,
     BlueskyIconComponent,
     BluetoothIconComponent,
@@ -671,6 +695,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     CandleIconComponent,
     CandlestickChartIconComponent,
     CarIconComponent,
+    CarrotIconComponent,
     CassetteTapeIconComponent,
     CastIconComponent,
     CatIconComponent,
@@ -678,6 +703,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     CheckCircleIconComponent,
     CheckIconComponent,
     CheckSquareIconComponent,
+    ChefHatIconComponent,
     ChevronDownIconComponent,
     ChevronLeftIconComponent,
     ChevronRightIconComponent,
@@ -757,6 +783,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     Edit2IconComponent,
     Edit3IconComponent,
     EditIconComponent,
+    EggIconComponent,
     EjectIconComponent,
     EuroIconComponent,
     ExclamationMarkIconComponent,
@@ -787,6 +814,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     FilterXIconComponent,
     FingerprintIconComponent,
     FirstPlaceMedalIconComponent,
+    FishIconComponent,
     FlagIconComponent,
     FlameIconComponent,
     FlaskConicalIconComponent,
@@ -800,6 +828,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     ForwardIconComponent,
     FramerIconComponent,
     FrownIconComponent,
+    FuelIconComponent,
     GamepadIconComponent,
     GaugeIconComponent,
     GeminiIconComponent,
@@ -820,6 +849,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     GridIconComponent,
     GripHorizontalIconComponent,
     GripVerticalIconComponent,
+    GuitarIconComponent,
     HalfCircleIconComponent,
     HalfHeartIconComponent,
     HandIconComponent,
@@ -838,6 +868,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     HistoryIconComponent,
     HomeIconComponent,
     HourglassIconComponent,
+    IceCreamIconComponent,
     IdCardIconComponent,
     ImageIconComponent,
     ImagePlayIconComponent,
@@ -931,8 +962,10 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     PackageIconComponent,
     PaintbrushIconComponent,
     PaletteIconComponent,
+    PalmTreeIconComponent,
     PanelRightIconComponent,
     PaperclipIconComponent,
+    ParkingIconComponent,
     PartyPopperIconComponent,
     PasskeyIconComponent,
     PassportIconComponent,
@@ -950,6 +983,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     PhoneMissedIconComponent,
     PhoneOffIconComponent,
     PhoneOutgoingIconComponent,
+    PianoIconComponent,
     PictureInPictureIconComponent,
     PieChartIconComponent,
     PiggyBankIconComponent,
@@ -1028,6 +1062,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     ShopifyIconComponent,
     ShoppingBagIconComponent,
     ShoppingCartIconComponent,
+    ShowerIconComponent,
     ShuffleIconComponent,
     SidebarIconComponent,
     SignalFullIconComponent,
@@ -1046,11 +1081,13 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     SmileIconComponent,
     SnowflakeIconComponent,
     SoccerBallIconComponent,
+    SofaIconComponent,
     SortAscendingIconComponent,
     SortDescendingIconComponent,
     SparklesIconComponent,
     SpeakerIconComponent,
     SpotifyIconComponent,
+    SproutIconComponent,
     SquareIconComponent,
     SquarePlayIconComponent,
     StarIconComponent,
@@ -1143,6 +1180,7 @@ export const ICONS: ReadonlyArray<IconComponentType> = /* @__PURE__ */ (
     WifiIconComponent,
     WifiOffIconComponent,
     WindIconComponent,
+    WineIconComponent,
     WordpressIconComponent,
     XCircleIconComponent,
     XIconComponent,

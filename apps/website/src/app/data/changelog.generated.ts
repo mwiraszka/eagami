@@ -14,6 +14,18 @@ export interface ChangelogRelease {
 
 export const UI_CHANGELOG: readonly ChangelogRelease[] = [
   {
+    version: '5.142.0',
+    date: '2027-01-01',
+    sections: [
+      {
+        heading: 'Added',
+        entries: [
+          'Add 19 everyday icons for food, leisure, home, travel and nature, such as `ea-icon-apple`, `ea-icon-guitar`, `ea-icon-sofa` and `ea-icon-bird`, with search tags in every locale.',
+        ],
+      },
+    ],
+  },
+  {
     version: '5.141.0',
     date: '2027-01-01',
     sections: [
