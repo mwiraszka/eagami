@@ -44,9 +44,10 @@ interface StepRow {
   completed: boolean;
   optional: boolean;
   disabled: boolean;
+  errorMsg: string;
 }
 
-const UNSET = { completed: false, optional: false, disabled: false };
+const UNSET = { completed: false, optional: false, disabled: false, errorMsg: '' };
 
 @Component({
   selector: 'web-stepper-demo-page',
@@ -88,6 +89,7 @@ export class StepperDemoPageComponent {
     return [
       { key: 'label', label: common.label },
       { key: 'content', label: common.content, wide: true },
+      { key: 'errorMsg', label: common.errorMsg, wide: true },
       { key: 'completed', label: common.completed, control: 'checkbox' },
       { key: 'optional', label: common.optional, control: 'checkbox' },
       { key: 'disabled', label: common.disabled, control: 'checkbox' },
@@ -97,7 +99,7 @@ export class StepperDemoPageComponent {
   protected readonly childMarkup = computed(() =>
     this.steps
       .items()
-      .map(({ label, content, completed, optional, disabled }) =>
+      .map(({ label, content, completed, optional, disabled, errorMsg }) =>
         childElement(
           'ea-step',
           [
@@ -105,6 +107,7 @@ export class StepperDemoPageComponent {
             completed && '[completed]="true"',
             optional && '[optional]="true"',
             disabled && '[disabled]="true"',
+            errorMsg && `errorMsg="${errorMsg}"`,
           ],
           content,
         ),

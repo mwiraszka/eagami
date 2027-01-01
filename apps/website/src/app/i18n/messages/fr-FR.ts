@@ -881,6 +881,7 @@ export const frFR: WebMessages = {
         rowLabel: 'Libellé de ligne',
         link: 'Lien',
         completed: 'Terminé',
+        errorMsg: 'Message d’erreur',
         sortable: 'Triable',
         newItem: 'Nouvel élément',
         addInside: 'Ajouter un élément à l’intérieur',
@@ -4169,6 +4170,8 @@ export const frFR: WebMessages = {
             completed:
               'Marque l’étape comme terminée, mettant à jour son indicateur visuel.',
             disabled: 'Empêche l’activation de l’étape.',
+            errorMsg:
+              'Message indiquant ce qui est à corriger dans l’étape, affiché sous son libellé et annoncé ; tant qu’il est défini, l’étape affiche une icône d’erreur.',
             id: 'id appliqué au panneau de l’étape et à son onglet, généré automatiquement si omis.',
             label: 'Libellé affiché dans l’indicateur d’étape.',
             optional:

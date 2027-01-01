@@ -858,6 +858,7 @@ export const is: WebMessages = {
         rowLabel: 'Merki raðar',
         link: 'Tengill',
         completed: 'Lokið',
+        errorMsg: 'Villuboð',
         sortable: 'Raðanlegt',
         newItem: 'Nýtt atriði',
         addInside: 'Bæta atriði við innan í',
@@ -4077,6 +4078,8 @@ export const is: WebMessages = {
           step: {
             completed: 'Merkir skrefið sem lokið, uppfærir sjónræna vísi þess.',
             disabled: 'Kemur í veg fyrir að skrefið sé virkjað.',
+            errorMsg:
+              'Skilaboð um hvað þarf að laga í skrefinu, sýnd fyrir neðan merkimiða þess og lesin upp; á meðan þau eru stillt sýnir skrefið villutákn.',
             id: 'id sett á skrefspjaldið og flipa þess, sjálfvirkt búið til þegar því er sleppt.',
             label: 'Textamerkimiði sýndur í skrefavísinum.',
             optional:

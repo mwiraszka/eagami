@@ -859,6 +859,7 @@ export const de: WebMessages = {
         rowLabel: 'Zeilenbeschriftung',
         link: 'Link',
         completed: 'Abgeschlossen',
+        errorMsg: 'Fehlermeldung',
         sortable: 'Sortierbar',
         newItem: 'Neues Element',
         addInside: 'Element darin hinzufügen',
@@ -4173,6 +4174,8 @@ export const de: WebMessages = {
             completed:
               'Markiert den Schritt als abgeschlossen und aktualisiert seine visuelle Anzeige.',
             disabled: 'Verhindert, dass der Schritt aktiviert wird.',
+            errorMsg:
+              'Meldung, was im Schritt zu korrigieren ist, unter seinem Label angezeigt und angesagt; solange sie gesetzt ist, zeigt der Schritt ein Fehlersymbol.',
             id: 'id, die auf das Schritt-Panel und seinen Tab angewendet wird, automatisch generiert, wenn weggelassen.',
             label: 'Textlabel, das in der Schrittanzeige angezeigt wird.',
             optional:

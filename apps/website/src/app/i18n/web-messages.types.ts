@@ -611,6 +611,7 @@ export interface WebMessages {
         rowLabel: string;
         link: string;
         completed: string;
+        errorMsg: string;
         sortable: string;
         newItem: string;
         addInside: string;

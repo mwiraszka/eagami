@@ -855,6 +855,7 @@ export const pl: WebMessages = {
         rowLabel: 'Etykieta wiersza',
         link: 'Link',
         completed: 'Ukończony',
+        errorMsg: 'Komunikat o błędzie',
         sortable: 'Sortowalna',
         newItem: 'Nowy element',
         addInside: 'Dodaj element wewnątrz',
@@ -4081,6 +4082,8 @@ export const pl: WebMessages = {
             completed:
               'Oznacza krok jako ukończony, aktualizując jego wskaźnik wizualny.',
             disabled: 'Uniemożliwia aktywację kroku.',
+            errorMsg:
+              'Komunikat o tym, co trzeba poprawić w kroku, wyświetlany pod jego etykietą i ogłaszany; dopóki jest ustawiony, krok pokazuje ikonę błędu.',
             id: 'id stosowane do panelu kroku i jego zakładki, generowane automatycznie gdy pominięte.',
             label: 'Etykieta wyświetlana we wskaźniku kroku.',
             optional:

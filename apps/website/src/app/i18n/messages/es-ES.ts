@@ -864,6 +864,7 @@ export const esES: WebMessages = {
         rowLabel: 'Etiqueta de fila',
         link: 'Enlace',
         completed: 'Completado',
+        errorMsg: 'Mensaje de error',
         sortable: 'Ordenable',
         newItem: 'Nuevo elemento',
         addInside: 'Añadir elemento dentro',
@@ -4178,6 +4179,8 @@ export const esES: WebMessages = {
           step: {
             completed: 'Marca el paso como completado, actualizando su indicador visual.',
             disabled: 'Impide que el paso sea activado.',
+            errorMsg:
+              'Mensaje que indica qué hay que corregir en el paso, mostrado bajo su etiqueta y anunciado; mientras esté definido, el paso muestra un icono de error.',
             id: 'id aplicado al panel del paso y a su pestaña, generado automáticamente si se omite.',
             label: 'Etiqueta de texto mostrada en el indicador del paso.',
             optional:
