@@ -21,6 +21,7 @@ import { StepperComponent } from './stepper.component';
       <ea-step
         label="Profile"
         [completed]="step2Completed"
+        [errorMsg]="step2Error"
         >Profile information</ea-step
       >
       <ea-step label="Review">Review and submit</ea-step>
@@ -33,6 +34,7 @@ class HostComponent {
   disabled = false;
   step1Completed = false;
   step2Completed = false;
+  step2Error = '';
 }
 
 describe('StepperComponent a11y', () => {
@@ -59,6 +61,14 @@ describe('StepperComponent a11y', () => {
       host.step1Completed = true;
       host.activeStep = 1;
     });
+
+    const results = await axe(el);
+
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no detectable violations when a step has an error', async () => {
+    const el = await render(host => (host.step2Error = 'Enter a name'));
 
     const results = await axe(el);
 

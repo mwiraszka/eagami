@@ -11,8 +11,8 @@ import { EA_STEPPER } from './stepper.token';
 
 /**
  * Single step within an `<ea-stepper>`. Exposes its `label` / `completed` /
- * `optional` flags to the parent's step list and shows its projected content
- * when active.
+ * `optional` / `errorMsg` state to the parent's step list and shows its
+ * projected content when active.
  */
 @Component({
   selector: 'ea-step',
@@ -38,6 +38,8 @@ export class StepComponent {
   readonly completed = input<boolean>(false);
   readonly disabled = input<boolean>(false);
   readonly optional = input<boolean>(false);
+  /** What needs fixing in the step. While set, the step is marked as having an error. */
+  readonly errorMsg = input<string | null | undefined>(undefined);
   readonly id = input<string>(uniqueId('ea-step'));
 
   readonly isActive = computed(

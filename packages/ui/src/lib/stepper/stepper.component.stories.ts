@@ -31,6 +31,18 @@ const meta: Meta<StepperComponent> = {
 export default meta;
 type Story = StoryObj<StepperComponent>;
 
+export const WithError: Story = {
+  args: { activeStep: 2 },
+  render: args => ({
+    props: args,
+    template: stepperTemplate(`
+      <ea-step label="Account" [completed]="true">Step 1: account details.</ea-step>
+      <ea-step label="Profile" errorMsg="Enter your date of birth">Step 2: profile info.</ea-step>
+      <ea-step label="Review">Step 3: review and submit.</ea-step>
+    `),
+  }),
+};
+
 export const Playground: Story = {
   render: args => ({
     props: args,

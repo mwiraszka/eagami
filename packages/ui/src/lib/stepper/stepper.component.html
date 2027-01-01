@@ -13,7 +13,8 @@
         role="tab"
         class="ea-stepper__button"
         [class.ea-stepper__button--active]="i === activeStep()"
-        [class.ea-stepper__button--completed]="step.completed()"
+        [class.ea-stepper__button--completed]="step.completed() && !step.errorMsg()"
+        [class.ea-stepper__button--error]="step.errorMsg()"
         [id]="step.id() + '-tab'"
         [attr.aria-controls]="i === activeStep() ? step.id() + '-panel' : null"
         [attr.aria-selected]="i === activeStep()"
@@ -23,7 +24,9 @@
         <span
           class="ea-stepper__circle"
           aria-hidden="true">
-          @if (step.completed()) {
+          @if (step.errorMsg()) {
+            <ea-icon-exclamation-mark />
+          } @else if (step.completed()) {
             <ea-icon-check />
           } @else {
             {{ i + 1 }}
@@ -36,9 +39,17 @@
               ({{ i18n.messages().stepper.optional }})
             </span>
           }
+          @if (step.errorMsg(); as message) {
+            <span class="ea-stepper__error">
+              <span class="ea-stepper__state-label">
+                {{ i18n.messages().stepper.stepError }}:
+              </span>
+              {{ message }}
+            </span>
+          }
         </span>
-        @if (step.completed()) {
-          <span class="ea-stepper__completed-label">
+        @if (step.completed() && !step.errorMsg()) {
+          <span class="ea-stepper__state-label">
             {{ i18n.messages().stepper.stepCompleted }}
           </span>
         }
@@ -52,5 +63,10 @@
       }
     }
   </div>
+  <span
+    class="ea-stepper__status"
+    role="status">
+    {{ announcement() }}
+  </span>
   <ng-content />
 </div>

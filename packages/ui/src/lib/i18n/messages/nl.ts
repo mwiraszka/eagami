@@ -288,6 +288,7 @@ const messages: EagamiMessages = {
     stepsLabel: 'Stappen',
     optional: 'optioneel',
     stepCompleted: 'voltooid',
+    stepError: 'fout',
   },
   tag: {
     remove: 'Verwijderen',

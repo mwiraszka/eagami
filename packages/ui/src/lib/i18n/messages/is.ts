@@ -288,6 +288,7 @@ const messages: EagamiMessages = {
     stepsLabel: 'Skref',
     optional: 'valfrjálst',
     stepCompleted: 'lokið',
+    stepError: 'villa',
   },
   tag: {
     remove: 'Fjarlægja',

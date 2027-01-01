@@ -286,6 +286,7 @@ const messages: EagamiMessages = {
     stepsLabel: '步骤',
     optional: '可选',
     stepCompleted: '已完成',
+    stepError: '错误',
   },
   tag: {
     remove: '移除',

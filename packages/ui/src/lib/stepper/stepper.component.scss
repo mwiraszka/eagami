@@ -88,7 +88,8 @@
     color: var(--color-text-secondary);
     transition: var(--transition-colors);
 
-    ea-icon-check {
+    ea-icon-check,
+    ea-icon-exclamation-mark {
       width: 0.875em;
       height: 0.875em;
     }
@@ -108,6 +109,12 @@
     }
   }
 
+  &__button--error &__circle {
+    border-color: transparent;
+    background-color: var(--color-error-muted);
+    color: var(--color-error-text);
+  }
+
   // The current step is the only solid brand circle, so "where you are" reads
   // ahead of the tinted completed steps. It follows the completed rule so a
   // revisited completed step still reads as current.
@@ -122,6 +129,16 @@
       background-color: Highlight;
       border-color: Highlight;
       color: HighlightText;
+    }
+  }
+
+  &__button--active#{&}__button--error &__circle {
+    border-color: var(--color-error-default);
+    background-color: var(--color-error-default);
+
+    @media (forced-colors: active) {
+      background-color: Highlight;
+      border-color: Highlight;
     }
   }
 
@@ -151,7 +168,21 @@
     color: var(--color-text-tertiary);
   }
 
-  &__completed-label {
+  // Capped so a long message wraps under its step and leaves the row its connectors
+  &__error {
+    max-width: 16em;
+    font-size: max(0.875em, 0.6875rem);
+    font-weight: var(--font-weight-regular);
+    overflow-wrap: anywhere;
+    color: var(--color-error-text);
+  }
+
+  &__button:disabled &__error {
+    color: inherit;
+  }
+
+  &__state-label,
+  &__status {
     @include ea.visually-hidden;
   }
 
@@ -178,6 +209,10 @@
   &--vertical &__list {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  &--vertical &__error {
+    max-width: none;
   }
 
   &--vertical &__connector {

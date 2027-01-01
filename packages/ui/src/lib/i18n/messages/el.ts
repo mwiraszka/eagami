@@ -288,6 +288,7 @@ const messages: EagamiMessages = {
     stepsLabel: 'Βήματα',
     optional: 'προαιρετικό',
     stepCompleted: 'ολοκληρώθηκε',
+    stepError: 'σφάλμα',
   },
   tag: {
     remove: 'Αφαίρεση',
