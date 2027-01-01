@@ -3,8 +3,10 @@
   class="ea-dialog"
   [id]="id()"
   [class.ea-dialog--floating]="!modal()"
+  [attr.role]="alertDialog ? 'alertdialog' : null"
   [attr.aria-label]="ariaLabel() ?? null"
   [attr.aria-labelledby]="!ariaLabel() && hasHeader() ? id() + '-header' : null"
+  [attr.aria-describedby]="alertDialog?.descriptionId() ?? null"
   (click)="handleBackdropClick($event)"
   (cancel)="handleCancel($event)"
   (keydown.escape)="handleEscape()">

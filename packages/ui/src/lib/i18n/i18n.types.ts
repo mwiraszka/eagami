@@ -327,6 +327,8 @@ export interface EagamiMessages {
   };
   dialog: {
     close: string;
+    confirm: string;
+    cancel: string;
   };
   drawer: {
     close: string;

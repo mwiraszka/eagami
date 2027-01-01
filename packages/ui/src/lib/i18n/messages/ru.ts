@@ -198,6 +198,8 @@ const messages: EagamiMessages = {
   },
   dialog: {
     close: 'Закрыть диалог',
+    confirm: 'Подтвердить',
+    cancel: 'Отмена',
   },
   drawer: {
     close: 'Закрыть панель',

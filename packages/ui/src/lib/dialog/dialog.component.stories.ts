@@ -4,6 +4,7 @@ import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { Component, Injector, inject, input, signal } from '@angular/core';
 
 import { ButtonComponent } from '../button/button.component';
+import { type ConfirmOptions, type ConfirmVariant } from './confirm-dialog.component';
 import { DialogRef } from './dialog-ref';
 import { DialogComponent, type DialogWidth } from './dialog.component';
 import { DIALOG_KNOBS } from './dialog.component.knobs';
@@ -67,6 +68,36 @@ class DialogStoryLauncher {
     });
     this.outcome.set(`Resolved with ${String(await ref.result)}`);
   }
+}
+
+@Component({
+  selector: 'ea-dialog-story-question',
+  imports: [ButtonComponent],
+  template: `
+    <div class="story-stack">
+      <ea-button (clicked)="ask()">Ask</ea-button>
+      <p role="status">{{ outcome() }}</p>
+    </div>
+  `,
+})
+class ConfirmStoryLauncher {
+  private readonly dialogs = inject(DialogService);
+  readonly options = input.required<ConfirmOptions>();
+  protected readonly outcome = signal('');
+
+  protected async ask(): Promise<void> {
+    const answer = await this.dialogs.confirm(this.options());
+    this.outcome.set(`Resolved with ${String(answer)}`);
+  }
+}
+
+interface ConfirmStoryArgs {
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  variant: ConfirmVariant;
+  width: DialogWidth;
 }
 
 const meta: Meta<DialogComponent> = {
@@ -143,5 +174,48 @@ export const FromCodeInteractionTest: Story = {
       expect(canvas.getByRole('status')).toHaveTextContent('Resolved with true'),
     );
     await expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  },
+};
+
+export const Confirm: StoryObj<ConfirmStoryArgs> = {
+  argTypes: {
+    variant: { control: 'select', options: ['primary', 'danger'] },
+    width: DIALOG_KNOBS.argTypes['width'],
+  },
+  args: {
+    title: 'Delete this project?',
+    message: 'Its files are removed for everyone, and this cannot be undone.',
+    confirmLabel: 'Delete',
+    cancelLabel: 'Keep it',
+    variant: 'danger',
+    width: 'sm',
+  },
+  parameters: {
+    controls: {
+      include: ['title', 'message', 'confirmLabel', 'cancelLabel', 'variant', 'width'],
+    },
+  },
+  render: ({ title, message, confirmLabel, cancelLabel, variant, width }) => ({
+    props: { options: { title, message, confirmLabel, cancelLabel, variant, width } },
+    moduleMetadata: { imports: [ConfirmStoryLauncher] },
+    template: `<ea-dialog-story-question [options]="options" />`,
+  }),
+};
+
+export const ConfirmInteractionTest: StoryObj<ConfirmStoryArgs> = {
+  ...Confirm,
+  tags: ['!autodocs'],
+  parameters: { chromatic: { disableSnapshot: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
+    const dialog = await screen.findByRole('alertdialog');
+    await expect(within(dialog).getByRole('button', { name: 'Keep it' })).toHaveFocus();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete' }));
+
+    await waitFor(() =>
+      expect(canvas.getByRole('status')).toHaveTextContent('Resolved with true'),
+    );
   },
 };
